@@ -2,6 +2,7 @@
    Server-rendered markup; all motion lives in HeroMotion (one useGSAP scope, one pin).
    The statement used to be a separate section; it is part of the hero's pin, as in the prototype. */
 import Image from 'next/image';
+import { preload } from 'react-dom';
 import { t, type Locale } from '@/lib/i18n';
 import type { Home } from '@/lib/content';
 import HeroMotion from './HeroMotion';
@@ -11,6 +12,12 @@ import s from './Hero.module.css';
 /* the photo is 16:9 and always covers the screen, so on narrower screens it is as wide as 178% of the height */
 const COVER = '(max-aspect-ratio: 16/9) 178vh, 100vw';
 
+/* The hero photo is not sent through the image server: these files were made once, straight from the client's
+   PNG, as WebP quality 90 (about 99% of the original's detail; the server's second compression lost ~20%).
+   public/img/hero/ram-dusk-<width>.webp */
+const HERO_W = [640, 828, 1080, 1440, 1920, 2560, 3200];
+const HERO_SET = HERO_W.map(w => `/img/hero/ram-dusk-${w}.webp ${w}w`).join(', ');
+
 /* Starts the intro (Hero.module.css) the moment the photo is in, before any bundle has loaded: the headline
    is what phones measure as the page's main content. Also tells the birds (event 'hero:intro').
    If the photo is slow, the intro starts anyway after 3 s, as before. On the first load the preloader holds it
@@ -18,13 +25,15 @@ const COVER = '(max-aspect-ratio: 16/9) 178vh, 100vw';
 const INTRO = `(function(){var h=document.currentScript.parentNode,i=h.querySelector('[data-img]'),p=document.getElementById('pre');h.addEventListener('animationend',function(e){if(e.target===i)h.dataset.settled='1'});function go(){if(h.dataset.intro)return;h.dataset.intro='1';h.dispatchEvent(new Event('hero:intro'))}if(p&&!p.hasAttribute('data-done')){document.addEventListener('dao:pre',go,{once:true});return}if(i&&i.complete&&i.naturalWidth)go();else{if(i){i.addEventListener('load',go);i.addEventListener('error',go)}setTimeout(go,3000)}})()`;
 
 export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
+  preload('/img/hero/ram-dusk-1920.webp', { as: 'image', imageSrcSet: HERO_SET, imageSizes: COVER, fetchPriority: 'high' });
   const lines = t(c.title, l).split(/<br\s*\/?>/i);
   const words = t(c.statement, l).split(' ');
   return (
     <HeroMotion className={s.hero} label={t(c.label, l)}>
       <div className={s.stage}>
         <div className={s.media} data-media>
-          <Image data-img data-wait src={c.image.src} alt={t(c.image.alt, l)} fill priority sizes={COVER} quality={90} className={s.img} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img data-img data-wait src="/img/hero/ram-dusk-1920.webp" srcSet={HERO_SET} sizes={COVER} alt={t(c.image.alt, l)} fetchPriority="high" decoding="async" className={s.img} />
           <Birds className={s.birds} />
         </div>
         <div className={s.shade} aria-hidden />
