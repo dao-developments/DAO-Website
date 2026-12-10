@@ -1,5 +1,5 @@
 'use client';
-/* Honours motion, the prototype's timing (app.js V.home "6. five decades") in one useGSAP scope:
+/* Honours motion, the prototype's timing (app.js V.home "6. five decades") in one motion scope:
    - one pin of 0.3 screens per honour, driven by the scroll only (no auto-play)
    - in each step the year counts from the last honour's year to this one in whole digits (each digit rolls),
      then the photo crossfades, the old words drop away and the new ones rise in line by line
@@ -8,7 +8,8 @@
      Standards arrives
    Reduced motion: no pin; the timeline switches the honour in place, without movement. */
 import { useRef, type ReactNode } from 'react';
-import { gsap, ScrollTrigger, useGSAP } from '@/components/motion/gsap';
+import { gsap, ScrollTrigger } from '@/components/motion/gsap';
+import { useSectionMotion } from '@/components/motion/useSectionMotion';
 import { useLenis } from '@/components/motion/SmoothScroll';
 
 const clamp01 = (v: number) => v < 0 ? 0 : v > 1 ? 1 : v;
@@ -21,7 +22,7 @@ export default function HonoursMotion({ className, id, label, years, children }:
   const lenisRef = useRef(lenis);
   lenisRef.current = lenis;
 
-  useGSAP((_, contextSafe) => {
+  useSectionMotion((_, contextSafe) => {
     const el = root.current!;
     const q = gsap.utils.selector(el);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

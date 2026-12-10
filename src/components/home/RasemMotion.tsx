@@ -1,5 +1,5 @@
 'use client';
-/* Rasem -> Grand Mosque motion, the prototype's timing (app.js V.home "2. Rasem Badran") in one useGSAP scope:
+/* Rasem -> Grand Mosque motion, the prototype's timing (app.js V.home "2. Rasem Badran") in one motion scope:
    - as the section comes in (top at 85%): portrait rises, the name lines slide up, the rest fades up (played once)
    - the sketch of the Grand Mosque behind him draws itself with the scroll (top 20% to top -55%), ground first
    - one pin of 245%: from .55 to 1.65 screens his page dims and lifts 40 px while the Grand Mosque fades up in its
@@ -8,7 +8,8 @@
    "Skip to our disciplines" dissolves the page into the ground and back up on Disciplines, as in the prototype.
    Changed from the prototype only where it glitched: no snapping, nothing scrolls on its own. */
 import { useRef, type ReactNode } from 'react';
-import { gsap, ScrollTrigger, useGSAP } from '@/components/motion/gsap';
+import { gsap, ScrollTrigger } from '@/components/motion/gsap';
+import { useSectionMotion } from '@/components/motion/useSectionMotion';
 import { useLenis } from '@/components/motion/SmoothScroll';
 import { openWalkthrough } from '@/components/walkthrough/open';
 
@@ -18,7 +19,7 @@ export default function RasemMotion({ className, id, label, children }: { classN
   const lenisRef = useRef(lenis);
   lenisRef.current = lenis;
 
-  useGSAP((_, contextSafe) => {
+  useSectionMotion((_, contextSafe) => {
     const el = root.current!;
     const q = gsap.utils.selector(el);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

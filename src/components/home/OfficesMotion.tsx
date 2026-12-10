@@ -1,5 +1,5 @@
 'use client';
-/* Offices motion and map, the prototype's buildMap() and "8. studios map" (reference/app.js) in one useGSAP scope:
+/* Offices motion and map, the prototype's buildMap() and "8. studios map" (reference/app.js) in one motion scope:
    - the map paths (content/map.json, about 120 KB) load as their own file when the section is a screen and a half away
    - the map draws itself while the section rises (from 0.9 to 0.15 screens before the pin), so it is whole when it arrives
    - a city (in the list or on the map) focuses the map on its country; again to let go
@@ -10,7 +10,8 @@
    animation of a focused city is stopped when the focus changes; the footer cannot be reached while it is shut.
    Reduced motion: no pin and no dive; the map is drawn at once and the footer follows the section. */
 import { useRef, type ReactNode } from 'react';
-import { gsap, ScrollTrigger, useGSAP } from '@/components/motion/gsap';
+import { gsap, ScrollTrigger } from '@/components/motion/gsap';
+import { useSectionMotion } from '@/components/motion/useSectionMotion';
 import s from './Offices.module.css';
 
 type Pt = [number, number];
@@ -27,7 +28,7 @@ const NS = 'http://www.w3.org/2000/svg';
 export default function OfficesMotion({ className, id, label, words, footer, children }: { className: string; id: string; label: string; words: Words; footer: ReactNode; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
 
-  useGSAP((_, contextSafe) => {
+  useSectionMotion((_, contextSafe) => {
     const el = root.current!;
     const q = gsap.utils.selector(el);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,5 +1,5 @@
 'use client';
-/* Disciplines motion, the prototype's timing (app.js V.home "4. seven disciplines") in one useGSAP scope:
+/* Disciplines motion, the prototype's timing (app.js V.home "4. seven disciplines") in one motion scope:
    - one pin of 0.75 screens per discipline; the page shows the discipline nearest to the scroll position
      (photo, title and credit crossfade by CSS transitions, the tab fills in)
    - a tab press glides to that discipline (1.2 s); nothing else moves the page
@@ -7,7 +7,8 @@
    - as the next section arrives, the photos dim into the brown and the content drifts up a tenth of a screen
    Reduced motion: no pin; the tabs switch the discipline in place. */
 import { useRef, type ReactNode } from 'react';
-import { gsap, ScrollTrigger, useGSAP } from '@/components/motion/gsap';
+import { gsap, ScrollTrigger } from '@/components/motion/gsap';
+import { useSectionMotion } from '@/components/motion/useSectionMotion';
 import { useLenis } from '@/components/motion/SmoothScroll';
 
 export default function DisciplinesMotion({ className, id, label, children }: { className: string; id: string; label: string; children: ReactNode }) {
@@ -16,7 +17,7 @@ export default function DisciplinesMotion({ className, id, label, children }: { 
   const lenisRef = useRef(lenis);
   lenisRef.current = lenis;
 
-  useGSAP((_, contextSafe) => {
+  useSectionMotion((_, contextSafe) => {
     const el = root.current!;
     const q = gsap.utils.selector(el);
     const groups = [q('[data-img]'), q('[data-tx]'), q('[data-cap]')] as HTMLElement[][];

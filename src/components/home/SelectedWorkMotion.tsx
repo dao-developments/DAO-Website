@@ -1,5 +1,5 @@
 'use client';
-/* Selected work motion, the prototype's timing (app.js V.home "5. places that endure") in one useGSAP scope:
+/* Selected work motion, the prototype's timing (app.js V.home "5. places that endure") in one motion scope:
    - one pin of 0.9 screens per project. For each: the pen sketch draws (setting-out lines first, then the building,
      then the shading), then the photograph sweeps in through it from one side and the sketch fades back
    - the first drawing starts while the section is still arriving (from top 55% to the pin), so the page never waits
@@ -10,7 +10,8 @@
    Writes stroke-dashoffset only when it changes, and moves only the sweep mask (the feathered edge is a still mask).
    Reduced motion: each project is shown finished, with no drawing or sweep. */
 import { useRef, type ReactNode } from 'react';
-import { gsap, ScrollTrigger, useGSAP } from '@/components/motion/gsap';
+import { gsap, ScrollTrigger } from '@/components/motion/gsap';
+import { useSectionMotion } from '@/components/motion/useSectionMotion';
 
 type Stroke = SVGPathElement & { s0: number; v: number };
 const PRE = .48;
@@ -22,7 +23,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 export default function SelectedWorkMotion({ className, id, label, sketches, children }: { className: string; id: string; label: string; sketches: string[]; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
 
-  useGSAP(() => {
+  useSectionMotion(() => {
     const el = root.current!;
     const q = gsap.utils.selector(el);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

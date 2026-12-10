@@ -1,5 +1,5 @@
 'use client';
-/* Standards motion, the prototype's timing (app.js V.home "7. ISO certificates" and the passages) in one useGSAP scope:
+/* Standards motion, the prototype's timing (app.js V.home "7. ISO certificates" and the passages) in one motion scope:
    - the title, line and words rise in as the section comes up (1.3 s, from 65% of the screen)
    - a short rest: the section holds for 0.6 screens
    - the photo settles from 1.15 to 1 while the section passes
@@ -8,12 +8,13 @@
    The badge row is sized to start and end exactly with the title on desktop (the prototype's fitIso), also
    under reduced motion, where nothing moves and nothing is pinned. */
 import { useRef, type ReactNode } from 'react';
-import { gsap, ScrollTrigger, useGSAP } from '@/components/motion/gsap';
+import { gsap, ScrollTrigger } from '@/components/motion/gsap';
+import { useSectionMotion } from '@/components/motion/useSectionMotion';
 
 export default function StandardsMotion({ className, id, label, children }: { className: string; id: string; label: string; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
 
-  useGSAP(() => {
+  useSectionMotion(() => {
     const el = root.current!;
     const q = gsap.utils.selector(el);
     const wrap = q('[data-wrap]')[0] as HTMLElement, h2 = q('[data-h] h2')[0] as HTMLElement, ims = q('[data-badge]') as HTMLImageElement[];
