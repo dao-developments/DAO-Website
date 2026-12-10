@@ -224,7 +224,105 @@
      "ar": "من سكينة بيت الصلاة، عبر الأروقة وصعوداً فوق المآذن، المكان كما يُعاش."
     }
    }
-  ]
+  ],
+  "label": {
+   "en": "Qasr Al Hokm District · Riyadh",
+   "ar": "منطقة قصر الحكم · الرياض"
+  },
+  "stages": [
+   {
+    "en": "Plan",
+    "ar": "المخطط"
+   },
+   {
+    "en": "Massing",
+    "ar": "الكتلة"
+   },
+   {
+    "en": "Structure · MEP",
+    "ar": "الهيكل · الخدمات"
+   },
+   {
+    "en": "Built",
+    "ar": "المنفّذ"
+   },
+   {
+    "en": "Walkthrough",
+    "ar": "الجولة"
+   }
+  ],
+  "legend": [
+   {
+    "c": "#8c8c8c",
+    "en": "Structure",
+    "ar": "الهيكل الإنشائي"
+   },
+   {
+    "c": "#e98700",
+    "en": "Water",
+    "ar": "المياه"
+   },
+   {
+    "c": "#9e3b2c",
+    "en": "Fire protection",
+    "ar": "الحماية من الحريق"
+   },
+   {
+    "c": "#ddb392",
+    "en": "HVAC",
+    "ar": "التكييف والتهوية"
+   }
+  ],
+  "subs": [
+   {
+    "small": {
+     "en": "Inside",
+     "ar": "في الداخل"
+    },
+    "text": {
+     "en": "The prayer hall",
+     "ar": "بيت الصلاة"
+    }
+   },
+   {
+    "small": {
+     "en": "Through",
+     "ar": "عبر"
+    },
+    "text": {
+     "en": "the riwaq and the sahn",
+     "ar": "الرواق والصحن"
+    }
+   },
+   {
+    "small": {
+     "en": "Rising over",
+     "ar": "صعوداً فوق"
+    },
+    "text": {
+     "en": "the minarets",
+     "ar": "المآذن"
+    }
+   },
+   {
+    "small": {
+     "en": "Qasr Al Hokm District",
+     "ar": "منطقة قصر الحكم"
+    },
+    "text": {
+     "en": "The heart of old Riyadh",
+     "ar": "قلب الرياض القديمة"
+    }
+   }
+  ],
+  "pauseLabel": {
+   "en": "Pause the walkthrough",
+   "ar": "إيقاف الجولة مؤقتاً"
+  },
+  "playLabel": {
+   "en": "Play the walkthrough",
+   "ar": "تشغيل الجولة"
+  }
  },
  "disciplines": {
   "label": {

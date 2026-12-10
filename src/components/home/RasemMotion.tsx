@@ -10,6 +10,7 @@
 import { useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from '@/components/motion/gsap';
 import { useLenis } from '@/components/motion/SmoothScroll';
+import { openWalkthrough } from '@/components/walkthrough/open';
 
 export default function RasemMotion({ className, id, label, children }: { className: string; id: string; label: string; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
@@ -50,6 +51,8 @@ export default function RasemMotion({ className, id, label, children }: { classN
     });
     const skipBtn = q('[data-skip]')[0];
     skipBtn.addEventListener('click', skip);
+    const goBtn = q('[data-go]')[0];
+    goBtn.addEventListener('click', openWalkthrough);
 
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -94,7 +97,7 @@ export default function RasemMotion({ className, id, label, children }: { classN
       return () => { drawn = null; drawTl?.scrollTrigger?.kill(); drawTl?.kill(); };
     });
 
-    return () => { io.disconnect(); skipBtn.removeEventListener('click', skip); };
+    return () => { io.disconnect(); skipBtn.removeEventListener('click', skip); goBtn.removeEventListener('click', openWalkthrough); };
   }, { scope: root });
 
   return <section ref={root} id={id} className={className} aria-label={label} data-navw>{children}</section>;

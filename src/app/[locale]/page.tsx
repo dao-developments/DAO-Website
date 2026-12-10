@@ -9,6 +9,7 @@ import Honours from '@/components/home/Honours';
 import Standards from '@/components/home/Standards';
 import Offices from '@/components/home/Offices';
 import Footer from '@/components/site/Footer';
+import WalkthroughHost from '@/components/walkthrough/WalkthroughHost';
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -19,7 +20,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <main>
         <Hero c={c.hero} l={l} />
         <Rasem r={c.rasem} g={c.grandMosque} l={l} />
-        {/* Walkthrough: an overlay opened by the Grand Mosque button, loaded with next/dynamic (BUILD-PLAN phase 1, step 4) */}
         <Disciplines c={c.disciplines} l={l} />
         <SelectedWork c={c.selectedWork} l={l} />
         <Honours c={c.honours} l={l} />
@@ -27,6 +27,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <Offices c={c.offices} l={l} />
       </main>
       <Footer c={c.footer} offices={c.offices.offices} l={l} />
+      {/* the walkthrough: a layer opened by the Grand Mosque button (and Honours), its code loaded only then */}
+      <WalkthroughHost w={c.walkthrough} l={l} />
     </>
   );
 }

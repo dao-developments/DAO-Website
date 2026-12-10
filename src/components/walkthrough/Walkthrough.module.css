@@ -1,0 +1,87 @@
+/* The walkthrough layer: values copied from the prototype's computed styles (#aga and its .ag-* parts, after all overrides). */
+.ag { position: fixed; inset: 0; z-index: 400; overflow: hidden; background: var(--c-ground); color: var(--c-ivory); touch-action: none; overscroll-behavior: contain; will-change: transform; }
+
+.sk { position: absolute; inset: 0; }
+.sk canvas { width: 100% !important; height: 100% !important; display: block; }
+.fallback { position: absolute; inset: 0; }
+.fallback img { object-fit: cover; opacity: .55; }
+.black { position: absolute; inset: 0; z-index: 3; background: #000; opacity: 0; pointer-events: none; }
+.scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 48vh; z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(0deg, rgba(14, 11, 8, .66), rgba(14, 11, 8, 0)); }
+.lscrim { position: absolute; left: 0; top: 0; bottom: 0; width: 58vw; z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(18, 14, 10, .78) 0%, rgba(18, 14, 10, .5) 45%, rgba(18, 14, 10, 0) 100%); }
+.dk { position: absolute; inset: 0; z-index: 8; background: var(--c-ground); opacity: 0; pointer-events: none; }
+
+/* Pause / Skip */
+.ctl { position: absolute; z-index: 9; top: clamp(80px, 11vh, 110px); right: var(--pad); display: flex; align-items: center; gap: 30px; opacity: 0; pointer-events: none; transition: opacity .5s; }
+.ctl.on { opacity: 1; pointer-events: auto; }
+.pp, .skip { display: inline-flex; align-items: center; background: none; border: 0; padding: 6px 0; font: inherit; font-size: .6rem; letter-spacing: .24em; text-transform: uppercase; cursor: pointer; transition: color .4s; }
+.pp { gap: 10px; color: rgba(245, 240, 233, .8); }
+.skip { gap: 12px; color: rgba(245, 240, 233, .55); }
+.pp:hover, .skip:hover { color: var(--c-orange); }
+.pp i { width: 8px; height: 10px; border-left: 2px solid currentColor; border-right: 2px solid currentColor; box-sizing: border-box; }
+.pp.off i { width: 0; height: 0; border-right: 0; border-left: 8px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.skip i { position: relative; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); }
+
+/* left column: label, title, the step's caption */
+.l { position: absolute; z-index: 3; left: var(--pad); top: 0; bottom: 0; width: min(34vw, 460px); display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+.lbl { font-family: var(--f-heading); font-size: .72rem; font-weight: 600; line-height: 1.7; letter-spacing: .22em; text-transform: uppercase; color: rgba(245, 240, 233, .6); }
+.l .h { font-family: var(--f-heading); font-size: clamp(1.73rem, 3.02vw, 3.31rem); font-weight: 700; line-height: 1.02; letter-spacing: -.01em; text-transform: uppercase; margin: 20px 0 34px; }
+.h em { font-style: normal; font-weight: 300; color: var(--c-orange); }
+.cap { position: relative; min-height: 11em; }
+.cap > div { position: absolute; inset: 0; opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.cap > div.on { opacity: 1; transform: none; }
+.cap b { display: block; font-family: var(--f-heading); font-weight: 700; font-size: 1.2rem; line-height: 1.7; text-transform: uppercase; letter-spacing: .04em; color: var(--c-orange); margin-bottom: 12px; }
+.cap p { color: rgba(245, 240, 233, .82); font-size: 1.06rem; line-height: 1.65; max-width: 28em; margin: 0; }
+
+/* stage bar: 01 Plan ... 05 Walkthrough, each filling in orange */
+.stage { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 5vh; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.stage > * { position: relative; font: inherit; font-size: .6rem; letter-spacing: .26em; line-height: 1.7; text-transform: uppercase; text-align: start; color: rgba(245, 240, 233, .38); padding: 16px 0 0; background: none; border: 0; transition: color .6s; }
+.stage > button { cursor: pointer; }
+.stage > *::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(245, 240, 233, .18); }
+.stage i { position: absolute; left: 0; top: 0; height: 1px; width: 100%; background: var(--c-orange); transform: scaleX(0); transform-origin: 0 50%; }
+.stage > .on { color: var(--c-ivory); }
+.stage b { font-weight: 500; color: var(--c-orange); margin-inline-end: 10px; }
+
+/* top right: the legend of services (structure stage) and the coordinates (plan) */
+.legend { position: absolute; z-index: 3; right: var(--pad); top: 16vh; display: flex; flex-direction: column; gap: 10px; opacity: 0; }
+.legend span { font-size: .6rem; letter-spacing: .24em; line-height: 1.7; text-transform: uppercase; display: flex; align-items: center; gap: 12px; color: rgba(245, 240, 233, .75); }
+.legend span::before { content: ''; width: 22px; height: 2px; background: var(--c); }
+.coord { position: absolute; z-index: 3; right: var(--pad); top: 16vh; text-align: right; font-size: .6rem; letter-spacing: .24em; line-height: 1.7; text-transform: uppercase; color: rgba(245, 240, 233, .45); }
+
+/* subtitles over the walk: 01 / 04 ... */
+.sub { position: absolute; z-index: 4; left: 50%; bottom: 15vh; transform: translateX(-50%); text-align: center; pointer-events: none; counter-reset: agsub; }
+.sub > div { counter-increment: agsub; position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 22px); white-space: nowrap; opacity: 0; transition: opacity 1.1s var(--ease), transform 1.1s var(--ease), letter-spacing 1.4s var(--ease); font-family: var(--f-heading); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: clamp(1.5rem, 3.1vw, 3.2rem); line-height: 1; color: #fff; text-shadow: 0 2px 40px rgba(0, 0, 0, .45); }
+.sub > div::before { content: '0' counter(agsub) ' / 04'; display: block; font-family: var(--f-heading); font-weight: 600; font-size: .62rem; line-height: 1; letter-spacing: .42em; color: rgba(255, 255, 255, .55); margin-bottom: 18px; }
+.sub > div small { display: flex; align-items: center; justify-content: center; gap: 14px; font-family: var(--f-heading); font-weight: 700; font-size: .7rem; line-height: 1; letter-spacing: .38em; text-transform: uppercase; color: var(--c-orange); margin-bottom: 16px; text-shadow: none; }
+.sub > div.on { opacity: 1; transform: translate(-50%, 0); letter-spacing: .06em; }
+
+/* Arabic */
+:global(html[dir='rtl']) .ctl { right: auto; left: var(--pad); }
+:global(html[dir='rtl']) .l { left: auto; right: var(--pad); }
+:global(html[dir='rtl']) .legend, :global(html[dir='rtl']) .coord { right: auto; left: var(--pad); text-align: left; }
+:global(html[dir='rtl']) .coord { direction: ltr; unicode-bidi: isolate; }
+:global(html[dir='rtl']) .stage i { transform-origin: 100% 50%; }
+:global(html[dir='rtl']) .lscrim { left: auto; right: 0; transform: scaleX(-1); }
+:global(html[lang='ar']) .l .h, :global(html[lang='ar']) .cap b, :global(html[lang='ar']) .sub > div { text-transform: none; }
+:global(html[lang='ar']) .l .h { line-height: 1.3; }
+:global(html[dir='rtl']) .sub > div { font-size: clamp(1.6rem, 3.2vw, 3.3rem); }
+:global(html[dir='rtl']) .sub > div small { font-size: .95rem; }
+:global(html[dir='rtl']) .sub > div::before { content: '٠' counter(agsub, arabic-indic) ' / ٠٤'; }
+
+/* phones */
+@media (max-width: 900px) {
+  .ag::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 52%; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(35, 29, 20, .92) 40%, transparent); }
+  .l { width: auto; right: var(--pad); top: max(12vh, calc(clamp(80px, 11vh, 110px) + 44px)); /* the prototype put the place label under Pause / Skip */ bottom: auto; justify-content: flex-start; }
+  :global(html[dir='rtl']) .l { left: var(--pad); }
+  .l .h { margin: 12px 0 18px; }
+  .cap { min-height: 7em; }
+  .legend { top: auto; bottom: 13vh; }
+  .coord { display: none; }
+  .stage { grid-template-columns: repeat(3, 1fr); gap: 8px 16px; }
+  .lscrim { width: 100%; bottom: auto; height: 60%; background: linear-gradient(180deg, rgba(18, 14, 10, .8), rgba(18, 14, 10, 0)); }
+  :global(html[dir='rtl']) .lscrim { transform: none; }
+}
+@media (max-width: 760px) {
+  .legend { flex-direction: row; flex-wrap: wrap; gap: 8px 16px; left: var(--pad); right: var(--pad); bottom: 21vh; }
+  .legend span { font-size: .52rem; letter-spacing: .16em; }
+  .stage > * { font-size: .52rem; letter-spacing: .18em; padding-top: 10px; }
+}
