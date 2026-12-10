@@ -24,9 +24,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <SelectedWork c={c.selectedWork} l={l} />
         <Honours c={c.honours} l={l} />
         <Standards c={c.standards} l={l} />
-        <Offices c={c.offices} l={l} />
+        {/* the footer is the last layer of Offices: the circle from Riyadh opens onto it */}
+        <Offices c={c.offices} l={l} footer={<Footer c={c.footer} l={l} />} />
       </main>
-      <Footer c={c.footer} offices={c.offices.offices} l={l} />
       {/* the walkthrough: a layer opened by the Grand Mosque button (and Honours), its code loaded only then */}
       <WalkthroughHost w={c.walkthrough} l={l} />
     </>

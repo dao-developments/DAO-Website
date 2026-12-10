@@ -1,27 +1,40 @@
-/* 10. Footer. On the home page the Offices circle reveal opens onto THIS element (clip-path), so photo and text can never misalign. */
+/* 10. Footer, "Let's build what endures.": a copy of the prototype's #ft (reference/index.html, the home version).
+   On the home page it is a layer of the Offices section: the circle that opens from Riyadh opens onto this element,
+   so the photo is never copied and the two can never misalign. Its words show once the circle is fully open
+   ([data-open] on the layer, set by OfficesMotion). Wording as the prototype (content/strings.json, "#ft"). */
 import Image from 'next/image';
 import { t, type Locale } from '@/lib/i18n';
 import type { Home } from '@/lib/content';
 import Html from '@/components/ui/Html';
-import Chevron from '@/components/ui/Chevron';
 import s from './Footer.module.css';
 
-export default function Footer({ c, offices, l }: { c: Home['footer']; offices: Home['offices']['offices']; l: Locale }) {
+const OFF: [string, string, string, string, string][] = [
+  ['Riyadh', 'الرياض', 'dao-saudia@daralomran.com.sa', '6925 Abu Bakr Al Razi St., P.O. Box 8187, Riyadh 11482, Saudi Arabia', '6925 شارع أبو بكر الرازي، ص.ب 8187، الرياض 11482، المملكة العربية السعودية'],
+  ['Amman', 'عمّان', 'dao-amman@dao-badran.com', 'Al-Baradah St., Amman, Jordan', '(29) شارع إبراهيم الخلدي، عمّان، الأردن'],
+  ['Baghdad', 'بغداد', 'dao-iraq@dao-badran.com', '(18) 42 St. Karrada, Baghdad, Iraq', '(18) شارع 42، الكرادة، بغداد، العراق'],
+];
+
+export default function Footer({ c, l }: { c: Home['footer']; l: Locale }) {
+  const ar = l === 'ar';
+  const T = (en: string, a: string) => (ar ? a : en);
+  const href = (p: string) => `/${l}/${p}`;
   return (
-    <footer className={s.ft}>
-      <div className={s.bg}><Image src={c.image} alt={t(c.credit, l)} fill sizes="100vw" quality={65} style={{ objectFit: 'cover', objectPosition: '50% 28%' }} /></div>
-      <p className={s.cap}>{t(c.credit, l)}</p>
+    <footer className={s.ft} data-navw>
+      <div className={s.bg}><Image src={c.image} alt="" fill sizes="100vw" quality={65} style={{ objectFit: 'cover', objectPosition: '0% 50%' }} /></div>
+      <div className={s.cap}>{t(c.credit, l)}</div>
       <div className={s.in}>
-        <Html as="p" html={t(c.title, l)} className={s.big} />
+        <Html as="div" html={t(c.title, l)} className={s.big} />
         <div className={s.g}>
-          <div><Image src={l === 'ar' ? '/img/logo-w-ar.png' : '/img/logo-w-en.png'} alt="" width={547} height={220} className={s.logo} />
-            <a href={`/${l}/contact`} className={s.lnk}>{t(c.cta, l)}<Chevron /></a></div>
-          {offices.map(o => (
-            <div key={o.city.en}><h5>{t(o.city, l).split(/[،,]/)[0]}</h5>{o.email && <a href={`mailto:${o.email}`}>{o.email}</a>}
-              <p className={s.loc}>{t(o.address, l)}</p></div>
+          <div><Image src={ar ? '/img/logo-w-ar.png' : '/img/logo-w-en.png'} alt={T('Dar Al Omran · Rasem Badran', 'دار العمران · راسم بدران')} width={547} height={220} className={s.logo} /><br />
+            <a className={s.lnk} href={href('contact')}>{t(c.cta, l)} <i /></a></div>
+          {OFF.map(o => (
+            <div key={o[0]}><h5>{T(o[0], o[1])}</h5><a href={`mailto:${o[2]}`}>{o[2]}</a><p className={s.loc}>{T(o[3], o[4])}</p></div>
           ))}
+          <div><h5>{T('Explore', 'استكشف')}</h5>
+            <a href={href('about')}>{T('Studio', 'من نحن')}</a> · <a href={href('work')}>{T('Projects', 'المشاريع')}</a><br />
+            <a href={href('journal')}>{T('Journal', 'الأخبار')}</a> · <a href={href('careers')}>{T('Careers', 'الوظائف')}</a></div>
         </div>
-        <div className={s.bot}><span>{t(c.copyright, l)}</span></div>
+        <div className={s.bot}><span>{t(c.copyright, l)}</span><span>ISO 9001 · 14001 · 27001 · 45001 · ENR Top 225</span></div>
       </div>
     </footer>
   );

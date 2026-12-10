@@ -1,14 +1,45 @@
-.ft { position: relative; height: 100svh; min-height: 620px; overflow: hidden; }
-.bg { position: absolute; inset: 0; }
-.ft::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(23, 18, 12, .82) 0%, rgba(23, 18, 12, .2) 46%, rgba(23, 18, 12, .15) 100%); }
-.ft::after { content: ''; position: absolute; inset: auto 0 0; height: 22vh; z-index: 1; background: linear-gradient(0deg, rgba(12, 9, 6, .9), rgba(12, 9, 6, 0)); }
-.cap { position: absolute; z-index: 2; inset-inline-end: var(--pad); top: 14vh; font-size: .6rem; letter-spacing: .26em; text-transform: uppercase; }
-.in { position: absolute; z-index: 3; inset: auto var(--pad) 0; padding-bottom: 30px; }
-.big { font-family: var(--f-heading); font-weight: 600; font-size: clamp(2.2rem, 6vw, 6.9rem); line-height: .95; margin-bottom: 6vh; }
-.g { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 24px; border-top: 1px solid var(--c-line); padding-top: 26px; font-size: .78rem; color: var(--c-ivory-mute); }
-.g h5 { font-size: .58rem; letter-spacing: .26em; text-transform: uppercase; color: var(--c-orange); margin-bottom: 10px; }
+/* Footer: values copied from the prototype's #ft (reference/index.html, the home rules). */
+.ft { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; color: var(--c-ivory); background: var(--c-esp); line-height: 1.7; }
+.bg { position: absolute; inset: 0; overflow: hidden; }
+.ft::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(23, 18, 12, .78) 0%, rgba(23, 18, 12, .2) 46%, rgba(23, 18, 12, .15) 100%); }
+/* a little more darkness along the very bottom, so it reads as the end of the page */
+.ft::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22vh; z-index: 1; pointer-events: none; background: linear-gradient(0deg, rgba(12, 9, 6, .9) 0%, rgba(12, 9, 6, .45) 45%, rgba(12, 9, 6, 0) 100%); }
+.cap { position: absolute; z-index: 2; right: var(--pad); top: 14vh; font-size: .6rem; letter-spacing: .26em; text-transform: uppercase; color: rgba(245, 240, 233, .7); }
+.in { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 0; padding-bottom: 30px; }
+.big { font-family: var(--f-heading); font-weight: 600; font-size: clamp(2.16rem, 6.05vw, 6.91rem); line-height: .95; margin-bottom: 6vh; }
+.big :global(em) { font-style: normal; font-weight: 300; }
+.g { word-break: break-word; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 24px; border-top: 1px solid rgba(245, 240, 233, .18); padding-top: 26px; font-size: .78rem; color: rgba(245, 240, 233, .72); }
+.g h5 { font-size: .58rem; letter-spacing: .26em; text-transform: uppercase; color: var(--c-orange); font-weight: 500; margin-bottom: 10px; }
+.g a:hover { color: #fff; }
 .logo { height: 34px; width: auto; margin-bottom: 12px; }
-.loc { white-space: pre-line; margin-top: 8px; font-size: .72rem; line-height: 1.5; }
-.lnk { display: block; font-family: var(--f-heading); font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--c-ivory); }
-.bot { margin-top: 26px; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(245, 240, 233, .45); }
-@media (max-width: 900px) { .g { grid-template-columns: 1fr 1fr; } .g > div:first-child { grid-column: 1 / -1; } }
+.loc { margin-top: 8px; font-size: .72rem; line-height: 1.5; color: rgba(245, 240, 233, .55); max-width: 22em; }
+.bot { display: flex; justify-content: space-between; margin-top: 26px; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(245, 240, 233, .45); }
+
+/* the link with the small chevron */
+.lnk { display: inline-flex; align-items: center; gap: 14px; font-size: .68rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; padding: 8px 0; position: relative; color: var(--c-ivory); }
+.lnk::after { content: ''; position: absolute; left: 0; right: 22px; bottom: 2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 100% 50%; transition: transform .7s var(--ease); }
+.lnk:hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+.lnk i { display: inline-block; flex: none; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; margin: 0 2px; opacity: .85; transform: rotate(-45deg); transition: transform .5s var(--ease); }
+.lnk:hover i { transform: translateX(4px) rotate(-45deg); }
+
+/* inside the Offices circle: the words only once the circle is fully open */
+:global([data-gate]:not([data-open])) .in, :global([data-gate]:not([data-open])) .cap, :global([data-gate]:not([data-open])) .ft::after { visibility: hidden; }
+
+:global(html[lang='ar']) .lnk { font-size: .82rem; letter-spacing: 0; }
+:global(html[dir='rtl']) .lnk i { transform: rotate(135deg); }
+:global(html[dir='rtl']) .lnk:hover i { transform: translateX(-4px) rotate(135deg); }
+:global(html[lang='ar']) .big { line-height: 1.3; }
+:global(html[lang='ar']) .cap, :global(html[lang='ar']) .g h5, :global(html[lang='ar']) .lnk, :global(html[lang='ar']) .bot { text-transform: none; }
+
+@media (max-width: 900px) {
+  .g { grid-template-columns: 1fr 1fr; }
+  .g > div:first-child { grid-column: 1 / -1; }
+  .bot { flex-direction: column; gap: 6px; }
+}
+@media (max-width: 760px) {
+  .g { grid-template-columns: 1fr; }
+  .g > div { min-width: 0; }
+  .g a { overflow-wrap: anywhere; }
+  .big { font-size: clamp(2.2rem, 11vw, 3.2rem); margin-bottom: 4vh; }
+  .cap { display: none; }
+}
