@@ -1,11 +1,69 @@
-.sec { padding: 16vh var(--pad); background: var(--c-ground); }
-.hd { margin-bottom: 8vh; }
-.list { list-style: none; display: grid; gap: 10vh; }
-.item { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; }
-.ph { position: relative; aspect-ratio: 4 / 3; mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent 100%); }
-.cr { position: absolute; bottom: 12%; inset-inline-start: 12%; font-size: .58rem; letter-spacing: .24em; text-transform: uppercase; }
-.yr { font-family: var(--f-heading); font-weight: 700; font-size: clamp(3rem, 7vw, 6.5rem); color: var(--c-orange); line-height: 1; }
-.tx h3 { font-size: clamp(1.1rem, 1.6vw, 1.5rem); margin: 14px 0 6px; }
-.for { color: var(--c-orange); font-size: .8rem; margin-bottom: 10px; }
-.tx p:last-child { color: var(--c-ivory-mute); font-size: .9rem; }
-@media (max-width: 900px) { .item { grid-template-columns: 1fr; } }
+/* Honours: values copied from the prototype's #hon3 (reference/index.html, final rules). */
+.hon { position: relative; z-index: 5; height: 100vh; height: 100svh; overflow: hidden; background: var(--c-ground); color: var(--c-ivory); line-height: 1.7; }
+/* sinks into the warm ground as Standards arrives */
+.dk { position: absolute; inset: 0; z-index: 40; background: var(--c-ground); opacity: 0; pointer-events: none; }
+
+/* the building behind the honour: left half, feathered on its inner edge and top and bottom */
+.ph { position: absolute; left: 0; top: 0; bottom: 0; width: 50vw; overflow: hidden; --hx: linear-gradient(90deg, #000 0%, #000 78%, transparent 100%); --hy: linear-gradient(180deg, transparent 0%, #000 14%, #000 88%, transparent 100%); -webkit-mask-image: var(--hx), var(--hy); -webkit-mask-composite: source-in; mask-image: var(--hx), var(--hy); mask-composite: intersect; }
+.ph::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(23, 18, 12, .5) 0%, rgba(23, 18, 12, 0) 24%), linear-gradient(0deg, rgba(23, 18, 12, .6) 0%, rgba(23, 18, 12, 0) 26%); }
+.bg { position: absolute; inset: 0; }
+.bg > div { position: absolute; inset: 0; opacity: 0; }
+.crw { position: absolute; z-index: 2; left: var(--pad); bottom: 5vh; }
+.cr { display: none; gap: 10px; align-items: center; font-family: var(--f-heading); font-size: .66rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgba(245, 240, 233, .8); }
+.cr[data-on] { display: flex; }
+.cr span { opacity: .65; }
+
+/* the panel on the right */
+.pn { position: absolute; left: 50vw; right: 0; top: 0; bottom: 0; padding: 15vh var(--pad) 7vh 5vw; display: flex; flex-direction: column; }
+.top { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.lbl { font-family: var(--f-heading); font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(245, 240, 233, .55); }
+.h { font-size: var(--t-section); font-weight: 700; line-height: 1.04; color: var(--c-ivory); }
+.h :global(em) { font-style: normal; font-weight: 300; color: var(--c-orange); }
+.ix { font-family: var(--f-heading); font-weight: 700; font-size: .9rem; letter-spacing: .12em; color: rgba(245, 240, 233, .45); }
+
+/* the year: four digit wheels, each a column 0-9 then 0 again */
+.yr { position: relative; margin-top: auto; display: flex; font-family: var(--f-heading); font-weight: 600; font-size: clamp(4.6rem, 9.5vw, 10.5rem); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1, 'lnum' 1; }
+.dg { height: .78em; overflow: hidden; position: relative; margin-top: .11em; }
+.dg > span { display: flex; flex-direction: column; }
+.dg b { display: block; height: .78em; line-height: .78; padding-top: .02em; text-align: center; font-weight: 700; color: var(--c-orange); }
+
+/* the honour: who, what, a line about it */
+.aw { position: relative; max-width: 34em; height: clamp(150px, 20vh, 210px); margin-top: 2vh; }
+.aw > div { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; visibility: hidden; }
+.k { display: block; font-size: .6rem; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--c-orange); margin-bottom: 16px; overflow: hidden; }
+.aw h3 { font-size: clamp(1.25rem, 1.9vw, 2.1rem); font-weight: 700; line-height: 1.02; color: var(--c-ivory); margin-bottom: 18px; }
+.ln { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.ln > span { display: block; }
+.aw p { color: rgba(245, 240, 233, .68); font-size: .95rem; max-width: 30em; opacity: 0; }
+
+/* the timeline: a dot per honour, the year under it; the bar fills as the page moves */
+.tl { position: relative; margin-top: 3vh; }
+.tk { position: relative; display: flex; justify-content: space-between; margin-bottom: 12px; }
+.tk button { font: inherit; font-size: .6rem; letter-spacing: .16em; color: rgba(245, 240, 233, .38); background: none; border: 0; transition: color .6s; cursor: pointer; position: relative; padding: 14px 0 0; line-height: 1.7; }
+.tk button::before { content: ''; position: absolute; left: 50%; top: 0; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: rgba(245, 240, 233, .3); transition: all .6s; }
+.tk button[data-on] { color: var(--c-ivory); }
+.tk button[data-on]::before { background: var(--c-orange); transform: scale(1.8); }
+.pr { height: 1px; background: rgba(245, 240, 233, .14); }
+.pr i { display: block; height: 100%; background: var(--c-orange); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* right to left: the photo on the right; the year and the timeline still read left to right */
+:global(html[dir='rtl']) .ph { left: auto; right: 0; --hx: linear-gradient(270deg, #000 0%, #000 78%, transparent 100%); }
+:global(html[dir='rtl']) .pn { left: 0; right: 50vw; padding: 15vh 5vw 7vh var(--pad); }
+:global(html[dir='rtl']) .crw { left: auto; right: var(--pad); }
+:global(html[dir='rtl']) .ix, :global(html[dir='rtl']) .yr, :global(html[dir='rtl']) .tl { direction: ltr; unicode-bidi: isolate; }
+:global(html[lang='ar']) .yr, :global(html[lang='ar']) .yr * { font-family: var(--font-heading), sans-serif; }
+:global(html[lang='ar']) .lbl, :global(html[lang='ar']) .h, :global(html[lang='ar']) .k, :global(html[lang='ar']) .cr { text-transform: none; }
+:global(html[lang='ar']) .lbl { font-size: .8rem; }
+:global(html[lang='ar']) .hon .h { line-height: 1.04; }
+:global(html[lang='ar']) .aw h3 { line-height: 1.4; }
+
+@media (max-width: 900px) {
+  .ph { width: auto; right: 0; bottom: auto; height: 40vh; --hx: linear-gradient(90deg, #000, #000); --hy: linear-gradient(180deg, transparent 0%, #000 14%, #000 78%, transparent 100%); }
+  :global(html[dir='rtl']) .ph { --hx: linear-gradient(90deg, #000, #000); }
+  .pn, :global(html[dir='rtl']) .pn { left: 0; right: 0; top: 40vh; padding: 3.5vh var(--pad) 4vh; }
+  .yr { font-size: 20vw; margin-top: 1.5vh; }
+  .aw { height: 150px; }
+  .crw { bottom: 3vh; }
+  .tk button { font-size: 0; padding: 0; }
+  .tk button::before { position: static; display: block; margin: 0; }
+}

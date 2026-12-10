@@ -1,27 +1,62 @@
-/* 7. Honours. MOTION: MOTION-SPEC §7 (scroll-driven; the year rolls in whole digits; the building behind each honour crossfades). No auto-play. */
+/* 7. Honours, "Five decades of recognition.": a copy of the prototype's #hon3 (reference/index.html, app.js "6. five decades").
+   The building behind each honour on the left with a feathered edge and its credit; on the right the year rolls in whole
+   digits from honour to honour, and the honour's words rise in line by line. Scroll-driven only, no auto-play.
+   Server-rendered markup; all motion lives in HonoursMotion (one useGSAP scope). */
 import { t, type Locale } from '@/lib/i18n';
 import type { Home } from '@/lib/content';
 import Html from '@/components/ui/Html';
 import FocusImage from '@/components/ui/FocusImage';
+import HonoursMotion from './HonoursMotion';
 import s from './Honours.module.css';
 
+const pad = (n: number) => String(n).padStart(2, '0');
+/* the honour's name in lines of about 15 letters, whole words only (as the prototype) */
+const lines = (txt: string) => txt.split(' ').reduce<string[]>((r, w) => { if (!r.length || r[r.length - 1].length > 14) r.push(w); else r[r.length - 1] += ' ' + w; return r; }, []);
+
 export default function Honours({ c, l }: { c: Home['honours']; l: Locale }) {
+  const n = c.items.length;
   return (
-    <section className={s.sec} id="honours">
-      <header className={s.hd}><p className="label">{t(c.label, l)}</p><Html as="h2" html={t(c.title, l)} className="sectionTitle" /></header>
-      <ol className={s.list}>
-        {c.items.map(h => (
-          <li key={h.year + h.title.en} className={s.item}>
-            <div className={s.ph}><FocusImage src={h.image} alt={t(h.credit, l)} sizes="(max-width: 900px) 100vw, 50vw" /><span className={s.cr}>{t(h.credit, l)}</span></div>
-            <div className={s.tx}>
-              <p className={s.yr}>{h.year}</p>
-              <h3>{t(h.title, l)}</h3>
-              <p className={s.for}>{t(h.for, l)}</p>
+    <HonoursMotion className={s.hon} id="honours" label={t(c.label, l)} years={c.items.map(h => +h.year)}>
+      <div className={s.dk} data-dk aria-hidden />
+      <div className={s.ph} data-ph>
+        <div className={s.bg}>
+          {c.items.map((h, i) => (
+            <div key={i} data-bg><FocusImage src={h.image} alt="" sizes="(max-width: 900px) 100vw, 50vw" quality={75} /></div>
+          ))}
+        </div>
+        <div className={s.crw} data-crw aria-hidden>
+          {c.items.map((h, i) => {
+            const [name, ...rest] = t(h.credit, l).split(' · ');
+            const city = rest.join(' · ').trim();
+            return <span key={i} className={s.cr} data-cr><b>{name}</b>{city && <span>{city}</span>}</span>;
+          })}
+        </div>
+      </div>
+      <div className={s.pn} data-pn>
+        <div className={s.top} data-top>
+          <p className={s.lbl}>{t(c.label, l)}</p>
+          <Html as="h2" html={t(c.title, l)} className={s.h} />
+          <span className={s.ix} data-ix>01 / {pad(n)}</span>
+        </div>
+        <div className={s.yr} aria-hidden>
+          {[0, 1, 2, 3].map(k => <span key={k} className={s.dg}><span data-dg>{'01234567890'.split('').map((d, j) => <b key={j}>{d}</b>)}</span></span>)}
+        </div>
+        <div className={s.aw}>
+          {c.items.map((h, i) => (
+            <div key={i} data-aw>
+              <span className={s.k}><span className={s.ln}><span data-ln>{t(h.for, l)}</span></span></span>
+              <h3>{lines(t(h.title, l)).map((x, j) => <span key={j} className={s.ln}><span data-ln>{x}</span></span>)}</h3>
               <p>{t(h.body, l)}</p>
             </div>
-          </li>
-        ))}
-      </ol>
-    </section>
+          ))}
+        </div>
+        <div className={s.tl}>
+          <div className={s.tk}>
+            {c.items.map((h, i) => <button key={i} type="button" data-tk aria-label={`${h.year} · ${t(h.title, l)}`}>{h.year}</button>)}
+          </div>
+          <div className={s.pr}><i data-pr /></div>
+        </div>
+      </div>
+    </HonoursMotion>
   );
 }
