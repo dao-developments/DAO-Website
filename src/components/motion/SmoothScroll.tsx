@@ -35,7 +35,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     setLenis(l);
     /* positions depend on the fonts: measure again once they are in, unless they already were when the pins were made.
        This is the page's only manual refresh (each one re-measures every pin). */
-    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => ScrollTrigger.refresh());
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => setTimeout(() => ScrollTrigger.refresh(), 0)); /* a task later, so sections that resize themselves for the fonts (Standards) have done so */
     return () => { if (raf.current) gsap.ticker.remove(raf.current); l.destroy(); };
   }, []);
 
