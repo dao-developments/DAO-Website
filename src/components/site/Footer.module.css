@@ -7,7 +7,7 @@
 .cap { position: absolute; z-index: 2; right: var(--pad); top: 14vh; font-size: .6rem; letter-spacing: .26em; text-transform: uppercase; color: rgba(245, 240, 233, .7); }
 .in { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 0; padding-bottom: 30px; }
 .big { font-family: var(--f-heading); font-weight: 600; font-size: clamp(2.16rem, 6.05vw, 6.91rem); line-height: .95; margin-bottom: 6vh; }
-.big :global(em) { font-style: normal; font-weight: 300; }
+.big :global(em) { font-style: normal; font-weight: 300; color: inherit; }
 .g { word-break: break-word; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 24px; border-top: 1px solid rgba(245, 240, 233, .18); padding-top: 26px; font-size: .78rem; color: rgba(245, 240, 233, .72); }
 .g h5 { font-size: .58rem; letter-spacing: .26em; text-transform: uppercase; color: var(--c-orange); font-weight: 500; margin-bottom: 10px; }
 .g a:hover { color: #fff; }
@@ -26,6 +26,7 @@
 :global([data-gate]:not([data-open])) .in, :global([data-gate]:not([data-open])) .cap, :global([data-gate]:not([data-open])) .ft::after { visibility: hidden; }
 
 :global(html[lang='ar']) .lnk { font-size: .82rem; letter-spacing: 0; }
+:global(html[dir='rtl']) .lnk::after { left: 22px; right: 0; }
 :global(html[dir='rtl']) .lnk i { transform: rotate(135deg); }
 :global(html[dir='rtl']) .lnk:hover i { transform: translateX(-4px) rotate(135deg); }
 :global(html[lang='ar']) .big { line-height: 1.3; }

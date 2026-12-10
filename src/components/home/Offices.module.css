@@ -81,6 +81,7 @@
 :global(html[lang='ar']) .city .cw { font-size: 26px; }
 :global(html[lang='ar']) .city .cs { font-size: 13px; letter-spacing: 0; }
 :global(html[lang='ar']) .lnk { font-size: .82rem; letter-spacing: 0; }
+:global(html[dir='rtl']) .lnk::after { left: 22px; right: 0; }
 :global(html[dir='rtl']) .lnk i { transform: rotate(135deg); }
 :global(html[dir='rtl']) .lnk:hover i { transform: translateX(-4px) rotate(135deg); }
 
