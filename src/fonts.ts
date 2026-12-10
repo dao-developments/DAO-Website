@@ -2,7 +2,7 @@ import localFont from 'next/font/local';
 
 /* next/font needs literal paths, so each weight is listed */
 export const heading = localFont({
-  variable: '--font-heading', display: 'swap',
+  variable: '--font-heading', display: 'swap', preload: false,
   src: [
     { path: './fonts/mont-400.woff2', weight: '400', style: 'normal' },
     { path: './fonts/mont-500.woff2', weight: '500', style: 'normal' },
@@ -11,7 +11,7 @@ export const heading = localFont({
   ],
 });
 export const body = localFont({
-  variable: '--font-body', display: 'swap',
+  variable: '--font-body', display: 'swap', preload: false,
   src: [
     { path: './fonts/aven-300.woff2', weight: '300', style: 'normal' },
     { path: './fonts/aven-400.woff2', weight: '400', style: 'normal' },
