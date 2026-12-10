@@ -29,7 +29,7 @@ export default function StandardsMotion({ className, id, label, children }: { cl
     };
     fit();
     let alive = true;
-    document.fonts?.ready.then(() => { if (alive) { fit(); ScrollTrigger.refresh(); } });
+    document.fonts?.ready.then(() => { if (alive) fit(); }); /* SmoothScroll's one font refresh runs after this */
     addEventListener('resize', fit);
 
     const mm = gsap.matchMedia();

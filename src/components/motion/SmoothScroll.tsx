@@ -33,8 +33,9 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     gsap.ticker.add(raf.current);
     gsap.ticker.lagSmoothing(0);
     setLenis(l);
-    /* positions depend on fonts and the hero image: measure once they are in */
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    /* positions depend on the fonts: measure again once they are in, unless they already were when the pins were made.
+       This is the page's only manual refresh (each one re-measures every pin). */
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => ScrollTrigger.refresh());
     return () => { if (raf.current) gsap.ticker.remove(raf.current); l.destroy(); };
   }, []);
 

@@ -46,7 +46,7 @@ export default function Birds({ className }: { className?: string }) {
       raf = requestAnimationFrame(loop);
       const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
       if (!vis || document.hidden) return;
-      if (!W || cv.clientWidth !== W) size();
+      if (!W) size();
       next -= dt; if (next <= 0) { spawn(); next = rnd(14, 26); }
       cx.setTransform(R, 0, 0, R, 0, 0); cx.clearRect(0, 0, W, H); cx.fillStyle = 'rgba(34,29,25,.72)';
       flocks = flocks.filter(F => {
@@ -67,7 +67,9 @@ export default function Birds({ className }: { className?: string }) {
     const hero = cv.closest('section');
     if (hero?.dataset.intro) start(); else hero?.addEventListener('hero:intro', start, { once: true });
     const late = window.setTimeout(start, 4000);
-    return () => { hero?.removeEventListener('hero:intro', start); window.clearTimeout(late); cancelAnimationFrame(raf); io.disconnect(); };
+    /* size changes come from a ResizeObserver, so the frame loop never reads layout */
+    const ro = new ResizeObserver(() => { W = 0; }); ro.observe(cv);
+    return () => { ro.disconnect(); hero?.removeEventListener('hero:intro', start); window.clearTimeout(late); cancelAnimationFrame(raf); io.disconnect(); };
   }, []);
 
   return <canvas ref={ref} className={className} aria-hidden />;
