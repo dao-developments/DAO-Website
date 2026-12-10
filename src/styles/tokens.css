@@ -1,0 +1,24 @@
+/* Design tokens: the only place colours, fonts and shared sizes are defined. */
+:root {
+  --c-orange: #e98700;      /* DAO orange: the only accent */
+  --c-orange-deep: #c46f00;
+  --c-grey: #565656;
+  --c-ground: #231d14;      /* warm brown every home section stands on */
+  --c-ground-deep: #17120c;
+  --c-ivory: #f5f0e9;       /* text on dark */
+  --c-ivory-mute: rgba(245, 240, 233, .7);
+  --c-line: rgba(245, 240, 233, .18);
+
+  --f-heading: var(--font-heading), var(--font-arabic), system-ui, sans-serif;
+  --f-body: var(--font-body), var(--font-arabic), system-ui, sans-serif;
+  --f-arabic: var(--font-arabic), system-ui, sans-serif;
+
+  --t-section: clamp(1.7rem, 2.9vw, 3.1rem);   /* every home section title */
+  --t-label: .62rem;                            /* small uppercase labels */
+  --pad: clamp(20px, 5vw, 96px);                /* page side padding */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+html[lang='ar'] {
+  --f-heading: var(--font-arabic), system-ui, sans-serif;
+  --f-body: var(--font-arabic), system-ui, sans-serif;
+}

@@ -1,0 +1,3505 @@
+{
+ "P": [
+  {
+   "s": "royal-art-museum",
+   "n": "Royal Art Museum",
+   "loc": "Riyadh, KSA",
+   "f": "Cultural",
+   "type": "Museum",
+   "scope": "Architecture · Interiors",
+   "cnt": 6,
+   "cov": 1,
+   "d": "A museum shaped like a landform of carved stone, galleries gathered around shaded courts, daylight drawn in through deep, angled apertures.",
+   "skip": [],
+   "cover": "img/royal-art-museum-1.webp",
+   "gal": [
+    "img/royal-art-museum-2.webp",
+    "img/royal-art-museum-3.webp",
+    "img/royal-art-museum-4.webp",
+    "img/royal-art-museum-5.webp",
+    "img/royal-art-museum-6.webp"
+   ],
+   "an": "متحف الفنون الملكي",
+   "al": "الرياض",
+   "at": "متحف"
+  },
+  {
+   "s": "al-rajhi-mosque",
+   "n": "Al Rajhi Mosque",
+   "loc": "Saudi Arabia",
+   "f": "Religious",
+   "type": "Mosque",
+   "scope": "Architecture · Interiors · Landscape",
+   "cnt": 7,
+   "cov": 1,
+   "d": "A sculpted minaret and a calm, light-filled prayer hall set within shaded gardens, a contemporary mosque speaking the region’s language of stone and shadow.",
+   "skip": [],
+   "cover": "img/al-rajhi-mosque-1.webp",
+   "gal": [
+    "img/al-rajhi-mosque-2.webp",
+    "img/al-rajhi-mosque-3.webp",
+    "img/al-rajhi-mosque-4.webp",
+    "img/al-rajhi-mosque-5.webp",
+    "img/al-rajhi-mosque-6.webp",
+    "img/al-rajhi-mosque-7.webp"
+   ],
+   "an": "جامع الراجحي",
+   "al": "السعودية",
+   "at": "مسجد"
+  },
+  {
+   "s": "al-khandaq",
+   "n": "Al Khandaq",
+   "loc": "Saudi Arabia",
+   "f": "Religious",
+   "type": "Mosque & landscape",
+   "scope": "Masterplan · Architecture · Landscape",
+   "cnt": 4,
+   "cov": 1,
+   "d": "A mosque and its gardens set into a mountain valley, where paths, terraces and light follow the lines of the land.",
+   "skip": [],
+   "cover": "img/al-khandaq-1.webp",
+   "gal": [
+    "img/al-khandaq-2.webp",
+    "img/al-khandaq-3.webp",
+    "img/al-khandaq-4.webp"
+   ],
+   "an": "الخندق",
+   "al": "السعودية",
+   "at": "مسجد وتنسيق مواقع"
+  },
+  {
+   "s": "quba",
+   "n": "Quba",
+   "loc": "Madinah, KSA",
+   "f": "Urban",
+   "type": "Public realm",
+   "scope": "Urban design · Landscape",
+   "cnt": 4,
+   "cov": 1,
+   "d": "A shaded public realm for one of Islam’s most visited places, umbrellas, palms and arcades that welcome visitors through the heat of the day.",
+   "skip": [],
+   "cover": "img/quba-1.webp",
+   "gal": [
+    "img/quba-2.webp",
+    "img/quba-3.webp",
+    "img/quba-4.webp"
+   ],
+   "an": "قباء",
+   "al": "المدينة المنورة",
+   "at": "فضاء عام"
+  },
+  {
+   "s": "durrakah",
+   "n": "Durrakah",
+   "loc": "Saudi Arabia",
+   "f": "Hospitality",
+   "type": "Coastal resort",
+   "scope": "Masterplan · Architecture",
+   "cnt": 4,
+   "cov": 1,
+   "d": "A coastal resort of white-washed pavilions, pools and gardens, woven into the shoreline.",
+   "skip": [
+    2
+   ],
+   "cover": "img/durrakah-1.webp",
+   "gal": [
+    "img/durrakah-3.webp",
+    "img/durrakah-4.webp"
+   ],
+   "an": "درّاكة",
+   "al": "السعودية",
+   "at": "منتجع ساحلي"
+  },
+  {
+   "s": "movenpick-petra",
+   "n": "Mövenpick Petra",
+   "loc": "Petra, Jordan",
+   "f": "Hospitality",
+   "type": "Hotel",
+   "scope": "Architecture · Interiors",
+   "cnt": 4,
+   "cov": 1,
+   "d": "A hotel at the gateway to Petra, its stone terraces and lantern-lit courts drawing on the architecture of the region.",
+   "skip": [],
+   "cover": "img/movenpick-petra-1.webp",
+   "gal": [
+    "img/movenpick-petra-2.webp",
+    "img/movenpick-petra-3.webp",
+    "img/movenpick-petra-4.webp"
+   ],
+   "an": "موفنبيك البتراء",
+   "al": "البتراء، الأردن",
+   "at": "فندق"
+  },
+  {
+   "s": "al-waha",
+   "n": "Al Waha & Salah Eldeen",
+   "loc": "Saudi Arabia",
+   "f": "Urban",
+   "type": "Mixed-use district",
+   "scope": "Masterplan · Architecture",
+   "cnt": 4,
+   "cov": 1,
+   "d": "A walkable mixed-use district of shaded streets, fountains and courtyard buildings.",
+   "skip": [],
+   "cover": "img/al-waha-1.webp",
+   "gal": [
+    "img/al-waha-2.webp",
+    "img/al-waha-3.webp",
+    "img/al-waha-4.webp"
+   ],
+   "an": "الواحة وصلاح الدين",
+   "al": "السعودية",
+   "at": "حي متعدد الاستخدامات"
+  },
+  {
+   "s": "sudais-villa",
+   "n": "Sudais Villa",
+   "loc": "Saudi Arabia",
+   "f": "Residential",
+   "type": "Private residence",
+   "scope": "Architecture · Interiors",
+   "cnt": 4,
+   "cov": 1,
+   "d": "A private residence of layered stone volumes and quiet courtyards, its interiors warm with timber, textile and light.",
+   "skip": [],
+   "cover": "img/sudais-villa-1.webp",
+   "gal": [
+    "img/sudais-villa-2.webp",
+    "img/sudais-villa-3.webp",
+    "img/sudais-villa-4.webp"
+   ],
+   "an": "فيلا السديس",
+   "al": "السعودية",
+   "at": "سكن خاص"
+  },
+  {
+   "s": "jubbah",
+   "n": "Jubbah",
+   "loc": "Ha’il Region, KSA",
+   "f": "Urban",
+   "type": "Heritage destination",
+   "scope": "Planning · Landscape · Architecture",
+   "cnt": 5,
+   "cov": 1,
+   "d": "Visitor routes, gardens and buildings at the foot of Jubbah’s rock-art cliffs, a destination shaped around one of Arabia’s great heritage landscapes.",
+   "skip": [],
+   "cover": "img/jubbah-1.webp",
+   "gal": [
+    "img/jubbah-2.webp",
+    "img/jubbah-3.webp",
+    "img/jubbah-4.webp",
+    "img/jubbah-5.webp"
+   ],
+   "an": "جبة",
+   "al": "منطقة حائل",
+   "at": "وجهة تراثية"
+  },
+  {
+   "s": "ad-dabab-street",
+   "n": "Ad Dabab Street",
+   "loc": "Riyadh, KSA",
+   "f": "Urban",
+   "type": "Streetscape",
+   "scope": "Urban design · Landscape",
+   "cnt": 5,
+   "cov": 1,
+   "d": "A green, walkable street, tree-lined promenades, crossings and public spaces that give a major avenue back to people.",
+   "skip": [],
+   "cover": "img/ad-dabab-street-1.webp",
+   "gal": [
+    "img/ad-dabab-street-2.webp",
+    "img/ad-dabab-street-3.webp",
+    "img/ad-dabab-street-4.webp",
+    "img/ad-dabab-street-5.webp"
+   ],
+   "an": "شارع الضباب",
+   "al": "الرياض",
+   "at": "شارع حضري"
+  },
+  {
+   "s": "jeddah-visitor-center",
+   "n": "Jeddah Visitor Experience Center",
+   "loc": "Jeddah, KSA",
+   "f": "Cultural",
+   "type": "Visitor centre",
+   "scope": "Interiors · Exhibition",
+   "cnt": 5,
+   "cov": 3,
+   "d": "An experience centre whose rooms, screens and timber details introduce visitors to the city and its stories.",
+   "skip": [],
+   "cover": "img/jeddah-visitor-center-3.webp",
+   "gal": [
+    "img/jeddah-visitor-center-1.webp",
+    "img/jeddah-visitor-center-2.webp",
+    "img/jeddah-visitor-center-4.webp",
+    "img/jeddah-visitor-center-5.webp"
+   ],
+   "an": "مركز تجربة زوار جدة",
+   "al": "جدة",
+   "at": "مركز زوار"
+  },
+  {
+   "s": "rcjy",
+   "n": "Royal Commission for Jubail & Yanbu",
+   "loc": "Saudi Arabia",
+   "f": "Cultural",
+   "type": "Civic",
+   "scope": "Architecture · Landscape",
+   "cnt": 3,
+   "cov": 1,
+   "d": "A civic complex of warm stone volumes and water-lit plazas, designed for gathering in the shade.",
+   "skip": [],
+   "cover": "img/rcjy-1.webp",
+   "gal": [
+    "img/rcjy-2.webp",
+    "img/rcjy-3.webp"
+   ],
+   "an": "الهيئة الملكية للجبيل وينبع",
+   "al": "السعودية",
+   "at": "مبنى مدني"
+  },
+  {
+   "s": "az-zal-market",
+   "n": "Souq Az-Zal",
+   "loc": "Riyadh, KSA",
+   "f": "Urban",
+   "type": "Historic market",
+   "scope": "Regeneration · Architecture",
+   "cnt": 4,
+   "cov": 1,
+   "d": "Riyadh’s historic souq in Ad Dirah, shaded lanes, courtyards and shopfronts renewed around their traditional trades.",
+   "skip": [],
+   "cover": "img/az-zal-market-1.webp",
+   "gal": [
+    "img/az-zal-market-2.webp",
+    "img/az-zal-market-3.webp",
+    "img/az-zal-market-4.webp"
+   ],
+   "an": "سوق الزل",
+   "al": "الرياض",
+   "at": "سوق تاريخي"
+  },
+  {
+   "s": "cultural-walk",
+   "n": "The Cultural Walk",
+   "loc": "Riyadh, KSA",
+   "f": "Cultural",
+   "type": "Cultural promenade",
+   "scope": "Architecture · Landscape",
+   "cnt": 4,
+   "cov": 1,
+   "d": "A cultural promenade of arcades, workshops and cafés, celebrating craft and gathering.",
+   "skip": [
+    2
+   ],
+   "cover": "img/cultural-walk-1.webp",
+   "gal": [
+    "img/cultural-walk-3.webp",
+    "img/cultural-walk-4.webp"
+   ],
+   "an": "الممشى الثقافي",
+   "al": "الرياض",
+   "at": "ممشى ثقافي"
+  },
+  {
+   "s": "topgolf",
+   "n": "Topgolf",
+   "loc": "Saudi Arabia",
+   "f": "Residential",
+   "type": "Leisure interiors",
+   "scope": "Interior design",
+   "cnt": 4,
+   "cov": 3,
+   "d": "Reception, café and VIP bays designed as one warm, crafted interior for a new kind of leisure venue.",
+   "skip": [],
+   "cover": "img/topgolf-3.webp",
+   "gal": [
+    "img/topgolf-1.webp",
+    "img/topgolf-2.webp",
+    "img/topgolf-4.webp"
+   ],
+   "an": "توب غولف",
+   "al": "السعودية",
+   "at": "تصميم داخلي ترفيهي"
+  }
+ ],
+ "PAR": {
+  "royal-art-museum": [
+   "متحف الفنون الملكي",
+   "الرياض",
+   "متحف"
+  ],
+  "al-rajhi-mosque": [
+   "جامع الراجحي",
+   "السعودية",
+   "مسجد"
+  ],
+  "al-khandaq": [
+   "الخندق",
+   "السعودية",
+   "مسجد وتنسيق مواقع"
+  ],
+  "quba": [
+   "قباء",
+   "المدينة المنورة",
+   "فضاء عام"
+  ],
+  "durrakah": [
+   "درّاكة",
+   "السعودية",
+   "منتجع ساحلي"
+  ],
+  "movenpick-petra": [
+   "موفنبيك البتراء",
+   "البتراء، الأردن",
+   "فندق"
+  ],
+  "al-waha": [
+   "الواحة وصلاح الدين",
+   "السعودية",
+   "حي متعدد الاستخدامات"
+  ],
+  "sudais-villa": [
+   "فيلا السديس",
+   "السعودية",
+   "سكن خاص"
+  ],
+  "jubbah": [
+   "جبة",
+   "منطقة حائل",
+   "وجهة تراثية"
+  ],
+  "ad-dabab-street": [
+   "شارع الضباب",
+   "الرياض",
+   "شارع حضري"
+  ],
+  "jeddah-visitor-center": [
+   "مركز تجربة زوار جدة",
+   "جدة",
+   "مركز زوار"
+  ],
+  "rcjy": [
+   "الهيئة الملكية للجبيل وينبع",
+   "السعودية",
+   "مبنى مدني"
+  ],
+  "az-zal-market": [
+   "سوق الزل",
+   "الرياض",
+   "سوق تاريخي"
+  ],
+  "cultural-walk": [
+   "الممشى الثقافي",
+   "الرياض",
+   "ممشى ثقافي"
+  ],
+  "topgolf": [
+   "توب غولف",
+   "السعودية",
+   "تصميم داخلي ترفيهي"
+  ]
+ },
+ "FILTERS": [
+  [
+   "all",
+   "All"
+  ],
+  [
+   "Religious",
+   "Religious"
+  ],
+  [
+   "Cultural",
+   "Cultural & civic"
+  ],
+  [
+   "Urban",
+   "Urban & public realm"
+  ],
+  [
+   "Hospitality",
+   "Hospitality"
+  ],
+  [
+   "Residential",
+   "Residential & interiors"
+  ]
+ ],
+ "SELECT": [
+  "al-rajhi-mosque",
+  "royal-art-museum",
+  "al-khandaq",
+  "quba",
+  "jubbah"
+ ],
+ "DX": [
+  [
+   "Urban Design & Master Planning",
+   "التصميم والتخطيط العمراني",
+   "Regional and urban planning, regeneration and urban design, from first surveys and analysis to masterplans built on a deep reading of place.",
+   "التخطيط الإقليمي والحضري وتجديد المناطق والتصميم العمراني، من المسوحات والتحليل الأولي إلى مخططات رئيسية تنطلق من فهم عميق للمكان.",
+   "img/w/damac-diriyah-gate-2.webp",
+   [
+    "Damac Diriyah Gate",
+    "Diriyah"
+   ],
+   [
+    "بوابة الدرعية · داماك",
+    "الدرعية"
+   ]
+  ],
+  [
+   "Architectural Design",
+   "التصميم المعماري",
+   "Buildings shaped by local life, culture and climate, following Dr. Rasem Badran’s vision, from concept to construction.",
+   "مبانٍ تشكّلها أنماط الحياة والثقافة والمناخ المحلي، وفق رؤية الدكتور راسم بدران، من الفكرة حتى التنفيذ.",
+   "img/w/dirriyah-governorate-3.webp",
+   [
+    "Diriyah Governorate",
+    "Diriyah"
+   ],
+   [
+    "محافظة الدرعية",
+    "الدرعية"
+   ]
+  ],
+  [
+   "Landscape Design",
+   "تصميم المناظر الطبيعية",
+   "Courtyards, gardens and public space designed for shade, water and the way people gather.",
+   "أفنية وحدائق وفضاءات عامة مصممة للظل والماء وطريقة اجتماع الناس.",
+   "img/w/al-jurf-1.webp",
+   [
+    "Al Jurf",
+    ""
+   ],
+   [
+    "الجرف",
+    ""
+   ]
+  ],
+  [
+   "Interior Design",
+   "التصميم الداخلي",
+   "Creative ideas and precise technical solutions for interior space of the highest quality, original in every detail.",
+   "أفكار خلاقة وحلول تقنية دقيقة لفراغات داخلية عالية الجودة، بأصالة في كل تفصيل.",
+   "img/w/king-abdul-aziz-mosque-3.webp",
+   [
+    "King Abdul Aziz Mosque",
+    "Riyadh"
+   ],
+   [
+    "جامع الملك عبدالعزيز",
+    "الرياض"
+   ]
+  ],
+  [
+   "Engineering Design",
+   "التصميم الهندسي",
+   "Structural, mechanical and electrical engineering, coordinated across disciplines to international and local codes.",
+   "هندسة إنشائية وميكانيكية وكهربائية منسّقة بين التخصصات وفق المعايير الدولية والمحلية.",
+   "img/w/oud-sqaure-3.webp",
+   [
+    "Oud Square",
+    "Riyadh"
+   ],
+   [
+    "ساحة العود",
+    "الرياض"
+   ]
+  ],
+  [
+   "Contract Documents",
+   "وثائق العقد",
+   "Specifications to CSI and NBS, conditions of contract under FIDIC and World Bank forms, and bills of quantities to international methods.",
+   "مواصفات وفق CSI وNBS، وشروط العقد وفق FIDIC والبنك الدولي، وجداول الكميات وفق طرق القياس الدولية.",
+   "sketch",
+   [
+    "The Grand Mosque · plan",
+    "Riyadh"
+   ],
+   [
+    "الجامع الكبير · المخطط",
+    "الرياض"
+   ]
+  ],
+  [
+   "Value Engineering & BIM Applications",
+   "هندسة القيمة وتطبيقات BIM",
+   "The best balance of cost, reliability and performance through SAVE value methodology, and BIM from design to coordination.",
+   "أفضل توازن بين التكلفة والموثوقية والأداء وفق منهجية SAVE, ونمذجة معلومات البناء BIM من التصميم إلى التنسيق.",
+   "img/w/feheheel-waterfront-development-1.webp",
+   [
+    "Fahaheel Waterfront",
+    "Kuwait"
+   ],
+   [
+    "واجهة الفحيحيل البحرية",
+    "الكويت"
+   ]
+  ]
+ ],
+ "D": [
+  {
+   "n": "Architecture",
+   "img": "royal-art-museum-1",
+   "cap": "Royal Art Museum",
+   "d": "Civic, cultural, religious and residential buildings rooted in their context, from concept design to construction supervision.",
+   "s": [
+    "Concept & schematic design",
+    "Design development",
+    "Construction documents",
+    "Interior architecture",
+    "Heritage-sensitive design",
+    "Construction supervision"
+   ],
+   "rel": [
+    "royal-art-museum",
+    "al-rajhi-mosque",
+    "sudais-villa",
+    "movenpick-petra"
+   ],
+   "an": "العمارة",
+   "ad": "مبانٍ مدنية وثقافية ودينية وسكنية متجذّرة في سياقها، من التصميم المفاهيمي حتى الإشراف على التنفيذ."
+  },
+  {
+   "n": "Engineering",
+   "img": "al-rajhi-mosque-4",
+   "cap": "Al Rajhi Mosque",
+   "d": "Structural, MEP and infrastructure engineering that turns ambitious design into buildings that perform for generations.",
+   "s": [
+    "Structural engineering",
+    "Mechanical & HVAC",
+    "Electrical & low current",
+    "Plumbing & fire protection",
+    "Infrastructure & utilities",
+    "BIM coordination"
+   ],
+   "rel": [
+    "rcjy",
+    "jeddah-visitor-center",
+    "topgolf"
+   ],
+   "an": "الهندسة",
+   "ad": "هندسة إنشائية وكهروميكانيكية وبنية تحتية تحوّل التصاميم الطموحة إلى مبانٍ تؤدي دورها لأجيال."
+  },
+  {
+   "n": "Urban Planning",
+   "img": "ad-dabab-street-3",
+   "cap": "Ad Dabab Street",
+   "d": "Masterplans for districts and cities that balance growth, heritage and the daily life of their communities.",
+   "s": [
+    "Masterplanning",
+    "Urban design",
+    "Historic district regeneration",
+    "Streetscape & mobility",
+    "Development guidelines",
+    "Feasibility studies"
+   ],
+   "rel": [
+    "quba",
+    "ad-dabab-street",
+    "az-zal-market",
+    "al-waha"
+   ],
+   "an": "التخطيط العمراني",
+   "ad": "مخططات رئيسية للأحياء والمدن توازن بين النمو والتراث والحياة اليومية لمجتمعاتها."
+  },
+  {
+   "n": "Landscape",
+   "img": "jubbah-1",
+   "cap": "Jubbah",
+   "d": "Courtyards, wadis and public realm shaped by climate, water and shade, landscapes that make cities liveable.",
+   "s": [
+    "Public realm & plazas",
+    "Parks & wadis",
+    "Shade & microclimate",
+    "Planting design",
+    "Hardscape & lighting",
+    "Irrigation"
+   ],
+   "rel": [
+    "jubbah",
+    "al-khandaq",
+    "durrakah",
+    "cultural-walk"
+   ],
+   "an": "عمارة البيئة",
+   "ad": "أفنية وأودية وفضاءات عامة يشكّلها المناخ والماء والظل، بيئات تجعل المدن صالحة للعيش."
+  },
+  {
+   "n": "Cultural Consultancy",
+   "img": "cultural-walk-1",
+   "cap": "The Cultural Walk",
+   "d": "Research-led guidance on heritage, identity and meaning, helping clients build places with cultural depth.",
+   "s": [
+    "Heritage research",
+    "Identity & narrative",
+    "Visitor experience",
+    "Museum & exhibition planning",
+    "Design guidelines",
+    "Community engagement"
+   ],
+   "rel": [
+    "jeddah-visitor-center",
+    "cultural-walk",
+    "az-zal-market",
+    "jubbah"
+   ],
+   "an": "الاستشارات الثقافية",
+   "ad": "توجيه قائم على البحث في التراث والهوية والمعنى، يساعد العملاء على بناء أماكن ذات عمق ثقافي."
+  }
+ ],
+ "DAR": [
+  [
+   "العمارة",
+   "مبانٍ مدنية وثقافية ودينية وسكنية متجذّرة في سياقها، من التصميم المفاهيمي حتى الإشراف على التنفيذ."
+  ],
+  [
+   "الهندسة",
+   "هندسة إنشائية وكهروميكانيكية وبنية تحتية تحوّل التصاميم الطموحة إلى مبانٍ تؤدي دورها لأجيال."
+  ],
+  [
+   "التخطيط العمراني",
+   "مخططات رئيسية للأحياء والمدن توازن بين النمو والتراث والحياة اليومية لمجتمعاتها."
+  ],
+  [
+   "عمارة البيئة",
+   "أفنية وأودية وفضاءات عامة يشكّلها المناخ والماء والظل، بيئات تجعل المدن صالحة للعيش."
+  ],
+  [
+   "الاستشارات الثقافية",
+   "توجيه قائم على البحث في التراث والهوية والمعنى، يساعد العملاء على بناء أماكن ذات عمق ثقافي."
+  ]
+ ],
+ "AW": [
+  [
+   "1990",
+   "Arab Architect Award",
+   "Rasem Badran",
+   "Regional recognition of an architecture rooted in Arab culture.",
+   "img/badran-52.webp",
+   1
+  ],
+  [
+   "1995",
+   "Aga Khan Award for Architecture",
+   "Grand Mosque, Riyadh",
+   "Great Mosque & Old City Centre redevelopment, Riyadh.",
+   "img/gm-hq.webp",
+   0
+  ],
+  [
+   "2001",
+   "Arab Architect Award",
+   "Rasem Badran",
+   "Honoured a second time for his contribution to the region’s architecture.",
+   "img/badran-53.webp",
+   1
+  ],
+  [
+   "2017",
+   "Abdullatif Al Fozan Award",
+   "Rasem Badran",
+   "For mosque architecture.",
+   "img/al-rajhi-mosque-6.webp",
+   1
+  ],
+  [
+   "2019",
+   "Tamayouz Lifetime Achievement Award",
+   "Rasem Badran",
+   "Recognising a lifetime shaping architecture across the Arab world.",
+   "img/badran-53.webp",
+   1
+  ],
+  [
+   "2019",
+   "Nile Award",
+   "Rasem Badran",
+   "One of the region’s highest honours in the arts.",
+   "img/badran-52.webp",
+   1
+  ],
+  [
+   "2023",
+   "MEED Award · Innovative Design",
+   "Wadi Safar Experience Center",
+   "Recognised for innovative design.",
+   "",
+   0
+  ],
+  [
+   "2026",
+   "ENR Top 225 International Design Firms",
+   "Dar Al Omran · ranked #149",
+   "Among the world’s leading international design firms.",
+   "img/royal-art-museum-1.webp",
+   0
+  ]
+ ],
+ "HON": [
+  [
+   "1990",
+   "Arab Architect Award",
+   "Rasem Badran",
+   "From the Arab Towns Organization, in its 3rd cycle.",
+   "img/w/the-justice-palace-1.webp",
+   [
+    "Justice Palace",
+    "Riyadh"
+   ],
+   [
+    "جائزة المعماري العربي",
+    "راسم بدران",
+    "من منظمة المدن العربية في دورتها الثالثة.",
+    "قصر العدل",
+    "الرياض"
+   ]
+  ],
+  [
+   "1995",
+   "Aga Khan Award for Architecture",
+   "The Grand Mosque, Riyadh",
+   "For the Great Mosque and the redevelopment of Riyadh’s Old City Centre.",
+   "img/gm-hq2.webp",
+   [
+    "The Grand Mosque",
+    "Riyadh"
+   ],
+   [
+    "جائزة الآغا خان للعمارة",
+    "الجامع الكبير، الرياض",
+    "عن الجامع الكبير وإعادة تطوير مركز المدينة القديمة بالرياض.",
+    "الجامع الكبير",
+    "الرياض"
+   ]
+  ],
+  [
+   "1997",
+   "Arab Architect Award",
+   "Rasem Badran",
+   "From the Council of Arab Ministers of Housing, League of Arab States, Cairo.",
+   "img/w/amman-city-hall-1.webp",
+   [
+    "Amman City Hall",
+    "Amman"
+   ],
+   [
+    "جائزة المعماري العربي",
+    "راسم بدران",
+    "من مجلس وزراء الإسكان العرب برعاية جامعة الدول العربية، القاهرة.",
+    "مبنى أمانة عمّان",
+    "عمّان"
+   ]
+  ],
+  [
+   "2002",
+   "Arab Architect Award",
+   "Rasem Badran",
+   "From the Arab Towns Organization, in its 7th cycle.",
+   "img/w/king-abdulaziz-historical-center-1.webp",
+   [
+    "King Abdulaziz Historical Center",
+    "Riyadh"
+   ],
+   [
+    "جائزة المعماري العربي",
+    "راسم بدران",
+    "من منظمة المدن العربية في دورتها السابعة.",
+    "مركز الملك عبدالعزيز التاريخي",
+    "الرياض"
+   ]
+  ],
+  [
+   "2019",
+   "Al Fozan Lifetime Achievement",
+   "Rasem Badran",
+   "From the Abdullatif Al Fozan Award for Mosque Architecture.",
+   "img/w/king-abdul-aziz-mosque-1.webp",
+   [
+    "King Abdul Aziz Mosque",
+    "Riyadh"
+   ],
+   [
+    "جائزة الإنجاز مدى الحياة",
+    "راسم بدران",
+    "من جائزة عبداللطيف الفوزان لعمارة المساجد.",
+    "جامع الملك عبدالعزيز",
+    "الرياض"
+   ]
+  ],
+  [
+   "2019",
+   "Tamayouz Lifetime Achievement",
+   "Rasem Badran",
+   "For a lifetime shaping architecture across the Arab world.",
+   "img/quba-1-hq.webp",
+   [
+    "Quba",
+    "Madinah"
+   ],
+   [
+    "جائزة تميّز للإنجاز مدى الحياة",
+    "راسم بدران",
+    "تقديراً لمسيرة كاملة في عمارة العالم العربي.",
+    "قباء",
+    "المدينة المنورة"
+   ]
+  ],
+  [
+   "2021",
+   "MEED Projects Award",
+   "UNWTO Regional Office",
+   "Socio-cultural heritage project of the year.",
+   "img/w/united-nations-world-tourism-office-unwto-1.webp",
+   [
+    "UNWTO Regional Office",
+    "Riyadh"
+   ],
+   [
+    "جوائز مشاريع ميد",
+    "المكتب الإقليمي لمنظمة السياحة العالمية",
+    "مشروع التراث الثقافي الاجتماعي.",
+    "المكتب الإقليمي لمنظمة السياحة العالمية",
+    "الرياض"
+   ]
+  ],
+  [
+   "2023",
+   "MEED Award · Innovative Design",
+   "Wadi Safar Experience Center",
+   "Recognised for innovative design.",
+   "img/w/wadi-safar-experience-center-1.webp",
+   [
+    "Wadi Safar Experience Center",
+    ""
+   ],
+   [
+    "جائزة ميد · التصميم المبتكر",
+    "مركز تجربة وادي صفار",
+    "تقديراً للتصميم المبتكر.",
+    "مركز تجربة وادي صفار",
+    ""
+   ]
+  ],
+  [
+   "2025",
+   "IAA Career Prize",
+   "Dr. Rasem Badran",
+   "The International Academy of Architecture honours a lifetime of work.",
+   "img/royal-art-museum-3-hq.webp",
+   [
+    "Royal Art Museum",
+    "Riyadh"
+   ],
+   [
+    "جائزة مسيرة الأكاديمية الدولية للعمارة",
+    "د. راسم بدران",
+    "الأكاديمية الدولية للعمارة تكرّم مسيرة حافلة.",
+    "متحف الفنون الملكي",
+    "الرياض"
+   ]
+  ],
+  [
+   "2026",
+   "ENR Top 225 · #149",
+   "Dar Al Omran",
+   "Our highest place yet among international design firms.",
+   "img/jubbah-1-hq.webp",
+   [
+    "Jubbah",
+    "Ha’il"
+   ],
+   [
+    "قائمة ENR لأكبر 225 شركة · المرتبة 149",
+    "دار العمران",
+    "أعلى مرتبة نبلغها بين شركات التصميم الدولية.",
+    "جبة",
+    "حائل"
+   ]
+  ]
+ ],
+ "TL": [
+  [
+   "1979",
+   "The studio is founded",
+   "Rasem Badran establishes Dar Al Omran, architecture that grows from its place.",
+   "img/badran-52.webp"
+  ],
+  [
+   "1984",
+   "Qasr Al Hokm",
+   "Invited to the competition for the historic heart of Riyadh.",
+   "sketch"
+  ],
+  [
+   "1992",
+   "The Grand Mosque",
+   "The Imam Turki bin Abdullah Mosque and the Justice Palace are completed.",
+   "img/gm-hq.webp"
+  ],
+  [
+   "1995",
+   "Aga Khan Award",
+   "The Great Mosque & Old City Centre receives the Aga Khan Award for Architecture.",
+   "q"
+  ],
+  [
+   "2019",
+   "A lifetime honoured",
+   "Rasem Badran receives the Tamayouz Lifetime Achievement Award and the Nile Award.",
+   "img/badran-53.webp"
+  ],
+  [
+   "2023",
+   "MEED Award",
+   "Wadi Safar Experience Center is recognised for innovative design.",
+   "q"
+  ],
+  [
+   "2026",
+   "ENR Top 225",
+   "Dar Al Omran is ranked #149 among international design firms.",
+   "img/royal-art-museum-1.webp"
+  ]
+ ],
+ "OF": [
+  [
+   "Riyadh",
+   "الرياض",
+   "Asia/Riyadh",
+   "Engineering Consultancy",
+   "dao-saudia@daralomran.com.sa"
+  ],
+  [
+   "Amman",
+   "عمّان",
+   "Asia/Amman",
+   "Planning, Architecture & Engineering",
+   "dao-amman@dao-badran.com"
+  ],
+  [
+   "Baghdad",
+   "بغداد",
+   "Asia/Baghdad",
+   "Planning, Architecture & Engineering",
+   "dao-iraq@dao-badran.com"
+  ],
+  [
+   "Beirut",
+   "بيروت",
+   "Asia/Beirut",
+   "Engineering Consultancy",
+   "dao-lebanon@daralomran.com.sa"
+  ]
+ ],
+ "JR": [
+  [
+   "Sep 2026",
+   "Advancing to #149 in ENR’s 2026 Top 225 International Design Firms",
+   "Our highest place yet among the world’s leading international design firms.",
+   "img/royal-art-museum-1.webp"
+  ],
+  [
+   "Jun 2026",
+   "Architectural Sketching Workshop",
+   "Hand drawing back at the centre of how our teams think and design.",
+   "img/gm-hq.webp"
+  ],
+  [
+   "May 2026",
+   "Design Middle East Awards KSA 2026",
+   "Dar Al Omran at this year’s Design Middle East Awards in Saudi Arabia.",
+   ""
+  ],
+  [
+   "Feb 2026",
+   "Recognised in the World Architecture 100 (WA100)",
+   "Named among the world’s largest architecture practices.",
+   "img/al-rajhi-mosque-1.webp"
+  ],
+  [
+   "Oct 2025",
+   "Dr. Rasem Badran honoured with the IAA Career Prize",
+   "The International Academy of Architecture recognises a lifetime of work.",
+   "img/people/rasem-badran.webp"
+  ],
+  [
+   "Oct 2025",
+   "Golden Sponsor of the Desert Architecture Forum 2025",
+   "Supporting the conversation on building for desert climates.",
+   "img/jubbah-2.webp"
+  ],
+  [
+   "Sep 2025",
+   "Wadi Safar Experience Center shortlisted for a RIBA Award",
+   "",
+   ""
+  ],
+  [
+   "Aug 2025",
+   "Seventh consecutive year in ENR’s Top 225",
+   "",
+   ""
+  ],
+  [
+   "Jul 2024",
+   "Certified a Great Place To Work",
+   "",
+   "img/royal-art-museum-3.webp"
+  ],
+  [
+   "Oct 2023",
+   "Wadi Safar Experience Center wins the MEED Award for Innovative Design",
+   "",
+   ""
+  ]
+ ],
+ "PEAR": {
+  "Dr. Rasem Badran": [
+   "الدكتور راسم بدران",
+   "المؤسس ورئيس المعماريين"
+  ],
+  "Dr. Sami Al Sabbagh": [
+   "الدكتور سامي الصباغ",
+   "مؤسس دار العمران السعودية · شريك · المدير العام"
+  ],
+  "Nour Abdelkarim": [
+   "نور عبدالكريم",
+   "شريك · رئيس القسم المعماري"
+  ],
+  "Omar Al Sabbagh": [
+   "عمر الصباغ",
+   "نائب المدير العام لضبط الأعمال · مدير التسويق · رئيس قسم العمارة الداخلية"
+  ],
+  "Salwa Al Sabbagh": [
+   "سلوى الصباغ",
+   "نائبة المدير العام للعمليات وتسليم المشاريع · رئيسة قسم التخطيط الحضري والمناظر الطبيعية"
+  ],
+  "Hamza Al Sabbagh": [
+   "حمزة الصباغ",
+   "مدير ضبط الأعمال وتقنية المعلومات · مدير الجودة والأيزو"
+  ],
+  "Abdullah Abu Hableh": [
+   "عبدالله أبو حبلة",
+   "مدير إدارة المخاطر · رئيس قسم إدارة مشاريع التصميم"
+  ],
+  "Odeh Khateeb": [
+   "عودة الخطيب",
+   "مدير ضبط الجودة · مدير التنسيق التصميمي والفني"
+  ],
+  "Hossam Salameh": [
+   "حسام سلامة",
+   "مدير الأعمال الكهروميكانيكية · رئيس قسم الكهرباء"
+  ],
+  "Hussam Al Sayed": [
+   "حسام السيد",
+   "مدير ورئيس قسم الإنشاءات"
+  ],
+  "Chadi Chehadi": [
+   "شادي شحادة",
+   "مدير ورئيس قسم البنية التحتية"
+  ],
+  "Nashat Abdulhadi": [
+   "نشأت عبد الهادي",
+   "مدير الإشراف على المشاريع"
+  ],
+  "Mohammad Hweel": [
+   "محمد حويل",
+   "مدير تطوير الأعمال والعروض"
+  ],
+  "Tony Daoud": [
+   "طوني داوود",
+   "مدير ورئيس قسم إدارة علاقات العملاء"
+  ],
+  "Fawaz Shamma": [
+   "فواز شما",
+   "مدير الاتصال البصري"
+  ],
+  "Ragheb Malhas": [
+   "راغب ملحص",
+   "رئيس قسم العمارة وإنتاج المخططات"
+  ],
+  "Ahmad Al Sharif": [
+   "أحمد الشريف",
+   "رئيس قسم التحول بالذكاء الاصطناعي والتصور"
+  ],
+  "Abdullah Zoubi": [
+   "عبدالله الزعبي",
+   "رئيس قسم نمذجة معلومات البناء"
+  ],
+  "Tariq Al Khateeb": [
+   "طارق الخطيب",
+   "رئيس قسم الميكانيك"
+  ],
+  "Mai Ignaim": [
+   "ماي اغنيم",
+   "رئيسة قسم حساب الكميات"
+  ],
+  "Nouf Dossary": [
+   "نوف الدوسري",
+   "رئيسة قسم الموارد البشرية"
+  ],
+  "Omar Sawalha": [
+   "عمر صوالحة",
+   "رئيس قسم المالية والمحاسبة"
+  ],
+  "Mohammad El Hariry": [
+   "محمد الحريري",
+   "رئيس قسم الشؤون القانونية والامتثال"
+  ],
+  "Mohammad Al Waqad": [
+   "محمد الوقاد",
+   "رئيس قسم التخطيط والجدولة"
+  ],
+  "Hasan Biary": [
+   "حسن بياري",
+   "نائب رئيس قسم العمارة وإنتاج المخططات"
+  ],
+  "Ghaith Awad": [
+   "غيث عوض",
+   "مدير تصميم المشاريع المختارة"
+  ],
+  "Bashar Jadallah": [
+   "بشار جادالله",
+   "مدير مشاريع أول"
+  ],
+  "Karim Abdelaal": [
+   "كريم عبد العال",
+   "مدير مشروع"
+  ],
+  "Rana Tanbour": [
+   "رنا طنبور",
+   "مديرة مشروع · قائدة فريق تطوير الشركة"
+  ],
+  "Alaa Bialy": [
+   "آلاء البيالي",
+   "مديرة مشروع"
+  ],
+  "Ammar Hassan": [
+   "عمار حسن",
+   "مدير صناعة الأفلام"
+  ],
+  "Hisham Awaji": [
+   "هشام عواجي",
+   "مسؤول قسم التقاط الواقع"
+  ],
+  "Raed Allam": [
+   "رائد علام",
+   "مساعد مدير مشروع"
+  ],
+  "Hosam Qara": [
+   "حسام قرة",
+   "مساعد مدير مشروع"
+  ],
+  "Osama Al Bustanji": [
+   "أسامة البستنجي",
+   "رئيس قسم الإنشاءات"
+  ],
+  "Ehab Nabulsi": [
+   "إيهاب النابلسي",
+   "رئيس قسم الميكانيك"
+  ],
+  "Ismail Dawood": [
+   "إسماعيل داوود",
+   "رئيس قسم الكهرباء"
+  ],
+  "Jumana Al Baik": [
+   "جمانة البيك",
+   "رئيسة قسم حساب الكميات والعقود"
+  ],
+  "Rami Ghannam": [
+   "رامي غنام",
+   "مدير المشاريع · القائم بأعمال مدير قسم الإشراف"
+  ],
+  "Ghandi Qutait": [
+   "غاندي قطيط",
+   "مدير مشاريع التصميم"
+  ],
+  "Samira Al Ghazzawi": [
+   "سميرة الغزاوي",
+   "مهندسة معمارية رائدة"
+  ],
+  "Shatha Abu-Alzait": [
+   "شذى أبو الزيت",
+   "مهندسة معمارية أولى"
+  ],
+  "Linda Jaidy": [
+   "ليندا الجعيدي",
+   "مهندسة كهرباء رائدة"
+  ],
+  "Waleed Abdallah": [
+   "وليد عبدالله",
+   "مهندس ميكانيك أول"
+  ],
+  "Hamam Shelbayeh": [
+   "همام شلباية",
+   "مهندس إنشائي أول"
+  ],
+  "Lamees Ahmad": [
+   "لميس أحمد",
+   "منسقة تطوير الأعمال"
+  ],
+  "Obada Issa": [
+   "عبادة عيسى",
+   "مسؤول أول للموارد البشرية"
+  ]
+ },
+ "PEOPLE": {
+  "en": [
+   {
+    "n": "Dr. Rasem Badran",
+    "t": "Founder & Principal Architect",
+    "s": "Amman · Riyadh",
+    "sl": "Amman · Riyadh",
+    "g": "F",
+    "img": "img/people/rasem-badran.webp",
+    "ph": false
+   },
+   {
+    "n": "Dr. Sami Al Sabbagh",
+    "t": "Founder of DAO KSA · Partner · General Manager",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "F",
+    "img": "img/people/sami-al-sabbagh.webp",
+    "ph": false
+   },
+   {
+    "n": "Nour Abdelkarim",
+    "t": "Partner · Head of Architectural Department",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "L",
+    "img": "img/people/nour-abdelkarim.webp",
+    "ph": true
+   },
+   {
+    "n": "Omar Al Sabbagh",
+    "t": "Deputy GM, Business Control · Marketing Director · Head of Interior Architecture",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "L",
+    "img": "img/people/omar-al-sabbagh.webp",
+    "ph": false
+   },
+   {
+    "n": "Salwa Al Sabbagh",
+    "t": "Deputy GM, Operations & Project Delivery · Head of Urban Planning & Landscape",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "L",
+    "img": "img/people/salwa-al-sabbagh.webp",
+    "ph": false
+   },
+   {
+    "n": "Hamza Al Sabbagh",
+    "t": "Director, Business Control & IT · QA / ISO Manager",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "L",
+    "img": "img/people/hamza-al-sabbagh.webp",
+    "ph": false
+   },
+   {
+    "n": "Abdullah Abu Hableh",
+    "t": "Director, Risk Management · Head of Design Projects Management",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "L",
+    "img": "img/people/abdullah-abu-hableh.webp",
+    "ph": false
+   },
+   {
+    "n": "Odeh Khateeb",
+    "t": "Director, Quality Control · Design & Technical Coordination Manager",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "L",
+    "img": "img/people/odeh-khateeb.webp",
+    "ph": false
+   },
+   {
+    "n": "Hossam Salameh",
+    "t": "Director, MEP · Head of Electrical Department",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "L",
+    "img": "img/people/hossam-salameh.webp",
+    "ph": false
+   },
+   {
+    "n": "Hussam Al Sayed",
+    "t": "Director & Head, Structural Department",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "L",
+    "img": "img/people/hussam-al-sayed.webp",
+    "ph": false
+   },
+   {
+    "n": "Chadi Chehadi",
+    "t": "Director & Head, Infrastructure",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "L",
+    "img": "img/people/chadi-chehadi.webp",
+    "ph": false
+   },
+   {
+    "n": "Nashat Abdulhadi",
+    "t": "Director, Projects Supervision",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "L",
+    "img": "img/people/nashat-abdulhadi.webp",
+    "ph": false
+   },
+   {
+    "n": "Mohammad Hweel",
+    "t": "Director, Business Development & Proposals",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "L",
+    "img": "img/people/mohammad-hweel.webp",
+    "ph": false
+   },
+   {
+    "n": "Tony Daoud",
+    "t": "Director & Head, CRM",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "L",
+    "img": "img/people/tony-daoud.webp",
+    "ph": false
+   },
+   {
+    "n": "Fawaz Shamma",
+    "t": "Director, Visual Communication",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "L",
+    "img": "img/people/fawaz-shamma.webp",
+    "ph": false
+   },
+   {
+    "n": "Ragheb Malhas",
+    "t": "Head of Architectural & Drawings Production",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "H",
+    "img": "img/people/ragheb-malhas.webp",
+    "ph": false
+   },
+   {
+    "n": "Ahmad Al Sharif",
+    "t": "Head of AI Transformation & Visualization",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "H",
+    "img": "img/people/ahmad-al-sharif.webp",
+    "ph": false
+   },
+   {
+    "n": "Abdullah Zoubi",
+    "t": "Head of BIM Department",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "H",
+    "img": "img/people/abdullah-zoubi.webp",
+    "ph": false
+   },
+   {
+    "n": "Tariq Al Khateeb",
+    "t": "Head of Mechanical Department",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "H",
+    "img": "img/people/tariq-al-khateeb.webp",
+    "ph": false
+   },
+   {
+    "n": "Mai Ignaim",
+    "t": "Head of Quantity Surveying",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "H",
+    "img": "img/people/mai-ignaim.webp",
+    "ph": false
+   },
+   {
+    "n": "Nouf Dossary",
+    "t": "Head of Human Resources",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "H",
+    "img": "img/people/nouf-dossary.webp",
+    "ph": false
+   },
+   {
+    "n": "Omar Sawalha",
+    "t": "Head of Finance & Accounting",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "H",
+    "img": "img/people/omar-sawalha.webp",
+    "ph": false
+   },
+   {
+    "n": "Mohammad El Hariry",
+    "t": "Head of Legal & Compliance",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "H",
+    "img": "img/people/mohammad-el-hariry.webp",
+    "ph": false
+   },
+   {
+    "n": "Mohammad Al Waqad",
+    "t": "Head of Planning & Scheduling",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "H",
+    "img": "img/people/mohammad-al-waqad.webp",
+    "ph": false
+   },
+   {
+    "n": "Hasan Biary",
+    "t": "Deputy Head, Architectural & Drawings Production",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "T",
+    "img": "img/people/hasan-biary.webp",
+    "ph": false
+   },
+   {
+    "n": "Ghaith Awad",
+    "t": "Selective Projects Design Manager",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "T",
+    "img": "img/people/ghaith-awad.webp",
+    "ph": false
+   },
+   {
+    "n": "Bashar Jadallah",
+    "t": "Senior Project Manager",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "T",
+    "img": "img/people/bashar-jadallah.webp",
+    "ph": false
+   },
+   {
+    "n": "Karim Abdelaal",
+    "t": "Project Manager",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "T",
+    "img": "img/people/karim-abdelaal.webp",
+    "ph": false
+   },
+   {
+    "n": "Rana Tanbour",
+    "t": "Project Manager · Company Development Lead",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "T",
+    "img": "img/people/rana-tanbour.webp",
+    "ph": false
+   },
+   {
+    "n": "Alaa Bialy",
+    "t": "Project Manager",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "T",
+    "img": "img/people/alaa-bialy.webp",
+    "ph": false
+   },
+   {
+    "n": "Ammar Hassan",
+    "t": "Film Making Manager",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "T",
+    "img": "img/people/ammar-hassan.webp",
+    "ph": false
+   },
+   {
+    "n": "Hisham Awaji",
+    "t": "Reality Capture Section Officer",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "T",
+    "img": "img/people/hisham-awaji.webp",
+    "ph": false
+   },
+   {
+    "n": "Raed Allam",
+    "t": "Assistant Project Manager",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "T",
+    "img": "img/people/raed-allam.webp",
+    "ph": false
+   },
+   {
+    "n": "Hosam Qara",
+    "t": "Assistant Project Manager",
+    "s": "Riyadh",
+    "sl": "Riyadh",
+    "g": "T",
+    "img": "img/people/hosam-qara.webp",
+    "ph": false
+   },
+   {
+    "n": "Osama Al Bustanji",
+    "t": "Head of Structural Section",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "H",
+    "img": "img/people/osama-al-bustanji.webp",
+    "ph": false
+   },
+   {
+    "n": "Ehab Nabulsi",
+    "t": "Head of Mechanical Section",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "H",
+    "img": "img/people/ehab-nabulsi.webp",
+    "ph": false
+   },
+   {
+    "n": "Ismail Dawood",
+    "t": "Head of Electrical Section",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "H",
+    "img": "img/people/ismail-dawood.webp",
+    "ph": false
+   },
+   {
+    "n": "Jumana Al Baik",
+    "t": "Head of QS & Contracts Section",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "H",
+    "img": "img/people/jumana-al-baik.webp",
+    "ph": false
+   },
+   {
+    "n": "Rami Ghannam",
+    "t": "Projects Manager · Acting Supervision Department Manager",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "H",
+    "img": "img/people/rami-ghannam.webp",
+    "ph": false
+   },
+   {
+    "n": "Ghandi Qutait",
+    "t": "Design Projects Manager",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "T",
+    "img": "img/people/ghandi-qutait.webp",
+    "ph": false
+   },
+   {
+    "n": "Samira Al Ghazzawi",
+    "t": "Lead Architect",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "T",
+    "img": "img/people/samira-al-ghazzawi.webp",
+    "ph": false
+   },
+   {
+    "n": "Shatha Abu-Alzait",
+    "t": "Senior Architect",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "T",
+    "img": "img/people/shatha-abu-alzait.webp",
+    "ph": false
+   },
+   {
+    "n": "Linda Jaidy",
+    "t": "Lead Electrical Engineer",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "T",
+    "img": "img/people/linda-jaidy.webp",
+    "ph": false
+   },
+   {
+    "n": "Waleed Abdallah",
+    "t": "Senior Mechanical Engineer",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "T",
+    "img": "img/people/waleed-abdallah.webp",
+    "ph": false
+   },
+   {
+    "n": "Hamam Shelbayeh",
+    "t": "Senior Structural Engineer",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "T",
+    "img": "img/people/hamam-shelbayeh.webp",
+    "ph": false
+   },
+   {
+    "n": "Lamees Ahmad",
+    "t": "Business Development Coordinator",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "T",
+    "img": "img/people/lamees-ahmad.webp",
+    "ph": false
+   },
+   {
+    "n": "Obada Issa",
+    "t": "Senior Human Resources Officer",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "T",
+    "img": "img/people/obada-issa.webp",
+    "ph": false
+   }
+  ],
+  "ar": [
+   {
+    "n": "الدكتور راسم بدران",
+    "t": "المؤسس ورئيس المعماريين",
+    "s": "Amman · Riyadh",
+    "sl": "عمّان · الرياض",
+    "g": "F",
+    "img": "img/people/rasem-badran.webp",
+    "ph": false
+   },
+   {
+    "n": "الدكتور سامي الصباغ",
+    "t": "مؤسس دار العمران السعودية · شريك · المدير العام",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "F",
+    "img": "img/people/sami-al-sabbagh.webp",
+    "ph": false
+   },
+   {
+    "n": "نور عبدالكريم",
+    "t": "شريك · رئيس القسم المعماري",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "L",
+    "img": "img/people/nour-abdelkarim.webp",
+    "ph": true
+   },
+   {
+    "n": "عمر الصباغ",
+    "t": "نائب المدير العام لضبط الأعمال · مدير التسويق · رئيس قسم العمارة الداخلية",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "L",
+    "img": "img/people/omar-al-sabbagh.webp",
+    "ph": false
+   },
+   {
+    "n": "سلوى الصباغ",
+    "t": "نائبة المدير العام للعمليات وتسليم المشاريع · رئيسة قسم التخطيط الحضري والمناظر الطبيعية",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "L",
+    "img": "img/people/salwa-al-sabbagh.webp",
+    "ph": false
+   },
+   {
+    "n": "حمزة الصباغ",
+    "t": "مدير ضبط الأعمال وتقنية المعلومات · مدير الجودة والأيزو",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "L",
+    "img": "img/people/hamza-al-sabbagh.webp",
+    "ph": false
+   },
+   {
+    "n": "عبدالله أبو حبلة",
+    "t": "مدير إدارة المخاطر · رئيس قسم إدارة مشاريع التصميم",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "L",
+    "img": "img/people/abdullah-abu-hableh.webp",
+    "ph": false
+   },
+   {
+    "n": "عودة الخطيب",
+    "t": "مدير ضبط الجودة · مدير التنسيق التصميمي والفني",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "L",
+    "img": "img/people/odeh-khateeb.webp",
+    "ph": false
+   },
+   {
+    "n": "حسام سلامة",
+    "t": "مدير الأعمال الكهروميكانيكية · رئيس قسم الكهرباء",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "L",
+    "img": "img/people/hossam-salameh.webp",
+    "ph": false
+   },
+   {
+    "n": "حسام السيد",
+    "t": "مدير ورئيس قسم الإنشاءات",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "L",
+    "img": "img/people/hussam-al-sayed.webp",
+    "ph": false
+   },
+   {
+    "n": "شادي شحادة",
+    "t": "مدير ورئيس قسم البنية التحتية",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "L",
+    "img": "img/people/chadi-chehadi.webp",
+    "ph": false
+   },
+   {
+    "n": "نشأت عبد الهادي",
+    "t": "مدير الإشراف على المشاريع",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "L",
+    "img": "img/people/nashat-abdulhadi.webp",
+    "ph": false
+   },
+   {
+    "n": "محمد حويل",
+    "t": "مدير تطوير الأعمال والعروض",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "L",
+    "img": "img/people/mohammad-hweel.webp",
+    "ph": false
+   },
+   {
+    "n": "طوني داوود",
+    "t": "مدير ورئيس قسم إدارة علاقات العملاء",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "L",
+    "img": "img/people/tony-daoud.webp",
+    "ph": false
+   },
+   {
+    "n": "فواز شما",
+    "t": "مدير الاتصال البصري",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "L",
+    "img": "img/people/fawaz-shamma.webp",
+    "ph": false
+   },
+   {
+    "n": "راغب ملحص",
+    "t": "رئيس قسم العمارة وإنتاج المخططات",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "H",
+    "img": "img/people/ragheb-malhas.webp",
+    "ph": false
+   },
+   {
+    "n": "أحمد الشريف",
+    "t": "رئيس قسم التحول بالذكاء الاصطناعي والتصور",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "H",
+    "img": "img/people/ahmad-al-sharif.webp",
+    "ph": false
+   },
+   {
+    "n": "عبدالله الزعبي",
+    "t": "رئيس قسم نمذجة معلومات البناء",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "H",
+    "img": "img/people/abdullah-zoubi.webp",
+    "ph": false
+   },
+   {
+    "n": "طارق الخطيب",
+    "t": "رئيس قسم الميكانيك",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "H",
+    "img": "img/people/tariq-al-khateeb.webp",
+    "ph": false
+   },
+   {
+    "n": "ماي اغنيم",
+    "t": "رئيسة قسم حساب الكميات",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "H",
+    "img": "img/people/mai-ignaim.webp",
+    "ph": false
+   },
+   {
+    "n": "نوف الدوسري",
+    "t": "رئيسة قسم الموارد البشرية",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "H",
+    "img": "img/people/nouf-dossary.webp",
+    "ph": false
+   },
+   {
+    "n": "عمر صوالحة",
+    "t": "رئيس قسم المالية والمحاسبة",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "H",
+    "img": "img/people/omar-sawalha.webp",
+    "ph": false
+   },
+   {
+    "n": "محمد الحريري",
+    "t": "رئيس قسم الشؤون القانونية والامتثال",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "H",
+    "img": "img/people/mohammad-el-hariry.webp",
+    "ph": false
+   },
+   {
+    "n": "محمد الوقاد",
+    "t": "رئيس قسم التخطيط والجدولة",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "H",
+    "img": "img/people/mohammad-al-waqad.webp",
+    "ph": false
+   },
+   {
+    "n": "حسن بياري",
+    "t": "نائب رئيس قسم العمارة وإنتاج المخططات",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "T",
+    "img": "img/people/hasan-biary.webp",
+    "ph": false
+   },
+   {
+    "n": "غيث عوض",
+    "t": "مدير تصميم المشاريع المختارة",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "T",
+    "img": "img/people/ghaith-awad.webp",
+    "ph": false
+   },
+   {
+    "n": "بشار جادالله",
+    "t": "مدير مشاريع أول",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "T",
+    "img": "img/people/bashar-jadallah.webp",
+    "ph": false
+   },
+   {
+    "n": "كريم عبد العال",
+    "t": "مدير مشروع",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "T",
+    "img": "img/people/karim-abdelaal.webp",
+    "ph": false
+   },
+   {
+    "n": "رنا طنبور",
+    "t": "مديرة مشروع · قائدة فريق تطوير الشركة",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "T",
+    "img": "img/people/rana-tanbour.webp",
+    "ph": false
+   },
+   {
+    "n": "آلاء البيالي",
+    "t": "مديرة مشروع",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "T",
+    "img": "img/people/alaa-bialy.webp",
+    "ph": false
+   },
+   {
+    "n": "عمار حسن",
+    "t": "مدير صناعة الأفلام",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "T",
+    "img": "img/people/ammar-hassan.webp",
+    "ph": false
+   },
+   {
+    "n": "هشام عواجي",
+    "t": "مسؤول قسم التقاط الواقع",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "T",
+    "img": "img/people/hisham-awaji.webp",
+    "ph": false
+   },
+   {
+    "n": "رائد علام",
+    "t": "مساعد مدير مشروع",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "T",
+    "img": "img/people/raed-allam.webp",
+    "ph": false
+   },
+   {
+    "n": "حسام قرة",
+    "t": "مساعد مدير مشروع",
+    "s": "Riyadh",
+    "sl": "الرياض",
+    "g": "T",
+    "img": "img/people/hosam-qara.webp",
+    "ph": false
+   },
+   {
+    "n": "أسامة البستنجي",
+    "t": "رئيس قسم الإنشاءات",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "H",
+    "img": "img/people/osama-al-bustanji.webp",
+    "ph": false
+   },
+   {
+    "n": "إيهاب النابلسي",
+    "t": "رئيس قسم الميكانيك",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "H",
+    "img": "img/people/ehab-nabulsi.webp",
+    "ph": false
+   },
+   {
+    "n": "إسماعيل داوود",
+    "t": "رئيس قسم الكهرباء",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "H",
+    "img": "img/people/ismail-dawood.webp",
+    "ph": false
+   },
+   {
+    "n": "جمانة البيك",
+    "t": "رئيسة قسم حساب الكميات والعقود",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "H",
+    "img": "img/people/jumana-al-baik.webp",
+    "ph": false
+   },
+   {
+    "n": "رامي غنام",
+    "t": "مدير المشاريع · القائم بأعمال مدير قسم الإشراف",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "H",
+    "img": "img/people/rami-ghannam.webp",
+    "ph": false
+   },
+   {
+    "n": "غاندي قطيط",
+    "t": "مدير مشاريع التصميم",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "T",
+    "img": "img/people/ghandi-qutait.webp",
+    "ph": false
+   },
+   {
+    "n": "سميرة الغزاوي",
+    "t": "مهندسة معمارية رائدة",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "T",
+    "img": "img/people/samira-al-ghazzawi.webp",
+    "ph": false
+   },
+   {
+    "n": "شذى أبو الزيت",
+    "t": "مهندسة معمارية أولى",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "T",
+    "img": "img/people/shatha-abu-alzait.webp",
+    "ph": false
+   },
+   {
+    "n": "ليندا الجعيدي",
+    "t": "مهندسة كهرباء رائدة",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "T",
+    "img": "img/people/linda-jaidy.webp",
+    "ph": false
+   },
+   {
+    "n": "وليد عبدالله",
+    "t": "مهندس ميكانيك أول",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "T",
+    "img": "img/people/waleed-abdallah.webp",
+    "ph": false
+   },
+   {
+    "n": "همام شلباية",
+    "t": "مهندس إنشائي أول",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "T",
+    "img": "img/people/hamam-shelbayeh.webp",
+    "ph": false
+   },
+   {
+    "n": "لميس أحمد",
+    "t": "منسقة تطوير الأعمال",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "T",
+    "img": "img/people/lamees-ahmad.webp",
+    "ph": false
+   },
+   {
+    "n": "عبادة عيسى",
+    "t": "مسؤول أول للموارد البشرية",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "T",
+    "img": "img/people/obada-issa.webp",
+    "ph": false
+   }
+  ]
+ },
+ "ST": [
+  [
+   "Cultural connection",
+   "Design as an ongoing exchange between people, place and time, reviving heritage and local identity rather than imitating it.",
+   "gm-hq2"
+  ],
+  [
+   "Human-centred innovation",
+   "People first, technology in service: design that improves how spaces are lived in and answers the challenges of today.",
+   "jeddah-visitor-center-3"
+  ],
+  [
+   "Sustainability with purpose",
+   "Heritage and environmental care held together, climate-wise forms, shade, water and materials that last.",
+   "jubbah-1"
+  ],
+  [
+   "Collaborative impact",
+   "Working with clients and communities toward solutions that serve a shared future.",
+   "ad-dabab-street-1"
+  ]
+ ],
+ "BLOGS": [
+  [
+   "Oct 2026",
+   "Rasem Badran’s Architecture of People and Place",
+   "img/badran-53.webp"
+  ],
+  [
+   "Jul 2026",
+   "The Museum of Islamic Art in Doha: A Chapter in Rasem Badran’s Architectural Journey",
+   "img/badran-52.webp"
+  ],
+  [
+   "Feb 2026",
+   "How does space express human behavior and values?",
+   "img/royal-art-museum-3.webp"
+  ],
+  [
+   "Oct 2025",
+   "Human Alienation within Modern Architecture",
+   "img/rcjy-2.webp"
+  ],
+  [
+   "Aug 2025",
+   "Harmony between Architecture and Music: When a space turns into a feeling",
+   "img/al-rajhi-mosque-5.webp"
+  ],
+  [
+   "Apr 2025",
+   "Who Placed the Souk in the Mall?",
+   "img/az-zal-market-1.webp"
+  ],
+  [
+   "Feb 2025",
+   "Cultural Heritage and The Economy",
+   "img/cultural-walk-2.webp"
+  ],
+  [
+   "Aug 2024",
+   "The House is The City",
+   "img/al-waha-1.webp"
+  ]
+ ],
+ "PUBS": [
+  [
+   "The Architecture of Rasem Badran",
+   "Narrative on People and Places",
+   "Dr. Rasem Badran",
+   "A survey of Badran’s human-scaled, culturally rooted work, drawings, photographs and a chronology of projects.",
+   "img/gm-hq2.webp"
+  ],
+  [
+   "Discourse Between Heritage and Contemporary Architectural Movements in Cities",
+   "The Case of Riyadh",
+   "Dr. Sami Al Sabbagh",
+   "How Riyadh and other Arab cities balance heritage-inspired design with contemporary movements and rapid urban growth.",
+   "img/al-rajhi-mosque-2.webp"
+  ]
+ ],
+ "GROUPS": {
+  "en": {
+   "about": {
+    "label": "About",
+    "tabs": [
+     [
+      "studio",
+      "Who we are"
+     ],
+     [
+      "expertise",
+      "Expertise"
+     ],
+     [
+      "rasem-badran",
+      "Leadership"
+     ],
+     [
+      "school-of-thought",
+      "School of Thought"
+     ],
+     [
+      "people",
+      "People"
+     ]
+    ]
+   },
+   "work": {
+    "label": "Work",
+    "tabs": [
+     [
+      "projects",
+      "Projects"
+     ]
+    ]
+   },
+   "insights": {
+    "label": "Insights",
+    "tabs": [
+     [
+      "journal",
+      "News"
+     ],
+     [
+      "blogs",
+      "Blogs"
+     ],
+     [
+      "publications",
+      "Publications"
+     ]
+    ]
+   }
+  },
+  "ar": {
+   "about": {
+    "label": "من نحن",
+    "tabs": [
+     [
+      "studio",
+      "من نحن"
+     ],
+     [
+      "expertise",
+      "الخبرات"
+     ],
+     [
+      "rasem-badran",
+      "القيادة"
+     ],
+     [
+      "school-of-thought",
+      "مدرستنا الفكرية"
+     ],
+     [
+      "people",
+      "فريقنا"
+     ]
+    ]
+   },
+   "work": {
+    "label": "أعمالنا",
+    "tabs": [
+     [
+      "projects",
+      "المشاريع"
+     ]
+    ]
+   },
+   "insights": {
+    "label": "رؤى",
+    "tabs": [
+     [
+      "journal",
+      "الأخبار"
+     ],
+     [
+      "blogs",
+      "المدونة"
+     ],
+     [
+      "publications",
+      "المنشورات"
+     ]
+    ]
+   }
+  }
+ },
+ "CAR": [
+  "Architecture",
+  "Structural Engineering",
+  "MEP Engineering",
+  "Urban Planning",
+  "Landscape Architecture",
+  "Interior Design",
+  "BIM & Visualization"
+ ],
+ "MENU": {
+  "en": [
+   [
+    "home",
+    "Home",
+    "img/e-ram-hero.webp"
+   ],
+   [
+    "studio",
+    "About",
+    "img/royal-art-museum-2.webp",
+    "about"
+   ],
+   [
+    "projects",
+    "Work",
+    "img/al-khandaq-1.webp",
+    "work"
+   ],
+   [
+    "journal",
+    "Insights",
+    "img/cultural-walk-3.webp",
+    "insights"
+   ],
+   [
+    "careers",
+    "Careers",
+    "img/royal-art-museum-3.webp"
+   ],
+   [
+    "contact",
+    "Contact",
+    "img/quba-1.webp"
+   ]
+  ],
+  "ar": [
+   [
+    "home",
+    "الرئيسية",
+    "img/e-ram-hero.webp"
+   ],
+   [
+    "studio",
+    "من نحن",
+    "img/royal-art-museum-2.webp",
+    "about"
+   ],
+   [
+    "projects",
+    "أعمالنا",
+    "img/al-khandaq-1.webp",
+    "work"
+   ],
+   [
+    "journal",
+    "رؤى",
+    "img/cultural-walk-3.webp",
+    "insights"
+   ],
+   [
+    "careers",
+    "الوظائف",
+    "img/royal-art-museum-3.webp"
+   ],
+   [
+    "contact",
+    "تواصل معنا",
+    "img/quba-1.webp"
+   ]
+  ]
+ },
+ "TITLES": {
+  "en": {
+   "home": "Home",
+   "careers": "Careers",
+   "contact": "Contact",
+   "studio": "Who we are",
+   "expertise": "Expertise",
+   "rasem-badran": "Leadership",
+   "school-of-thought": "School of Thought",
+   "people": "People",
+   "projects": "Projects",
+   "journal": "News",
+   "blogs": "Blogs",
+   "publications": "Publications"
+  },
+  "ar": {
+   "home": "Home",
+   "careers": "Careers",
+   "contact": "Contact",
+   "studio": "من نحن",
+   "expertise": "الخبرات",
+   "rasem-badran": "القيادة",
+   "school-of-thought": "مدرستنا الفكرية",
+   "people": "فريقنا",
+   "projects": "المشاريع",
+   "journal": "الأخبار",
+   "blogs": "المدونة",
+   "publications": "المنشورات"
+  }
+ },
+ "FOOT": {
+  "home": [
+   "img/al-rajhi-mosque-1.webp",
+   "Al Rajhi Mosque"
+  ],
+  "studio": [
+   "img/quba-1.webp",
+   "Quba, Madinah"
+  ],
+  "rasem-badran": [
+   "img/al-rajhi-mosque-6.webp",
+   "Al Rajhi Mosque"
+  ],
+  "expertise": [
+   "img/royal-art-museum-4.webp",
+   "Royal Art Museum"
+  ],
+  "projects": [
+   "img/sudais-villa-1.webp",
+   "Sudais Villa"
+  ],
+  "awards": [
+   "img/al-rajhi-mosque-1.webp",
+   "Al Rajhi Mosque"
+  ],
+  "studios": [
+   "img/az-zal-market-1.webp",
+   "Souq Az-Zal"
+  ],
+  "journal": [
+   "img/movenpick-petra-3.webp",
+   "Mövenpick Petra"
+  ],
+  "people": [
+   "img/al-rajhi-mosque-6.webp",
+   "Al Rajhi Mosque"
+  ],
+  "school-of-thought": [
+   "img/quba-1.webp",
+   "Quba, Madinah"
+  ],
+  "blogs": [
+   "img/durrakah-3.webp",
+   "Durrakah"
+  ],
+  "publications": [
+   "img/royal-art-museum-4.webp",
+   "Royal Art Museum"
+  ],
+  "careers": [
+   "img/durrakah-1.webp",
+   "Durrakah"
+  ],
+  "contact": [
+   "img/durrakah-3.webp",
+   "Durrakah"
+  ]
+ },
+ "DXI": [
+  [
+   "img/al-khandaq-2.webp",
+   "50% 50%",
+   [
+    "Al Khandaq",
+    "Madinah"
+   ],
+   [
+    "الخندق",
+    "المدينة المنورة"
+   ]
+  ],
+  [
+   "img/royal-art-museum-1.webp",
+   "50% 55%",
+   [
+    "Royal Art Museum",
+    "Riyadh"
+   ],
+   [
+    "متحف الفنون الملكي",
+    "الرياض"
+   ]
+  ],
+  [
+   "img/al-khandaq-3.webp",
+   "50% 55%",
+   [
+    "Al Khandaq",
+    "Madinah"
+   ],
+   [
+    "الخندق",
+    "المدينة المنورة"
+   ]
+  ],
+  [
+   "img/dx/interior.webp",
+   "50% 45%",
+   [
+    "Royal Art Museum",
+    "Riyadh"
+   ],
+   [
+    "متحف الفنون الملكي",
+    "الرياض"
+   ]
+  ],
+  [
+   "img/dx/arch.webp",
+   "50% 45%",
+   [
+    "The Justice Palace",
+    "Riyadh"
+   ],
+   [
+    "قصر العدل",
+    "الرياض"
+   ]
+  ],
+  [
+   "img/feat/amman-city-hall.webp",
+   "50% 40%",
+   [
+    "Amman City Hall",
+    "Amman"
+   ],
+   [
+    "مبنى أمانة عمّان",
+    "عمّان"
+   ]
+  ],
+  [
+   "img/dx/bim.webp",
+   "50% 50%",
+   [
+    "The Grand Mosque",
+    "Building model"
+   ],
+   [
+    "الجامع الكبير",
+    "نموذج المبنى"
+   ]
+  ]
+ ],
+ "SELH": [
+  [
+   "ministry-of-culture",
+   "Ministry of Culture",
+   "وزارة الثقافة",
+   "Diriyah, Riyadh",
+   "الدرعية، الرياض",
+   "2013 · 2019",
+   "A cultural and government building that bridges the historic At-Turaif district and its mosque with the present.",
+   "انطوى المشروع على إنشاء مبنى وزارة الثقافة في الرياض، مع التحدي المتمثل في الحفاظ على التناغم بين الماضي والمستقبل."
+  ],
+  [
+   "dirriyah-governorate",
+   "Dirriyah Governorate",
+   "محافظة الدرعية",
+   "Diriyah, Riyadh",
+   "الدرعية، الرياض",
+   "2010–2013",
+   "A civic landmark set beside the At-Turaif World Heritage district, joining Najdi tradition to modern form.",
+   "يهدف المشروع إلى تصميم والإشراف على بناء معلم معماري معاصر في الدرعية يحترم ويدمج التراث الثقافي والتاريخي الغني للمنطقة."
+  ],
+  [
+   "king-abdulaziz-historical-center",
+   "King Abdulaziz Historical Center",
+   "مركز الملك عبدالعزيز التاريخي",
+   "Al Murabba, Riyadh",
+   "المربع، الرياض",
+   "1999",
+   "A cultural landmark honouring King Abdulaziz that brings new life to old Riyadh.",
+   "كان مركز الملك عبد العزيز التاريخي يهدف إلى أن يكون معلمًا ثقافيًا وتاريخيًا يكرم إرث الملك عبد العزيز، وفي نفس الوقت يعيد إحياء النسيج الحضري التقليدي لمدينة الرياض."
+  ],
+  [
+   "the-justice-palace",
+   "The Justice Palace",
+   "قصر العدل",
+   "Qasr Al Hokm, Riyadh",
+   "قصر الحكم، الرياض",
+   "1984–92",
+   "The Justice Palace, or Qasr Al Hokm, stands as a monumental reflection of Riyadh’s rich architectural heritage while embracing modern design principles.",
+   "يقف قصر العدالة، أو قصر الحكم، كأيقونة معمارية تعكس التراث الغني لمدينة الرياض، في حين يحتضن مبادئ التصميم الحديث."
+  ],
+  [
+   "amman-city-hall",
+   "Amman City Hall",
+   "مبنى أمانة عمّان",
+   "Amman, Jordan",
+   "عمّان، الأردن",
+   "1994–96",
+   "Amman’s civic centre, joining Jordanian heritage to the work of a modern city government.",
+   "تمحور تصميم قاعة مدينة عمان حول إنشاء مركز مدني حديث يعكس في الوقت ذاته التراث الثقافي الأردني."
+  ],
+  [
+   "the-grand-mosque-riyadh",
+   "The Grand Mosque Riyadh",
+   "جامع الإمام تركي بن عبدالله",
+   "Qasr Al Hokm, Riyadh",
+   "قصر الحكم، الرياض",
+   "1984–92",
+   "The prayer hall was designed to accommodate 20,000 worshippers, making it one of the largest mosques in the region.",
+   "تم تصميم قاعة الصلاة لاستيعاب 20,000 مصلٍّ، مما جعلها واحدة من أكبر المساجد في المنطقة."
+  ]
+ ],
+ "ISO": [
+  [
+   "img/badges/great-place-to-work.png",
+   "https://www.greatplacetowork.me/",
+   "Great Place To Work®",
+   "Certified, Jun 2024 to Jun 2025, KSA"
+  ],
+  [
+   "img/badges/sgs-system-certification.webp",
+   "https://www.sgs.com/en/certified-clients-and-products/certified-client-directory",
+   "ISO 9001",
+   "System certification · SGS"
+  ],
+  [
+   "img/badges/sgs-information-security.webp",
+   "https://www.sgs.com/en/certified-clients-and-products/certified-client-directory",
+   "ISO 27001",
+   "Information security · SGS"
+  ],
+  [
+   "img/badges/enr.webp",
+   "https://www.enr.com/toplists/2024-Top-225-International-Design-Firms-1",
+   "ENR Top 225",
+   "International Design Firms, 2024"
+  ],
+  [
+   "img/badges/wa100-2026.png",
+   "https://www.bdonline.co.uk/wa100",
+   "WA 100",
+   "2026"
+  ],
+  [
+   "img/badges/tqcsi-iso-45001.webp",
+   "https://www.tqcsi.com/certified-organisations/20-year-club",
+   "ISO 45001",
+   "Safety certified · TQCSI"
+  ]
+ ],
+ "AWL": [
+  [
+   "akaa",
+   "The Aga Khan Award for Architecture",
+   "https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/aga-khan-award-architecture"
+  ],
+  [
+   "jea",
+   "Jordan Engineers Association",
+   "https://www.jea.org.jo/"
+  ],
+  [
+   "otherways",
+   "OtherWays Association",
+   "https://otherways.org/"
+  ],
+  [
+   "zak",
+   "ZAK World of Façades",
+   "https://zakworldoffacades.com/"
+  ],
+  [
+   "fae",
+   "Federation of Arab Engineers",
+   "https://arabfedeng.org/"
+  ],
+  [
+   "ipa",
+   "International Property Awards",
+   "https://propertyawards.net/"
+  ],
+  [
+   "icsc",
+   "International Council of Shopping Centers",
+   "https://www.icsc.com/"
+  ],
+  [
+   "aaa",
+   "Arab Architects Awards",
+   "https://www.archdaily.com/tag/arab-architects-awards"
+  ],
+  [
+   "retailme",
+   "Images RetailME",
+   "https://www.imagesretailme.com/"
+  ],
+  [
+   "enr2023",
+   "ENR Top 225 International Design Firms, 2023",
+   "https://www.enr.com/toplists/2023-Top-225-International-Design-Firms-1"
+  ]
+ ],
+ "DKB": {
+  "img/badges/enr.webp": "img/badges/enr-dk.webp",
+  "img/badges/wa100-2026.png": "img/badges/wa100-2026-dk.webp",
+  "img/badges/tqcsi-iso-45001.webp": "img/badges/tqcsi-iso-45001-dk.webp",
+  "img/badges/sgs-system-certification.webp": "img/badges/sgs-system-certification-dk.webp"
+ },
+ "RBW": [
+  [
+   "the-grand-mosque-riyadh",
+   "img/gm-hq2.webp",
+   "The Grand Mosque",
+   "الجامع الكبير"
+  ],
+  [
+   "the-justice-palace",
+   "img/w/the-justice-palace-1.webp",
+   "Justice Palace",
+   "قصر العدل"
+  ],
+  [
+   "king-abdulaziz-historical-center",
+   "img/w/king-abdulaziz-historical-center-1.webp",
+   "King Abdulaziz Historical Center",
+   "مركز الملك عبدالعزيز التاريخي"
+  ],
+  [
+   "amman-city-hall",
+   "img/w/amman-city-hall-1.webp",
+   "Amman City Hall",
+   "مبنى أمانة عمّان"
+  ]
+ ],
+ "PPJ": [
+  [
+   "royal-art-museum",
+   "img/royal-art-museum-4.webp"
+  ],
+  [
+   "jubbah",
+   "img/jubbah-2.webp"
+  ],
+  [
+   "al-rajhi-mosque",
+   "img/al-rajhi-mosque-3.webp"
+  ],
+  [
+   "quba",
+   "img/quba-2.webp"
+  ],
+  [
+   "movenpick-petra",
+   "img/movenpick-petra-1.webp"
+  ],
+  [
+   "az-zal-market",
+   "img/az-zal-market-3.webp"
+  ],
+  [
+   "jeddah-visitor-center",
+   "img/jeddah-visitor-center-2.webp"
+  ],
+  [
+   "durrakah",
+   "img/durrakah-2.webp"
+  ]
+ ],
+ "OFAR": {
+  "Engineering Consultancy": "استشارات هندسية",
+  "Planning, Architecture & Engineering": "تخطيط وعمارة وهندسة"
+ },
+ "OFP": {
+  "Riyadh": [
+   "Royal Art Museum",
+   "متحف الفنون الملكي"
+  ],
+  "Amman": [
+   "Amman City Hall",
+   "مبنى أمانة عمّان"
+  ],
+  "Baghdad": [
+   "State Grand Mosque",
+   "جامع الدولة الكبير"
+  ],
+  "Beirut": [
+   "Beirut Arab University",
+   "جامعة بيروت العربية"
+  ]
+ },
+ "OFD": {
+  "Riyadh": {
+   "a": [
+    "6925 Abu Bakr Al Razi St., P.O. Box 8187, Riyadh 11482, Saudi Arabia",
+    "6925 شارع أبو بكر الرازي، ص.ب 8187، الرياض 11482، المملكة العربية السعودية"
+   ],
+   "tel": "+966 11 465 2189",
+   "fax": "+966 11 464 0081",
+   "e": "dao-saudia@daralomran.com.sa"
+  },
+  "Amman": {
+   "a": [
+    "Amman, Jordan",
+    "عمّان، الأردن"
+   ],
+   "e": "dao-amman@dao-badran.com"
+  },
+  "Baghdad": {
+   "a": [
+    "Baghdad, Iraq",
+    "بغداد، العراق"
+   ],
+   "e": "dao-iraq@dao-badran.com"
+  }
+ },
+ "CITYP": {
+  "Riyadh": {
+   "c": [
+    46.655,
+    24.69
+   ],
+   "p": [
+    [
+     "the-grand-mosque-riyadh",
+     "Qasr Al Hokm District",
+     "منطقة قصر الحكم",
+     46.7134,
+     24.6312
+    ],
+    [
+     "king-abdulaziz-historical-center",
+     "King Abdulaziz Historical Center",
+     "مركز الملك عبدالعزيز التاريخي",
+     46.7109,
+     24.6478
+    ],
+    [
+     "royal-art-museum",
+     "Royal Art Museum",
+     "متحف الفنون الملكي",
+     46.728,
+     24.727
+    ],
+    [
+     "bujairi-heritage-quarter",
+     "Bujairi Heritage Quarter",
+     "حي البجيري",
+     46.5752,
+     24.7346
+    ],
+    [
+     "united-nations-world-tourism-office-unwto",
+     "UNWTO Regional Office",
+     "مكتب منظمة السياحة العالمية",
+     46.625,
+     24.684
+    ],
+    [
+     "ardara",
+     "Ardara · KAFD",
+     "أردارا · المركز المالي",
+     46.6405,
+     24.763
+    ],
+    [
+     "wadi-hanifa",
+     "Wadi Hanifa",
+     "وادي حنيفة",
+     46.598,
+     24.648
+    ]
+   ]
+  },
+  "Amman": {
+   "c": [
+    35.885,
+    31.962
+   ],
+   "p": [
+    [
+     "amman-city-hall",
+     "Amman City Hall",
+     "مبنى أمانة عمّان",
+     35.9262,
+     31.9466
+    ],
+    [
+     "king-hussein-business-park",
+     "King Hussein Business Park",
+     "مجمع الملك الحسين للأعمال",
+     35.8636,
+     31.9807
+    ],
+    [
+     "damac-tower",
+     "Damac Tower · Abdali",
+     "برج داماك · العبدلي",
+     35.912,
+     31.962
+    ],
+    [
+     "al-bashir-hospital",
+     "Al Bashir Hospital",
+     "مستشفى البشير",
+     35.944,
+     31.938
+    ],
+    [
+     "king-hussien-medical-city",
+     "King Hussein Medical City",
+     "مدينة الحسين الطبية",
+     35.836,
+     31.979
+    ]
+   ]
+  },
+  "Baghdad": {
+   "c": [
+    44.3661,
+    33.3152
+   ],
+   "p": []
+  }
+ },
+ "DDIMG": {
+  "studio": "dao-leadership",
+  "expertise": "al-rajhi-mosque-4",
+  "rasem-badran": "people/rasem-badran",
+  "school-of-thought": "gm-hq2",
+  "people": "people/sami-al-sabbagh",
+  "projects": "al-khandaq-1",
+  "awards": "gm-hq",
+  "studios": "jubbah-1",
+  "journal": "cultural-walk-3",
+  "blogs": "az-zal-market-1",
+  "publications": "royal-art-museum-5"
+ },
+ "FACTS": {
+  "al-rajhi-mosque": {
+   "Location": "Riyadh, Saudi Arabia",
+   "Client": "Confidential",
+   "Services": "Architectural Review · Engineering Design",
+   "Area": "8,000 m² built-up",
+   "Year": "2025",
+   "d": "A contemporary mosque, designed with Yalin Architects, that re-imagines the dome as a hidden system of interlocking volumes.",
+   "d2": "Its 30 × 30 m main dome rests on four great pillars and concrete cassettes, mass, texture and filtered light take the place of ornament."
+  },
+  "movenpick-petra": {
+   "Location": "Petra, Jordan",
+   "Client": "Levant Hotels & Tourism Company",
+   "Services": "Architectural Design · Engineering Design · Supervision",
+   "Area": "16,700 m²",
+   "Year": "Design 1993 · Supervision 1993–95",
+   "d": "A hotel at the gateway to Petra, built in regional stone with timber screens, metalwork and marble.",
+   "d2": "A central atrium ties seven floors of rooms to dining, retail and gathering spaces, local character with contemporary comfort."
+  },
+  "rcjy": {
+   "Location": "Riyadh, Saudi Arabia",
+   "Client": "Royal Commission for Jubail & Yanbu",
+   "Services": "Architectural Design · Engineering Design · Landscape",
+   "d": "A renewal of the grounds around the RCJY facility in Riyadh that respects the heritage of the site.",
+   "d2": "Façades, service buildings, gates and landscape are redesigned with sustainability in mind, and the site is stitched back into the city around it."
+  },
+  "jubba-heritage-site": {
+   "Location": "Jubbah, Ha’il, Saudi Arabia",
+   "Client": "Ha’il Region Development Authority",
+   "Services": "Architecture · Engineering · Infrastructure · Interiors · Landscape · Planning",
+   "Area": "17,000 m² built-up",
+   "Status": "On-going",
+   "d": "A tourism destination at the foot of Jubbah’s rock-art cliffs, opening one of Arabia’s great heritage landscapes to visitors.",
+   "d2": "Local materials, guided routes, shaded gathering places and learning spaces protect the terrain and the archaeology."
+  },
+  "azzal-market-2": {
+   "Location": "Riyadh, Saudi Arabia",
+   "Client": "Riyadh Municipality",
+   "Services": "Landscape Architecture · Planning & Urban Design",
+   "Area": "38,000 m² built-up",
+   "d": "Riyadh’s historic Az-Zal market reborn as a lively cultural destination that keeps its traditional character.",
+   "d2": "Shaped through workshops with artisans and local stakeholders, with new infrastructure, surroundings and access."
+  },
+  "dabbab-street": {
+   "Location": "Riyadh, Saudi Arabia",
+   "Client": "Riyadh Region Municipality",
+   "Services": "Landscape Architecture",
+   "Area": "3 km",
+   "Status": "Under construction",
+   "d": "A busy, car-dominated avenue turned into a green street for people.",
+   "d2": "Trees, seating, cycle lanes and accessible pavements make it welcoming for every age and ability."
+  },
+  "dq-cultural-walk": {
+   "Location": "Diplomatic Quarter, Riyadh",
+   "Client": "DQDA",
+   "Services": "Landscape Architecture · Planning & Urban Design",
+   "Area": "2 km",
+   "Year": "2019–2021",
+   "Status": "On-going",
+   "d": "The central boulevards of Riyadh’s Diplomatic Quarter re-imagined as a walkable, mixed-use cultural spine.",
+   "d2": "Landscape, façade guidelines and wayfinding bring markets, shops and social spaces to residents and visitors."
+  },
+  "the-grand-mosque-riyadh": {
+   "Location": "Riyadh, Saudi Arabia",
+   "Client": "Riyadh Development Authority",
+   "Services": "Architectural Design · Engineering Design · Supervision",
+   "Area": "30,000 m²",
+   "Year": "Design 1984–85 · Supervision 1988–92",
+   "Award": "Aga Khan Award for Architecture, 1995",
+   "d": "The Imam Turki bin Abdullah Grand Mosque, designed to revive the historic heart of Riyadh in the spirit of Najdi architecture.",
+   "d2": "Its prayer hall holds 20,000 worshippers; the complex adds a Quran school, offices, shops and housing."
+  },
+  "the-justice-palace": {
+   "Location": "Riyadh, Saudi Arabia",
+   "Client": "Royal Commission for Riyadh City",
+   "Services": "Architectural Design · Engineering Design · Supervision",
+   "Area": "44,000 m² built-up",
+   "Year": "Design 1984–85 · Supervision 1988–92",
+   "Award": "Aga Khan Award for Architecture, 1995",
+   "d": "Qasr Al Hokm, a Riyadh landmark joining the city’s Najdi heritage with modern design.",
+   "d2": "Winner of the 1988 international competition, it set out to revitalise central Riyadh and link its past with its growth."
+  },
+  "wadi-safar-experience-center": {
+   "Location": "Wadi Safar, Diriyah",
+   "Client": "The Diriyah Company",
+   "Area": "1,000 m² within an 8,000 m² green core",
+   "Award": "MEED Award · Innovative Design",
+   "d": "A pavilion in a desert oasis that draws on Najdi architecture with a contemporary hand.",
+   "d2": "It introduces the wider Wadi Safar development, golf, equestrian club and hotels, in a single visit."
+  }
+ },
+ "CATAR": {
+  "religious": "المساجد والمشاريع الدينية",
+  "culture": "المشاريع الثقافية",
+  "civil": "المشاريع الحكومية والمدنية",
+  "urban-planning": "التخطيط الحضري وتنسيق المواقع",
+  "hospitality": "الفنادق والضيافة",
+  "commercial": "المشاريع التجارية",
+  "educational": "المشاريع التعليمية",
+  "healthcare": "المستشفيات والرعاية الصحية",
+  "offices": "مشاريع المكاتب",
+  "residential-villas": "الفلل والقصور",
+  "residential-housing": "المجمعات السكنية",
+  "interior-design": "التصميم الداخلي",
+  "city-district-planning": "تخطيط المدن والأحياء",
+  "sports-entertainment-sector": "الرياضة والترفيه"
+ },
+ "AR_VIEWS": [
+  "home",
+  "studio",
+  "expertise",
+  "rasem-badran",
+  "school-of-thought",
+  "people",
+  "projects",
+  "project",
+  "journal",
+  "blogs",
+  "publications",
+  "post",
+  "contact",
+  "careers",
+  "job"
+ ],
+ "ALIAS": {
+  "jubbah": "jubba-heritage-site",
+  "az-zal-market": "azzal-market-2",
+  "ad-dabab-street": "dabbab-street",
+  "cultural-walk": "dq-cultural-walk"
+ },
+ "PROJ_PTS": [
+  [
+   "Jeddah"
+  ],
+  [
+   "Madinah"
+  ],
+  [
+   "Doha"
+  ],
+  [
+   "Kuwait"
+  ],
+  [
+   "Sharjah"
+  ],
+  [
+   "Petra"
+  ],
+  [
+   "Jubail"
+  ],
+  [
+   "Aqaba"
+  ],
+  [
+   "Hail"
+  ],
+  [
+   "AlUla"
+  ],
+  [
+   "Hudaidah"
+  ],
+  [
+   "Dammam"
+  ]
+ ],
+ "PLAR": {
+  "Jeddah": "جدة",
+  "Madinah": "المدينة المنورة",
+  "Doha": "الدوحة",
+  "Kuwait": "الكويت",
+  "Sharjah": "الشارقة",
+  "Petra": "البتراء",
+  "Jubail": "الجبيل",
+  "Aqaba": "العقبة",
+  "Hail": "حائل",
+  "AlUla": "العلا",
+  "Hudaidah": "الحديدة",
+  "Dammam": "الدمام"
+ },
+ "SVC": {
+  "en": [
+   [
+    "Architecture Design",
+    "architecture",
+    "From the first sketch to a building rooted in its place."
+   ],
+   [
+    "Planning & Urban Design",
+    "planning",
+    "Streets, blocks and open space arranged as one living city."
+   ],
+   [
+    "Landscape Design",
+    "landscape",
+    "Planting, paths and water shaped for shade and gathering."
+   ],
+   [
+    "Interior Design",
+    "interior",
+    "Spaces furnished, lit and detailed from the inside out."
+   ],
+   [
+    "Engineering Design",
+    "engineering",
+    "Structure and building systems calculated to carry the design."
+   ],
+   [
+    "Project Management",
+    "pm",
+    "Scope, schedule and teams steered from brief to handover."
+   ],
+   [
+    "Construction Management & Supervision",
+    "construction",
+    "On site, checking every floor is built as drawn."
+   ],
+   [
+    "Building Information Modeling",
+    "bim",
+    "One shared 3D model where every discipline fits together."
+   ],
+   [
+    "Quantity Surveying & Cost Management",
+    "qs",
+    "Quantities measured and costs tracked at every stage."
+   ],
+   [
+    "Technical Assistance",
+    "technical",
+    "Clear answers for clients and contractors when questions arise."
+   ],
+   [
+    "Design Review & Verification",
+    "review",
+    "Drawings checked against codes and intent before they are built."
+   ],
+   [
+    "Value Engineering",
+    "value",
+    "The same quality and function, achieved for less."
+   ],
+   [
+    "Sustainability & Green Design",
+    "sustainability",
+    "Working with sun, wind and shade to use less energy."
+   ],
+   [
+    "3D Laser Scanning",
+    "laser",
+    "Millions of measured points capturing a building exactly."
+   ],
+   [
+    "Drone Surveying",
+    "drone",
+    "Aerial surveys that map a whole site quickly and precisely."
+   ],
+   [
+    "Infrastructure Design",
+    "infrastructure",
+    "Roads, utilities and drainage that keep a place running."
+   ]
+  ],
+  "ar": [
+   [
+    "التصميم المعماري",
+    "architecture",
+    "من الرسم الأول حتى مبنى متجذّر في مكانه."
+   ],
+   [
+    "التخطيط والتصميم الحضري",
+    "planning",
+    "شوارع وكتل وفراغات مفتوحة تُنظَّم كمدينة واحدة نابضة بالحياة."
+   ],
+   [
+    "هندسة المشاهد الطبيعية وتنسيق الموقع",
+    "landscape",
+    "نباتات وممرات ومياه تُشكَّل للظل واللقاء."
+   ],
+   [
+    "التصميم الداخلي",
+    "interior",
+    "فراغات تُؤثَّث وتُضاء وتُفصَّل من الداخل إلى الخارج."
+   ],
+   [
+    "التصميم الهندسي",
+    "engineering",
+    "إنشاءات وأنظمة مبانٍ محسوبة لتحمل التصميم."
+   ],
+   [
+    "إدارة المشاريع",
+    "pm",
+    "النطاق والجدول الزمني والفرق تُدار من الفكرة حتى التسليم."
+   ],
+   [
+    "إدارة البناء والإشراف",
+    "construction",
+    "في الموقع، نتحقق أن كل طابق يُبنى كما رُسم."
+   ],
+   [
+    "نمذجة معلومات البناء",
+    "bim",
+    "نموذج ثلاثي الأبعاد مشترك تتكامل فيه جميع التخصصات."
+   ],
+   [
+    "حساب الكميات وإدارة التكاليف",
+    "qs",
+    "كميات تُقاس وتكاليف تُتابَع في كل مرحلة."
+   ],
+   [
+    "المساعدة الفنية",
+    "technical",
+    "إجابات واضحة للعملاء والمقاولين عند ظهور الأسئلة."
+   ],
+   [
+    "مراجعة التصميم",
+    "review",
+    "مخططات تُراجَع وفق الأنظمة ونيّة التصميم قبل تنفيذها."
+   ],
+   [
+    "هندسة القيمة",
+    "value",
+    "الجودة والوظيفة نفسها بتكلفة أقل."
+   ],
+   [
+    "الاستدامة والتصميم الأخضر",
+    "sustainability",
+    "العمل مع الشمس والرياح والظل لاستهلاك طاقة أقل."
+   ],
+   [
+    "المسح ثلاثي الأبعاد بالليزر",
+    "laser",
+    "ملايين النقاط المقاسة توثّق المبنى بدقة."
+   ],
+   [
+    "المسح الجوي بالطائرات المسيّرة",
+    "drone",
+    "مسوحات جوية ترسم الموقع كاملًا بسرعة ودقة."
+   ],
+   [
+    "تصميم البنية التحتية",
+    "infrastructure",
+    "طرق ومرافق وتصريف تُبقي المكان يعمل."
+   ]
+  ]
+ },
+ "SCN": {
+  "en": {
+   "architecture": {
+    "svg": "<rect class=\"f\" x=\"40\" y=\"58\" width=\"160\" height=\"60\" fill=\"#E98700\" fill-opacity=\".16\"/><path class=\"f\" d=\"M92 58Q120 14 148 58Z\" fill=\"#84945a\" fill-opacity=\".4\"/>\n      <path class=\"f\" d=\"M52 118V98Q63 82 74 98V118Z\" fill=\"#2b2b2b\" fill-opacity=\".14\"/><path class=\"f\" d=\"M84 118V98Q95 82 106 98V118Z\" fill=\"#2b2b2b\" fill-opacity=\".14\"/><path class=\"f\" d=\"M140 118V98Q151 82 162 98V118Z\" fill=\"#2b2b2b\" fill-opacity=\".14\"/><path class=\"f\" d=\"M172 118V98Q183 82 194 98V118Z\" fill=\"#2b2b2b\" fill-opacity=\".14\"/>\n      <path class=\"ln \" d=\"M8 118H232\"/><path class=\"ln \" d=\"M40 118V58H200V118\"/><path class=\"ln \" d=\"M34 58H206\"/><path class=\"ln \" d=\"M92 58Q120 14 148 58\"/><path class=\"ln \" d=\"M120 30V20\"/>\n      <path class=\"ln \" d=\"M52 118V98Q63 82 74 98V118\"/><path class=\"ln \" d=\"M84 118V98Q95 82 106 98V118\"/><path class=\"ln \" d=\"M140 118V98Q151 82 162 98V118\"/><path class=\"ln \" d=\"M172 118V98Q183 82 194 98V118\"/><path class=\"ln o\" d=\"M108 118V92Q120 74 132 92V118\"/>\n      <path class=\"ln o th\" d=\"M40 125H200\"/><path class=\"ln o th\" d=\"M40 122V128M200 122V128\"/><circle class=\"mv\" data-k=\"sun\" cx=\"20\" cy=\"36\" r=\"6\" fill=\"#E98700\"/>"
+   },
+   "planning": {
+    "svg": "<rect class=\"pop\" x=\"14\" y=\"14\" width=\"42\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.18\"/><rect class=\"pop\" x=\"64\" y=\"14\" width=\"52\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.1\"/><rect class=\"pop\" x=\"124\" y=\"14\" width=\"52\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.18\"/><rect class=\"pop\" x=\"184\" y=\"14\" width=\"42\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.1\"/><rect class=\"pop\" x=\"14\" y=\"48\" width=\"42\" height=\"36\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.1\"/><rect class=\"pop\" x=\"64\" y=\"48\" width=\"52\" height=\"36\" rx=\"2\" fill=\"#84945a\" fill-opacity=\"0.5\"/><rect class=\"pop\" x=\"124\" y=\"48\" width=\"52\" height=\"36\" rx=\"2\" fill=\"#E98700\" fill-opacity=\"0.3\"/><rect class=\"pop\" x=\"184\" y=\"48\" width=\"42\" height=\"36\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.18\"/><rect class=\"pop\" x=\"14\" y=\"92\" width=\"42\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.18\"/><rect class=\"pop\" x=\"64\" y=\"92\" width=\"52\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.1\"/><rect class=\"pop\" x=\"124\" y=\"92\" width=\"52\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.18\"/><rect class=\"pop\" x=\"184\" y=\"92\" width=\"42\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.1\"/><circle class=\"pop\" cx=\"76\" cy=\"60\" r=\"5\" fill=\"#84945a\"/><circle class=\"pop\" cx=\"92\" cy=\"72\" r=\"5\" fill=\"#84945a\"/><circle class=\"pop\" cx=\"104\" cy=\"58\" r=\"5\" fill=\"#84945a\"/><circle class=\"pop\" cx=\"82\" cy=\"78\" r=\"5\" fill=\"#84945a\"/><circle class=\"pop\" cx=\"150\" cy=\"66\" r=\"9\" fill=\"none\" stroke=\"#E98700\" stroke-width=\"1.4\"/><path class=\"ln th\" d=\"M10 10H230V122H10Z\"/><path class=\"ln \" d=\"M60 10V122\"/><path class=\"ln \" d=\"M120 10V122\"/><path class=\"ln \" d=\"M180 10V122\"/><path class=\"ln \" d=\"M10 44H230\"/><path class=\"ln \" d=\"M10 88H230\"/><circle class=\"mv\" data-k=\"car\" cx=\"60\" cy=\"44\" r=\"3.6\" fill=\"#E98700\" stroke=\"#fff\" stroke-width=\"1\"/>"
+   },
+   "landscape": {
+    "svg": "<path class=\"f\" d=\"M112 116Q140 128 168 116Z\" fill=\"#b9c5b5\" fill-opacity=\".9\"/>\n      <circle class=\"pop\" data-k=\"cn\" cx=\"48\" cy=\"78\" r=\"15\" fill=\"#84945a\" fill-opacity=\".55\"/><circle class=\"pop\" data-k=\"cn\" cx=\"98\" cy=\"70\" r=\"20\" fill=\"#84945a\" fill-opacity=\".55\"/><circle class=\"pop\" data-k=\"cn\" cx=\"160\" cy=\"80\" r=\"14\" fill=\"#84945a\" fill-opacity=\".55\"/><circle class=\"pop\" data-k=\"cn\" cx=\"204\" cy=\"88\" r=\"10\" fill=\"#84945a\" fill-opacity=\".55\"/>\n      <circle class=\"pop\" cx=\"70\" cy=\"110\" r=\"6\" fill=\"#b9c5b5\"/><circle class=\"pop\" cx=\"222\" cy=\"110\" r=\"6\" fill=\"#b9c5b5\"/><circle class=\"pop\" cx=\"28\" cy=\"111\" r=\"5\" fill=\"#b9c5b5\"/>\n      <path class=\"ln \" d=\"M8 116C50 112 80 118 112 116M168 116C190 114 210 112 232 116\"/><path class=\"ln \" d=\"M48 116V92\"/><path class=\"ln \" d=\"M98 116V90\"/><path class=\"ln \" d=\"M160 116V94\"/><path class=\"ln \" d=\"M204 116V98\"/>\n      <path class=\"ln \" d=\"M174 108H192M176 108V116M190 108V116\"/><path class=\"ln o\" d=\"M8 125Q120 112 232 125\"/>\n      <path class=\"mv\" data-k=\"wv\" d=\"M118 119Q126 117 134 119T150 119T166 119\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>"
+   },
+   "interior": {
+    "svg": "<circle class=\"mv\" data-k=\"gl\" cx=\"60\" cy=\"56\" r=\"24\" fill=\"#E98700\" fill-opacity=\".18\"/>\n      <ellipse class=\"pop\" cx=\"122\" cy=\"110\" rx=\"46\" ry=\"9\" fill=\"#E98700\" fill-opacity=\".3\"/>\n      <rect class=\"pop\" x=\"132\" y=\"72\" width=\"44\" height=\"9\" rx=\"3\" fill=\"#84945a\"/><rect class=\"pop\" x=\"130\" y=\"80\" width=\"48\" height=\"14\" rx=\"3\" fill=\"#84945a\" fill-opacity=\".7\"/>\n      <rect class=\"pop\" x=\"92\" y=\"96\" width=\"30\" height=\"4\" fill=\"#2b2b2b\" fill-opacity=\".75\"/><path class=\"pop\" d=\"M50 60L56 48H64L70 60Z\" fill=\"#E98700\"/>\n      <rect class=\"pop\" x=\"100\" y=\"48\" width=\"24\" height=\"24\" fill=\"#b9c5b5\" fill-opacity=\".6\"/>\n      <path class=\"ln \" d=\"M80 34H160V92H80Z\"/><path class=\"ln \" d=\"M80 34L20 8\"/><path class=\"ln \" d=\"M160 34L220 8\"/><path class=\"ln \" d=\"M80 92L20 124\"/><path class=\"ln \" d=\"M160 92L220 124\"/><path class=\"ln th\" d=\"M100 48H124V72H100ZM112 48V72\"/>\n      <path class=\"ln o\" d=\"M140 42H154V58H140Z\"/><path class=\"ln \" d=\"M60 60V100M52 100H68\"/><path class=\"ln th\" d=\"M95 100V108M119 100V108\"/>"
+   },
+   "engineering": {
+    "svg": "<rect class=\"f\" x=\"23\" y=\"118\" width=\"14\" height=\"6\" fill=\"#2b2b2b\" fill-opacity=\".5\"/><rect class=\"f\" x=\"83\" y=\"118\" width=\"14\" height=\"6\" fill=\"#2b2b2b\" fill-opacity=\".5\"/><rect class=\"f\" x=\"143\" y=\"118\" width=\"14\" height=\"6\" fill=\"#2b2b2b\" fill-opacity=\".5\"/><rect class=\"f\" x=\"203\" y=\"118\" width=\"14\" height=\"6\" fill=\"#2b2b2b\" fill-opacity=\".5\"/>\n      <path class=\"ln \" d=\"M14 118H226\"/><path class=\"ln \" d=\"M30 118V40\"/><path class=\"ln \" d=\"M90 118V40\"/><path class=\"ln \" d=\"M150 118V40\"/><path class=\"ln \" d=\"M210 118V40\"/><path class=\"ln \" d=\"M30 40H210\"/><path class=\"ln \" d=\"M30 79H210\"/><path class=\"ln th\" d=\"M30 118L90 79\"/><path class=\"ln th\" d=\"M150 79L210 40\"/>\n      <path class=\"ln o\" d=\"M30 70H210\"/><path class=\"ln g\" d=\"M30 49H210\"/><path class=\"ln g th\" d=\"M30 112H210\"/>\n      <g class=\"mv\" data-k=\"ar\" stroke=\"#E98700\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M60 10V30M55 25L60 31L65 25\"/><path d=\"M120 10V30M115 25L120 31L125 25\"/><path d=\"M180 10V30M175 25L180 31L185 25\"/></g>"
+   },
+   "pm": {
+    "svg": "<rect class=\"fx\" x=\"36\" y=\"19\" width=\"50\" height=\"10\" rx=\"2\" fill=\"#E98700\" fill-opacity=\"0.8\"/><rect class=\"fx\" x=\"70\" y=\"37\" width=\"60\" height=\"10\" rx=\"2\" fill=\"#84945a\" fill-opacity=\"0.8\"/><rect class=\"fx\" x=\"112\" y=\"55\" width=\"48\" height=\"10\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.6\"/><rect class=\"fx\" x=\"140\" y=\"73\" width=\"60\" height=\"10\" rx=\"2\" fill=\"#E98700\" fill-opacity=\"0.8\"/><rect class=\"fx\" x=\"186\" y=\"91\" width=\"40\" height=\"10\" rx=\"2\" fill=\"#84945a\" fill-opacity=\"0.8\"/>\n      <path class=\"pop\" d=\"M86 19L91 24L86 29L81 24Z\" fill=\"#2b2b2b\"/><path class=\"pop\" d=\"M130 37L135 42L130 47L125 42Z\" fill=\"#2b2b2b\"/><path class=\"pop\" d=\"M160 55L165 60L160 65L155 60Z\" fill=\"#2b2b2b\"/><path class=\"pop\" d=\"M200 73L205 78L200 83L195 78Z\" fill=\"#2b2b2b\"/><path class=\"pop\" d=\"M226 91L231 96L226 101L221 96Z\" fill=\"#2b2b2b\"/>\n      <path class=\"ln \" d=\"M30 12V110\"/><path class=\"ln \" d=\"M30 110H232\"/><path class=\"ln th\" d=\"M12 24H24\"/><path class=\"ln th\" d=\"M12 42H24\"/><path class=\"ln th\" d=\"M12 60H24\"/><path class=\"ln th\" d=\"M12 78H24\"/><path class=\"ln th\" d=\"M12 96H24\"/>\n      <text class=\"tx\" x=\"55\" y=\"123\" text-anchor=\"middle\">Q1</text><text class=\"tx\" x=\"105\" y=\"123\" text-anchor=\"middle\">Q2</text><text class=\"tx\" x=\"155\" y=\"123\" text-anchor=\"middle\">Q3</text><text class=\"tx\" x=\"205\" y=\"123\" text-anchor=\"middle\">Q4</text>\n      <path class=\"mv\" data-k=\"td\" d=\"M36 8V112\" stroke=\"#E98700\" stroke-width=\"1.3\"/>"
+   },
+   "construction": {
+    "svg": "<rect class=\"f\" x=\"122\" y=\"102\" width=\"80\" height=\"16\" fill=\"#efe4d3\" fill-opacity=\"1\" stroke=\"#2b2b2b\" stroke-width=\"1.2\"/><rect class=\"f\" x=\"122\" y=\"86\" width=\"80\" height=\"16\" fill=\"#E98700\" fill-opacity=\"0.35\" stroke=\"#2b2b2b\" stroke-width=\"1.2\"/><rect class=\"f\" x=\"122\" y=\"70\" width=\"80\" height=\"16\" fill=\"#efe4d3\" fill-opacity=\"1\" stroke=\"#2b2b2b\" stroke-width=\"1.2\"/><rect class=\"f\" x=\"122\" y=\"54\" width=\"80\" height=\"16\" fill=\"#E98700\" fill-opacity=\"0.35\" stroke=\"#2b2b2b\" stroke-width=\"1.2\"/>\n      <rect class=\"pop\" x=\"22\" y=\"20\" width=\"14\" height=\"9\" fill=\"#2b2b2b\"/>\n      <path class=\"ln \" d=\"M8 118H232\"/><path class=\"ln \" d=\"M54 118V20M66 118V20\"/><path class=\"ln th\" d=\"M54 112L66 98L54 84L66 70L54 56L66 42L54 28\"/><path class=\"ln \" d=\"M22 20H206\"/><path class=\"ln th\" d=\"M54 20L60 6L66 20M60 6L22 20M60 6L206 20\"/>\n      <g class=\"mv\" data-k=\"hk\"><path d=\"M150 20V38\" stroke=\"#2b2b2b\" stroke-width=\"1\"/><rect x=\"144\" y=\"38\" width=\"12\" height=\"9\" fill=\"#E98700\"/></g>"
+   },
+   "bim": {
+    "svg": "<path class=\"ln th\" d=\"M62 98V46\"/><path class=\"ln th\" d=\"M178 98V46\"/><path class=\"ln th\" d=\"M120 116V64\"/><g class=\"ly\" data-k=\"l0\"><path d=\"M120 80L178 98L120 116L62 98Z\" fill=\"#e3dccf\" stroke=\"#2b2b2b\" stroke-width=\"1.3\"/><circle cx=\"92\" cy=\"98\" r=\"2.2\" fill=\"#2b2b2b\"/><circle cx=\"120\" cy=\"89\" r=\"2.2\" fill=\"#2b2b2b\"/><circle cx=\"148\" cy=\"98\" r=\"2.2\" fill=\"#2b2b2b\"/><circle cx=\"120\" cy=\"107\" r=\"2.2\" fill=\"#2b2b2b\"/><text class=\"tx\" x=\"186\" y=\"101\" text-anchor=\"start\">STRUCTURE</text></g><g class=\"ly\" data-k=\"l1\"><path d=\"M120 54L178 72L120 90L62 72Z\" fill=\"#E98700\" fill-opacity=\".28\" stroke=\"#2b2b2b\" stroke-width=\"1.3\"/><path d=\"M84 72L120 61L156 72\" fill=\"none\" stroke=\"#E98700\" stroke-width=\"2\"/><path d=\"M98 78L134 67\" fill=\"none\" stroke=\"#84945a\" stroke-width=\"2\"/><text class=\"tx\" x=\"186\" y=\"75\" text-anchor=\"start\">MEP</text></g><g class=\"ly\" data-k=\"l2\"><path d=\"M120 28L178 46L120 64L62 46Z\" fill=\"#84945a\" fill-opacity=\".5\" stroke=\"#2b2b2b\" stroke-width=\"1.3\"/><path d=\"M90 46L120 37M120 55L150 46M105 41L135 51\" fill=\"none\" stroke=\"#2b2b2b\" stroke-width=\"1.6\"/><text class=\"tx\" x=\"186\" y=\"49\" text-anchor=\"start\">ARCHITECTURE</text></g>"
+   },
+   "qs": {
+    "svg": "<rect class=\"f\" x=\"20\" y=\"50\" width=\"60\" height=\"68\" fill=\"#E98700\" fill-opacity=\".12\"/>\n      <rect class=\"fx\" x=\"162\" y=\"26\" width=\"30\" height=\"8\" rx=\"2\" fill=\"#E98700\"/><rect class=\"fx\" x=\"162\" y=\"46\" width=\"48\" height=\"8\" rx=\"2\" fill=\"#84945a\"/><rect class=\"fx\" x=\"162\" y=\"66\" width=\"22\" height=\"8\" rx=\"2\" fill=\"#E98700\"/><rect class=\"fx\" x=\"162\" y=\"86\" width=\"40\" height=\"8\" rx=\"2\" fill=\"#84945a\"/>\n      <rect class=\"mv\" data-k=\"hl\" x=\"100\" y=\"20\" width=\"126\" height=\"20\" fill=\"#E98700\" fill-opacity=\".12\"/>\n      <path class=\"ln \" d=\"M20 118V50L50 30L80 50V118Z\"/><path class=\"ln th\" d=\"M20 74H80M20 96H80\"/><path class=\"ln o\" d=\"M12 50V118\"/><path class=\"ln o\" d=\"M8 50H16M8 118H16\"/>\n      <path class=\"ln \" d=\"M100 20H226M100 118H226\"/><path class=\"ln th\" d=\"M100 40H226\"/><path class=\"ln th\" d=\"M100 60H226\"/><path class=\"ln th\" d=\"M100 80H226\"/><path class=\"ln th\" d=\"M100 100H226\"/><path class=\"ln th\" d=\"M106 30H136\"/><path class=\"ln th\" d=\"M106 50H140\"/><path class=\"ln th\" d=\"M106 70H144\"/><path class=\"ln th\" d=\"M106 90H148\"/>\n      <text class=\"tx\" x=\"104\" y=\"112\" text-anchor=\"start\">TOTAL</text><text class=\"tx\" x=\"222\" y=\"112\" text-anchor=\"end\" data-k=\"ct\">0 m²</text>"
+   },
+   "technical": {
+    "svg": "<rect class=\"pop\" x=\"104\" y=\"10\" width=\"32\" height=\"10\" rx=\"2\" fill=\"#2b2b2b\"/><path class=\"f\" d=\"M176 20H226V50H196L186 60V50H176Z\" fill=\"#E98700\" fill-opacity=\".2\"/>\n      <path class=\"ln \" d=\"M70 16H170V122H70Z\"/><path class=\"ln \" d=\"M84 36h10v10h-10z\"/><path class=\"ln \" d=\"M84 62h10v10h-10z\"/><path class=\"ln \" d=\"M84 88h10v10h-10z\"/><path class=\"ln th\" d=\"M104 41H150\"/><path class=\"ln th\" d=\"M104 67H142\"/><path class=\"ln th\" d=\"M104 93H134\"/>\n      <path class=\"ln \" d=\"M176 20H226V50H196L186 60V50H176Z\"/>\n      <path class=\"tk\" d=\"M85 41l3.5 3.5l7-8\" fill=\"none\" stroke=\"#E98700\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/><path class=\"tk\" d=\"M85 67l3.5 3.5l7-8\" fill=\"none\" stroke=\"#E98700\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/><path class=\"tk\" d=\"M85 93l3.5 3.5l7-8\" fill=\"none\" stroke=\"#E98700\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/>\n      <text class=\"tx big\" x=\"201\" y=\"41\" text-anchor=\"middle\" data-k=\"q\">?</text><text class=\"tx big\" x=\"201\" y=\"41\" text-anchor=\"middle\" data-k=\"a\" style=\"opacity:0\">!</text>"
+   },
+   "review": {
+    "svg": "<rect class=\"f\" x=\"40\" y=\"30\" width=\"110\" height=\"65\" fill=\"#2b2b2b\" fill-opacity=\".06\"/>\n      <path class=\"ln \" d=\"M20 12H220V122H20Z\"/><path class=\"ln th\" d=\"M170 100H220M170 100V122\"/><path class=\"ln \" d=\"M40 30H150V95H40Z\"/><path class=\"ln \" d=\"M95 30V70M40 62H95\"/><path class=\"ln th\" d=\"M95 70Q110 72 112 86\"/>\n      <path class=\"ln o\" d=\"M80 62a15 11 0 1 0 30 0a15 11 0 1 0 -30 0\"/><path class=\"ln o\" d=\"M138 30a14 10 0 1 0 28 0a14 10 0 1 0 -28 0\"/><path class=\"ln o th\" d=\"M110 62L128 74H160\"/>\n      <g class=\"mv\" data-k=\"st\" transform=\"rotate(-10 190 64)\"><rect x=\"160\" y=\"52\" width=\"60\" height=\"22\" rx=\"3\" fill=\"none\" stroke=\"#E98700\" stroke-width=\"2\"/><text x=\"190\" y=\"66.5\" text-anchor=\"middle\" class=\"stp\">VERIFIED</text></g>"
+   },
+   "value": {
+    "svg": "<rect class=\"f\" x=\"50\" y=\"32\" width=\"44\" height=\"86\" fill=\"#2b2b2b\" fill-opacity=\".16\" stroke=\"#2b2b2b\" stroke-width=\"1.2\"/>\n      <rect class=\"f\" data-k=\"bb\" x=\"140\" y=\"32\" width=\"44\" height=\"86\" fill=\"#E98700\" fill-opacity=\".85\"/>\n      <path class=\"ln \" d=\"M30 118H210\"/><path class=\"ln g\" d=\"M40 22H200\"/><text class=\"tx\" x=\"204\" y=\"25\" text-anchor=\"end\">QUALITY</text><text class=\"tx\" x=\"72\" y=\"128\" text-anchor=\"middle\">BEFORE</text><text class=\"tx\" x=\"162\" y=\"128\" text-anchor=\"middle\">AFTER</text>\n      <path class=\"mv\" data-k=\"aw\" d=\"M162 14V26M157 21L162 27L167 21\" fill=\"none\" stroke=\"#E98700\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>"
+   },
+   "sustainability": {
+    "svg": "<rect class=\"f\" x=\"70\" y=\"60\" width=\"100\" height=\"58\" fill=\"#efe4d3\"/><path class=\"pop\" d=\"M80 56L94 48H150L136 56Z\" fill=\"#84945a\" stroke=\"#2b2b2b\" stroke-width=\"1\"/>\n      <circle class=\"pop\" cx=\"206\" cy=\"94\" r=\"14\" fill=\"#84945a\" fill-opacity=\".6\"/>\n      <path class=\"ln g th\" d=\"M20 110Q120 -40 220 110\"/><path class=\"ln \" d=\"M8 118H232\"/><path class=\"ln \" d=\"M70 118V60H170V118\"/><path class=\"ln \" d=\"M60 60H180\"/><path class=\"ln th\" d=\"M86 68V110\"/><path class=\"ln th\" d=\"M102 68V110\"/><path class=\"ln th\" d=\"M118 68V110\"/><path class=\"ln th\" d=\"M134 68V110\"/><path class=\"ln th\" d=\"M150 68V110\"/><path class=\"ln \" d=\"M206 118V100\"/>\n      <circle class=\"mv\" data-k=\"sun\" cx=\"20\" cy=\"110\" r=\"7\" fill=\"#E98700\"/>\n      <g class=\"mv\" data-k=\"wd\" fill=\"none\" stroke=\"#84945a\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M6 84Q22 78 38 84\"/><path d=\"M14 96Q28 90 44 96\"/></g>"
+   },
+   "laser": {
+    "svg": "<rect class=\"pop\" x=\"44\" y=\"78\" width=\"13\" height=\"12\" rx=\"2\" fill=\"#E98700\"/><path class=\"ln \" d=\"M8 118H232\"/><path class=\"ln \" d=\"M38 118L50 90M62 118L50 90M50 118V90\"/>\n        <line class=\"mv\" data-k=\"bm\" x1=\"56\" y1=\"84\" x2=\"56\" y2=\"84\" stroke=\"#E98700\" stroke-width=\"1\" stroke-opacity=\".8\"/>\n        <circle class=\"dp\" cx=\"164.0\" cy=\"47.6\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"168.0\" cy=\"46.4\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"160.0\" cy=\"49.7\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"172.0\" cy=\"46.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"176.0\" cy=\"46.4\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"156.0\" cy=\"52.5\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"180.0\" cy=\"47.6\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"152.0\" cy=\"56.2\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"184.0\" cy=\"49.7\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"148.0\" cy=\"60.6\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"188.0\" cy=\"52.5\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"192.0\" cy=\"56.2\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"144.0\" cy=\"65.9\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"123.5\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"196.0\" cy=\"60.6\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"129.0\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"134.5\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"140.0\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"200.0\" cy=\"65.9\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"77.1\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"204.0\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"209.5\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"215.0\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"220.5\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"77.1\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"82.2\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"82.2\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"87.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"92.4\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"87.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"196.0\" cy=\"94.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"201.0\" cy=\"95.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"97.6\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"191.0\" cy=\"95.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"172.0\" cy=\"94.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"177.0\" cy=\"95.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"167.0\" cy=\"95.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"204.7\" cy=\"99.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"148.0\" cy=\"94.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"102.7\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"187.3\" cy=\"99.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"153.0\" cy=\"95.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"180.7\" cy=\"99.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"143.0\" cy=\"95.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"92.4\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"206.0\" cy=\"104.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"163.3\" cy=\"99.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"107.8\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"156.7\" cy=\"99.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"186.0\" cy=\"104.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"182.0\" cy=\"104.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"112.9\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"139.3\" cy=\"99.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"162.0\" cy=\"104.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"206.0\" cy=\"112.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"158.0\" cy=\"104.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"97.6\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"186.0\" cy=\"112.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"182.0\" cy=\"112.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"138.0\" cy=\"104.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"162.0\" cy=\"112.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"158.0\" cy=\"112.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"102.7\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"138.0\" cy=\"112.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"107.8\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"112.9\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"118.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/>"
+   },
+   "drone": {
+    "svg": "<rect class=\"dt\" x=\"20\" y=\"70\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"45\" y=\"70\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"70\" y=\"70\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"95\" y=\"70\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"120\" y=\"70\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"145\" y=\"70\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"170\" y=\"70\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"195\" y=\"70\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"20\" y=\"96\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"45\" y=\"96\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"70\" y=\"96\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"95\" y=\"96\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"120\" y=\"96\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"145\" y=\"96\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"170\" y=\"96\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"195\" y=\"96\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/>\n      <path class=\"ln \" d=\"M20 70H220V122H20Z\"/><path class=\"ln th\" d=\"M40 80H80V112H40ZM110 78H160V100H110ZM180 84H205V114H180Z\"/><path class=\"ln o th\" d=\"M20 104H110M160 104H220\"/>\n      <g class=\"mv\" data-k=\"dr\"><path d=\"M-4 3L-12 44H12L4 3Z\" fill=\"#E98700\" fill-opacity=\".14\"/><path d=\"M-14 -4L14 4M-14 4L14 -4\" stroke=\"#2b2b2b\" stroke-width=\"1.4\"/><rect x=\"-6\" y=\"-3.5\" width=\"12\" height=\"7\" rx=\"2\" fill=\"#E98700\"/>\n        <ellipse class=\"rt\" cx=\"-14\" cy=\"-6\" rx=\"7\" ry=\"1.6\" fill=\"#2b2b2b\" fill-opacity=\".55\"/><ellipse class=\"rt\" cx=\"14\" cy=\"-6\" rx=\"7\" ry=\"1.6\" fill=\"#2b2b2b\" fill-opacity=\".55\"/><ellipse class=\"rt\" cx=\"-14\" cy=\"2\" rx=\"7\" ry=\"1.6\" fill=\"#2b2b2b\" fill-opacity=\".55\"/><ellipse class=\"rt\" cx=\"14\" cy=\"2\" rx=\"7\" ry=\"1.6\" fill=\"#2b2b2b\" fill-opacity=\".55\"/></g>"
+   },
+   "infrastructure": {
+    "svg": "<rect class=\"f\" x=\"8\" y=\"54\" width=\"224\" height=\"68\" fill=\"#d9cfbf\" fill-opacity=\".45\"/><rect class=\"f\" x=\"8\" y=\"48\" width=\"224\" height=\"6\" fill=\"#2b2b2b\" fill-opacity=\".8\"/>\n      <path class=\"ln \" d=\"M8 54H232\"/><path class=\"ln o\" d=\"M24 51H38\"/><path class=\"ln o\" d=\"M64 51H78\"/><path class=\"ln o\" d=\"M104 51H118\"/><path class=\"ln o\" d=\"M144 51H158\"/><path class=\"ln o\" d=\"M184 51H198\"/>\n      <circle class=\"ln g\" cx=\"70\" cy=\"84\" r=\"8\"/><circle class=\"ln \" cx=\"120\" cy=\"98\" r=\"11\"/><circle class=\"ln o\" cx=\"172\" cy=\"80\" r=\"6\"/><path class=\"ln th\" d=\"M56 70V122M84 70V122M106 82V122M134 82V122\"/>\n      <path class=\"ln \" d=\"M222 48V18H210\"/><circle class=\"pop\" cx=\"210\" cy=\"20\" r=\"4\" fill=\"#E98700\"/><text class=\"tx\" x=\"70\" y=\"106\" text-anchor=\"middle\">WATER</text><text class=\"tx\" x=\"172\" y=\"96\" text-anchor=\"middle\">POWER</text>\n      <circle class=\"mv\" data-k=\"fl\" cx=\"120\" cy=\"98\" r=\"4\" fill=\"#84945a\" fill-opacity=\".7\"/>\n      <g class=\"mv\" data-k=\"car\"><rect x=\"-12\" y=\"-9\" width=\"24\" height=\"7\" rx=\"2\" fill=\"#E98700\"/><path d=\"M-7 -9L-4 -14H5L8 -9Z\" fill=\"#E98700\" fill-opacity=\".75\"/><circle cx=\"-6\" cy=\"-1.5\" r=\"2.6\" fill=\"#2b2b2b\"/><circle cx=\"6\" cy=\"-1.5\" r=\"2.6\" fill=\"#2b2b2b\"/></g>"
+   }
+  },
+  "ar": {
+   "architecture": {
+    "svg": "<rect class=\"f\" x=\"40\" y=\"58\" width=\"160\" height=\"60\" fill=\"#E98700\" fill-opacity=\".16\"/><path class=\"f\" d=\"M92 58Q120 14 148 58Z\" fill=\"#84945a\" fill-opacity=\".4\"/>\n      <path class=\"f\" d=\"M52 118V98Q63 82 74 98V118Z\" fill=\"#2b2b2b\" fill-opacity=\".14\"/><path class=\"f\" d=\"M84 118V98Q95 82 106 98V118Z\" fill=\"#2b2b2b\" fill-opacity=\".14\"/><path class=\"f\" d=\"M140 118V98Q151 82 162 98V118Z\" fill=\"#2b2b2b\" fill-opacity=\".14\"/><path class=\"f\" d=\"M172 118V98Q183 82 194 98V118Z\" fill=\"#2b2b2b\" fill-opacity=\".14\"/>\n      <path class=\"ln \" d=\"M8 118H232\"/><path class=\"ln \" d=\"M40 118V58H200V118\"/><path class=\"ln \" d=\"M34 58H206\"/><path class=\"ln \" d=\"M92 58Q120 14 148 58\"/><path class=\"ln \" d=\"M120 30V20\"/>\n      <path class=\"ln \" d=\"M52 118V98Q63 82 74 98V118\"/><path class=\"ln \" d=\"M84 118V98Q95 82 106 98V118\"/><path class=\"ln \" d=\"M140 118V98Q151 82 162 98V118\"/><path class=\"ln \" d=\"M172 118V98Q183 82 194 98V118\"/><path class=\"ln o\" d=\"M108 118V92Q120 74 132 92V118\"/>\n      <path class=\"ln o th\" d=\"M40 125H200\"/><path class=\"ln o th\" d=\"M40 122V128M200 122V128\"/><circle class=\"mv\" data-k=\"sun\" cx=\"20\" cy=\"36\" r=\"6\" fill=\"#E98700\"/>"
+   },
+   "planning": {
+    "svg": "<rect class=\"pop\" x=\"14\" y=\"14\" width=\"42\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.18\"/><rect class=\"pop\" x=\"64\" y=\"14\" width=\"52\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.1\"/><rect class=\"pop\" x=\"124\" y=\"14\" width=\"52\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.18\"/><rect class=\"pop\" x=\"184\" y=\"14\" width=\"42\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.1\"/><rect class=\"pop\" x=\"14\" y=\"48\" width=\"42\" height=\"36\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.1\"/><rect class=\"pop\" x=\"64\" y=\"48\" width=\"52\" height=\"36\" rx=\"2\" fill=\"#84945a\" fill-opacity=\"0.5\"/><rect class=\"pop\" x=\"124\" y=\"48\" width=\"52\" height=\"36\" rx=\"2\" fill=\"#E98700\" fill-opacity=\"0.3\"/><rect class=\"pop\" x=\"184\" y=\"48\" width=\"42\" height=\"36\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.18\"/><rect class=\"pop\" x=\"14\" y=\"92\" width=\"42\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.18\"/><rect class=\"pop\" x=\"64\" y=\"92\" width=\"52\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.1\"/><rect class=\"pop\" x=\"124\" y=\"92\" width=\"52\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.18\"/><rect class=\"pop\" x=\"184\" y=\"92\" width=\"42\" height=\"26\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.1\"/><circle class=\"pop\" cx=\"76\" cy=\"60\" r=\"5\" fill=\"#84945a\"/><circle class=\"pop\" cx=\"92\" cy=\"72\" r=\"5\" fill=\"#84945a\"/><circle class=\"pop\" cx=\"104\" cy=\"58\" r=\"5\" fill=\"#84945a\"/><circle class=\"pop\" cx=\"82\" cy=\"78\" r=\"5\" fill=\"#84945a\"/><circle class=\"pop\" cx=\"150\" cy=\"66\" r=\"9\" fill=\"none\" stroke=\"#E98700\" stroke-width=\"1.4\"/><path class=\"ln th\" d=\"M10 10H230V122H10Z\"/><path class=\"ln \" d=\"M60 10V122\"/><path class=\"ln \" d=\"M120 10V122\"/><path class=\"ln \" d=\"M180 10V122\"/><path class=\"ln \" d=\"M10 44H230\"/><path class=\"ln \" d=\"M10 88H230\"/><circle class=\"mv\" data-k=\"car\" cx=\"60\" cy=\"44\" r=\"3.6\" fill=\"#E98700\" stroke=\"#fff\" stroke-width=\"1\"/>"
+   },
+   "landscape": {
+    "svg": "<path class=\"f\" d=\"M112 116Q140 128 168 116Z\" fill=\"#b9c5b5\" fill-opacity=\".9\"/>\n      <circle class=\"pop\" data-k=\"cn\" cx=\"48\" cy=\"78\" r=\"15\" fill=\"#84945a\" fill-opacity=\".55\"/><circle class=\"pop\" data-k=\"cn\" cx=\"98\" cy=\"70\" r=\"20\" fill=\"#84945a\" fill-opacity=\".55\"/><circle class=\"pop\" data-k=\"cn\" cx=\"160\" cy=\"80\" r=\"14\" fill=\"#84945a\" fill-opacity=\".55\"/><circle class=\"pop\" data-k=\"cn\" cx=\"204\" cy=\"88\" r=\"10\" fill=\"#84945a\" fill-opacity=\".55\"/>\n      <circle class=\"pop\" cx=\"70\" cy=\"110\" r=\"6\" fill=\"#b9c5b5\"/><circle class=\"pop\" cx=\"222\" cy=\"110\" r=\"6\" fill=\"#b9c5b5\"/><circle class=\"pop\" cx=\"28\" cy=\"111\" r=\"5\" fill=\"#b9c5b5\"/>\n      <path class=\"ln \" d=\"M8 116C50 112 80 118 112 116M168 116C190 114 210 112 232 116\"/><path class=\"ln \" d=\"M48 116V92\"/><path class=\"ln \" d=\"M98 116V90\"/><path class=\"ln \" d=\"M160 116V94\"/><path class=\"ln \" d=\"M204 116V98\"/>\n      <path class=\"ln \" d=\"M174 108H192M176 108V116M190 108V116\"/><path class=\"ln o\" d=\"M8 125Q120 112 232 125\"/>\n      <path class=\"mv\" data-k=\"wv\" d=\"M118 119Q126 117 134 119T150 119T166 119\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>"
+   },
+   "interior": {
+    "svg": "<circle class=\"mv\" data-k=\"gl\" cx=\"60\" cy=\"56\" r=\"24\" fill=\"#E98700\" fill-opacity=\".18\"/>\n      <ellipse class=\"pop\" cx=\"122\" cy=\"110\" rx=\"46\" ry=\"9\" fill=\"#E98700\" fill-opacity=\".3\"/>\n      <rect class=\"pop\" x=\"132\" y=\"72\" width=\"44\" height=\"9\" rx=\"3\" fill=\"#84945a\"/><rect class=\"pop\" x=\"130\" y=\"80\" width=\"48\" height=\"14\" rx=\"3\" fill=\"#84945a\" fill-opacity=\".7\"/>\n      <rect class=\"pop\" x=\"92\" y=\"96\" width=\"30\" height=\"4\" fill=\"#2b2b2b\" fill-opacity=\".75\"/><path class=\"pop\" d=\"M50 60L56 48H64L70 60Z\" fill=\"#E98700\"/>\n      <rect class=\"pop\" x=\"100\" y=\"48\" width=\"24\" height=\"24\" fill=\"#b9c5b5\" fill-opacity=\".6\"/>\n      <path class=\"ln \" d=\"M80 34H160V92H80Z\"/><path class=\"ln \" d=\"M80 34L20 8\"/><path class=\"ln \" d=\"M160 34L220 8\"/><path class=\"ln \" d=\"M80 92L20 124\"/><path class=\"ln \" d=\"M160 92L220 124\"/><path class=\"ln th\" d=\"M100 48H124V72H100ZM112 48V72\"/>\n      <path class=\"ln o\" d=\"M140 42H154V58H140Z\"/><path class=\"ln \" d=\"M60 60V100M52 100H68\"/><path class=\"ln th\" d=\"M95 100V108M119 100V108\"/>"
+   },
+   "engineering": {
+    "svg": "<rect class=\"f\" x=\"23\" y=\"118\" width=\"14\" height=\"6\" fill=\"#2b2b2b\" fill-opacity=\".5\"/><rect class=\"f\" x=\"83\" y=\"118\" width=\"14\" height=\"6\" fill=\"#2b2b2b\" fill-opacity=\".5\"/><rect class=\"f\" x=\"143\" y=\"118\" width=\"14\" height=\"6\" fill=\"#2b2b2b\" fill-opacity=\".5\"/><rect class=\"f\" x=\"203\" y=\"118\" width=\"14\" height=\"6\" fill=\"#2b2b2b\" fill-opacity=\".5\"/>\n      <path class=\"ln \" d=\"M14 118H226\"/><path class=\"ln \" d=\"M30 118V40\"/><path class=\"ln \" d=\"M90 118V40\"/><path class=\"ln \" d=\"M150 118V40\"/><path class=\"ln \" d=\"M210 118V40\"/><path class=\"ln \" d=\"M30 40H210\"/><path class=\"ln \" d=\"M30 79H210\"/><path class=\"ln th\" d=\"M30 118L90 79\"/><path class=\"ln th\" d=\"M150 79L210 40\"/>\n      <path class=\"ln o\" d=\"M30 70H210\"/><path class=\"ln g\" d=\"M30 49H210\"/><path class=\"ln g th\" d=\"M30 112H210\"/>\n      <g class=\"mv\" data-k=\"ar\" stroke=\"#E98700\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M60 10V30M55 25L60 31L65 25\"/><path d=\"M120 10V30M115 25L120 31L125 25\"/><path d=\"M180 10V30M175 25L180 31L185 25\"/></g>"
+   },
+   "pm": {
+    "svg": "<rect class=\"fx\" x=\"36\" y=\"19\" width=\"50\" height=\"10\" rx=\"2\" fill=\"#E98700\" fill-opacity=\"0.8\"/><rect class=\"fx\" x=\"70\" y=\"37\" width=\"60\" height=\"10\" rx=\"2\" fill=\"#84945a\" fill-opacity=\"0.8\"/><rect class=\"fx\" x=\"112\" y=\"55\" width=\"48\" height=\"10\" rx=\"2\" fill=\"#2b2b2b\" fill-opacity=\"0.6\"/><rect class=\"fx\" x=\"140\" y=\"73\" width=\"60\" height=\"10\" rx=\"2\" fill=\"#E98700\" fill-opacity=\"0.8\"/><rect class=\"fx\" x=\"186\" y=\"91\" width=\"40\" height=\"10\" rx=\"2\" fill=\"#84945a\" fill-opacity=\"0.8\"/>\n      <path class=\"pop\" d=\"M86 19L91 24L86 29L81 24Z\" fill=\"#2b2b2b\"/><path class=\"pop\" d=\"M130 37L135 42L130 47L125 42Z\" fill=\"#2b2b2b\"/><path class=\"pop\" d=\"M160 55L165 60L160 65L155 60Z\" fill=\"#2b2b2b\"/><path class=\"pop\" d=\"M200 73L205 78L200 83L195 78Z\" fill=\"#2b2b2b\"/><path class=\"pop\" d=\"M226 91L231 96L226 101L221 96Z\" fill=\"#2b2b2b\"/>\n      <path class=\"ln \" d=\"M30 12V110\"/><path class=\"ln \" d=\"M30 110H232\"/><path class=\"ln th\" d=\"M12 24H24\"/><path class=\"ln th\" d=\"M12 42H24\"/><path class=\"ln th\" d=\"M12 60H24\"/><path class=\"ln th\" d=\"M12 78H24\"/><path class=\"ln th\" d=\"M12 96H24\"/>\n      <text class=\"tx\" x=\"55\" y=\"123\" text-anchor=\"middle\">Q1</text><text class=\"tx\" x=\"105\" y=\"123\" text-anchor=\"middle\">Q2</text><text class=\"tx\" x=\"155\" y=\"123\" text-anchor=\"middle\">Q3</text><text class=\"tx\" x=\"205\" y=\"123\" text-anchor=\"middle\">Q4</text>\n      <path class=\"mv\" data-k=\"td\" d=\"M36 8V112\" stroke=\"#E98700\" stroke-width=\"1.3\"/>"
+   },
+   "construction": {
+    "svg": "<rect class=\"f\" x=\"122\" y=\"102\" width=\"80\" height=\"16\" fill=\"#efe4d3\" fill-opacity=\"1\" stroke=\"#2b2b2b\" stroke-width=\"1.2\"/><rect class=\"f\" x=\"122\" y=\"86\" width=\"80\" height=\"16\" fill=\"#E98700\" fill-opacity=\"0.35\" stroke=\"#2b2b2b\" stroke-width=\"1.2\"/><rect class=\"f\" x=\"122\" y=\"70\" width=\"80\" height=\"16\" fill=\"#efe4d3\" fill-opacity=\"1\" stroke=\"#2b2b2b\" stroke-width=\"1.2\"/><rect class=\"f\" x=\"122\" y=\"54\" width=\"80\" height=\"16\" fill=\"#E98700\" fill-opacity=\"0.35\" stroke=\"#2b2b2b\" stroke-width=\"1.2\"/>\n      <rect class=\"pop\" x=\"22\" y=\"20\" width=\"14\" height=\"9\" fill=\"#2b2b2b\"/>\n      <path class=\"ln \" d=\"M8 118H232\"/><path class=\"ln \" d=\"M54 118V20M66 118V20\"/><path class=\"ln th\" d=\"M54 112L66 98L54 84L66 70L54 56L66 42L54 28\"/><path class=\"ln \" d=\"M22 20H206\"/><path class=\"ln th\" d=\"M54 20L60 6L66 20M60 6L22 20M60 6L206 20\"/>\n      <g class=\"mv\" data-k=\"hk\"><path d=\"M150 20V38\" stroke=\"#2b2b2b\" stroke-width=\"1\"/><rect x=\"144\" y=\"38\" width=\"12\" height=\"9\" fill=\"#E98700\"/></g>"
+   },
+   "bim": {
+    "svg": "<path class=\"ln th\" d=\"M62 98V46\"/><path class=\"ln th\" d=\"M178 98V46\"/><path class=\"ln th\" d=\"M120 116V64\"/><g class=\"ly\" data-k=\"l0\"><path d=\"M120 80L178 98L120 116L62 98Z\" fill=\"#e3dccf\" stroke=\"#2b2b2b\" stroke-width=\"1.3\"/><circle cx=\"92\" cy=\"98\" r=\"2.2\" fill=\"#2b2b2b\"/><circle cx=\"120\" cy=\"89\" r=\"2.2\" fill=\"#2b2b2b\"/><circle cx=\"148\" cy=\"98\" r=\"2.2\" fill=\"#2b2b2b\"/><circle cx=\"120\" cy=\"107\" r=\"2.2\" fill=\"#2b2b2b\"/><text class=\"tx\" x=\"186\" y=\"101\" text-anchor=\"start\">الإنشاءات</text></g><g class=\"ly\" data-k=\"l1\"><path d=\"M120 54L178 72L120 90L62 72Z\" fill=\"#E98700\" fill-opacity=\".28\" stroke=\"#2b2b2b\" stroke-width=\"1.3\"/><path d=\"M84 72L120 61L156 72\" fill=\"none\" stroke=\"#E98700\" stroke-width=\"2\"/><path d=\"M98 78L134 67\" fill=\"none\" stroke=\"#84945a\" stroke-width=\"2\"/><text class=\"tx\" x=\"186\" y=\"75\" text-anchor=\"start\">الكهروميكانيك</text></g><g class=\"ly\" data-k=\"l2\"><path d=\"M120 28L178 46L120 64L62 46Z\" fill=\"#84945a\" fill-opacity=\".5\" stroke=\"#2b2b2b\" stroke-width=\"1.3\"/><path d=\"M90 46L120 37M120 55L150 46M105 41L135 51\" fill=\"none\" stroke=\"#2b2b2b\" stroke-width=\"1.6\"/><text class=\"tx\" x=\"186\" y=\"49\" text-anchor=\"start\">العمارة</text></g>"
+   },
+   "qs": {
+    "svg": "<rect class=\"f\" x=\"20\" y=\"50\" width=\"60\" height=\"68\" fill=\"#E98700\" fill-opacity=\".12\"/>\n      <rect class=\"fx\" x=\"162\" y=\"26\" width=\"30\" height=\"8\" rx=\"2\" fill=\"#E98700\"/><rect class=\"fx\" x=\"162\" y=\"46\" width=\"48\" height=\"8\" rx=\"2\" fill=\"#84945a\"/><rect class=\"fx\" x=\"162\" y=\"66\" width=\"22\" height=\"8\" rx=\"2\" fill=\"#E98700\"/><rect class=\"fx\" x=\"162\" y=\"86\" width=\"40\" height=\"8\" rx=\"2\" fill=\"#84945a\"/>\n      <rect class=\"mv\" data-k=\"hl\" x=\"100\" y=\"20\" width=\"126\" height=\"20\" fill=\"#E98700\" fill-opacity=\".12\"/>\n      <path class=\"ln \" d=\"M20 118V50L50 30L80 50V118Z\"/><path class=\"ln th\" d=\"M20 74H80M20 96H80\"/><path class=\"ln o\" d=\"M12 50V118\"/><path class=\"ln o\" d=\"M8 50H16M8 118H16\"/>\n      <path class=\"ln \" d=\"M100 20H226M100 118H226\"/><path class=\"ln th\" d=\"M100 40H226\"/><path class=\"ln th\" d=\"M100 60H226\"/><path class=\"ln th\" d=\"M100 80H226\"/><path class=\"ln th\" d=\"M100 100H226\"/><path class=\"ln th\" d=\"M106 30H136\"/><path class=\"ln th\" d=\"M106 50H140\"/><path class=\"ln th\" d=\"M106 70H144\"/><path class=\"ln th\" d=\"M106 90H148\"/>\n      <text class=\"tx\" x=\"104\" y=\"112\" text-anchor=\"start\">الإجمالي</text><text class=\"tx\" x=\"222\" y=\"112\" text-anchor=\"end\" data-k=\"ct\">0 m²</text>"
+   },
+   "technical": {
+    "svg": "<rect class=\"pop\" x=\"104\" y=\"10\" width=\"32\" height=\"10\" rx=\"2\" fill=\"#2b2b2b\"/><path class=\"f\" d=\"M176 20H226V50H196L186 60V50H176Z\" fill=\"#E98700\" fill-opacity=\".2\"/>\n      <path class=\"ln \" d=\"M70 16H170V122H70Z\"/><path class=\"ln \" d=\"M84 36h10v10h-10z\"/><path class=\"ln \" d=\"M84 62h10v10h-10z\"/><path class=\"ln \" d=\"M84 88h10v10h-10z\"/><path class=\"ln th\" d=\"M104 41H150\"/><path class=\"ln th\" d=\"M104 67H142\"/><path class=\"ln th\" d=\"M104 93H134\"/>\n      <path class=\"ln \" d=\"M176 20H226V50H196L186 60V50H176Z\"/>\n      <path class=\"tk\" d=\"M85 41l3.5 3.5l7-8\" fill=\"none\" stroke=\"#E98700\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/><path class=\"tk\" d=\"M85 67l3.5 3.5l7-8\" fill=\"none\" stroke=\"#E98700\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/><path class=\"tk\" d=\"M85 93l3.5 3.5l7-8\" fill=\"none\" stroke=\"#E98700\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\"/>\n      <text class=\"tx big\" x=\"201\" y=\"41\" text-anchor=\"middle\" data-k=\"q\">?</text><text class=\"tx big\" x=\"201\" y=\"41\" text-anchor=\"middle\" data-k=\"a\" style=\"opacity:0\">!</text>"
+   },
+   "review": {
+    "svg": "<rect class=\"f\" x=\"40\" y=\"30\" width=\"110\" height=\"65\" fill=\"#2b2b2b\" fill-opacity=\".06\"/>\n      <path class=\"ln \" d=\"M20 12H220V122H20Z\"/><path class=\"ln th\" d=\"M170 100H220M170 100V122\"/><path class=\"ln \" d=\"M40 30H150V95H40Z\"/><path class=\"ln \" d=\"M95 30V70M40 62H95\"/><path class=\"ln th\" d=\"M95 70Q110 72 112 86\"/>\n      <path class=\"ln o\" d=\"M80 62a15 11 0 1 0 30 0a15 11 0 1 0 -30 0\"/><path class=\"ln o\" d=\"M138 30a14 10 0 1 0 28 0a14 10 0 1 0 -28 0\"/><path class=\"ln o th\" d=\"M110 62L128 74H160\"/>\n      <g class=\"mv\" data-k=\"st\" transform=\"rotate(-10 190 64)\"><rect x=\"160\" y=\"52\" width=\"60\" height=\"22\" rx=\"3\" fill=\"none\" stroke=\"#E98700\" stroke-width=\"2\"/><text x=\"190\" y=\"66.5\" text-anchor=\"middle\" class=\"stp\">مُعتمد</text></g>"
+   },
+   "value": {
+    "svg": "<rect class=\"f\" x=\"50\" y=\"32\" width=\"44\" height=\"86\" fill=\"#2b2b2b\" fill-opacity=\".16\" stroke=\"#2b2b2b\" stroke-width=\"1.2\"/>\n      <rect class=\"f\" data-k=\"bb\" x=\"140\" y=\"32\" width=\"44\" height=\"86\" fill=\"#E98700\" fill-opacity=\".85\"/>\n      <path class=\"ln \" d=\"M30 118H210\"/><path class=\"ln g\" d=\"M40 22H200\"/><text class=\"tx\" x=\"204\" y=\"25\" text-anchor=\"end\">الجودة</text><text class=\"tx\" x=\"72\" y=\"128\" text-anchor=\"middle\">قبل</text><text class=\"tx\" x=\"162\" y=\"128\" text-anchor=\"middle\">بعد</text>\n      <path class=\"mv\" data-k=\"aw\" d=\"M162 14V26M157 21L162 27L167 21\" fill=\"none\" stroke=\"#E98700\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>"
+   },
+   "sustainability": {
+    "svg": "<rect class=\"f\" x=\"70\" y=\"60\" width=\"100\" height=\"58\" fill=\"#efe4d3\"/><path class=\"pop\" d=\"M80 56L94 48H150L136 56Z\" fill=\"#84945a\" stroke=\"#2b2b2b\" stroke-width=\"1\"/>\n      <circle class=\"pop\" cx=\"206\" cy=\"94\" r=\"14\" fill=\"#84945a\" fill-opacity=\".6\"/>\n      <path class=\"ln g th\" d=\"M20 110Q120 -40 220 110\"/><path class=\"ln \" d=\"M8 118H232\"/><path class=\"ln \" d=\"M70 118V60H170V118\"/><path class=\"ln \" d=\"M60 60H180\"/><path class=\"ln th\" d=\"M86 68V110\"/><path class=\"ln th\" d=\"M102 68V110\"/><path class=\"ln th\" d=\"M118 68V110\"/><path class=\"ln th\" d=\"M134 68V110\"/><path class=\"ln th\" d=\"M150 68V110\"/><path class=\"ln \" d=\"M206 118V100\"/>\n      <circle class=\"mv\" data-k=\"sun\" cx=\"20\" cy=\"110\" r=\"7\" fill=\"#E98700\"/>\n      <g class=\"mv\" data-k=\"wd\" fill=\"none\" stroke=\"#84945a\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M6 84Q22 78 38 84\"/><path d=\"M14 96Q28 90 44 96\"/></g>"
+   },
+   "laser": {
+    "svg": "<rect class=\"pop\" x=\"44\" y=\"78\" width=\"13\" height=\"12\" rx=\"2\" fill=\"#E98700\"/><path class=\"ln \" d=\"M8 118H232\"/><path class=\"ln \" d=\"M38 118L50 90M62 118L50 90M50 118V90\"/>\n        <line class=\"mv\" data-k=\"bm\" x1=\"56\" y1=\"84\" x2=\"56\" y2=\"84\" stroke=\"#E98700\" stroke-width=\"1\" stroke-opacity=\".8\"/>\n        <circle class=\"dp\" cx=\"164.0\" cy=\"47.6\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"168.0\" cy=\"46.4\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"160.0\" cy=\"49.7\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"172.0\" cy=\"46.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"176.0\" cy=\"46.4\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"156.0\" cy=\"52.5\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"180.0\" cy=\"47.6\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"152.0\" cy=\"56.2\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"184.0\" cy=\"49.7\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"148.0\" cy=\"60.6\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"188.0\" cy=\"52.5\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"192.0\" cy=\"56.2\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"144.0\" cy=\"65.9\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"123.5\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"196.0\" cy=\"60.6\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"129.0\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"134.5\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"140.0\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"200.0\" cy=\"65.9\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"77.1\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"204.0\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"209.5\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"215.0\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"220.5\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"72.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"77.1\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"82.2\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"82.2\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"87.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"92.4\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"87.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"196.0\" cy=\"94.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"201.0\" cy=\"95.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"97.6\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"191.0\" cy=\"95.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"172.0\" cy=\"94.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"177.0\" cy=\"95.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"167.0\" cy=\"95.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"204.7\" cy=\"99.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"148.0\" cy=\"94.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"102.7\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"187.3\" cy=\"99.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"153.0\" cy=\"95.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"180.7\" cy=\"99.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"143.0\" cy=\"95.3\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"92.4\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"206.0\" cy=\"104.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"163.3\" cy=\"99.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"107.8\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"156.7\" cy=\"99.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"186.0\" cy=\"104.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"182.0\" cy=\"104.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"226.0\" cy=\"112.9\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"139.3\" cy=\"99.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"162.0\" cy=\"104.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"206.0\" cy=\"112.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"158.0\" cy=\"104.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"97.6\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"186.0\" cy=\"112.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"182.0\" cy=\"112.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"138.0\" cy=\"104.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"162.0\" cy=\"112.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"158.0\" cy=\"112.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"102.7\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"138.0\" cy=\"112.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"107.8\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"112.9\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/><circle class=\"dp\" cx=\"118.0\" cy=\"118.0\" r=\"1.5\" fill=\"#2b2b2b\" style=\"opacity:0\"/>"
+   },
+   "drone": {
+    "svg": "<rect class=\"dt\" x=\"20\" y=\"70\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"45\" y=\"70\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"70\" y=\"70\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"95\" y=\"70\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"120\" y=\"70\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"145\" y=\"70\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"170\" y=\"70\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"195\" y=\"70\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"20\" y=\"96\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"45\" y=\"96\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"70\" y=\"96\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"95\" y=\"96\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"120\" y=\"96\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"145\" y=\"96\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"170\" y=\"96\" width=\"25\" height=\"26\" fill=\"#84945a\" fill-opacity=\".28\" style=\"opacity:0\"/><rect class=\"dt\" x=\"195\" y=\"96\" width=\"25\" height=\"26\" fill=\"#E98700\" fill-opacity=\".28\" style=\"opacity:0\"/>\n      <path class=\"ln \" d=\"M20 70H220V122H20Z\"/><path class=\"ln th\" d=\"M40 80H80V112H40ZM110 78H160V100H110ZM180 84H205V114H180Z\"/><path class=\"ln o th\" d=\"M20 104H110M160 104H220\"/>\n      <g class=\"mv\" data-k=\"dr\"><path d=\"M-4 3L-12 44H12L4 3Z\" fill=\"#E98700\" fill-opacity=\".14\"/><path d=\"M-14 -4L14 4M-14 4L14 -4\" stroke=\"#2b2b2b\" stroke-width=\"1.4\"/><rect x=\"-6\" y=\"-3.5\" width=\"12\" height=\"7\" rx=\"2\" fill=\"#E98700\"/>\n        <ellipse class=\"rt\" cx=\"-14\" cy=\"-6\" rx=\"7\" ry=\"1.6\" fill=\"#2b2b2b\" fill-opacity=\".55\"/><ellipse class=\"rt\" cx=\"14\" cy=\"-6\" rx=\"7\" ry=\"1.6\" fill=\"#2b2b2b\" fill-opacity=\".55\"/><ellipse class=\"rt\" cx=\"-14\" cy=\"2\" rx=\"7\" ry=\"1.6\" fill=\"#2b2b2b\" fill-opacity=\".55\"/><ellipse class=\"rt\" cx=\"14\" cy=\"2\" rx=\"7\" ry=\"1.6\" fill=\"#2b2b2b\" fill-opacity=\".55\"/></g>"
+   },
+   "infrastructure": {
+    "svg": "<rect class=\"f\" x=\"8\" y=\"54\" width=\"224\" height=\"68\" fill=\"#d9cfbf\" fill-opacity=\".45\"/><rect class=\"f\" x=\"8\" y=\"48\" width=\"224\" height=\"6\" fill=\"#2b2b2b\" fill-opacity=\".8\"/>\n      <path class=\"ln \" d=\"M8 54H232\"/><path class=\"ln o\" d=\"M24 51H38\"/><path class=\"ln o\" d=\"M64 51H78\"/><path class=\"ln o\" d=\"M104 51H118\"/><path class=\"ln o\" d=\"M144 51H158\"/><path class=\"ln o\" d=\"M184 51H198\"/>\n      <circle class=\"ln g\" cx=\"70\" cy=\"84\" r=\"8\"/><circle class=\"ln \" cx=\"120\" cy=\"98\" r=\"11\"/><circle class=\"ln o\" cx=\"172\" cy=\"80\" r=\"6\"/><path class=\"ln th\" d=\"M56 70V122M84 70V122M106 82V122M134 82V122\"/>\n      <path class=\"ln \" d=\"M222 48V18H210\"/><circle class=\"pop\" cx=\"210\" cy=\"20\" r=\"4\" fill=\"#E98700\"/><text class=\"tx\" x=\"70\" y=\"106\" text-anchor=\"middle\">المياه</text><text class=\"tx\" x=\"172\" y=\"96\" text-anchor=\"middle\">الكهرباء</text>\n      <circle class=\"mv\" data-k=\"fl\" cx=\"120\" cy=\"98\" r=\"4\" fill=\"#84945a\" fill-opacity=\".7\"/>\n      <g class=\"mv\" data-k=\"car\"><rect x=\"-12\" y=\"-9\" width=\"24\" height=\"7\" rx=\"2\" fill=\"#E98700\"/><path d=\"M-7 -9L-4 -14H5L8 -9Z\" fill=\"#E98700\" fill-opacity=\".75\"/><circle cx=\"-6\" cy=\"-1.5\" r=\"2.6\" fill=\"#2b2b2b\"/><circle cx=\"6\" cy=\"-1.5\" r=\"2.6\" fill=\"#2b2b2b\"/></g>"
+   }
+  }
+ },
+ "OFFC": [
+  {
+   "c": [
+    "Riyadh, KSA",
+    "الرياض، المملكة العربية السعودية"
+   ],
+   "tz": "Asia/Riyadh",
+   "co": [
+    "Dar Al Omran Engineering Consultancy",
+    "دار العمران للاستشارات الهندسية"
+   ],
+   "a": [
+    "Abu Bakr Arrazi Street, Kattan Plaza\nP.O.Box 8187 – Riyadh 11482\nSaudi Arabia",
+    "شارع أبو بكر الرازي، كتان بلازا\nص.ب 8187 – الرياض 11482 –\nالمملكة العربية السعودية"
+   ],
+   "t": [
+    [
+     "Tel.",
+     "هاتف",
+     "+966 11 4652189"
+    ],
+    [
+     "Fax",
+     "فاكس",
+     "+966 11 4640081"
+    ],
+    [
+     "Mobile",
+     "موبايل",
+     "966 505 711 677"
+    ]
+   ],
+   "e": "dao-saudia@daralomran.com.sa",
+   "q": "Kattan Plaza, Abu Bakr Al Razi Street, Riyadh"
+  },
+  {
+   "c": [
+    "Amman, Jordan",
+    "عمان، الأردن"
+   ],
+   "tz": "Asia/Amman",
+   "co": [
+    "Dar Al Omran Planning, Architecture, Engineering.",
+    "دار العمران للتخطيط والعمارة والهندسة."
+   ],
+   "a": [
+    "Al-Baradah St., P.O.Box 182571-Amman-11118-Jordan",
+    "(29) شارع إبراهيم الخالدي\nص.ب 182571 – عمان – 11118 – الأردن"
+   ],
+   "t": [
+    [
+     "Tel",
+     "هاتف",
+     "+962 65604200"
+    ],
+    [
+     "Fax",
+     "فاكس",
+     "+962 65606606"
+    ]
+   ],
+   "e": "dao-amman@dao-badran.com",
+   "q": "Dar Al Omran, Al-Baradah Street, Amman, Jordan"
+  },
+  {
+   "c": [
+    "Baghdad, Iraq",
+    "بغداد، العراق"
+   ],
+   "tz": "Asia/Baghdad",
+   "co": [
+    "Dar Al Omran Planning, Architecture, Engineering",
+    "دار العمران للتخطيط والعمارة والهندسة."
+   ],
+   "a": [
+    "(18) 42 St. Karrada, Baghdad, Iraq",
+    "(18) شارع 42، الكرادة، بغداد، العراق"
+   ],
+   "t": [
+    [
+     "Phone",
+     "هاتف",
+     "+964 78 1591 3711"
+    ]
+   ],
+   "e": "dao-iraq@dao-badran.com",
+   "q": "42 Street, Karrada, Baghdad, Iraq"
+  }
+ ],
+ "SOC": [
+  [
+   "YouTube",
+   "https://www.youtube.com/channel/UCfv9l3B1-o6wQOL8q9nKNpg",
+   "M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8zM10 15.1V8.9l5.2 3.1z"
+  ],
+  [
+   "Instagram",
+   "https://www.instagram.com/dar_al_omran/",
+   "M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 8a5.4 5.4 0 0 0-1.5-3.9A5.4 5.4 0 0 0 16.5 2.6C15 2.5 9 2.5 7.5 2.6a5.4 5.4 0 0 0-3.9 1.5A5.4 5.4 0 0 0 2.1 8C2 9.5 2 14.5 2.1 16a5.4 5.4 0 0 0 1.5 3.9 5.4 5.4 0 0 0 3.9 1.5c1.5.1 7.5.1 9 0a5.4 5.4 0 0 0 3.9-1.5 5.4 5.4 0 0 0 1.5-3.9c.1-1.5.1-6.5 0-8z"
+  ],
+  [
+   "Facebook",
+   "https://www.facebook.com/DARALOMRANJORDAN",
+   "M14 8.5V6.6c0-.9.2-1.4 1.6-1.4h1.9V2.1A25 25 0 0 0 14.8 2c-2.7 0-4.5 1.6-4.5 4.6v1.9H7.3V12h3V22h3.7V12h3l.5-3.5z"
+  ],
+  [
+   "X",
+   "https://x.com/dar_al_omran",
+   "M17.8 3h3.1l-6.7 7.6L22 21h-6.2l-4.8-6.3L5.5 21H2.4l7.2-8.2L2 3h6.3l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"
+  ],
+  [
+   "LinkedIn",
+   "https://www.linkedin.com/company/dar-al-omran-consultants-saudi-arabia/mycompany/",
+   "M6.9 21H3.2V9h3.7zM5 7.4a2.1 2.1 0 1 1 2.2-2.1A2.1 2.1 0 0 1 5 7.4zM21 21h-3.7v-5.8c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1V21H9.4V9h3.5v1.6a3.9 3.9 0 0 1 3.5-1.9c3.7 0 4.4 2.5 4.4 5.6z"
+  ]
+ ],
+ "HOME_ANCHORS": {
+  "aga": "#aga",
+  "work": "#sel",
+  "honours": "#hon3"
+ }
+}

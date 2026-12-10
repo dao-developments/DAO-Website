@@ -1,0 +1,14 @@
+.hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
+.media, .fg { position: absolute; inset: 0; }
+.img { object-fit: cover; object-position: 44% 98%; }
+.fg { z-index: 2; }
+.sig { position: absolute; z-index: 1; inset: 14vh 0 auto; text-align: center; font-family: var(--f-heading); }
+.sa { font-family: var(--f-arabic); font-size: clamp(1.4rem, 2.6vw, 2.6rem); }
+.sl { font-weight: 700; font-size: clamp(2.6rem, 8.6vw, 10rem); letter-spacing: .03em; line-height: 1; }
+.hero::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; z-index: 3; background: linear-gradient(0deg, rgba(23, 18, 12, .85), transparent); }
+.txt { position: absolute; z-index: 4; inset: auto var(--pad) 8vh; }
+.h1 { font-size: clamp(1.6rem, 3.2vw, 3.4rem); margin-top: 12px; }
+.credit { position: absolute; inset-inline-end: 0; bottom: 0; font-size: .6rem; letter-spacing: .26em; text-transform: uppercase; color: var(--c-ivory-mute); }
+/* the statement is part of the hero's scroll story; until the motion is built it sits under the hero as plain text */
+.stmt { position: relative; z-index: 5; display: none; }
+@media (max-width: 700px) { .credit { position: static; margin-top: 14px; } }

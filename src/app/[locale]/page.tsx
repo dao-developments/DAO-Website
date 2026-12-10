@@ -1,0 +1,34 @@
+/* Home: the sections in page order. Each section owns its layout and (later) its motion; see docs/MOTION-SPEC.md. */
+import { isLocale, type Locale } from '@/lib/i18n';
+import { getHome } from '@/lib/content';
+import Hero from '@/components/home/Hero';
+import Statement from '@/components/home/Statement';
+import Rasem from '@/components/home/Rasem';
+import Disciplines from '@/components/home/Disciplines';
+import SelectedWork from '@/components/home/SelectedWork';
+import Honours from '@/components/home/Honours';
+import Standards from '@/components/home/Standards';
+import Offices from '@/components/home/Offices';
+import Footer from '@/components/site/Footer';
+
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const l = (isLocale(locale) ? locale : 'en') as Locale;
+  const c = getHome();
+  return (
+    <>
+      <main>
+        <Hero c={c.hero} l={l} />
+        <Statement c={c.hero} l={l} />
+        <Rasem r={c.rasem} g={c.grandMosque} l={l} />
+        {/* Walkthrough: an overlay opened by the Grand Mosque button, loaded with next/dynamic (BUILD-PLAN phase 1, step 4) */}
+        <Disciplines c={c.disciplines} l={l} />
+        <SelectedWork c={c.selectedWork} l={l} />
+        <Honours c={c.honours} l={l} />
+        <Standards c={c.standards} l={l} />
+        <Offices c={c.offices} l={l} />
+      </main>
+      <Footer c={c.footer} offices={c.offices.offices} l={l} />
+    </>
+  );
+}

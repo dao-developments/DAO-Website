@@ -1,0 +1,945 @@
+{
+ "shell": [
+  {
+   "at": "#nav > div.r > div.nd > a",
+   "en": "About",
+   "ar": "من نحن"
+  },
+  {
+   "at": "#nav > div.r > div.nd > a",
+   "en": "Work",
+   "ar": "أعمالنا"
+  },
+  {
+   "at": "#nav > div.r > div.nd > a",
+   "en": "Insights",
+   "ar": "رؤى"
+  },
+  {
+   "at": "#nav > div.r > a",
+   "en": "Careers",
+   "ar": "الوظائف"
+  },
+  {
+   "at": "#nav > div.r > a",
+   "en": "Contact",
+   "ar": "تواصل معنا"
+  },
+  {
+   "at": "#mbtn > span",
+   "en": "Menu",
+   "ar": "القائمة"
+  },
+  {
+   "at": "#mclose > span",
+   "en": "Close",
+   "ar": "إغلاق"
+  },
+  {
+   "at": "#menu > div.ft > span",
+   "en": "Riyadh · Amman · Baghdad",
+   "ar": "الرياض · عمّان · بغداد"
+  },
+  {
+   "at": "#menu > div.ft > span",
+   "en": "Architecture · Engineering · Planning · since 1979",
+   "ar": "عمارة · هندسة · تخطيط · منذ 1979"
+  },
+  {
+   "at": "#ft > div.in > div.big",
+   "en": "Let’s build<br/>what <em>endures.</em>",
+   "ar": "لنبنِ معاً<br>ما <em>يبقى.</em>"
+  },
+  {
+   "at": "#ft > div.in > div.g > div > a.lnk",
+   "en": "Start a conversation <i></i>",
+   "ar": "ابدأ حواراً معنا <i></i>"
+  },
+  {
+   "at": "#ft > div.in > div.g > div > h5",
+   "en": "Riyadh",
+   "ar": "الرياض"
+  },
+  {
+   "at": "#ft > div.in > div.g > div > p.loc",
+   "en": "6925 Abu Bakr Al Razi St., P.O. Box 8187, Riyadh 11482, Saudi Arabia",
+   "ar": "6925 شارع أبو بكر الرازي، ص.ب 8187، الرياض 11482، المملكة العربية السعودية"
+  },
+  {
+   "at": "#ft > div.in > div.g > div > h5",
+   "en": "Amman",
+   "ar": "عمّان"
+  },
+  {
+   "at": "#ft > div.in > div.g > div > p.loc",
+   "en": "Al-Baradah St., Amman, Jordan",
+   "ar": "(29) شارع إبراهيم الخلدي، عمّان، الأردن"
+  },
+  {
+   "at": "#ft > div.in > div.g > div > h5",
+   "en": "Baghdad",
+   "ar": "بغداد"
+  },
+  {
+   "at": "#ft > div.in > div.g > div > p.loc",
+   "en": "(18) 42 St. Karrada, Baghdad, Iraq",
+   "ar": "(18) شارع 42، الكرادة، بغداد، العراق"
+  },
+  {
+   "at": "#ft > div.in > div.g > div",
+   "en": "<h5>Explore</h5><a href=\"#studio\">Studio</a> · <a href=\"#projects\">Projects</a><br/><a href=\"#journal\">Journal</a> · <a href=\"#careers\">Careers</a>",
+   "ar": "<h5>استكشف</h5><a href=\"#studio\">من نحن</a> · <a href=\"#projects\">المشاريع</a><br><a href=\"#journal\">الأخبار</a> · <a href=\"#careers\">الوظائف</a>"
+  },
+  {
+   "at": "#ft > div.in > div.bot > span",
+   "en": "© 2026 Dar Al Omran · Rasem Badran",
+   "ar": "© 2026 دار العمران · راسم بدران"
+  }
+ ],
+ "home": [
+  {
+   "at": "#heroIn > div.hi-card > div.lbl",
+   "en": "Dar Al Omran · since 1979",
+   "ar": "دار العمران · منذ 1979"
+  },
+  {
+   "at": "#stmt",
+   "en": "For more than four decades we have shaped places that belong to their land, their people and their time, from the historic heart of Riyadh to cities across twenty countries.",
+   "ar": "على مدى أكثر من أربعة عقود صمّمنا أماكن تنتمي إلى أرضها وناسها وزمانها، من قلب الرياض التاريخي إلى مدن في عشرين دولة."
+  },
+  {
+   "at": "#heroH",
+   "en": "<span class=\"ln\"><span>Designing the places</span></span><span class=\"ln\"><span>that <em>endure.</em></span></span>",
+   "ar": "<span class=\"ln\"><span>نصمّم الأماكن</span></span><span class=\"ln\"><span>التي <em>تبقى.</em></span></span>"
+  },
+  {
+   "at": "#heroR > p",
+   "en": "Royal Art Museum · Riyadh",
+   "ar": "متحف الفنون الملكي · الرياض"
+  },
+  {
+   "at": "#rb > div.rb-in > div.lbl.l.rb-l",
+   "en": "Founder · Architect · since 1979",
+   "ar": "المؤسس · معماري · منذ 1979"
+  },
+  {
+   "at": "#rb > div.rb-in > h2.rb-name",
+   "en": "<span class=\"ln\"><span>Rasem</span></span><span class=\"ln\"><span><em>Badran</em></span></span>",
+   "ar": "<span class=\"ln\"><span>راسم</span></span><span class=\"ln\"><span><em>بدران</em></span></span>"
+  },
+  {
+   "at": "#rb > div.rb-in > p.rb-st",
+   "en": "He draws before he builds.",
+   "ar": "يرسم قبل أن يبني."
+  },
+  {
+   "at": "#rb > div.rb-in > p.rb-p",
+   "en": "Five decades of architecture grown from culture, climate and memory, from the historic heart of Riyadh to cities across the Arab world.",
+   "ar": "خمسة عقود من العمارة النابعة من الثقافة والمناخ والذاكرة، من قلب الرياض التاريخي إلى مدن العالم العربي."
+  },
+  {
+   "at": "#rb > div.rb-in > ul.rb-c",
+   "en": "<li><b>1979</b>Founded Dar Al Omran</li><li><b>1995</b>Aga Khan Award</li><li><b>2019</b>Tamayouz Lifetime Achievement</li><li><b>2019</b>Al Fozan Lifetime Achievement</li>",
+   "ar": "<li><b>1979</b>تأسيس دار العمران</li><li><b>1995</b>جائزة الآغا خان للعمارة</li><li><b>2019</b>جائزة تميّز للإنجاز مدى الحياة</li><li><b>2019</b>جائزة الفوزان للإنجاز مدى الحياة</li>"
+  },
+  {
+   "at": "#rb > div.rb-in > a.lnk.rb-a",
+   "en": "His story <i></i>",
+   "ar": "قصته <i></i>"
+  },
+  {
+   "at": "#gmi > div.gmi-w > div.gmi-t > div.wb-lbl",
+   "en": "The winning project · 1984",
+   "ar": "المشروع الفائز · 1984"
+  },
+  {
+   "at": "#gmi > div.gmi-w > div.gmi-t > h2.gmi-h",
+   "en": "The Grand Mosque <em>of Riyadh</em>",
+   "ar": "المسجد الكبير <em>في الرياض</em>"
+  },
+  {
+   "at": "#gmi > div.gmi-w > div.gmi-t > p.gmi-p",
+   "en": "The prayer hall was designed to accommodate 20,000 worshippers, making it one of the largest mosques in the region, while maintaining a human-scaled interior ambiance through layered courtyards, shaded arcades, and a well-balanced hierarchy of spaces.",
+   "ar": "تم تصميم قاعة الصلاة لاستيعاب 20,000 مصلٍّ، مما جعلها واحدة من أكبر المساجد في المنطقة، مع الحفاظ على أجواء داخلية بمقياس إنساني من خلال الفناءات المتدرجة، والأروقة المظللة، وتسلسل المساحات المتوازن."
+  },
+  {
+   "at": "#gmi > div.gmi-w > div.gmi-t > dl.gmi-f > div > dt",
+   "en": "Worshippers",
+   "ar": "مصلٍّ"
+  },
+  {
+   "at": "#gmi > div.gmi-w > div.gmi-t > dl.gmi-f > div > dt",
+   "en": "Built-up area",
+   "ar": "المساحة المبنية"
+  },
+  {
+   "at": "#gmi > div.gmi-w > div.gmi-t > dl.gmi-f > div > dt",
+   "en": "Design to completion",
+   "ar": "التصميم والإشراف"
+  },
+  {
+   "at": "#gmi > div.gmi-w > div.gmi-t > dl.gmi-f > div > dt",
+   "en": "Aga Khan Award",
+   "ar": "جائزة الآغا خان"
+  },
+  {
+   "at": "#gmiGo > span.tx > b",
+   "en": "Take the full walkthrough",
+   "ar": "ابدأ الجولة الكاملة"
+  },
+  {
+   "at": "#gmiGo > span.tx > small",
+   "en": "From the first plan to the prayer hall · five steps",
+   "ar": "من المخطط الأول إلى قاعة الصلاة · خمس مراحل"
+  },
+  {
+   "at": "#gmiSkip > span",
+   "en": "Skip to our disciplines",
+   "ar": "انتقل إلى تخصصاتنا"
+  },
+  {
+   "at": "#gmi > div.gmi-w > figure.gmi-ph > figcaption",
+   "en": "Qasr Al Hokm District · Riyadh",
+   "ar": "منطقة قصر الحكم · الرياض"
+  },
+  {
+   "at": "#agPP > span.ag-pa",
+   "en": "Pause",
+   "ar": "إيقاف مؤقت"
+  },
+  {
+   "at": "#agPP > span.ag-pl",
+   "en": "Play",
+   "ar": "تشغيل"
+  },
+  {
+   "at": "#agSkip > span",
+   "en": "Skip the walkthrough",
+   "ar": "تخطَّ الجولة"
+  },
+  {
+   "at": "#agSub",
+   "en": "<div><small>Inside</small>The prayer hall</div><div><small>Through</small>the riwaq and the sahn</div><div><small>Rising over</small>the minarets</div><div><small>Qasr Al Hokm District</small>The heart of old Riyadh</div>",
+   "ar": "<div><small>في الداخل</small>بيت الصلاة</div><div><small>عبر</small>الرواق والصحن</div><div><small>صعوداً فوق</small>المآذن</div><div><small>منطقة قصر الحكم</small>قلب الرياض القديمة</div>"
+  },
+  {
+   "at": "#aga > div.ag-coord",
+   "en": "24°37′50″N · 46°42′38″E<br/>Ad Dirah, Riyadh",
+   "ar": "24°37′50″N · 46°42′38″E<br>الديرة، الرياض"
+  },
+  {
+   "at": "#agLegend",
+   "en": "<span style=\"--c:#8c8c8c\">Structure</span><span style=\"--c:#e98700\">Water</span><span style=\"--c:#9e3b2c\">Fire protection</span><span style=\"--c:#ddb392\">HVAC</span>",
+   "ar": "<span style=\"--c:#8c8c8c\">الهيكل الإنشائي</span><span style=\"--c:#e98700\">المياه</span><span style=\"--c:#9e3b2c\">الحماية من الحريق</span><span style=\"--c:#ddb392\">التكييف والتهوية</span>"
+  },
+  {
+   "at": "#agL > div.lbl.l",
+   "en": "Qasr Al Hokm District · Riyadh",
+   "ar": "منطقة قصر الحكم · الرياض"
+  },
+  {
+   "at": "#agL > h2",
+   "en": "The Grand Mosque <em>of Riyadh</em>",
+   "ar": "الجامع الكبير <em>في الرياض</em>"
+  },
+  {
+   "at": "#agCap > div.on > b",
+   "en": "The plan",
+   "ar": "المخطط"
+  },
+  {
+   "at": "#agCap > div.on > p",
+   "en": "Invited in 1984 to the competition for the Qasr Al Hokm District, Badran set out the old city’s heart anew: the mosque, the Justice Palace and the squares between them.",
+   "ar": "دُعي بدران عام 1984 إلى مسابقة تطوير منطقة قصر الحكم، فأعاد رسم قلب المدينة القديمة: الجامع وقصر العدل والساحات بينهما."
+  },
+  {
+   "at": "#agCap > div > b",
+   "en": "The massing",
+   "ar": "الكتلة"
+  },
+  {
+   "at": "#agCap > div > p",
+   "en": "A prayer hall crowned by a grid of lanterns, an arcaded sahn, two slender minarets marking the qibla, and two bridges crossing to the Justice Palace.",
+   "ar": "بيت صلاة تعلوه شبكة من الفوانيس، وصحن تحيط به الأروقة، ومئذنتان رشيقتان تحدّدان القبلة، وجسران يعبران إلى قصر العدل."
+  },
+  {
+   "at": "#agCap > div > b",
+   "en": "Structure &amp; services",
+   "ar": "الهيكل والخدمات"
+  },
+  {
+   "at": "#agCap > div > p",
+   "en": "Re-imagined here as a building model: columns, riwaq roofs and the services woven through them, water, fire protection and air.",
+   "ar": "أُعيد تصوّره هنا نموذجاً للمبنى: الأعمدة وأسقف الأروقة والخدمات المنسوجة بينها، المياه والحماية من الحريق والهواء."
+  },
+  {
+   "at": "#agCap > div > b",
+   "en": "The built work",
+   "ar": "العمل المنفّذ"
+  },
+  {
+   "at": "#agCap > div > p",
+   "en": "Riyadh limestone, rows of square and triangular openings, shaded squares lined with palms, set back into the old city around Al Masmak. Completed in 1992.",
+   "ar": "حجر الرياض الجيري، وصفوف من الفتحات المربعة والمثلثة، وساحات مظللة بالنخيل، في قلب المدينة القديمة حول قصر المصمك. اكتمل عام 1992."
+  },
+  {
+   "at": "#agCap > div > b",
+   "en": "A walk through it",
+   "ar": "جولة في المكان"
+  },
+  {
+   "at": "#agCap > div > p",
+   "en": "From the hush of the prayer hall, out through the arcades and up over the minarets, the place as it is lived.",
+   "ar": "من سكينة بيت الصلاة، عبر الأروقة وصعوداً فوق المآذن، المكان كما يُعاش."
+  },
+  {
+   "at": "#agStage",
+   "en": "<div><i></i><b>01</b>Plan</div><div><i></i><b>02</b>Massing</div><div><i></i><b>03</b>Structure · MEP</div><div><i></i><b>04</b>Built</div><div><i></i><b>05</b>Walkthrough</div>",
+   "ar": "<div><i></i><b>01</b>المخطط</div><div><i></i><b>02</b>الكتلة</div><div><i></i><b>03</b>الهيكل · الخدمات</div><div><i></i><b>04</b>المنفّذ</div><div><i></i><b>05</b>الجولة</div>"
+  },
+  {
+   "at": "#exp > div.dx2-top > div.lbl.l",
+   "en": "What we do",
+   "ar": "ما نقوم به"
+  },
+  {
+   "at": "#exp > div.dx2-top > h2",
+   "en": "Seven <em>disciplines.</em>",
+   "ar": "سبعة <em>تخصصات.</em>"
+  },
+  {
+   "at": "#exp > a.lnk.dx2-all",
+   "en": "All expertise <i></i>",
+   "ar": "جميع الخبرات <i></i>"
+  },
+  {
+   "at": "#sel > div.sd-hd > div > div.lbl.l",
+   "en": "Selected work",
+   "ar": "أعمال مختارة"
+  },
+  {
+   "at": "#sel > div.sd-hd > div > h2",
+   "en": "Places that <em>endure.</em>",
+   "ar": "أماكن <em>تبقى.</em>"
+  },
+  {
+   "at": "#sel > div.sd-hd > a.lnk",
+   "en": "All projects <i></i>",
+   "ar": "جميع المشاريع <i></i>"
+  },
+  {
+   "at": "#sdA",
+   "en": "Drawn",
+   "ar": "رسم"
+  },
+  {
+   "at": "#sdB",
+   "en": "Built",
+   "ar": "بناء"
+  },
+  {
+   "at": "#hon3 > div.h3-pn > div.h3-top > div.lbl.l",
+   "en": "Honours",
+   "ar": "الجوائز"
+  },
+  {
+   "at": "#hon3 > div.h3-pn > div.h3-top > h2",
+   "en": "Five decades of <em>recognition.</em>",
+   "ar": "خمسة عقود من <em>التقدير.</em>"
+  },
+  {
+   "at": "#iso > div.iso-in > div.iso-wrap > div.iso-h > div.lbl.l",
+   "en": "Standards &amp; certification",
+   "ar": "المعايير والاعتمادات"
+  },
+  {
+   "at": "#iso > div.iso-in > div.iso-wrap > div.iso-h > h2",
+   "en": "Certified to the<br/><em>standards</em> we build by.",
+   "ar": "معتمدون وفق <em>المعايير</em><br>التي نبني بها."
+  },
+  {
+   "at": "#iso > div.iso-in > div.iso-wrap > div.iso-h > p",
+   "en": "ISO 9001 certified since 1998, with integrated management systems certified to ISO 9001:2015, ISO 14001 and ISO 45001, and information security to ISO 27001.",
+   "ar": "حاصلون على شهادة ISO 9001 منذ عام 1998، مع أنظمة إدارة متكاملة معتمدة وفق ISO 9001:2015 وISO 14001 وISO 45001، وأمن المعلومات وفق ISO 27001."
+  },
+  {
+   "at": "#iso > div.iso-cr",
+   "en": "<span class=\"cr\"><b>Ministry of Culture</b><span>Diriyah</span></span>",
+   "ar": "<span class=\"cr\"><b>وزارة الثقافة</b><span>الدرعية</span></span>"
+  },
+  {
+   "at": "#app > div.view > section.lc > div.lc-in > div.lbl.l",
+   "en": "Our offices · select a city",
+   "ar": "مكاتبنا · اضغط على مدينة"
+  },
+  {
+   "at": "#app > div.view > section.lc > div.lc-in > h2",
+   "en": "Three offices.<br/>Twenty <em>countries.</em>",
+   "ar": "ثلاثة مكاتب.<br>عشرون <em>دولة.</em>"
+  },
+  {
+   "at": "#app > div.view > section.lc > div.lc-in > div.lc-s > div > small",
+   "en": "Years",
+   "ar": "عاماً"
+  },
+  {
+   "at": "#app > div.view > section.lc > div.lc-in > div.lc-s > div > small",
+   "en": "Projects",
+   "ar": "مشروع"
+  },
+  {
+   "at": "#app > div.view > section.lc > div.lc-in > div.lc-s > div > small",
+   "en": "Countries",
+   "ar": "دولة"
+  },
+  {
+   "at": "#app > div.view > section.lc > div.lc-in > a.lnk",
+   "en": "Contact our offices <i></i>",
+   "ar": "تواصل مع مكاتبنا <i></i>"
+  },
+  {
+   "at": "#app > div.view > section.lc > div.lc-key",
+   "en": "<span><i class=\"k1\"></i>Studio</span><span><i class=\"k2\"></i>Selected project</span><span><i class=\"k3\"></i>Countries of work</span>",
+   "ar": "<span><i class=\"k1\"></i>مكتب</span><span><i class=\"k2\"></i>مشروع مختار</span><span><i class=\"k3\"></i>دول العمل</span>"
+  }
+ ],
+ "studio": [
+  {
+   "at": "#app > div.view > section.wb-hero > div.wb-lbl",
+   "en": "About · Who we are",
+   "ar": "عن الشركة · من نحن"
+  },
+  {
+   "at": "#app > div.view > section.wb-hero > h1.wb-h1",
+   "en": "Who We Are",
+   "ar": "من نحن"
+  },
+  {
+   "at": "#app > div.view > section.wb-hero > p.wb-tag",
+   "en": "<span class=\"a\">We believe that architecture is a living dialogue</span><span class=\"b\">connecting past and present, culture and innovation, people and place.</span>",
+   "ar": "<span class=\"a\">نؤمن بأن فن العمارة هو جسراً نابضاً بالحياة</span><span class=\"b\">يربط بين الجذور التاريخية والرؤى المستقبلية، وبين التراث والتكنولوجيا، وبين الأفراد وأماكنهم.</span>"
+  },
+  {
+   "at": "#app > div.view > section.wb-hero > figure.wb-hpic > figcaption",
+   "en": "The DAO leadership",
+   "ar": "قيادة دار العمران"
+  },
+  {
+   "at": "#app > div.view > section.wb-found > div.wb-ft > p.wb-lead",
+   "en": "Founded in 1979 by Dr. Rasem Badran, Dar Al Omran – Rasem Badran (DAO-Badran) is a multidisciplinary consultancy specializing in <em>architecture, engineering, urban planning, landscape architecture, and project delivery.</em>",
+   "ar": "في عام 1979، أسس الدكتور راسم بدران، دار العمران – راسم بدران، التي سرعان ما أصبحت رائدة في تقديم تصاميم متجذرة في الثقافة المحلية، وسط بيئة يغلب عليها الطابع المعماري الموحّد. اليوم، نحن شركة عالمية متعددة التخصصات تعمل في مجال <em>التصميم المعماري والهندسي، التخطيط الحضري، والاشراف الهندسي</em>."
+  },
+  {
+   "at": "#app > div.view > section.wb-found > div.wb-ft > p.wb-lead2",
+   "en": "We design places that respect local identity, support sustainable development, and create lasting value for communities across the Middle East and beyond.",
+   "ar": "نلتزم بابتكار بيئات عمرانية تعزز الهوية وتلهم لمستقبل أكثر استدامة."
+  },
+  {
+   "at": "#app > div.view > section.wb-man > div.wb-mh > h2.wb-mt",
+   "en": "Our Manifesto",
+   "ar": "نهجنا"
+  },
+  {
+   "at": "#app > div.view > section.wb-man > div.wb-mh > figure.wb-md > figcaption > span",
+   "en": "The Grand Mosque · Riyadh",
+   "ar": "الجامع الكبير · الرياض"
+  },
+  {
+   "at": "#app > div.view > section.wb-man > div.wb-mh > figure.wb-md > figcaption > span",
+   "en": "Royal Art Museum · Riyadh",
+   "ar": "متحف الفنون الملكي · الرياض"
+  },
+  {
+   "at": "#app > div.view > section.wb-man > div.wb-mh > figure.wb-md > figcaption > span",
+   "en": "Darat Al-Malik Abdulaziz · Riyadh",
+   "ar": "دارة الملك عبدالعزيز · الرياض"
+  },
+  {
+   "at": "#app > div.view > section.wb-man > div.wb-mh > figure.wb-md > figcaption > span",
+   "en": "Al Waha &amp; Salah Eldeen · Riyadh",
+   "ar": "الواحة وصلاح الدين · الرياض"
+  },
+  {
+   "at": "#app > div.view > section.wb-man > ol.wb-ml > li > p.wb-w",
+   "en": "We believe that architecture is the art of connection: honoring the stories of the past while designing spaces that inspire the future.",
+   "ar": "نؤمن بأن العمارة هي فن الربط بين الأزمنة، حيث نكرّم حكايات الماضي ونصمم فضاءات عمرانية تلهم المستقبل."
+  },
+  {
+   "at": "#app > div.view > section.wb-man > ol.wb-ml > li > p.wb-w",
+   "en": "From bustling cultural centers to tranquil urban sanctuaries, every space reflects our commitment to heritage, human connection, and harmony with nature.",
+   "ar": "من المراكز الثقافية النابضة بالحياة إلى الفضاءات الحضرية الهادئة، يعكس كل فراغ التزامنا بالتراث، والتواصل الإنساني، والتناغم مع الطبيعة."
+  },
+  {
+   "at": "#app > div.view > section.wb-man > ol.wb-ml > li > p.wb-w",
+   "en": "In every project, we honor the land it stands on and the heritage it carries, blending the wisdom of history with the tools of tomorrow to build a sustainable, human-centered future.",
+   "ar": "في كل مشروع، نكرّم الأرض التي يقوم عليها والإرث الذي يحمله، فنمزج بين حكمة التاريخ وأدوات الحاضر لبناء غدٍ مستدام يتمحور حول الإنسان"
+  },
+  {
+   "at": "#app > div.view > section.wb-ach > div.wb-ab > h2.wb-at",
+   "en": "Our Achievements",
+   "ar": "إنجازاتنا"
+  },
+  {
+   "at": "#app > div.view > section.wb-ach > div.wb-ab > p",
+   "en": "Dar Al Omran – Rasem Badran has been ISO 9001 certified since 1998 and maintains integrated management systems certified to ISO 9001:2015, ISO 14001, and ISO 45001, reflecting our commitment to quality, environmental responsibility, and occupational health and safety.",
+   "ar": "دار العمران – راسم بدران حاصلة على شهادة ISO 9001 منذ عام 1998، ولديها شهادة إدارة الجودة التي تفي بالمتطلبات والمعايير الجديدة لـ ISO 9001:2015، وISO 14001، وISO 45001. كما يتم تصنيف دار العمران سنويًا بين أفضل 225 شركة تصميم دولية في تصنيف Engineering News Record (ENR)."
+  },
+  {
+   "at": "#app > div.view > section.wb-ach > div.wb-lg > div.wb-lh",
+   "en": "Recognition",
+   "ar": "التقدير والجوائز"
+  },
+  {
+   "at": "#app > div.view > section.wb-ach > div.wb-lg > div.wb-lh",
+   "en": "Certification &amp; rankings",
+   "ar": "الشهادات والتصنيفات"
+  }
+ ],
+ "rasem-badran": [
+  {
+   "at": "#app > div.view > section.lp-hero > div.lp-ht > div.wb-lbl",
+   "en": "About · Leadership",
+   "ar": "عن الشركة · القيادة"
+  },
+  {
+   "at": "#app > div.view > section.lp-hero > div.lp-ht > h1.lp-h1",
+   "en": "Our <em>Leadership</em>",
+   "ar": "المؤسسون <em>والقيادة</em>"
+  },
+  {
+   "at": "#app > div.view > section.lp-hero > div.lp-ht > p.ex-k",
+   "en": "Dar Al Omran - Rasem Badran",
+   "ar": "دار العمران - راسم بدران"
+  },
+  {
+   "at": "#app > div.view > section.lp-hero > figure.lp-sk > figcaption",
+   "en": "Justice Palace, Qasr Al Hukm District · Sketch",
+   "ar": "قصر العدل، منطقة قصر الحكم · رسم تخطيطي"
+  },
+  {
+   "at": "#lpRB > div.lp-pic > figcaption.lp-cap",
+   "en": "<span>01</span><span>Founder &amp; Principal Architect</span>",
+   "ar": "<span>01</span><span>المؤسس ورئيس المعماريين</span>"
+  },
+  {
+   "at": "#lpRB > div.lp-tx > div.lp-role",
+   "en": "Founder &amp; Principal Architect",
+   "ar": "المؤسس ورئيس المعماريين"
+  },
+  {
+   "at": "#lpRB > div.lp-tx > h2.lp-nm",
+   "en": "<small>Dr.</small><span class=\"w\">Rasem</span> <span class=\"w\"><em>Badran</em></span>",
+   "ar": "<small>الدكتور</small><span class=\"w\">راسم</span> <span class=\"w\"><em>بدران</em></span>"
+  },
+  {
+   "at": "#lpRB > div.lp-tx > p.lp-p",
+   "en": "Born in 1945, the internationally renowned Palestinian-Jordanian architect, Dr. Rasem Badran, graduated with B.Sc. in Architectural Engineering from the Technical University T.H. of Darmstadt, Germany in 1970. He received an honorary PhD in Architectural design from the Jordan University of Science and Technology for his achievements in the field of Architectural Design and theory in 2002.",
+   "ar": "وُلِدَ في عام 1945، المهندس المعماري الفلسطيني الأردني ذو الشهرة العالمية، الدكتور راسم بدران، وتخرج بشهادة البكالوريوس في الهندسة المعمارية من جامعة دارمشتات التقنية في ألمانيا عام 1970. حصل على الدكتوراه الفخرية في التصميم المعماري من جامعة العلوم والتكنولوجيا الأردنية عام 2002 تقديرًا لإنجازاته في مجال التصميم المعماري والنظرية المعمارية."
+  },
+  {
+   "at": "#lpRB > div.lp-tx > p.lp-p",
+   "en": "Dr. Rasem Badran’s works are based on a methodological approach in defining Architecture as a continuous dialogue between contemporary needs and historical inherited cultural values. His belief shaped our path at DAR AL OMRAN “We derive from the past what we design for today to withstand the future.” The team of highly qualified architects design contemporary solutions derived from regional and cultural heritage that is compatible with the local environment.",
+   "ar": "تعتمد أعمال الدكتور راسم بدران على منهجية تعريف العمارة كحوار مستمر بين الاحتياجات المعاصرة والقيم الثقافية الموروثة. هذا الإيمان شكل نهجنا في دار العمران: “نستنبط من الماضي ما نصممه اليوم ليستمر في المستقبل.”"
+  },
+  {
+   "at": "#lpRB > div.lp-tx > blockquote.lp-q",
+   "en": "“We derive from the past what we design for today to withstand the future.”",
+   "ar": "“نستنبط من الماضي ما نصممه اليوم ليستمر في المستقبل.”"
+  },
+  {
+   "at": "#lpRB > div.lp-tx > p.lp-p",
+   "en": "Dr. Rasem Badran is the 2019 recipient of the prestigious Tamayouz Lifetime Achievement Award for Architecture.",
+   "ar": "حصل الدكتور راسم بدران على جائزة “تميّز” للإنجاز المعماري مدى الحياة تقديرًا لمسيرته الكاملة في عام 2019 وجائزة الآغا خان للعمارة 1995 وجائزة المعماريين العرب والعديد من الجوائز الدولية والمحلية."
+  },
+  {
+   "at": "#lpRB > div.lp-tx > dl.lp-f",
+   "en": "<div><dt>Born</dt><dd data-yr=\"1945\">1945</dd></div><div><dt>B.Sc. Architectural Engineering, TU Darmstadt</dt><dd data-yr=\"1970\">1970</dd></div><div><dt>Honorary PhD, Jordan University of Science and Technology</dt><dd data-yr=\"2002\">2002</dd></div><div><dt>Tamayouz Lifetime Achievement Award</dt><dd data-yr=\"2019\">2019</dd></div>",
+   "ar": "<div><dt>وُلد</dt><dd data-yr=\"1945\">1945</dd></div><div><dt>بكالوريوس الهندسة المعمارية، جامعة دارمشتات التقنية</dt><dd data-yr=\"1970\">1970</dd></div><div><dt>دكتوراه فخرية، جامعة العلوم والتكنولوجيا الأردنية</dt><dd data-yr=\"2002\">2002</dd></div><div><dt>جائزة تميّز للإنجاز مدى الحياة</dt><dd data-yr=\"2019\">2019</dd></div>"
+  },
+  {
+   "at": "#lpSS > div.lp-pic > figcaption.lp-cap",
+   "en": "<span>02</span><span>Founder of DAO KSA, Partner</span>",
+   "ar": "<span>02</span><span>مؤسس دار العمران السعودية، شريك</span>"
+  },
+  {
+   "at": "#lpSS > div.lp-tx > div.lp-role",
+   "en": "Founder of DAO KSA, Partner",
+   "ar": "مؤسس دار العمران السعودية، شريك"
+  },
+  {
+   "at": "#lpSS > div.lp-tx > h2.lp-nm",
+   "en": "<small>Dr.</small><span class=\"w\">Sami</span> <span class=\"w\"><em>Al Sabbagh</em></span>",
+   "ar": "<small>الدكتور</small><span class=\"w\">سامي</span> <span class=\"w\"><em>الصباغ</em></span>"
+  },
+  {
+   "at": "#lpSS > div.lp-tx > p.lp-p",
+   "en": "Dr. Al Sabbagh had graduated from the University of Texas at Arlington in 1982 and had later obtained his MArch Degree in Architecture from Southern California Institute of Architecture. Dr. Al Sabbagh also holds a PhD Degree in Architecture from Beirut Arab University. His area of research focuses on the continuous investigation of Ingenious discourses between Heritage and Contemporary Movements in Arab Cities, with focus on the city of Riyadh.",
+   "ar": "تخرج الدكتور سامي الصباغ من جامعة تكساس في آرلينغتون عام 1982، ثم حصل على درجة الماجستير في العمارة من معهد جنوب كاليفورنيا للعمارة. كما يحمل الدكتور سامي الصباغ درجة الدكتوراه في العمارة من جامعة بيروت العربية. يركّز مجال بحثه على دراسة الحوار الإبداعي بين التراث والحركات المعمارية المعاصرة في المدن العربية، مع تركيز خاص على مدينة الرياض."
+  },
+  {
+   "at": "#lpSS > div.lp-tx > p.lp-p",
+   "en": "Dr. Al Sabbagh’s experience includes thorough knowledge in promoting the highest standards of integrity, probity and corporate governance throughout the firm and particularly at board and management levels. His achievements include the building and modelling of the DAO KSA’s company structure, providing inspired leadership to his executive teams, establishing a great working relationship with the public sector and high-profile clients, and setting a course for company’s strategy, implementing effective policies and procedures.",
+   "ar": "تتضمن خبرات الدكتور الصباغ معرفة شاملة في تعزيز أعلى معايير النزاهة، والمصداقية، والحوكمة المؤسسية، وخاصة في مستويات الإدارة العليا ومجلس الإدارة. يتميز بتقديم قيادة ملهمة لفرق الإدارة التنفيذية، وإقامة علاقات عمل قوية مع القطاع العام والعملاء البارزين، وتحديد مسار استراتيجية الشركة، وتنفيذ السياسات والإجراءات الفعالة."
+  },
+  {
+   "at": "#lpSS > div.lp-tx > dl.lp-f",
+   "en": "<div><dt>University of Texas at Arlington</dt><dd data-yr=\"1982\">1982</dd></div><div><dt>MArch, Southern California Institute of Architecture</dt><dd>SCI-Arc</dd></div><div><dt>PhD in Architecture, Beirut Arab University</dt><dd>PhD</dd></div><div><dt>Research focus</dt><dd>Riyadh</dd></div>",
+   "ar": "<div><dt>جامعة تكساس في آرلينغتون</dt><dd data-yr=\"1982\">1982</dd></div><div><dt>ماجستير العمارة، معهد جنوب كاليفورنيا للعمارة</dt><dd>SCI-Arc</dd></div><div><dt>دكتوراه في العمارة، جامعة بيروت العربية</dt><dd>دكتوراه</dd></div><div><dt>محور البحث</dt><dd>الرياض</dd></div>"
+  }
+ ],
+ "expertise": [
+  {
+   "at": "#app > div.view > section.ex-hero > div.ex-top > div > div.wb-lbl",
+   "en": "About · Expertise",
+   "ar": "عن الشركة · خبراتنا"
+  },
+  {
+   "at": "#app > div.view > section.ex-hero > div.ex-top > div > h1.ex-h1",
+   "en": "Our <em>Services</em>",
+   "ar": "<em>خدماتنا</em>"
+  },
+  {
+   "at": "#app > div.view > section.ex-hero > div.ex-top > div > p.ex-k",
+   "en": "Dar Al Omran - Rasem Badran",
+   "ar": "دار العمران - راسم بدران"
+  },
+  {
+   "at": "#app > div.view > section.ex-hero > div.ex-top > p.ex-intro",
+   "en": "Dar Al Omran – Rasem Badran’s extensive track record showcases our proficiency in various building and infrastructural projects. We offer a wide range of professional services, including <b>urban planning and design, architectural and engineering design, landscape architecture, and interior design.</b> With our teams in Riyadh, Amman, and across the MENA Region, we deliver sustainable and culturally sensitive solutions that cater to our clients’ unique needs, reflecting our deep understanding of local identities and characteristics that make each place unique. Inspired by the visionary principles of Tamayouz lifetime achievement winner Dr. Rasem Badran, we continuously strive for excellence and innovation in every project.",
+   "ar": "يُجسّد سجل دار العمران – راسم بدران الحافل خبرتنا الواسعة في تنفيذ مشاريع معمارية وبُنى تحتية متنوعة. نقدم مجموعة متكاملة من الخدمات المهنية، تشمل <b>التخطيط الحضري، والتصميم المعماري والهندسي، وهندسة المشاهد الطبيعية وتنسيق الموقع، والتصميم الداخلي.</b> من مقراتنا في الرياض وعمان، وعبر منطقة الشرق الأوسط وإفريقيا، نوفر حلولًا مستدامة مصممة خصيصًا لتلبية احتياجات عملائنا، تعبّر عن فهمنا العميق للهوية المحلية وخصائص المكان. نواصل التميز والابتكار في جميع مشاريعنا مستلهمين من رؤية ونهج الدكتور راسم بدران، الحائز على جائزة الأغا خان للعمارة."
+  },
+  {
+   "at": "#app > div.view > section.ex-list > div.ex-lh > span.ex-nl",
+   "en": "Services,<br/>one studio.",
+   "ar": "خدمة،<br>استوديو واحد."
+  },
+  {
+   "at": "#app > div.view > section.ex-list > div.ex-lh > span.ex-hint",
+   "en": "Hover a service to see it built",
+   "ar": "مرّر المؤشر على خدمة لترى كيف تُبنى"
+  }
+ ],
+ "projects": [
+  {
+   "at": "#app > div.view > section.wk-h > div.wk-tx > div.lbl.l",
+   "en": "Work",
+   "ar": "المشاريع"
+  },
+  {
+   "at": "#app > div.view > section.wk-h > div.wk-tx > h1",
+   "en": "<span class=\"ln\"><span>Our</span></span><span class=\"ln\"><span><em>work.</em></span></span>",
+   "ar": "<span class=\"ln\"><span><em>أعمالنا.</em></span></span>"
+  },
+  {
+   "at": "#app > div.view > section.wk-h > div.wk-tx > p",
+   "en": "<b id=\"wkN\">0</b> projects across <b>14</b> sectors and more than twenty countries, from mosques and museums to cities, homes and hospitals.",
+   "ar": "<b id=\"wkN\">0</b> مشروعًا في <b>14</b> قطاعًا وأكثر من عشرين دولة، من المساجد والمتاحف إلى المدن والمنازل والمستشفيات."
+  },
+  {
+   "at": "#app > div.view > section.wk-h > div.wk-now > span.lbl.l",
+   "en": "Now showing",
+   "ar": "المعروض الآن"
+  },
+  {
+   "at": "#app > div.view > section.wk-h > div.wk-dn > span",
+   "en": "Explore",
+   "ar": "استكشف"
+  },
+  {
+   "at": "#wkV > button.on",
+   "en": "Gallery",
+   "ar": "معرض"
+  },
+  {
+   "at": "#wkV > button",
+   "en": "Index",
+   "ar": "فهرس"
+  },
+  {
+   "at": "#wkT",
+   "en": "All work",
+   "ar": "جميع الأعمال"
+  }
+ ],
+ "studios": [
+  {
+   "at": "#app > div.view > section.lc > div.lc-in > div.lc-s > div > small",
+   "en": "Years",
+   "ar": "عاماً"
+  },
+  {
+   "at": "#app > div.view > section.lc > div.lc-in > div.lc-s > div > small",
+   "en": "Projects",
+   "ar": "مشروع"
+  },
+  {
+   "at": "#app > div.view > section.lc > div.lc-in > div.lc-s > div > small",
+   "en": "Countries",
+   "ar": "دولة"
+  }
+ ],
+ "journal": [
+  {
+   "at": "#app > div.view.in-v > section.in-hero > div > div.wb-lbl",
+   "en": "Insights · News",
+   "ar": "رؤى · الأخبار"
+  },
+  {
+   "at": "#app > div.view.in-v > section.in-hero > div > h1.so-h1",
+   "en": "Latest <em>News</em>",
+   "ar": "اخر <em>الأخبار</em>"
+  },
+  {
+   "at": "#app > div.view.in-v > section.in-hero > div > p.ex-k",
+   "en": "Dar Al Omran - Rasem Badran",
+   "ar": "دار العمران - راسم بدران"
+  }
+ ],
+ "people": [
+  {
+   "at": "#app > div.view > section.pe-hero > div > div.wb-lbl",
+   "en": "About · People",
+   "ar": "عن الشركة · فريقنا"
+  },
+  {
+   "at": "#app > div.view > section.pe-hero > div > h1.pe-h1",
+   "en": "People of <em>DAO-Badran</em>",
+   "ar": "فريق <em>دار العمران-بدران</em>"
+  },
+  {
+   "at": "#app > div.view > section.pe-hero > div > p.ex-k",
+   "en": "Dar Al Omran - Rasem Badran",
+   "ar": "دار العمران - راسم بدران"
+  },
+  {
+   "at": "#app > div.view > section.pe-hero > div > p.so-intro",
+   "en": "Dar Al Omran – Rasem Badran is a collective of passionate thinkers, innovators, and cultural storytellers shaping meaningful spaces. Here, we are not just building projects; we are shaping legacies and enriching lives.",
+   "ar": "دار العمران – راسم بدران هي مجموعة من المفكرين والمبدعين ورواة القصص الثقافية المتحمسين الذين يشكلون مساحات ذات معنى. هنا، لا نبني مشاريع فحسب، بل نرسم إرثًا ونثري حياة الناس."
+  },
+  {
+   "at": "#app > div.view > section.pe-hero > div > a.pe-join",
+   "en": "Explore how you can become part of our story <i></i>",
+   "ar": "اكتشف كيف يمكنك أن تصبح جزءًا من قصتنا <i></i>"
+  },
+  {
+   "at": "#app > div.view > section.pe-hero > figure.pe-mos > figcaption",
+   "en": "<b id=\"ppTot\">47</b> people · Riyadh · Amman",
+   "ar": "<b id=\"ppTot\">47</b> شخصًا · الرياض · عمّان"
+  },
+  {
+   "at": "#pvX",
+   "en": "Close <span>×</span>",
+   "ar": "إغلاق <span>×</span>"
+  }
+ ],
+ "school-of-thought": [
+  {
+   "at": "#app > div.view > section.so-hero > div.so-ht > div.wb-lbl",
+   "en": "About · School of Thought",
+   "ar": "عن الشركة · المدرسة الفكرية"
+  },
+  {
+   "at": "#app > div.view > section.so-hero > div.so-ht > h1.so-h1",
+   "en": "School of <em>Thought</em>",
+   "ar": "المدرسة <em>الفكرية</em>"
+  },
+  {
+   "at": "#app > div.view > section.so-hero > div.so-ht > p.ex-k",
+   "en": "Dar Al Omran - Rasem Badran",
+   "ar": "دار العمران - راسم بدران"
+  },
+  {
+   "at": "#app > div.view > section.so-hero > div.so-ht > p.so-intro",
+   "en": "Founded by Dr. Rasem Badran’s pioneering school of thought, every project at Dar Al Omran – Rasem Badran is shaped by the following principles:",
+   "ar": "تأسست دار العمران – راسم بدران على مدرسة الفكر الرائدة للدكتور المعمار راسم بدران، حيث يتم تشكيل كل مشروع وفقًا للمبادئ التالية:"
+  },
+  {
+   "at": "#app > div.view > section.so-hero > figure.so-hp > figcaption",
+   "en": "The Grand Mosque, Qasr Al Hukm District · Sketch",
+   "ar": "الجامع الكبير، منطقة قصر الحكم · رسم تخطيطي"
+  },
+  {
+   "at": "#app > div.view > ol.so-l > li > div.tx > h2",
+   "en": "Cultural Connection",
+   "ar": "التواصل الثقافي"
+  },
+  {
+   "at": "#app > div.view > ol.so-l > li > div.tx > p",
+   "en": "Architecture is a living dialogue between people, places, and time. We honor and reinterpret heritage and local identities to design meaningful, contextually rooted spaces.",
+   "ar": "العمارة حوار مستمر يربط بين الإنسان والمكان والزمان. دار العمران تحترم التراث والهوية المحلية وتعيد تصورها لتصميم فضاءات وفراغات نابضة بالحياة ومتجذرة في بيئتها."
+  },
+  {
+   "at": "#app > div.view > ol.so-l > li > figure.so-im > figcaption",
+   "en": "The Justice Palace, Riyadh",
+   "ar": "قصر العدل، الرياض"
+  },
+  {
+   "at": "#app > div.view > ol.so-l > li > div.tx > h2",
+   "en": "Human-Centered Innovation",
+   "ar": "ابتكار في خدمة الإنسان"
+  },
+  {
+   "at": "#app > div.view > ol.so-l > li > div.tx > p",
+   "en": "By integrating people-focused design and advanced technologies, we enhance experiences, foster belonging, and solve contemporary challenges.",
+   "ar": "من خلال الجمع بين التصميم الإنساني والتكنولوجيا المتقدمة، نخلق التجارب، ونعزز الشعور بالانتماء، ونواجه تحديات العصر نوفر حلولًا معمارية تستجيب لمتغيرات العصر دون التفريط في القيم الجوهرية للمكان."
+  },
+  {
+   "at": "#app > div.view > ol.so-l > li > figure.so-im > figcaption",
+   "en": "Royal Art Museum, Riyadh",
+   "ar": "متحف الفنون الملكي، الرياض"
+  },
+  {
+   "at": "#app > div.view > ol.so-l > li > div.tx > h2",
+   "en": "Sustainability with Purpose",
+   "ar": "استدامة هادفة"
+  },
+  {
+   "at": "#app > div.view > ol.so-l > li > div.tx > p",
+   "en": "Merging cultural heritage with environmental responsibility, we design spaces that endure physically and culturally for generations.",
+   "ar": "عبر الموازنة بين الإرث الثقافي والمسؤولية البيئية، نصمم بيئات تدوم على المستويين المادي والثقافي عبر الأجيال، نؤمن بأن الاستدامة تتجاوز الجوانب البيئية لتشمل أيضًا البعد الثقافي والاجتماعي. نعيد توظيف الأنماط المعمارية المحلية والموارد الطبيعية بكفاءة لنصمم بيئات تدوم عبر الأجيال وتتكيف مع متغيرات الزمن."
+  },
+  {
+   "at": "#app > div.view > ol.so-l > li > figure.so-im > figcaption",
+   "en": "Jubbah, Hail",
+   "ar": "جبة، حائل"
+  },
+  {
+   "at": "#app > div.view > ol.so-l > li > div.tx > h2",
+   "en": "Collaborative Impact",
+   "ar": "رؤية مشتركة لمستقبل مستدام"
+  },
+  {
+   "at": "#app > div.view > ol.so-l > li > div.tx > p",
+   "en": "Partnering with clients and communities, we create solutions that respond to cultural and environmental challenges, shaping shared futures.",
+   "ar": "نعمل جنبًا إلى جنب مع عملائنا والمجتمعات المحلية لتطوير حلول معمارية تتفاعل مع التحولات الثقافية والبيئية. نؤمن بأن العمارة ليست عملاً فرديًا، بل نتاج رؤية تعاونية تسهم في رسم مستقبل أكثر توازنًا واستدامة."
+  },
+  {
+   "at": "#app > div.view > ol.so-l > li > figure.so-im > figcaption",
+   "en": "Ad Dabab Street, Riyadh",
+   "ar": "شارع الضباب، الرياض"
+  }
+ ],
+ "blogs": [
+  {
+   "at": "#app > div.view.in-v > section.in-hero > div.wb-lbl",
+   "en": "Insights · Blogs",
+   "ar": "رؤى · المدونات"
+  },
+  {
+   "at": "#app > div.view.in-v > section.in-hero > h1.so-h1",
+   "en": "<em>Blogs</em>",
+   "ar": "<em>المدونات</em>"
+  },
+  {
+   "at": "#app > div.view.in-v > section.in-hero > p.ex-k",
+   "en": "Dar Al Omran - Rasem Badran",
+   "ar": "دار العمران - راسم بدران"
+  }
+ ],
+ "publications": [
+  {
+   "at": "#app > div.view.in-v > section.in-hero > div.wb-lbl",
+   "en": "Insights · Publications",
+   "ar": "رؤى · المنشورات"
+  },
+  {
+   "at": "#app > div.view.in-v > section.in-hero > h1.so-h1",
+   "en": "<em>Publications</em>",
+   "ar": "<em>المنشورات</em>"
+  },
+  {
+   "at": "#app > div.view.in-v > section.in-hero > p.ex-k",
+   "en": "Dar Al Omran - Rasem Badran",
+   "ar": "دار العمران - راسم بدران"
+  }
+ ],
+ "careers": [
+  {
+   "at": "#app > div.view.in-v > section.in-hero > div.wb-lbl",
+   "en": "Careers",
+   "ar": "الوظائف"
+  },
+  {
+   "at": "#app > div.view.in-v > section.in-hero > h1.so-h1",
+   "en": "Job <em>Listings</em>",
+   "ar": "فرص <em>العمل</em>"
+  },
+  {
+   "at": "#app > div.view.in-v > section.in-hero > p.ex-k",
+   "en": "Dar Al Omran - Rasem Badran",
+   "ar": "دار العمران - راسم بدران"
+  }
+ ],
+ "contact": [
+  {
+   "at": "#app > div.view.in-v > section.in-hero.ct-h > div > div.wb-lbl",
+   "en": "Contact",
+   "ar": "تواصل معنا"
+  },
+  {
+   "at": "#app > div.view.in-v > section.in-hero.ct-h > div > h1.so-h1",
+   "en": "Our <em>Offices</em>",
+   "ar": "<em>مكاتبنا</em>"
+  },
+  {
+   "at": "#app > div.view.in-v > section.in-hero.ct-h > div > p.so-intro",
+   "en": "Dar Al Omran – Rasem Badran comprises four main offices located in Riyadh, Amman, and Baghdad – reach out to any of our regional offices for expert guidance.",
+   "ar": "تمتلك دار العمران – راسم بدران اربعة مكاتب رئيسية متواجدة في الرياض، عمان، وبغداد. للحصول على المساعدة بالامكان التواصل مع أي من مكاتبنا الإقليمية."
+  },
+  {
+   "at": "#app > div.view.in-v > section.in-hero.ct-h > div > div.ct-soc > span",
+   "en": "Follow Us",
+   "ar": "تابعنا:"
+  },
+  {
+   "at": "#app > div.view.in-v > section.in-hero.ct-h > figure.ct-sk > figcaption",
+   "en": "Riyadh office, Kattan Plaza · Sketch",
+   "ar": "مكتب الرياض، كتان بلازا · رسم تخطيطي"
+  },
+  {
+   "at": "#app > div.view.in-v > section.ct-f > div.ct-fi > div.wb-lbl",
+   "en": "Get in Touch",
+   "ar": "تواصل معنا"
+  },
+  {
+   "at": "#app > div.view.in-v > section.ct-f > div.ct-fi > h2",
+   "en": "Get in <em>Touch</em>",
+   "ar": "تواصل <em>معنا</em>"
+  },
+  {
+   "at": "#app > div.view.in-v > section.ct-f > div.ct-fi > p",
+   "en": "Interested in joining our talented team? Visit our <a href=\"#careers\">Careers page</a>.",
+   "ar": "هل أنت مهتم بالانضمام إلى فريقنا الموهوب؟ تفضل بزيارة <a href=\"#careers\">صفحة الوظائف</a> لدينا."
+  },
+  {
+   "at": "#ctForm > label.fl > span",
+   "en": "Name",
+   "ar": "الاسم"
+  },
+  {
+   "at": "#ctForm > label.fl > span",
+   "en": "Email Address",
+   "ar": "البريد الإلكتروني"
+  },
+  {
+   "at": "#ctForm > label.fl > span",
+   "en": "Phone",
+   "ar": "الهاتف"
+  },
+  {
+   "at": "#ctForm > label.fl > span",
+   "en": "Office",
+   "ar": "المكتب"
+  },
+  {
+   "at": "#ctForm > label.fl.w > span",
+   "en": "Message",
+   "ar": "الرسالة"
+  },
+  {
+   "at": "#ctForm > div.fa > button.btn > span",
+   "en": "Send",
+   "ar": "ارسال"
+  }
+ ]
+}

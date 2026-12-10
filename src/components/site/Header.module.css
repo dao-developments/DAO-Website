@@ -1,0 +1,8 @@
+.h { position: fixed; inset: 0 0 auto; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 22px var(--pad); pointer-events: none; }
+.h > * { pointer-events: auto; }
+.logo img { height: 36px; width: auto; }
+.nav { display: flex; gap: clamp(16px, 2.4vw, 36px); font-family: var(--f-heading); font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; }
+.nav a { opacity: .85; transition: opacity .3s; }
+.nav a:hover { opacity: 1; }
+.lang { color: var(--c-orange); }
+@media (max-width: 900px) { .nav a:not(.lang) { display: none; } }

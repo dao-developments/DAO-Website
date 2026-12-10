@@ -1,0 +1,902 @@
+{
+ "_note": "Home page content. Every visible string is {en, ar}. Images are paths under /public. Generated from the prototype; edit here, later import into Payload.",
+ "hero": {
+  "label": {
+   "en": "Dar Al Omran · since 1979",
+   "ar": "دار العمران · منذ 1979"
+  },
+  "title": {
+   "en": "Designing the places<br/>that <em>endure.</em>",
+   "ar": "نصمّم الأماكن<br/>التي <em>تبقى.</em>"
+  },
+  "statement": {
+   "en": "For more than four decades we have shaped places that belong to their land, their people and their time, from the historic heart of Riyadh to cities across twenty countries.",
+   "ar": "على مدى أكثر من أربعة عقود صمّمنا أماكن تنتمي إلى أرضها وناسها وزمانها، من قلب الرياض التاريخي إلى مدن في عشرين دولة."
+  },
+  "credit": {
+   "en": "Royal Art Museum · Riyadh",
+   "ar": "متحف الفنون الملكي · الرياض"
+  },
+  "image": {
+   "src": "/img/e-ram-hero-4800.webp",
+   "alt": {
+    "en": "Royal Art Museum",
+    "ar": "متحف الفنون الملكي"
+   }
+  },
+  "foreground": "/img/e-ram-fg-3200.webp"
+ },
+ "rasem": {
+  "label": {
+   "en": "Founder · Architect · since 1979",
+   "ar": "المؤسس · معماري · منذ 1979"
+  },
+  "name": {
+   "en": "Rasem<br/><em>Badran</em>",
+   "ar": "راسم<br/><em>بدران</em>"
+  },
+  "tagline": {
+   "en": "He draws before he builds.",
+   "ar": "يرسم قبل أن يبني."
+  },
+  "body": {
+   "en": "Five decades of architecture grown from culture, climate and memory, from the historic heart of Riyadh to cities across the Arab world.",
+   "ar": "خمسة عقود من العمارة النابعة من الثقافة والمناخ والذاكرة، من قلب الرياض التاريخي إلى مدن العالم العربي."
+  },
+  "milestonesHtml": {
+   "en": "<li><b>1979</b>Founded Dar Al Omran</li><li><b>1995</b>Aga Khan Award</li><li><b>2019</b>Tamayouz Lifetime Achievement</li><li><b>2019</b>Al Fozan Lifetime Achievement</li>",
+   "ar": "<li><b>1979</b>تأسيس دار العمران</li><li><b>1995</b>جائزة الآغا خان للعمارة</li><li><b>2019</b>جائزة تميّز للإنجاز مدى الحياة</li><li><b>2019</b>جائزة الفوزان للإنجاز مدى الحياة</li>"
+  },
+  "link": {
+   "en": "His story",
+   "ar": "قصته"
+  },
+  "portrait": "/img/rb-cut10.webp",
+  "works": [
+   {
+    "slug": "the-grand-mosque-riyadh",
+    "image": "/img/gm-hq2.webp",
+    "name": {
+     "en": "The Grand Mosque",
+     "ar": "الجامع الكبير"
+    }
+   },
+   {
+    "slug": "the-justice-palace",
+    "image": "/img/w/the-justice-palace-1.webp",
+    "name": {
+     "en": "Justice Palace",
+     "ar": "قصر العدل"
+    }
+   },
+   {
+    "slug": "king-abdulaziz-historical-center",
+    "image": "/img/w/king-abdulaziz-historical-center-1.webp",
+    "name": {
+     "en": "King Abdulaziz Historical Center",
+     "ar": "مركز الملك عبدالعزيز التاريخي"
+    }
+   },
+   {
+    "slug": "amman-city-hall",
+    "image": "/img/w/amman-city-hall-1.webp",
+    "name": {
+     "en": "Amman City Hall",
+     "ar": "مبنى أمانة عمّان"
+    }
+   }
+  ]
+ },
+ "grandMosque": {
+  "label": {
+   "en": "The winning project · 1984",
+   "ar": "المشروع الفائز · 1984"
+  },
+  "title": {
+   "en": "The Grand Mosque <em>of Riyadh</em>",
+   "ar": "المسجد الكبير <em>في الرياض</em>"
+  },
+  "body": {
+   "en": "The prayer hall was designed to accommodate 20,000 worshippers, making it one of the largest mosques in the region, while maintaining a human-scaled interior ambiance through layered courtyards, shaded arcades, and a well-balanced hierarchy of spaces.",
+   "ar": "تم تصميم قاعة الصلاة لاستيعاب 20,000 مصلٍّ، مما جعلها واحدة من أكبر المساجد في المنطقة، مع الحفاظ على أجواء داخلية بمقياس إنساني من خلال الفناءات المتدرجة، والأروقة المظللة، وتسلسل المساحات المتوازن."
+  },
+  "facts": [
+   {
+    "label": {
+     "en": "Worshippers",
+     "ar": "مصلٍّ"
+    },
+    "value": "20,000"
+   },
+   {
+    "label": {
+     "en": "Built-up area",
+     "ar": "المساحة المبنية"
+    },
+    "value": "30,000 m²"
+   },
+   {
+    "label": {
+     "en": "Design to completion",
+     "ar": "التصميم والإشراف"
+    },
+    "value": "1984–92"
+   },
+   {
+    "label": {
+     "en": "Aga Khan Award",
+     "ar": "جائزة الآغا خان"
+    },
+    "value": "1995"
+   }
+  ],
+  "walkthroughCta": {
+   "en": "Take the full walkthrough",
+   "ar": "ابدأ الجولة الكاملة"
+  },
+  "walkthroughSub": {
+   "en": "From the first plan to the prayer hall · five steps",
+   "ar": "من المخطط الأول إلى قاعة الصلاة · خمس مراحل"
+  },
+  "skip": {
+   "en": "Skip to our disciplines",
+   "ar": "انتقل إلى تخصصاتنا"
+  },
+  "credit": {
+   "en": "Qasr Al Hokm District · Riyadh",
+   "ar": "منطقة قصر الحكم · الرياض"
+  },
+  "image": "/img/gm-hq.webp"
+ },
+ "walkthrough": {
+  "pause": {
+   "en": "Pause",
+   "ar": "إيقاف مؤقت"
+  },
+  "play": {
+   "en": "Play",
+   "ar": "تشغيل"
+  },
+  "skip": {
+   "en": "Skip the walkthrough",
+   "ar": "تخطَّ الجولة"
+  },
+  "place": {
+   "en": "24°37′50″N · 46°42′38″E<br/>Ad Dirah, Riyadh",
+   "ar": "24°37′50″N · 46°42′38″E<br>الديرة، الرياض"
+  },
+  "title": {
+   "en": "The Grand Mosque <em>of Riyadh</em>",
+   "ar": "الجامع الكبير <em>في الرياض</em>"
+  },
+  "steps": [
+   {
+    "title": {
+     "en": "The plan",
+     "ar": "المخطط"
+    },
+    "body": {
+     "en": "Invited in 1984 to the competition for the Qasr Al Hokm District, Badran set out the old city’s heart anew: the mosque, the Justice Palace and the squares between them.",
+     "ar": "دُعي بدران عام 1984 إلى مسابقة تطوير منطقة قصر الحكم، فأعاد رسم قلب المدينة القديمة: الجامع وقصر العدل والساحات بينهما."
+    }
+   },
+   {
+    "title": {
+     "en": "The massing",
+     "ar": "الكتلة"
+    },
+    "body": {
+     "en": "A prayer hall crowned by a grid of lanterns, an arcaded sahn, two slender minarets marking the qibla, and two bridges crossing to the Justice Palace.",
+     "ar": "بيت صلاة تعلوه شبكة من الفوانيس، وصحن تحيط به الأروقة، ومئذنتان رشيقتان تحدّدان القبلة، وجسران يعبران إلى قصر العدل."
+    }
+   },
+   {
+    "title": {
+     "en": "Structure &amp; services",
+     "ar": "الهيكل والخدمات"
+    },
+    "body": {
+     "en": "Re-imagined here as a building model: columns, riwaq roofs and the services woven through them, water, fire protection and air.",
+     "ar": "أُعيد تصوّره هنا نموذجاً للمبنى: الأعمدة وأسقف الأروقة والخدمات المنسوجة بينها، المياه والحماية من الحريق والهواء."
+    }
+   },
+   {
+    "title": {
+     "en": "The built work",
+     "ar": "العمل المنفّذ"
+    },
+    "body": {
+     "en": "Riyadh limestone, rows of square and triangular openings, shaded squares lined with palms, set back into the old city around Al Masmak. Completed in 1992.",
+     "ar": "حجر الرياض الجيري، وصفوف من الفتحات المربعة والمثلثة، وساحات مظللة بالنخيل، في قلب المدينة القديمة حول قصر المصمك. اكتمل عام 1992."
+    }
+   },
+   {
+    "title": {
+     "en": "A walk through it",
+     "ar": "جولة في المكان"
+    },
+    "body": {
+     "en": "From the hush of the prayer hall, out through the arcades and up over the minarets, the place as it is lived.",
+     "ar": "من سكينة بيت الصلاة، عبر الأروقة وصعوداً فوق المآذن، المكان كما يُعاش."
+    }
+   }
+  ]
+ },
+ "disciplines": {
+  "label": {
+   "en": "What we do",
+   "ar": "ما نقوم به"
+  },
+  "title": {
+   "en": "Seven <em>disciplines.</em>",
+   "ar": "سبعة <em>تخصصات.</em>"
+  },
+  "all": {
+   "en": "All expertise",
+   "ar": "جميع الخبرات"
+  },
+  "_open": "The count \"seven\" is not from dao-badran.com. Decide the grouping before launch (see docs/BUILD-PLAN.md).",
+  "items": [
+   {
+    "title": {
+     "en": "Urban Design & Master Planning",
+     "ar": "التصميم والتخطيط العمراني"
+    },
+    "body": {
+     "en": "Regional and urban planning, regeneration and urban design, from first surveys and analysis to masterplans built on a deep reading of place.",
+     "ar": "التخطيط الإقليمي والحضري وتجديد المناطق والتصميم العمراني، من المسوحات والتحليل الأولي إلى مخططات رئيسية تنطلق من فهم عميق للمكان."
+    },
+    "image": "/img/al-khandaq-2.webp",
+    "credit": {
+     "en": "Al Khandaq · Madinah",
+     "ar": "الخندق · المدينة المنورة"
+    }
+   },
+   {
+    "title": {
+     "en": "Architectural Design",
+     "ar": "التصميم المعماري"
+    },
+    "body": {
+     "en": "Buildings shaped by local life, culture and climate, following Dr. Rasem Badran’s vision, from concept to construction.",
+     "ar": "مبانٍ تشكّلها أنماط الحياة والثقافة والمناخ المحلي، وفق رؤية الدكتور راسم بدران، من الفكرة حتى التنفيذ."
+    },
+    "image": "/img/royal-art-museum-1.webp",
+    "credit": {
+     "en": "Royal Art Museum · Riyadh",
+     "ar": "متحف الفنون الملكي · الرياض"
+    }
+   },
+   {
+    "title": {
+     "en": "Landscape Design",
+     "ar": "تصميم المناظر الطبيعية"
+    },
+    "body": {
+     "en": "Courtyards, gardens and public space designed for shade, water and the way people gather.",
+     "ar": "أفنية وحدائق وفضاءات عامة مصممة للظل والماء وطريقة اجتماع الناس."
+    },
+    "image": "/img/al-khandaq-3.webp",
+    "credit": {
+     "en": "Al Khandaq · Madinah",
+     "ar": "الخندق · المدينة المنورة"
+    }
+   },
+   {
+    "title": {
+     "en": "Interior Design",
+     "ar": "التصميم الداخلي"
+    },
+    "body": {
+     "en": "Creative ideas and precise technical solutions for interior space of the highest quality, original in every detail.",
+     "ar": "أفكار خلاقة وحلول تقنية دقيقة لفراغات داخلية عالية الجودة، بأصالة في كل تفصيل."
+    },
+    "image": "/img/dx/interior.webp",
+    "credit": {
+     "en": "Royal Art Museum · Riyadh",
+     "ar": "متحف الفنون الملكي · الرياض"
+    }
+   },
+   {
+    "title": {
+     "en": "Engineering Design",
+     "ar": "التصميم الهندسي"
+    },
+    "body": {
+     "en": "Structural, mechanical and electrical engineering, coordinated across disciplines to international and local codes.",
+     "ar": "هندسة إنشائية وميكانيكية وكهربائية منسّقة بين التخصصات وفق المعايير الدولية والمحلية."
+    },
+    "image": "/img/dx/arch.webp",
+    "credit": {
+     "en": "The Justice Palace · Riyadh",
+     "ar": "قصر العدل · الرياض"
+    }
+   },
+   {
+    "title": {
+     "en": "Contract Documents",
+     "ar": "وثائق العقد"
+    },
+    "body": {
+     "en": "Specifications to CSI and NBS, conditions of contract under FIDIC and World Bank forms, and bills of quantities to international methods.",
+     "ar": "مواصفات وفق CSI وNBS، وشروط العقد وفق FIDIC والبنك الدولي، وجداول الكميات وفق طرق القياس الدولية."
+    },
+    "image": "/img/feat/amman-city-hall.webp",
+    "credit": {
+     "en": "Amman City Hall · Amman",
+     "ar": "مبنى أمانة عمّان · عمّان"
+    }
+   },
+   {
+    "title": {
+     "en": "Value Engineering & BIM Applications",
+     "ar": "هندسة القيمة وتطبيقات BIM"
+    },
+    "body": {
+     "en": "The best balance of cost, reliability and performance through SAVE value methodology, and BIM from design to coordination.",
+     "ar": "أفضل توازن بين التكلفة والموثوقية والأداء وفق منهجية SAVE, ونمذجة معلومات البناء BIM من التصميم إلى التنسيق."
+    },
+    "image": "/img/dx/bim.webp",
+    "credit": {
+     "en": "The Grand Mosque · Building model",
+     "ar": "الجامع الكبير · نموذج المبنى"
+    }
+   }
+  ]
+ },
+ "selectedWork": {
+  "label": {
+   "en": "Selected work",
+   "ar": "أعمال مختارة"
+  },
+  "title": {
+   "en": "Places that <em>endure.</em>",
+   "ar": "أماكن <em>تبقى.</em>"
+  },
+  "all": {
+   "en": "All projects",
+   "ar": "جميع المشاريع"
+  },
+  "drawn": {
+   "en": "Drawn",
+   "ar": "رسم"
+  },
+  "built": {
+   "en": "Built",
+   "ar": "بناء"
+  },
+  "items": [
+   {
+    "slug": "ministry-of-culture",
+    "name": {
+     "en": "Ministry of Culture",
+     "ar": "وزارة الثقافة"
+    },
+    "place": {
+     "en": "Diriyah, Riyadh",
+     "ar": "الدرعية، الرياض"
+    },
+    "years": "2013 · 2019",
+    "body": {
+     "en": "A cultural and government building that bridges the historic At-Turaif district and its mosque with the present.",
+     "ar": "انطوى المشروع على إنشاء مبنى وزارة الثقافة في الرياض، مع التحدي المتمثل في الحفاظ على التناغم بين الماضي والمستقبل."
+    },
+    "sketch": "/img/sk/sel-ministry-of-culture.svg",
+    "image": "/img/feat/ministry-of-culture.webp"
+   },
+   {
+    "slug": "dirriyah-governorate",
+    "name": {
+     "en": "Dirriyah Governorate",
+     "ar": "محافظة الدرعية"
+    },
+    "place": {
+     "en": "Diriyah, Riyadh",
+     "ar": "الدرعية، الرياض"
+    },
+    "years": "2010–2013",
+    "body": {
+     "en": "A civic landmark set beside the At-Turaif World Heritage district, joining Najdi tradition to modern form.",
+     "ar": "يهدف المشروع إلى تصميم والإشراف على بناء معلم معماري معاصر في الدرعية يحترم ويدمج التراث الثقافي والتاريخي الغني للمنطقة."
+    },
+    "sketch": "/img/sk/sel-dirriyah-governorate.svg",
+    "image": "/img/feat/dirriyah-governorate.webp"
+   },
+   {
+    "slug": "king-abdulaziz-historical-center",
+    "name": {
+     "en": "King Abdulaziz Historical Center",
+     "ar": "مركز الملك عبدالعزيز التاريخي"
+    },
+    "place": {
+     "en": "Al Murabba, Riyadh",
+     "ar": "المربع، الرياض"
+    },
+    "years": "1999",
+    "body": {
+     "en": "A cultural landmark honouring King Abdulaziz that brings new life to old Riyadh.",
+     "ar": "كان مركز الملك عبد العزيز التاريخي يهدف إلى أن يكون معلمًا ثقافيًا وتاريخيًا يكرم إرث الملك عبد العزيز، وفي نفس الوقت يعيد إحياء النسيج الحضري التقليدي لمدينة الرياض."
+    },
+    "sketch": "/img/sk/sel-king-abdulaziz-historical-center.svg",
+    "image": "/img/feat/king-abdulaziz-historical-center.webp"
+   },
+   {
+    "slug": "the-justice-palace",
+    "name": {
+     "en": "The Justice Palace",
+     "ar": "قصر العدل"
+    },
+    "place": {
+     "en": "Qasr Al Hokm, Riyadh",
+     "ar": "قصر الحكم، الرياض"
+    },
+    "years": "1984–92",
+    "body": {
+     "en": "The Justice Palace, or Qasr Al Hokm, stands as a monumental reflection of Riyadh’s rich architectural heritage while embracing modern design principles.",
+     "ar": "يقف قصر العدالة، أو قصر الحكم، كأيقونة معمارية تعكس التراث الغني لمدينة الرياض، في حين يحتضن مبادئ التصميم الحديث."
+    },
+    "sketch": "/img/sk/sel-the-justice-palace.svg",
+    "image": "/img/feat/the-justice-palace.webp"
+   },
+   {
+    "slug": "amman-city-hall",
+    "name": {
+     "en": "Amman City Hall",
+     "ar": "مبنى أمانة عمّان"
+    },
+    "place": {
+     "en": "Amman, Jordan",
+     "ar": "عمّان، الأردن"
+    },
+    "years": "1994–96",
+    "body": {
+     "en": "Amman’s civic centre, joining Jordanian heritage to the work of a modern city government.",
+     "ar": "تمحور تصميم قاعة مدينة عمان حول إنشاء مركز مدني حديث يعكس في الوقت ذاته التراث الثقافي الأردني."
+    },
+    "sketch": "/img/sk/sel-amman-city-hall.svg",
+    "image": "/img/feat/amman-city-hall.webp"
+   },
+   {
+    "slug": "the-grand-mosque-riyadh",
+    "name": {
+     "en": "The Grand Mosque Riyadh",
+     "ar": "جامع الإمام تركي بن عبدالله"
+    },
+    "place": {
+     "en": "Qasr Al Hokm, Riyadh",
+     "ar": "قصر الحكم، الرياض"
+    },
+    "years": "1984–92",
+    "body": {
+     "en": "The prayer hall was designed to accommodate 20,000 worshippers, making it one of the largest mosques in the region.",
+     "ar": "تم تصميم قاعة الصلاة لاستيعاب 20,000 مصلٍّ، مما جعلها واحدة من أكبر المساجد في المنطقة."
+    },
+    "sketch": "/img/sk/sel-the-grand-mosque-riyadh.svg",
+    "image": "/img/feat/the-grand-mosque-riyadh.webp"
+   }
+  ]
+ },
+ "honours": {
+  "label": {
+   "en": "Honours",
+   "ar": "الجوائز"
+  },
+  "title": {
+   "en": "Five decades of <em>recognition.</em>",
+   "ar": "خمسة عقود من <em>التقدير.</em>"
+  },
+  "items": [
+   {
+    "year": "1990",
+    "title": {
+     "en": "Arab Architect Award",
+     "ar": "جائزة المعماري العربي"
+    },
+    "for": {
+     "en": "Rasem Badran",
+     "ar": "راسم بدران"
+    },
+    "body": {
+     "en": "From the Arab Towns Organization, in its 3rd cycle.",
+     "ar": "من منظمة المدن العربية في دورتها الثالثة."
+    },
+    "image": "/img/w/the-justice-palace-1.webp",
+    "credit": {
+     "en": "Justice Palace · Riyadh",
+     "ar": "قصر العدل · الرياض"
+    }
+   },
+   {
+    "year": "1995",
+    "title": {
+     "en": "Aga Khan Award for Architecture",
+     "ar": "جائزة الآغا خان للعمارة"
+    },
+    "for": {
+     "en": "The Grand Mosque, Riyadh",
+     "ar": "الجامع الكبير، الرياض"
+    },
+    "body": {
+     "en": "For the Great Mosque and the redevelopment of Riyadh’s Old City Centre.",
+     "ar": "عن الجامع الكبير وإعادة تطوير مركز المدينة القديمة بالرياض."
+    },
+    "image": "/img/gm-hq2.webp",
+    "credit": {
+     "en": "The Grand Mosque · Riyadh",
+     "ar": "الجامع الكبير · الرياض"
+    }
+   },
+   {
+    "year": "1997",
+    "title": {
+     "en": "Arab Architect Award",
+     "ar": "جائزة المعماري العربي"
+    },
+    "for": {
+     "en": "Rasem Badran",
+     "ar": "راسم بدران"
+    },
+    "body": {
+     "en": "From the Council of Arab Ministers of Housing, League of Arab States, Cairo.",
+     "ar": "من مجلس وزراء الإسكان العرب برعاية جامعة الدول العربية، القاهرة."
+    },
+    "image": "/img/w/amman-city-hall-1.webp",
+    "credit": {
+     "en": "Amman City Hall · Amman",
+     "ar": "مبنى أمانة عمّان · عمّان"
+    }
+   },
+   {
+    "year": "2002",
+    "title": {
+     "en": "Arab Architect Award",
+     "ar": "جائزة المعماري العربي"
+    },
+    "for": {
+     "en": "Rasem Badran",
+     "ar": "راسم بدران"
+    },
+    "body": {
+     "en": "From the Arab Towns Organization, in its 7th cycle.",
+     "ar": "من منظمة المدن العربية في دورتها السابعة."
+    },
+    "image": "/img/w/king-abdulaziz-historical-center-1.webp",
+    "credit": {
+     "en": "King Abdulaziz Historical Center · Riyadh",
+     "ar": "مركز الملك عبدالعزيز التاريخي · الرياض"
+    }
+   },
+   {
+    "year": "2019",
+    "title": {
+     "en": "Al Fozan Lifetime Achievement",
+     "ar": "جائزة الإنجاز مدى الحياة"
+    },
+    "for": {
+     "en": "Rasem Badran",
+     "ar": "راسم بدران"
+    },
+    "body": {
+     "en": "From the Abdullatif Al Fozan Award for Mosque Architecture.",
+     "ar": "من جائزة عبداللطيف الفوزان لعمارة المساجد."
+    },
+    "image": "/img/w/king-abdul-aziz-mosque-1.webp",
+    "credit": {
+     "en": "King Abdul Aziz Mosque · Riyadh",
+     "ar": "جامع الملك عبدالعزيز · الرياض"
+    }
+   },
+   {
+    "year": "2019",
+    "title": {
+     "en": "Tamayouz Lifetime Achievement",
+     "ar": "جائزة تميّز للإنجاز مدى الحياة"
+    },
+    "for": {
+     "en": "Rasem Badran",
+     "ar": "راسم بدران"
+    },
+    "body": {
+     "en": "For a lifetime shaping architecture across the Arab world.",
+     "ar": "تقديراً لمسيرة كاملة في عمارة العالم العربي."
+    },
+    "image": "/img/quba-1-hq.webp",
+    "credit": {
+     "en": "Quba · Madinah",
+     "ar": "قباء · المدينة المنورة"
+    }
+   },
+   {
+    "year": "2021",
+    "title": {
+     "en": "MEED Projects Award",
+     "ar": "جوائز مشاريع ميد"
+    },
+    "for": {
+     "en": "UNWTO Regional Office",
+     "ar": "المكتب الإقليمي لمنظمة السياحة العالمية"
+    },
+    "body": {
+     "en": "Socio-cultural heritage project of the year.",
+     "ar": "مشروع التراث الثقافي الاجتماعي."
+    },
+    "image": "/img/w/united-nations-world-tourism-office-unwto-1.webp",
+    "credit": {
+     "en": "UNWTO Regional Office · Riyadh",
+     "ar": "المكتب الإقليمي لمنظمة السياحة العالمية · الرياض"
+    }
+   },
+   {
+    "year": "2023",
+    "title": {
+     "en": "MEED Award · Innovative Design",
+     "ar": "جائزة ميد · التصميم المبتكر"
+    },
+    "for": {
+     "en": "Wadi Safar Experience Center",
+     "ar": "مركز تجربة وادي صفار"
+    },
+    "body": {
+     "en": "Recognised for innovative design.",
+     "ar": "تقديراً للتصميم المبتكر."
+    },
+    "image": "/img/w/wadi-safar-experience-center-1.webp",
+    "credit": {
+     "en": "Wadi Safar Experience Center · ",
+     "ar": "مركز تجربة وادي صفار · "
+    }
+   },
+   {
+    "year": "2025",
+    "title": {
+     "en": "IAA Career Prize",
+     "ar": "جائزة مسيرة الأكاديمية الدولية للعمارة"
+    },
+    "for": {
+     "en": "Dr. Rasem Badran",
+     "ar": "د. راسم بدران"
+    },
+    "body": {
+     "en": "The International Academy of Architecture honours a lifetime of work.",
+     "ar": "الأكاديمية الدولية للعمارة تكرّم مسيرة حافلة."
+    },
+    "image": "/img/royal-art-museum-3-hq.webp",
+    "credit": {
+     "en": "Royal Art Museum · Riyadh",
+     "ar": "متحف الفنون الملكي · الرياض"
+    }
+   },
+   {
+    "year": "2026",
+    "title": {
+     "en": "ENR Top 225 · #149",
+     "ar": "قائمة ENR لأكبر 225 شركة · المرتبة 149"
+    },
+    "for": {
+     "en": "Dar Al Omran",
+     "ar": "دار العمران"
+    },
+    "body": {
+     "en": "Our highest place yet among international design firms.",
+     "ar": "أعلى مرتبة نبلغها بين شركات التصميم الدولية."
+    },
+    "image": "/img/jubbah-1-hq.webp",
+    "credit": {
+     "en": "Jubbah · Ha’il",
+     "ar": "جبة · حائل"
+    }
+   }
+  ]
+ },
+ "standards": {
+  "label": {
+   "en": "Standards &amp; certification",
+   "ar": "المعايير والاعتمادات"
+  },
+  "title": {
+   "en": "Certified to the<br/><em>standards</em> we build by.",
+   "ar": "معتمدون وفق <em>المعايير</em><br>التي نبني بها."
+  },
+  "body": {
+   "en": "ISO 9001 certified since 1998, with integrated management systems certified to ISO 9001:2015, ISO 14001 and ISO 45001, and information security to ISO 27001.",
+   "ar": "حاصلون على شهادة ISO 9001 منذ عام 1998، مع أنظمة إدارة متكاملة معتمدة وفق ISO 9001:2015 وISO 14001 وISO 45001، وأمن المعلومات وفق ISO 27001."
+  },
+  "creditHtml": {
+   "en": "<span class=\"cr\"><b>Ministry of Culture</b><span>Diriyah</span></span>",
+   "ar": "<span class=\"cr\"><b>وزارة الثقافة</b><span>الدرعية</span></span>"
+  },
+  "image": "/img/feat/ministry-of-culture.webp",
+  "badges": [
+   {
+    "image": "/img/badges/great-place-to-work.png",
+    "href": "https://www.greatplacetowork.me/",
+    "name": "Great Place To Work®",
+    "note": "Certified, Jun 2024 to Jun 2025, KSA",
+    "width": 66,
+    "height": 117
+   },
+   {
+    "image": "/img/badges/sgs-system-certification.webp",
+    "href": "https://www.sgs.com/en/certified-clients-and-products/certified-client-directory",
+    "name": "ISO 9001",
+    "note": "System certification · SGS",
+    "width": 260,
+    "height": 260
+   },
+   {
+    "image": "/img/badges/sgs-information-security.webp",
+    "href": "https://www.sgs.com/en/certified-clients-and-products/certified-client-directory",
+    "name": "ISO 27001",
+    "note": "Information security · SGS",
+    "width": 260,
+    "height": 260
+   },
+   {
+    "image": "/img/badges/enr.webp",
+    "href": "https://www.enr.com/toplists/2024-Top-225-International-Design-Firms-1",
+    "name": "ENR Top 225",
+    "note": "International Design Firms, 2024",
+    "width": 260,
+    "height": 260
+   },
+   {
+    "image": "/img/badges/wa100-2026.png",
+    "href": "https://www.bdonline.co.uk/wa100",
+    "name": "WA 100",
+    "note": "2026",
+    "width": 88,
+    "height": 85
+   },
+   {
+    "image": "/img/badges/tqcsi-iso-45001.webp",
+    "href": "https://www.tqcsi.com/certified-organisations/20-year-club",
+    "name": "ISO 45001",
+    "note": "Safety certified · TQCSI",
+    "width": 204,
+    "height": 260
+   }
+  ]
+ },
+ "offices": {
+  "label": {
+   "en": "Our offices · select a city",
+   "ar": "مكاتبنا · اضغط على مدينة"
+  },
+  "title": {
+   "en": "Three offices.<br/>Twenty <em>countries.</em>",
+   "ar": "ثلاثة مكاتب.<br>عشرون <em>دولة.</em>"
+  },
+  "stats": [
+   {
+    "n": 45,
+    "label": {
+     "en": "Years",
+     "ar": "عاماً"
+    }
+   },
+   {
+    "n": 800,
+    "label": {
+     "en": "Projects",
+     "ar": "مشروع"
+    }
+   },
+   {
+    "n": 20,
+    "label": {
+     "en": "Countries",
+     "ar": "دولة"
+    }
+   }
+  ],
+  "contact": {
+   "en": "Contact our offices",
+   "ar": "تواصل مع مكاتبنا"
+  },
+  "offices": [
+   {
+    "city": {
+     "en": "Riyadh, KSA",
+     "ar": "الرياض، المملكة العربية السعودية"
+    },
+    "company": {
+     "en": "Dar Al Omran Engineering Consultancy",
+     "ar": "دار العمران للاستشارات الهندسية"
+    },
+    "address": {
+     "en": "Abu Bakr Arrazi Street, Kattan Plaza\nP.O.Box 8187 – Riyadh 11482\nSaudi Arabia",
+     "ar": "شارع أبو بكر الرازي، كتان بلازا\nص.ب 8187 – الرياض 11482 –\nالمملكة العربية السعودية"
+    },
+    "tz": "Asia/Riyadh",
+    "phones": [
+     [
+      "Tel.",
+      "هاتف",
+      "+966 11 4652189"
+     ],
+     [
+      "Fax",
+      "فاكس",
+      "+966 11 4640081"
+     ],
+     [
+      "Mobile",
+      "موبايل",
+      "966 505 711 677"
+     ]
+    ],
+    "email": "dao-saudia@daralomran.com.sa"
+   },
+   {
+    "city": {
+     "en": "Amman, Jordan",
+     "ar": "عمان، الأردن"
+    },
+    "company": {
+     "en": "Dar Al Omran Planning, Architecture, Engineering.",
+     "ar": "دار العمران للتخطيط والعمارة والهندسة."
+    },
+    "address": {
+     "en": "Al-Baradah St., P.O.Box 182571-Amman-11118-Jordan",
+     "ar": "(29) شارع إبراهيم الخالدي\nص.ب 182571 – عمان – 11118 – الأردن"
+    },
+    "tz": "Asia/Amman",
+    "phones": [
+     [
+      "Tel",
+      "هاتف",
+      "+962 65604200"
+     ],
+     [
+      "Fax",
+      "فاكس",
+      "+962 65606606"
+     ]
+    ],
+    "email": "dao-amman@dao-badran.com"
+   },
+   {
+    "city": {
+     "en": "Baghdad, Iraq",
+     "ar": "بغداد، العراق"
+    },
+    "company": {
+     "en": "Dar Al Omran Planning, Architecture, Engineering",
+     "ar": "دار العمران للتخطيط والعمارة والهندسة."
+    },
+    "address": {
+     "en": "(18) 42 St. Karrada, Baghdad, Iraq",
+     "ar": "(18) شارع 42، الكرادة، بغداد، العراق"
+    },
+    "tz": "Asia/Baghdad",
+    "phones": [
+     [
+      "Phone",
+      "هاتف",
+      "+964 78 1591 3711"
+     ]
+    ],
+    "email": "dao-iraq@dao-badran.com"
+   }
+  ]
+ },
+ "footer": {
+  "title": {
+   "en": "Let’s build<br/>what <em>endures.</em>",
+   "ar": "لنبنِ معاً<br>ما <em>يبقى.</em>"
+  },
+  "cta": {
+   "en": "Start a conversation",
+   "ar": "ابدأ حواراً معنا"
+  },
+  "image": "/img/al-rajhi-mosque-1.webp",
+  "credit": {
+   "en": "Al Rajhi Mosque",
+   "ar": "جامع الراجحي"
+  },
+  "copyright": {
+   "en": "© 2026 Dar Al Omran · Rasem Badran",
+   "ar": "© 2026 دار العمران · راسم بدران"
+  }
+ }
+}

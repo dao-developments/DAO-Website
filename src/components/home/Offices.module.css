@@ -1,0 +1,27 @@
+.sec { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 14vh var(--pad); overflow: hidden; }
+.map { position: absolute; inset: 2vh 0 2vh 40%;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 88%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect; }
+:global(html[dir='rtl']) .map { inset: 2vh 40% 2vh 0; mask-image: linear-gradient(270deg, transparent 0%, #000 18%, #000 88%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%); }
+.svg { width: 100%; height: 100%; }
+.ct { fill: rgba(245, 240, 233, .045); stroke: rgba(245, 240, 233, .16); stroke-width: .8; }
+.ctH { fill: rgba(233, 135, 0, .08); stroke: rgba(233, 135, 0, .4); stroke-width: .8; }
+.arc { fill: none; stroke: rgba(233, 135, 0, .45); stroke-width: 1; }
+.arcO { fill: none; stroke: var(--c-orange); stroke-width: 1.6; }
+.pd { fill: var(--c-ivory); opacity: .7; }
+.st { fill: var(--c-orange); }
+.stT { fill: var(--c-ivory); font: 600 15px var(--f-heading); }
+.in { position: relative; z-index: 2; width: min(33vw, 460px); }
+.in h2 { margin: 14px 0 26px; }
+.cities { list-style: none; display: grid; gap: 12px; margin-bottom: 26px; }
+.cities li { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--c-line); font-size: .8rem; }
+.cities span { color: var(--c-ivory-mute); font-size: .7rem; text-align: end; }
+.stats { display: flex; gap: 34px; margin-bottom: 22px; }
+.stats b { display: block; font-family: var(--f-heading); font-size: 1.4rem; }
+.stats small { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--c-ivory-mute); }
+.lnk { font-family: var(--f-heading); font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; }
+@media (max-width: 900px) {
+  .sec { flex-direction: column; align-items: stretch; }
+  .map { position: relative; inset: auto; height: 50svh; order: 2; }
+  .in { width: auto; }
+}

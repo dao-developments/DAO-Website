@@ -1,0 +1,6 @@
+.c { display: inline-block; width: 6px; height: 6px; border-right: 1.2px solid currentColor; border-bottom: 1.2px solid currentColor; margin-inline-start: .7em; vertical-align: .12em; }
+.next { transform: rotate(-45deg); }
+.back { transform: rotate(135deg); }
+.down { transform: rotate(45deg); vertical-align: .3em; }
+:global(html[dir='rtl']) .next { transform: rotate(135deg); }
+:global(html[dir='rtl']) .back { transform: rotate(-45deg); }
