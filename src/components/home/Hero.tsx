@@ -11,6 +11,11 @@ import s from './Hero.module.css';
 /* the photo is 16:9 and always covers the screen, so on narrower screens it is as wide as 178% of the height */
 const COVER = '(max-aspect-ratio: 16/9) 178vh, 100vw';
 
+/* Starts the intro (Hero.module.css) the moment the photo is in, before any bundle has loaded: the headline
+   is what phones measure as the page's main content. Also tells the birds (event 'hero:intro').
+   If the photo is slow, the intro starts anyway after 3 s, as before. */
+const INTRO = `(function(){var h=document.currentScript.parentNode,i=h.querySelector('[data-img]');function go(){if(h.dataset.intro)return;h.dataset.intro='1';h.dispatchEvent(new Event('hero:intro'))}if(i&&i.complete&&i.naturalWidth)go();else{if(i){i.addEventListener('load',go);i.addEventListener('error',go)}setTimeout(go,3000)}})()`;
+
 export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
   const lines = t(c.title, l).split(/<br\s*\/?>/i);
   const words = t(c.statement, l).split(' ');
@@ -49,6 +54,7 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
         </div>
         <div className={s.out} data-out aria-hidden />
       </div>
+      <script dangerouslySetInnerHTML={{ __html: INTRO }} />
     </HeroMotion>
   );
 }

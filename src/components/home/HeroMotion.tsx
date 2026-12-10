@@ -1,6 +1,6 @@
 'use client';
 /* Hero motion, the prototype's timing (app.js V.home "1. hero") rebuilt as one scrubbed timeline:
-   - intro once the photo is in: photo settles 1.25 -> 1, headline lines rise, credit fades up
+   - intro once the photo is in: photo settles 1.25 -> 1, headline lines rise, credit fades up (CSS, see Hero.tsx)
    - one pin of 210%. Timeline units are the prototype's progress "p" (0 to 2.1/1.7):
      0-.46   building pushes in and fades, the interior appears (and settles 1.1 -> 1)
      .36-.5  the veil darkens the left side; .44-.52 the statement card comes in
@@ -22,19 +22,11 @@ export default function HeroMotion({ className, label, children }: { className: 
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const q = gsap.utils.selector(el);
-      const img = q('[data-img]')[0] as HTMLImageElement;
 
-      /* ---- intro ---- */
-      const intro = gsap.timeline({ paused: true })
-        .fromTo(img, { scale: 1.25 }, { scale: 1, duration: 2.6, ease: 'expo.out' }, 0)
-        .fromTo(q('[data-ln]'), { y: 0, yPercent: 110 }, /* y: 0 clears the CSS pre-intro offset, which GSAP reads as px */ { yPercent: 0, duration: 1.5, stagger: .12, ease: 'expo.out' }, .7)
-        .fromTo(q('[data-credit]'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.4, ease: 'expo.out' }, 1);
-      el.dataset.ready = '1'; // the CSS no-JS fallback stands down: GSAP owns these styles now
-      let played = false;
-      const play = () => { if (!played) { played = true; intro.play(0); el.dataset.intro = '1'; el.dispatchEvent(new Event('hero:intro')); } };
-      if (img.complete && img.naturalWidth) play();
-      else { img.addEventListener('load', play, { once: true }); img.addEventListener('error', play, { once: true }); }
-      const late = window.setTimeout(play, 3000); // never leave the headline hidden on a slow photo
+      /* ---- intro ----
+         It plays from CSS as soon as the photo is in, started by a few lines of script in the page itself
+         (Hero.tsx), so the headline no longer waits for this bundle. Nothing here writes to the photo,
+         the headline lines or the credit. */
 
       /* ---- pin ---- */
       const words = q('[data-w]');
@@ -59,7 +51,6 @@ export default function HeroMotion({ className, label, children }: { className: 
         .fromTo(q('[data-out-blur]'), { opacity: 0 }, { opacity: 1, duration: HK - .98, ease: IO }, .98)
         .fromTo(q('[data-out]'), { opacity: 0 }, { opacity: 1, duration: HK - .98, ease: IO }, .98);
 
-      return () => { window.clearTimeout(late); img.removeEventListener('load', play); img.removeEventListener('error', play); };
     });
   }, { scope: root });
 
