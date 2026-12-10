@@ -1,2 +1,0 @@
-.st { min-height: 80svh; display: grid; place-items: center; padding: 0 var(--pad); }
-.st p { max-width: 34em; font-family: var(--f-heading); font-size: clamp(1.2rem, 2vw, 1.9rem); line-height: 1.35; }

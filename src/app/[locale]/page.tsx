@@ -2,7 +2,6 @@
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
 import Hero from '@/components/home/Hero';
-import Statement from '@/components/home/Statement';
 import Rasem from '@/components/home/Rasem';
 import Disciplines from '@/components/home/Disciplines';
 import SelectedWork from '@/components/home/SelectedWork';
@@ -19,7 +18,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <main>
         <Hero c={c.hero} l={l} />
-        <Statement c={c.hero} l={l} />
         <Rasem r={c.rasem} g={c.grandMosque} l={l} />
         {/* Walkthrough: an overlay opened by the Grand Mosque button, loaded with next/dynamic (BUILD-PLAN phase 1, step 4) */}
         <Disciplines c={c.disciplines} l={l} />

@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  /* production builds go to their own folder, so a build never breaks a running dev server (both used .next) */
+  distDir: process.env.NODE_ENV === 'production' ? '.next-prod' : '.next',
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 828, 1080, 1440, 1920, 2560, 3200],

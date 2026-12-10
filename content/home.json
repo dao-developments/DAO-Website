@@ -24,7 +24,11 @@
     "ar": "متحف الفنون الملكي"
    }
   },
-  "foreground": "/img/e-ram-fg-3200.webp"
+  "interior": {
+   "src": "/img/al-rajhi-mosque-7-hq.webp",
+   "blur6": "/img/fx/al-rajhi-mosque-7-hq-b6.webp",
+   "blur10": "/img/fx/al-rajhi-mosque-7-hq-b10.webp"
+  }
  },
  "rasem": {
   "label": {

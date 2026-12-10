@@ -71,8 +71,8 @@ export default function Header({ locale }: { locale: Locale }) {
     <>
       <header ref={ref} className={`${s.nav} ${isHome ? s.w : ''}`}>
         <Link href={href('')} prefetch={false} className={s.logo} aria-label={locale === 'ar' ? 'دار العمران · راسم بدران' : 'Dar Al Omran · Rasem Badran'}>
-          <Image className={s.l1} src={`/img/logo-g-${locale}.png`} alt="" width={locale === 'ar' ? 535 : 547} height={220} priority={!isHome} />
-          <Image className={s.l2} src={`/img/logo-w-${locale}.png`} alt="" width={locale === 'ar' ? 535 : 547} height={220} priority={isHome} />
+          <Image className={s.l1} src={`/img/logo-g-${locale}.png`} alt="" width={locale === 'ar' ? 535 : 547} height={220} sizes="140px" priority={!isHome} />
+          <Image className={s.l2} src={`/img/logo-w-${locale}.png`} alt="" width={locale === 'ar' ? 535 : 547} height={220} sizes="140px" priority={isHome} />
         </Link>
         <nav className={s.r} aria-label={locale === 'ar' ? 'الرئيسية' : 'Main'}>
           {NAV.map(n => {
