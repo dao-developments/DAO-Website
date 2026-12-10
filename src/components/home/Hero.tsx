@@ -24,7 +24,7 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
     <HeroMotion className={s.hero} label={t(c.label, l)}>
       <div className={s.stage}>
         <div className={s.media} data-media>
-          <Image data-img data-wait src={c.image.src} alt={t(c.image.alt, l)} fill priority sizes={COVER} quality={70} className={s.img} />
+          <Image data-img data-wait src={c.image.src} alt={t(c.image.alt, l)} fill priority sizes={COVER} quality={90} className={s.img} />
           <Birds className={s.birds} />
         </div>
         <div className={s.shade} aria-hidden />
