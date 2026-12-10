@@ -31,7 +31,7 @@ export const NAV: (NavGroup | (NavLink & { key: string }))[] = [
 
 /** the full-screen menu (phones), with its preview photo per entry */
 export const MENU: { key: string; path: string; label: Text; img: string }[] = [
-  { key: 'home', path: '', label: { en: 'Home', ar: 'الرئيسية' }, img: '/img/hero/ram-sunset-1673.webp' },
+  { key: 'home', path: '', label: { en: 'Home', ar: 'الرئيسية' }, img: '/img/hero/ram-sunset-2048.webp' },
   { key: 'about', path: 'about', label: { en: 'About', ar: 'من نحن' }, img: '/img/royal-art-museum-2.webp' },
   { key: 'work', path: 'work', label: { en: 'Work', ar: 'أعمالنا' }, img: '/img/al-khandaq-1.webp' },
   { key: 'insights', path: 'journal', label: { en: 'Insights', ar: 'رؤى' }, img: '/img/cultural-walk-3.webp' },

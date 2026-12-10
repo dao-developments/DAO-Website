@@ -6,11 +6,11 @@
 /* ---- photo ---- */
 .media { position: absolute; inset: 0; z-index: 1; overflow: hidden; will-change: transform, opacity; transform-origin: 50% 60%; container-type: size; }
 /* The prototype's heroFit(), in CSS: the photo (16:9) always covers the screen, keeps the building's base,
-   the walkway and the people in view, and frames the building (7-88% of the sunset photo's width, centred near 48%) when it fits. */
+   the walkway and the people in view, and frames the building (10-80% of the sunset photo's width, centred near 46%) when it fits. */
 .img {
   --iw: max(100cqw, 177.7778cqh);
   --ih: max(100cqh, 56.25cqw);
-  --k: .48;
+  --k: .46;
   position: absolute; inset: 0; width: 100%; height: 100%; /* what next/image's fill gave it */
   object-fit: cover; will-change: transform;
   object-position:
