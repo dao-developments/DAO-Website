@@ -27,7 +27,7 @@
 .ln { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 .ln > span { display: inline-block; }
 .st { font-family: var(--f-heading); font-weight: 600; font-size: clamp(1.2rem, 1.9vw, 1.9rem); color: var(--c-orange); margin-bottom: 14px; }
-.p { font-size: 1.06rem; line-height: 1.7; color: rgba(245, 240, 233, .9); max-width: 30em; margin-bottom: 40px; }
+.p { font-size: 1.06rem; line-height: 1.7; color: rgba(245, 240, 233, .9); max-width: 34em; margin-bottom: 40px; text-wrap: pretty; /* the client: the paragraph sits on two full lines, no word alone on a third */ }
 .c { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; border-top: 1px solid var(--c-line); padding-top: 22px; margin-bottom: 36px; max-width: 640px; }
 .c :global(li) { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(245, 240, 233, .78); line-height: 1.6; }
 .c :global(b) { display: block; font-family: var(--f-heading); font-weight: 600; font-size: 1.44rem; letter-spacing: 0; color: var(--c-ivory); margin-bottom: 6px; }
