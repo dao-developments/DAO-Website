@@ -6,18 +6,18 @@
 /* ---- photo ---- */
 .media { position: absolute; inset: 0; z-index: 1; overflow: hidden; will-change: transform, opacity; transform-origin: 50% 60%; container-type: size; }
 /* The prototype's heroFit(), in CSS: the photo (16:9) always covers the screen, keeps the building's base,
-   the walkway and the people in view, and frames the building (7-81% of the photo's width) when it fits. */
+   the walkway and the people in view, and frames the building (7-88% of the sunset photo's width, centred near 48%) when it fits. */
 .img {
   --iw: max(100cqw, 177.7778cqh);
   --ih: max(100cqh, 56.25cqw);
-  --k: .44;
+  --k: .48;
   position: absolute; inset: 0; width: 100%; height: 100%; /* what next/image's fill gave it */
   object-fit: cover; will-change: transform;
   object-position:
     calc(-1 * clamp(0px, var(--k) * var(--iw) - 50cqw, var(--iw) - 100cqw))
     calc(-1 * min(var(--ih) - 100cqh, max(0px, .985 * var(--ih) - 100cqh)));
 }
-@container (max-aspect-ratio: 1315/1000) { .img { --k: .55; } }
+@container (max-aspect-ratio: 1315/1000) { .img { --k: .5; } }
 /* portrait screens get the square crop (Hero.tsx), already centred where the rule above would centre */
 @media (max-aspect-ratio: 1/1) { .img { object-position: 50% 0; } }
 .birds { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

@@ -1,6 +1,6 @@
 'use client';
 /* Rasem -> Grand Mosque motion, the prototype's timing (app.js V.home "2. Rasem Badran") in one motion scope:
-   - as the section comes in (top at 85%): portrait rises, the name lines slide up, the rest fades up (played once)
+   - as the section comes in (top at 85%): portrait opens from the bottom, the name lines slide up, the rest fades up (played once)
    - the sketch of the Grand Mosque behind him draws itself with the scroll (top 20% to top -55%), ground first
    - one pin of 245%: from .55 to 1.65 screens his page dims and lifts 40 px while the Grand Mosque fades up in its
      place; the page then rests on the Grand Mosque until the pin ends
@@ -59,7 +59,11 @@ export default function RasemMotion({ className, id, label, children }: { classN
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       /* ---- arrival, played once ---- */
       gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 85%' } })
-        .fromTo(q('[data-ph]'), { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.6, ease: 'expo.out' }, 0)
+        /* the portrait arrives as on his own page (app.js V['rasem-badran']): it opens from the bottom and settles from a
+           zoom; the circle behind him fades up with it. The open clip reaches past the box so the slow drift never cuts his hair. */
+        .fromTo(q('[data-ph]'), { opacity: 0 }, { opacity: 1, duration: .8, ease: 'power1.out' }, 0)
+        .fromTo(q('[data-ph-clip]'), { clipPath: 'inset(100% -20% 0% -20%)' }, { clipPath: 'inset(-20% -20% 0% -20%)', duration: 1.6, ease: 'expo.inOut' }, 0)
+        .fromTo(q('[data-ph-img]'), { scale: 1.3 }, { scale: 1.04, duration: 2.4, ease: 'expo.out' }, 0)
         .fromTo(q('[data-ln]'), { yPercent: 110 }, { yPercent: 0, stagger: .1, duration: 1.2, ease: 'expo.out' }, .1)
         .fromTo(q('[data-up]'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: .06, duration: 1, ease: 'expo.out' }, .3);
 

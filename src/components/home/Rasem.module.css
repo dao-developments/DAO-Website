@@ -8,9 +8,12 @@
 .sk :global(path) { stroke: var(--c-orange) !important; stroke-width: 1.1 !important; }
 
 .ph { position: absolute; bottom: 0; right: 0; height: 88vh; display: flex; align-items: flex-end; }
+/* the clip that opens from the bottom as he arrives (his own page's reveal) */
+.fr { position: relative; z-index: 1; height: 100%; }
+.clip { height: 100%; }
 .ph::before { content: ''; position: absolute; z-index: 0; left: 50%; top: 6%; width: 68vh; height: 68vh; margin-left: -34vh; border-radius: 50%;
   background: radial-gradient(circle, rgba(233, 135, 0, .22), rgba(233, 135, 0, 0) 70%); border: 1px solid rgba(233, 135, 0, .35); }
-.phImg { position: relative; z-index: 1; height: 100%; width: auto; object-fit: contain; filter: sepia(.32) contrast(1.06) brightness(.97);
+.phImg { position: relative; z-index: 1; display: block; height: 100%; width: auto; transform-origin: 50% 100%; object-fit: contain; filter: sepia(.32) contrast(1.06) brightness(.97);
   -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 24%), linear-gradient(90deg, transparent 0, #000 14%); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(0deg, transparent 0, #000 24%), linear-gradient(90deg, transparent 0, #000 14%); mask-composite: intersect; }
 
@@ -106,6 +109,7 @@
 /* --- phones and narrow tablets --- */
 @media (max-width: 900px) {
   .ph { right: 0; left: 0; height: 56vh; top: 4vh; bottom: auto; justify-content: center; }
+  .fr { height: 100%; }
   .ph::before { width: 46vh; height: 46vh; margin-left: -23vh; }
   :global(html[dir='rtl']) .ph { left: 0; }
   .in { width: auto; right: var(--pad); justify-content: flex-end; padding-bottom: 8vh; }

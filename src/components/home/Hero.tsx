@@ -14,13 +14,14 @@ const COVER = '(max-aspect-ratio: 16/9) 178vh, 100vw';
 
 /* The hero photo is not sent through the image server: these files were made once, straight from the client's
    PNG, as WebP quality 90 (about 99% of the original's detail; the server's second compression lost ~20%).
-   public/img/hero/ram-dusk-<width>.webp */
-const HERO_W = [640, 828, 1080, 1440, 1920, 2560, 3200];
-const HERO_SET = HERO_W.map(w => `/img/hero/ram-dusk-${w}.webp ${w}w`).join(', ');
-/* Portrait screens only ever show the middle of the photo (27% to 83% of its width, the window the hero's
+   public/img/hero/<HERO>-<width>.webp. The source is 1673 px wide, so no larger files exist; big screens stretch it. */
+const HERO = 'ram-sunset';
+const HERO_W = [640, 828, 1080, 1440, 1673];
+const HERO_SET = HERO_W.map(w => `/img/hero/${HERO}-${w}.webp ${w}w`).join(', ');
+/* Portrait screens only ever show the middle of the photo (the square from 25% to 81% of its width, the window the hero's
    framing rule centres on 55%), so they get that square crop instead of the whole wide photo: a third of
    the bytes for the same pixels on screen. Phones above 2.5x get it at 2x; nobody can see the difference. */
-const SQ_SET = [640, 828, 1080, 1440, 1920, 2560].map(w => `/img/hero/ram-dusk-sq-${w}.webp ${w}w`).join(', ');
+const SQ_SET = [640, 828, 940].map(w => `/img/hero/${HERO}-sq-${w}.webp ${w}w`).join(', ');
 const PORTRAIT = '(max-aspect-ratio: 1/1)';
 const HI_DPR = '(min-resolution: 2.5dppx)';
 
@@ -31,9 +32,8 @@ const HI_DPR = '(min-resolution: 2.5dppx)';
 const INTRO = `(function(){var h=document.currentScript.parentNode,i=h.querySelector('[data-img]'),p=document.getElementById('pre');h.addEventListener('animationend',function(e){if(e.target===i)h.dataset.settled='1'});function go(){if(h.dataset.intro)return;h.dataset.intro='1';h.dispatchEvent(new Event('hero:intro'))}if(p&&!p.hasAttribute('data-done')){document.addEventListener('dao:pre',go,{once:true});return}if(i&&i.complete&&i.naturalWidth)go();else{if(i){i.addEventListener('load',go);i.addEventListener('error',go)}setTimeout(go,3000)}})()`;
 
 export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
-  preload('/img/hero/ram-dusk-1920.webp', { as: 'image', imageSrcSet: HERO_SET, imageSizes: COVER, fetchPriority: 'high', media: '(min-aspect-ratio: 1001/1000)' });
-  preload('/img/hero/ram-dusk-sq-1440.webp', { as: 'image', imageSrcSet: SQ_SET, imageSizes: '98vh', fetchPriority: 'high', media: `${PORTRAIT} and (max-resolution: 2.49dppx)` });
-  preload('/img/hero/ram-dusk-sq-1920.webp', { as: 'image', imageSrcSet: SQ_SET, imageSizes: '67vh', fetchPriority: 'high', media: `${PORTRAIT} and ${HI_DPR}` });
+  preload(`/img/hero/${HERO}-1673.webp`, { as: 'image', imageSrcSet: HERO_SET, imageSizes: COVER, fetchPriority: 'high', media: '(min-aspect-ratio: 1001/1000)' });
+  preload(`/img/hero/${HERO}-sq-940.webp`, { as: 'image', imageSrcSet: SQ_SET, imageSizes: '98vh', fetchPriority: 'high', media: PORTRAIT });
   const lines = t(c.title, l).split(/<br\s*\/?>/i);
   const words = t(c.statement, l).split(' ');
   return (
@@ -44,7 +44,7 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
             <source media={`${PORTRAIT} and ${HI_DPR}`} srcSet={SQ_SET} sizes="67vh" />
             <source media={PORTRAIT} srcSet={SQ_SET} sizes="98vh" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img data-img data-wait src="/img/hero/ram-dusk-1920.webp" srcSet={HERO_SET} sizes={COVER} alt={t(c.image.alt, l)} fetchPriority="high" decoding="async" className={s.img} />
+            <img data-img data-wait src={`/img/hero/${HERO}-1673.webp`} srcSet={HERO_SET} sizes={COVER} alt={t(c.image.alt, l)} fetchPriority="high" decoding="async" className={s.img} />
           </picture>
           <Birds className={s.birds} />
         </div>

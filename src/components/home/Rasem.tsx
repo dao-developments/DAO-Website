@@ -1,7 +1,6 @@
 /* 2 + 3. Rasem Badran, then the Grand Mosque in his place: a copy of the prototype's #rb and #gmi (reference/index.html, app.js "2. Rasem Badran").
    One section, one pin: his page rests, fades into the warm ground, and the winning project comes up over it.
    Server-rendered markup; all motion lives in RasemMotion (one useGSAP scope). */
-import Image from 'next/image';
 import { t, type Locale } from '@/lib/i18n';
 import type { Home } from '@/lib/content';
 import Html from '@/components/ui/Html';
@@ -16,9 +15,18 @@ export default function Rasem({ r, g, l }: { r: Home['rasem']; g: Home['grandMos
       <div className={s.dk} data-rb-dk aria-hidden />
       {/* the Grand Mosque drawn as a sketch behind him; RasemMotion loads /img/gm-hq.svg into it */}
       <div className={s.sk} data-sk aria-hidden />
+      {/* cut-out portrait, large on the right and fading into the ground; it arrives as on his own page (reference #lpRB):
+          it opens from the bottom and settles from a zoom. Cropped above the shirt and made once from the client's PNG
+          as WebP q90 with transparency (public/img/rasem/rasem-bw-<width>.webp), so it skips the image server. */}
       <div className={s.ph} data-ph>
-        <Image src={r.portrait} alt={l === 'ar' ? 'د. راسم بدران' : 'Dr. Rasem Badran'} width={1044} height={928}
-          sizes="(max-width: 900px) 63vh, 99vh" quality={75} className={s.phImg} data-ph-img />
+        <div className={s.fr}>
+          <div className={s.clip} data-ph-clip>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${r.portrait}-900.webp`} srcSet={[600, 900, 1125].map(w => `${r.portrait}-${w}.webp ${w}w`).join(', ')}
+              sizes="(max-width: 900px) 56vh, 88vh" width={1125} height={1130} loading="lazy" decoding="async"
+              alt={l === 'ar' ? 'د. راسم بدران' : 'Dr. Rasem Badran'} className={s.phImg} data-ph-img />
+          </div>
+        </div>
       </div>
       <div className={s.in} data-in>
         <p className={s.lbl} data-up>{t(r.label, l)}</p>
@@ -55,7 +63,7 @@ export default function Rasem({ r, g, l }: { r: Home['rasem']; g: Home['grandMos
           </div>
           <figure className={s.gph}>
             <div className={s.m}>
-              <FocusImage src={g.image} alt={t(g.title, l).replace(/<[^>]+>/g, '')} sizes="(max-width: 900px) 100vw, 50vw" quality={75} data-gimg />
+              <FocusImage src={g.image} alt={t(g.title, l).replace(/<[^>]+>/g, '')} sizes="(max-width: 900px) max(100vw, 52vh), max(50vw, 151vh)" widths={[640, 828, 1080, 1440, 2048]} data-gimg />
             </div>
             <figcaption data-gcap>{t(g.credit, l)}</figcaption>
           </figure>

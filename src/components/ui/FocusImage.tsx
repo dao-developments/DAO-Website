@@ -7,7 +7,7 @@ import type { ImageProps } from 'next/image';
 import { getFocus } from '@/lib/focus';
 import FocusFit from './FocusFit';
 
-type Props = Omit<ImageProps, 'src' | 'fill'> & { src: string };
+type Props = Omit<ImageProps, 'src' | 'fill'> & { src: string; widths?: number[] };
 
 export default function FocusImage(props: Props) {
   return <FocusFit {...props} focus={getFocus(props.src) ?? null} />;
