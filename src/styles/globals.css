@@ -7,6 +7,8 @@ img { display: block; max-width: 100%; }
 em { font-style: normal; color: var(--c-orange); }
 h1, h2, h3 { font-family: var(--f-heading); font-weight: 600; line-height: 1.05; text-transform: uppercase; letter-spacing: -.01em; }
 html[lang='ar'] h1, html[lang='ar'] h2, html[lang='ar'] h3 { line-height: 1.35; letter-spacing: 0; }
+/* Arabic never takes letter-spacing (prototype: html[lang=ar] * { letter-spacing: 0 !important }) */
+html[lang='ar'] body * { letter-spacing: 0 !important; }
 .label { font-family: var(--f-heading); font-size: var(--t-label); letter-spacing: .26em; text-transform: uppercase; color: var(--c-ivory-mute); }
 html[lang='ar'] .label { letter-spacing: 0; font-size: .8rem; }
 .sectionTitle { font-size: var(--t-section); }

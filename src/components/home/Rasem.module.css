@@ -1,31 +1,125 @@
-.stage { position: relative; }
-.rb { min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4vw; padding: 12vh var(--pad); }
-.name { font-size: clamp(3rem, 7vw, 7.5rem); margin: 14px 0 18px; }
-.tag { color: var(--c-orange); font-family: var(--f-heading); margin-bottom: 14px; }
-.p { color: var(--c-ivory-mute); max-width: 34em; font-size: .95rem; }
-.ms { list-style: none; display: flex; gap: 28px; margin: 26px 0; font-size: .75rem; color: var(--c-ivory-mute); }
-.ms :global(b) { display: block; color: var(--c-ivory); font-family: var(--f-heading); font-size: 1rem; }
-.lnk, .skip { font-family: var(--f-heading); font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; }
-.ph img { width: 100%; height: auto; filter: grayscale(1); }
-.gm { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 38vw) 1fr; align-items: center; gap: 4vw; padding-block: 12vh; padding-inline: var(--pad) 0; }
-.gt { max-width: 560px; }
-.gt h2 { margin: 14px 0 18px; }
-.facts { display: grid; grid-template-columns: repeat(4, auto); gap: 18px; margin: 26px 0; }
-.facts dt { font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: var(--c-ivory-mute); }
-.facts dd { font-family: var(--f-heading); font-size: 1.2rem; }
-.go { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-top: 1px solid var(--c-line); }
-.go b { font-family: var(--f-heading); color: var(--c-orange); font-weight: 600; }
-.go small { color: var(--c-ivory-mute); font-size: .75rem; }
-.skip { display: inline-block; margin-top: 10px; color: var(--c-ivory-mute); }
-.gp { position: relative; height: 80svh; margin: 0;
-  /* feathered edges instead of a frame (static mask: never animate it) */
-  mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
-  mask-composite: intersect; }
-.gp figcaption { position: absolute; inset-inline-end: var(--pad); bottom: 20px; font-size: .6rem; letter-spacing: .26em; text-transform: uppercase; }
-@media (max-width: 900px) {
-  .rb, .gm { grid-template-columns: 1fr; padding: 14vh var(--pad); }
-  .gp { order: -1; height: 34svh; }
-  .gm .p { display: none; }
-  .facts { grid-template-columns: repeat(2, auto); }
+/* Rasem -> Grand Mosque: values copied from the prototype (#rb, .rb-*, #gmi, .gmi-* in reference/index.html, final cascade as measured). */
+.rb { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--c-ground); color: var(--c-ivory); line-height: 1.7; }
+
+/* --- Rasem --- */
+.dk { position: absolute; inset: 0; z-index: 40; background: var(--c-ground); opacity: 0; pointer-events: none; }
+.sk { position: absolute; left: -4%; top: 6%; width: 62%; opacity: .72; pointer-events: none; }
+.sk :global(svg) { width: 100%; height: auto; display: block; }
+.sk :global(path) { stroke: var(--c-orange) !important; stroke-width: 1.1 !important; }
+
+.ph { position: absolute; bottom: 0; right: 0; height: 88vh; display: flex; align-items: flex-end; }
+.ph::before { content: ''; position: absolute; z-index: 0; left: 50%; top: 6%; width: 68vh; height: 68vh; margin-left: -34vh; border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 135, 0, .22), rgba(233, 135, 0, 0) 70%); border: 1px solid rgba(233, 135, 0, .35); }
+.phImg { position: relative; z-index: 1; height: 100%; width: auto; object-fit: contain; filter: sepia(.32) contrast(1.06) brightness(.97);
+  -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 24%), linear-gradient(90deg, transparent 0, #000 14%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(0deg, transparent 0, #000 24%), linear-gradient(90deg, transparent 0, #000 14%); mask-composite: intersect; }
+
+.in { position: absolute; z-index: 2; left: var(--pad); top: 0; bottom: 0; width: min(52vw, 760px); display: flex; flex-direction: column; justify-content: center; isolation: isolate; }
+.in::before { content: ''; position: absolute; z-index: -1; left: calc(-1 * var(--pad)); right: -14%; top: -10vh; bottom: -10vh; pointer-events: none;
+  background: radial-gradient(ellipse 70% 60% at 30% 50%, rgba(35, 29, 20, .92) 0%, rgba(35, 29, 20, .75) 55%, rgba(35, 29, 20, 0) 100%); }
+
+.lbl { font-family: var(--f-heading); font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(245, 240, 233, .6); }
+.name { font-family: var(--f-heading); font-weight: 700; text-transform: uppercase; font-size: clamp(3rem, 7.4vw, 9rem); line-height: .86; letter-spacing: -.03em; margin: 22px 0 30px; }
+.name :global(em) { font-weight: 300; color: var(--c-orange); }
+.ln { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.ln > span { display: inline-block; }
+.st { font-family: var(--f-heading); font-weight: 600; font-size: clamp(1.2rem, 1.9vw, 1.9rem); color: var(--c-orange); margin-bottom: 14px; }
+.p { font-size: 1.06rem; line-height: 1.7; color: rgba(245, 240, 233, .9); max-width: 30em; margin-bottom: 40px; }
+.c { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; border-top: 1px solid var(--c-line); padding-top: 22px; margin-bottom: 36px; max-width: 640px; }
+.c :global(li) { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(245, 240, 233, .78); line-height: 1.6; }
+.c :global(b) { display: block; font-family: var(--f-heading); font-weight: 600; font-size: 1.44rem; letter-spacing: 0; color: var(--c-ivory); margin-bottom: 6px; }
+.a { align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; font-size: .68rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; padding: 8px 0; color: var(--c-ivory); }
+.a i, .skip i { flex: none; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; margin: 0 2px; opacity: .85;
+  transform: rotate(-45deg); transition: transform .5s var(--ease); }
+.a:hover i { transform: translateX(4px) rotate(-45deg); }
+
+/* --- Grand Mosque, over Rasem inside the same pin --- */
+.gmi { position: absolute; inset: 0; z-index: 45; display: flex; align-items: center; background: var(--c-ground); overflow: hidden; }
+.gdk { position: absolute; inset: 0; z-index: 40; background: var(--c-ground); opacity: 0; pointer-events: none; }
+.gw { position: relative; z-index: 2; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(36px, 6vw, 110px); align-items: center;
+  padding: clamp(90px, 13vh, 130px) var(--pad) clamp(60px, 9vh, 100px); }
+.gt { position: relative; z-index: 2; max-width: min(560px, 38vw); }
+.glbl { font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(245, 240, 233, .55); }
+.gh { font-family: var(--f-heading); font-weight: 700; text-transform: uppercase; font-size: var(--t-section); line-height: 1.04; letter-spacing: -.02em; margin: 3vh 0 0; color: var(--c-ivory); }
+.gh :global(em) { display: inline; font-weight: 300; color: var(--c-orange); }
+.gp { margin: 3.2vh 0 0; max-width: 30em; color: rgba(245, 240, 233, .72); font-size: clamp(.98rem, 1.1vw, 1.08rem); line-height: 1.8; }
+.gf { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 4vh 0 0; border-top: 1px solid rgba(245, 240, 233, .12); }
+.gf > div { min-width: 0; padding: 18px 14px 0 0; margin-inline-end: 14px; border-inline-end: 1px solid rgba(245, 240, 233, .1); }
+.gf > div:last-child { border: 0; } /* the prototype keeps the 14 px end margin on every fact, phones included */
+.gf dt { font-size: .54rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(245, 240, 233, .45); margin-bottom: 10px; line-height: 1.5; }
+.gf dd { margin: 0; font-family: var(--f-heading); font-size: clamp(1.15rem, 1.6vw, 1.55rem); font-weight: 600; color: var(--c-ivory); white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.gf dd small { display: inline; font-size: .6em; color: var(--c-orange); font-weight: 500; margin: 0 3px; }
+.ga { display: flex; align-items: center; flex-wrap: wrap; gap: 22px clamp(28px, 3.4vw, 56px); margin-top: 5vh; }
+.go { display: flex; align-items: center; gap: 18px; background: none; border: 0; padding: 0; color: var(--c-ivory); cursor: pointer; font: inherit; text-align: start; }
+.ring { position: relative; width: 60px; height: 60px; flex: none; display: grid; place-items: center; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: rgba(233, 135, 0, 0); stroke: var(--c-orange); stroke-width: 1.2; stroke-dasharray: 180; stroke-dashoffset: 0; transition: fill .5s, stroke-dashoffset 1.2s var(--ease); }
+.ring i { width: 0; height: 0; border-left: 11px solid var(--c-ivory); border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 4px; transition: border-color .4s; }
+.go:hover .ring circle { fill: var(--c-orange); }
+.ring::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 1px solid rgba(233, 135, 0, .35); animation: gmiPulse 2.6s ease-out infinite; }
+@keyframes gmiPulse { 0% { transform: scale(.85); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+.go b { display: block; font-family: var(--f-heading); font-weight: 600; font-size: 1rem; letter-spacing: .02em; }
+.go small { display: block; margin-top: 5px; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(245, 240, 233, .5); }
+.skip { display: inline-flex; align-items: center; gap: 12px; background: none; border: 0; padding: 6px 0; font: inherit; font-size: .6rem; letter-spacing: .24em; text-transform: uppercase;
+  color: rgba(245, 240, 233, .55); cursor: pointer; transition: color .4s; }
+.skip i { transform: rotate(45deg) translate(-2px, -2px); margin: 0; opacity: 1; }
+.skip:hover { color: var(--c-orange); }
+.gph { position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; width: 50vw; margin: 0; }
+.m { position: absolute; inset: 0; overflow: hidden;
+  --gx: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%); --gy: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-image: var(--gx), var(--gy); -webkit-mask-composite: source-in; mask-image: var(--gx), var(--gy); mask-composite: intersect; }
+.gph figcaption { position: absolute; right: var(--pad); bottom: clamp(26px, 5vh, 48px); margin: 0; z-index: 2; font-size: .56rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(245, 240, 233, .6); }
+
+/* --- before JS: the Grand Mosque waits under Rasem (only when motion is on; reduced motion shows both, one after the other) --- */
+@media (prefers-reduced-motion: no-preference) {
+  .gmi { opacity: 0; }
 }
-:global(html[dir='rtl']) .gp { mask-image: linear-gradient(270deg, transparent 0%, #000 30%, #000 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%); }
+@media (prefers-reduced-motion: reduce) {
+  /* no pin: Rasem fills the first screen, the Grand Mosque follows below it */
+  .rb { height: auto; padding-top: 100svh; }
+  .in { bottom: auto; height: 100svh; }
+  .ph { bottom: auto; top: 12vh; }
+  .gmi { position: relative; inset: auto; min-height: 100svh; }
+}
+
+/* --- Arabic --- */
+:global(html[dir='rtl']) .ph { right: auto; left: 0; }
+:global(html[dir='rtl']) .phImg { -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 24%), linear-gradient(270deg, transparent 0, #000 14%); mask-image: linear-gradient(0deg, transparent 0, #000 24%), linear-gradient(270deg, transparent 0, #000 14%); }
+:global(html[dir='rtl']) .in { left: auto; right: var(--pad); }
+:global(html[dir='rtl']) .in::before { left: -14%; right: calc(-1 * var(--pad)); background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(35, 29, 20, .92) 0%, rgba(35, 29, 20, .75) 55%, rgba(35, 29, 20, 0) 100%); }
+:global(html[dir='rtl']) .sk { left: auto; right: -4%; }
+:global(html[dir='rtl']) .a i { transform: rotate(135deg); }
+:global(html[dir='rtl']) .a { letter-spacing: 0; font-size: .82rem; }
+:global(html[dir='rtl']) .lbl { font-size: .8rem; }
+:global(html[lang='ar']) .lbl, :global(html[lang='ar']) .glbl { text-transform: none; }
+:global(html[lang='ar']) .name { text-transform: none; line-height: 1.3; }
+:global(html[lang='ar']) .gh { text-transform: none; }
+:global(html[dir='rtl']) .gph { right: auto; left: 0; }
+:global(html[dir='rtl']) .m { --gx: linear-gradient(270deg, transparent 0%, #000 22%, #000 100%); }
+:global(html[dir='rtl']) .gph figcaption { right: auto; left: var(--pad); }
+:global(html[dir='rtl']) .gf dd { text-align: right; }
+
+/* --- phones and narrow tablets --- */
+@media (max-width: 900px) {
+  .ph { right: 0; left: 0; height: 56vh; top: 4vh; bottom: auto; justify-content: center; }
+  .ph::before { width: 46vh; height: 46vh; margin-left: -23vh; }
+  :global(html[dir='rtl']) .ph { left: 0; }
+  .in { width: auto; right: var(--pad); justify-content: flex-end; padding-bottom: 8vh; }
+  .c { display: none; }
+  .sk { width: 120%; top: auto; bottom: 0; }
+  .name { margin: 14px 0 18px; }
+  .p { margin-bottom: 24px; }
+  .a { margin-top: 96px; }
+  .gmi { align-items: flex-start; }
+  .gw { grid-template-columns: 1fr; gap: 40px; padding: calc(34vh + 8px) var(--pad) 4vh; }
+  .gph { height: 34vh; width: auto; left: 0; right: 0; bottom: auto; }
+  .m { --gx: linear-gradient(90deg, #000, #000); --gy: linear-gradient(180deg, transparent 0%, #000 22%, #000 72%, transparent 100%); }
+  :global(html[dir='rtl']) .m { --gx: linear-gradient(90deg, #000, #000); }
+  .gph figcaption { display: none; }
+  .gt { max-width: none; }
+  .gp { display: none; }
+  .gh { margin-top: 1.4vh; }
+  .gf { margin-top: 2.4vh; grid-template-columns: 1fr 1fr; row-gap: 18px; }
+  .gf > div { border: 0; }
+  .ga { margin-top: 3vh; }
+}
