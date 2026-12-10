@@ -105,6 +105,7 @@
   .ph::before { width: 46vh; height: 46vh; margin-left: -23vh; }
   :global(html[dir='rtl']) .ph { left: 0; }
   .in { width: auto; right: var(--pad); justify-content: flex-end; padding-bottom: 8vh; }
+  :global(html[dir='rtl']) .in { left: var(--pad); }
   .c { display: none; }
   .sk { width: 120%; top: auto; bottom: 0; }
   .name { margin: 14px 0 18px; }
