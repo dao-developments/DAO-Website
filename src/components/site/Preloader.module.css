@@ -1,0 +1,27 @@
+/* Preloader: values copied from the prototype (#pre in reference/index.html). The per-path timing is in Preloader.tsx. */
+.pre { position: fixed; inset: 0; z-index: 1000; background: var(--c-esp); color: var(--c-ivory); display: grid; place-items: center; animation: gone 0s 9s forwards; }
+.mk { width: clamp(150px, 14vw, 200px); }
+.mk svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mw, .mo { fill-opacity: 0; stroke-width: .7; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.mw { animation: trace 1.2s var(--p2io) var(--a) both, fill .5s var(--p1o) var(--b) both, unstroke .3s var(--p1o) var(--off) both; }
+.mo { animation: trace .7s var(--p2io) var(--mo-a) both, fill .35s var(--p1o) var(--mo-b) both, unstroke .3s var(--p1o) var(--off) both; }
+.md { transform-box: fill-box; transform-origin: 50% 50%; transform: scale(0); animation: pop .5s var(--back) var(--a) both; }
+.wl { opacity: 0; transform: translateY(6px); animation: rise .6s var(--expo) var(--a) both; }
+.bar { position: absolute; left: 50%; top: calc(50% + clamp(150px, 14vw, 200px) * .78); width: 140px; margin-left: -70px; height: 1px; background: rgba(245, 240, 233, .12); }
+.bar i { position: absolute; inset: 0; background: var(--c-orange); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.25, .46, .45, .94); }
+
+@keyframes trace { to { stroke-dashoffset: 0; } }
+@keyframes fill { to { fill-opacity: 1; } }
+@keyframes unstroke { to { stroke-width: 0; } }
+@keyframes pop { to { transform: scale(1); } }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes gone { to { visibility: hidden; } }
+
+/* the ending (set by the inline script): the mark, then the bar, lift away; the screen wipes up from .45 s */
+.pre[data-out] { animation: wipe 1.2s linear(0 0%, 0.0007 2.5%, 0.001 5%, 0.0014 7.5%, 0.002 10%, 0.0028 12.5%, 0.0039 15%, 0.0055 17.5%, 0.0078 20%, 0.011 22.5%, 0.0156 25%, 0.0221 27.5%, 0.0313 30%, 0.0442 32.5%, 0.0625 35%, 0.0884 37.5%, 0.125 40%, 0.1768 42.5%, 0.25 45%, 0.3536 47.5%, 0.5 50%, 0.6464 52.5%, 0.75 55%, 0.8232 57.5%, 0.875 60%, 0.9116 62.5%, 0.9375 65%, 0.9558 67.5%, 0.9688 70%, 0.9779 72.5%, 0.9844 75%, 0.989 77.5%, 0.9922 80%, 0.9945 82.5%, 0.9961 85%, 0.9972 87.5%, 0.998 90%, 0.9986 92.5%, 0.999 95%, 0.9993 97.5%, 1 100%) .45s forwards; }
+.pre[data-out] .mk, .pre[data-out] .bar { animation: lift .5s cubic-bezier(.55, .055, .675, .19) forwards; }
+.pre[data-out] .bar { animation-delay: .05s; }
+@keyframes wipe { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+@keyframes lift { to { opacity: 0; transform: translateY(-16px); } }
+
+@media (prefers-reduced-motion: reduce) { .pre { display: none; } }

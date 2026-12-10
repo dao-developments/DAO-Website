@@ -13,8 +13,9 @@ const COVER = '(max-aspect-ratio: 16/9) 178vh, 100vw';
 
 /* Starts the intro (Hero.module.css) the moment the photo is in, before any bundle has loaded: the headline
    is what phones measure as the page's main content. Also tells the birds (event 'hero:intro').
-   If the photo is slow, the intro starts anyway after 3 s, as before. */
-const INTRO = `(function(){var h=document.currentScript.parentNode,i=h.querySelector('[data-img]');function go(){if(h.dataset.intro)return;h.dataset.intro='1';h.dispatchEvent(new Event('hero:intro'))}if(i&&i.complete&&i.naturalWidth)go();else{if(i){i.addEventListener('load',go);i.addEventListener('error',go)}setTimeout(go,3000)}})()`;
+   If the photo is slow, the intro starts anyway after 3 s, as before. On the first load the preloader holds it
+   (it waits for this photo itself) and releases it with the event 'dao:pre', when the prototype does. */
+const INTRO = `(function(){var h=document.currentScript.parentNode,i=h.querySelector('[data-img]'),p=document.getElementById('pre');function go(){if(h.dataset.intro)return;h.dataset.intro='1';h.dispatchEvent(new Event('hero:intro'))}if(p&&!p.hasAttribute('data-done')){document.addEventListener('dao:pre',go,{once:true});return}if(i&&i.complete&&i.naturalWidth)go();else{if(i){i.addEventListener('load',go);i.addEventListener('error',go)}setTimeout(go,3000)}})()`;
 
 export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
   const lines = t(c.title, l).split(/<br\s*\/?>/i);
@@ -23,7 +24,7 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
     <HeroMotion className={s.hero} label={t(c.label, l)}>
       <div className={s.stage}>
         <div className={s.media} data-media>
-          <Image data-img src={c.image.src} alt={t(c.image.alt, l)} fill priority sizes={COVER} quality={70} className={s.img} />
+          <Image data-img data-wait src={c.image.src} alt={t(c.image.alt, l)} fill priority sizes={COVER} quality={70} className={s.img} />
           <Birds className={s.birds} />
         </div>
         <div className={s.shade} aria-hidden />

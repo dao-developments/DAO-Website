@@ -33,10 +33,14 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     gsap.ticker.add(raf.current);
     gsap.ticker.lagSmoothing(0);
     setLenis(l);
+    /* the preloader holds the page still, as the prototype does, until it lets go */
+    const pre = document.getElementById('pre');
+    const go = () => l.start();
+    if (pre && !pre.hasAttribute('data-done')) { l.stop(); document.addEventListener('dao:pre', go, { once: true }); }
     /* positions depend on the fonts: measure again once they are in, unless they already were when the pins were made.
        This is the page's only manual refresh (each one re-measures every pin). */
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => setTimeout(() => ScrollTrigger.refresh(), 0)); /* a task later, so sections that resize themselves for the fonts (Standards) have done so */
-    return () => { if (raf.current) gsap.ticker.remove(raf.current); l.destroy(); };
+    return () => { document.removeEventListener('dao:pre', go); if (raf.current) gsap.ticker.remove(raf.current); l.destroy(); };
   }, []);
 
   return <Ctx.Provider value={lenis}>{children}</Ctx.Provider>;
