@@ -15,7 +15,7 @@ const COVER = '(max-aspect-ratio: 16/9) 178vh, 100vw';
    is what phones measure as the page's main content. Also tells the birds (event 'hero:intro').
    If the photo is slow, the intro starts anyway after 3 s, as before. On the first load the preloader holds it
    (it waits for this photo itself) and releases it with the event 'dao:pre', when the prototype does. */
-const INTRO = `(function(){var h=document.currentScript.parentNode,i=h.querySelector('[data-img]'),p=document.getElementById('pre');function go(){if(h.dataset.intro)return;h.dataset.intro='1';h.dispatchEvent(new Event('hero:intro'))}if(p&&!p.hasAttribute('data-done')){document.addEventListener('dao:pre',go,{once:true});return}if(i&&i.complete&&i.naturalWidth)go();else{if(i){i.addEventListener('load',go);i.addEventListener('error',go)}setTimeout(go,3000)}})()`;
+const INTRO = `(function(){var h=document.currentScript.parentNode,i=h.querySelector('[data-img]'),p=document.getElementById('pre');h.addEventListener('animationend',function(e){if(e.target===i)h.dataset.settled='1'});function go(){if(h.dataset.intro)return;h.dataset.intro='1';h.dispatchEvent(new Event('hero:intro'))}if(p&&!p.hasAttribute('data-done')){document.addEventListener('dao:pre',go,{once:true});return}if(i&&i.complete&&i.naturalWidth)go();else{if(i){i.addEventListener('load',go);i.addEventListener('error',go)}setTimeout(go,3000)}})()`;
 
 export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
   const lines = t(c.title, l).split(/<br\s*\/?>/i);

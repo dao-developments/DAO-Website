@@ -89,6 +89,10 @@ html[lang='ar'] .st { line-height: 1.55; }
   .hero:not([data-intro]) .img, .hero:not([data-intro]) .lnIn, .hero:not([data-intro]) .r { animation: heroIn 0s 4s forwards; }
 }
 @keyframes heroIn { to { transform: none; opacity: 1; } }
+/* once the photo has settled it stops being a scaled layer: a layer keeps the resolution it was first drawn at
+   and the GPU stretches it, which made the photo look soft (data-settled, set by the same inline script) */
+.hero[data-settled] .img { animation: none; transform: none; will-change: auto; }
+@media (prefers-reduced-motion: reduce) { .img { will-change: auto; } }
 
 /* ---- reduced motion: no pin; the statement is a second, still screen under the photo ---- */
 @media (prefers-reduced-motion: reduce) {
