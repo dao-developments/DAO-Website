@@ -1,34 +1,55 @@
-/* 5. Disciplines. MOTION: MOTION-SPEC §5 (pinned; one photo per discipline crossfades; tabs show progress and jump).
-   Static version: every discipline is rendered (good for search engines and reduced motion); the motion stacks them in one screen. */
+/* 5. Disciplines: a copy of the prototype's #exp.dx2 (reference/index.html, app.js "4. seven disciplines").
+   One full-screen photo per discipline, crossfading as the page moves through a pin; the title, text and credit
+   change with it, and the numbered tabs along the bottom show progress and jump.
+   Server-rendered markup; all motion lives in DisciplinesMotion (one useGSAP scope). */
 import { t, type Locale } from '@/lib/i18n';
 import type { Home } from '@/lib/content';
 import Html from '@/components/ui/Html';
-import Chevron from '@/components/ui/Chevron';
 import FocusImage from '@/components/ui/FocusImage';
+import DisciplinesMotion from './DisciplinesMotion';
 import s from './Disciplines.module.css';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export default function Disciplines({ c, l }: { c: Home['disciplines']; l: Locale }) {
+  const n = c.items.length;
   return (
-    <section className={s.sec} id="disciplines">
-      <header className={s.top}>
-        <div><p className="label">{t(c.label, l)}</p><Html as="h2" html={t(c.title, l)} className="sectionTitle" /></div>
-        <a href={`/${l}/expertise`} className={s.all}>{t(c.all, l)}<Chevron /></a>
-      </header>
-      <ol className={s.list}>
+    <DisciplinesMotion className={s.dx} id="disciplines" label={t(c.label, l)}>
+      <div className={s.dk} data-dk aria-hidden />
+      <div className={s.tp} data-tp aria-hidden />
+      <div className={s.st} data-mv>
         {c.items.map((d, i) => (
-          <li key={i} className={s.item}>
+          <div key={i} className={s.img} data-img data-on={i ? undefined : ''}>
             <FocusImage src={d.image} alt={t(d.credit, l)} sizes="100vw" quality={70} />
-            <div className={s.tx}>
-              <p className={s.no}>{pad(i + 1)} / {pad(c.items.length)}</p>
-              <h3>{t(d.title, l)}</h3>
-              <p>{t(d.body, l)}</p>
-            </div>
-            <p className={s.cap}>{t(d.credit, l)}</p>
-          </li>
+          </div>
         ))}
-      </ol>
-    </section>
+      </div>
+      <div className={s.sh} data-mv aria-hidden />
+      <div className={s.top} data-mv data-top>
+        <p className={s.lbl}>{t(c.label, l)}</p>
+        <Html as="h2" html={t(c.title, l)} className={s.h} />
+      </div>
+      <div className={s.tx} data-mv>
+        {c.items.map((d, i) => (
+          <div key={i} data-tx data-on={i ? undefined : ''}>
+            <p className={s.no}>{pad(i + 1)} / {pad(n)}</p>
+            <h3>{t(d.title, l)}</h3>
+            <p>{t(d.body, l)}</p>
+          </div>
+        ))}
+      </div>
+      <div className={s.cap} data-mv aria-hidden>
+        {c.items.map((d, i) => {
+          const [name, ...rest] = t(d.credit, l).split(' · ');
+          return <span key={i} data-cap data-on={i ? undefined : ''}><b>{name}</b>{rest.join(' · ')}</span>;
+        })}
+      </div>
+      <a href={`/${l}/expertise`} className={s.all} data-mv>{t(c.all, l)}<i aria-hidden /></a>
+      <nav className={s.nav} data-mv data-navbar aria-label={t(c.label, l)}>
+        {c.items.map((d, i) => (
+          <button key={i} type="button" data-nav data-on={i ? undefined : ''}><i aria-hidden /><b>{pad(i + 1)}</b>{t(d.title, l)}</button>
+        ))}
+      </nav>
+    </DisciplinesMotion>
   );
 }
