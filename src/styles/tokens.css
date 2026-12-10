@@ -8,6 +8,9 @@
   --c-ivory: #f5f0e9;       /* text on dark */
   --c-ivory-mute: rgba(245, 240, 233, .7);
   --c-line: rgba(245, 240, 233, .18);
+  --c-ink: #3b3b3b;         /* text on ivory (prototype --ink) */
+  --c-ink-line: rgba(59, 59, 59, .14);
+  --c-esp: #2a2218;         /* menu and hero shade brown (prototype --esp) */
 
   --f-heading: var(--font-heading), var(--font-arabic), system-ui, sans-serif;
   --f-body: var(--font-body), var(--font-arabic), system-ui, sans-serif;

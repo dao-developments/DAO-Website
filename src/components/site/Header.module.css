@@ -1,8 +1,73 @@
-.h { position: fixed; inset: 0 0 auto; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 22px var(--pad); pointer-events: none; }
-.h > * { pointer-events: auto; }
-.logo img { height: 36px; width: auto; }
-.nav { display: flex; gap: clamp(16px, 2.4vw, 36px); font-family: var(--f-heading); font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; }
-.nav a { opacity: .85; transition: opacity .3s; }
-.nav a:hover { opacity: 1; }
-.lang { color: var(--c-orange); }
-@media (max-width: 900px) { .nav a:not(.lang) { display: none; } }
+/* Header: values copied from the prototype (#nav, .nd, .dd, #mbtn in reference/index.html). */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 26px var(--pad); color: var(--c-ink); line-height: 1.7;
+  transition: transform .9s var(--ease), background .6s, padding .6s, color .4s;
+}
+.nav::after { content: ''; position: absolute; left: var(--pad); right: var(--pad); bottom: 0; height: 1px; background: var(--c-ink-line); opacity: 0; transition: opacity .6s; }
+.solid { background: rgba(245, 240, 233, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-top: 16px; padding-bottom: 16px; }
+.solid::after { opacity: 1; }
+.hide { transform: translateY(-105%); }
+.w { color: var(--c-ivory); }
+.w.solid { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.w::after { opacity: 0; }
+
+.logo { position: relative; display: block; height: 46px; width: 116px; }
+.logo img { position: absolute; left: 0; top: 0; height: 100%; width: auto; transition: opacity .4s; }
+.l2 { opacity: 0; }
+.w .l1 { opacity: 0; }
+.w .l2 { opacity: 1; }
+
+.r { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
+.top, .ar, .nd > a { font-size: .66rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; position: relative; }
+.top::after, .ar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transition: transform .6s var(--ease); }
+.top:hover::after, .top.on::after, .ar:hover::after { transform: scaleX(1); }
+/* the prototype's own size rule for this toggle loses to the link rule, so it shows at link size in Shamel; kept */
+.ar { font-family: var(--f-arabic); }
+
+/* dropdowns */
+.nd { position: relative; display: flex; align-items: center; }
+.nd > a { padding: 10px 0; }
+.nd > a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: currentColor; transform: scaleX(0); transition: transform .6s var(--ease); }
+.nd:hover > a::after, .nd > a.on::after { transform: scaleX(1); }
+.nd > a::before { content: ''; position: absolute; right: -12px; top: 50%; width: 5px; height: 5px; border-right: 1px solid; border-bottom: 1px solid; transform: translateY(-70%) rotate(45deg); opacity: .6; }
+.solo > a::before { display: none; }
+.dd { position: absolute; top: 100%; left: 50%; padding-top: 18px; transform: translateX(-50%); visibility: hidden; pointer-events: none; }
+.ddIn {
+  display: grid; grid-template-columns: 240px 200px;
+  background: rgba(35, 29, 20, .94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(233, 135, 0, .28); color: var(--c-ivory);
+  clip-path: inset(0 0 100% 0); transition: clip-path .7s var(--ease);
+}
+.nd:not(.shut):hover .dd, .nd:not(.shut):has(:focus-visible) .dd { visibility: visible; pointer-events: auto; }
+.nd:not(.shut):hover .ddIn, .nd:not(.shut):has(:focus-visible) .ddIn { clip-path: inset(0 0 0 0); }
+.ddL { padding: 22px 26px; display: flex; flex-direction: column; }
+.ddL small { font-size: .56rem; letter-spacing: .28em; text-transform: uppercase; color: var(--c-orange); margin-bottom: 10px; }
+.ddL a { font-family: var(--f-heading); font-size: .972rem; line-height: 1.5; color: rgba(245, 240, 233, .6); letter-spacing: 0; text-transform: none; transition: color .4s, transform .6s var(--ease); display: flex; align-items: center; gap: 10px; }
+.ddL a::before { content: ''; width: 0; height: 1px; background: var(--c-orange); transition: width .6s var(--ease); }
+.ddL a:hover, .ddL a.on { color: #fff; }
+.ddL a:hover::before, .ddL a.on::before { width: 16px; }
+.ddP { position: relative; overflow: hidden; min-height: 220px; }
+.ddP img { object-fit: cover; opacity: 0; transform: scale(1.1); transition: opacity .7s, transform 1.2s var(--ease); }
+.ddP img.pvOn { opacity: 1; transform: scale(1); }
+.ddP img.top22 { object-position: 50% 22%; }
+.nav:not(.w) .ddIn { background: rgba(245, 240, 233, .97); color: var(--c-ink); border-color: var(--c-ink-line); }
+.nav:not(.w) .ddL a { color: rgba(59, 59, 59, .5); }
+.nav:not(.w) .ddL a:hover, .nav:not(.w) .ddL a.on { color: var(--c-ink); }
+
+/* phone menu button */
+.mbtn { display: flex; align-items: center; gap: 14px; font: inherit; font-size: .66rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: inherit; background: none; border: 0; cursor: pointer; }
+.bars { width: 30px; height: 9px; position: relative; }
+.bars i { position: absolute; left: 0; right: 0; height: 1px; background: currentColor; transition: transform .7s var(--ease); }
+.bars i:last-child { bottom: 0; left: 10px; }
+.mbtn:hover .bars i:last-child { transform: translateX(-10px); }
+
+/* Arabic: the prototype sets every letter-spacing to 0 */
+html[lang='ar'] .nav * { letter-spacing: 0; }
+
+@media (min-width: 761px) { .mbtn { display: none; } }
+@media (max-width: 760px) {
+  .top, .nd { display: none; }
+  .logo { width: 100px; height: 40px; }
+}

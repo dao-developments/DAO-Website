@@ -1,0 +1,32 @@
+/* Full-screen menu: values copied from the prototype (#menu, #mnav, #mclose in reference/index.html). */
+.menu { position: fixed; inset: 0; z-index: 400; background: var(--c-esp); color: var(--c-ivory); visibility: hidden; clip-path: inset(0 0 100% 0); display: grid; grid-template-columns: 1.1fr .9fr; line-height: 1.7; }
+.top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 26px var(--pad); }
+.top img { height: 38px; width: auto; }
+.close { font: inherit; font-size: .66rem; letter-spacing: .26em; text-transform: uppercase; display: flex; gap: 14px; align-items: center; color: inherit; background: none; border: 0; cursor: pointer; }
+.x { width: 22px; height: 22px; position: relative; }
+.x i { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; transform: rotate(45deg); }
+.x i + i { transform: rotate(-45deg); }
+
+.nav { align-self: center; padding: 120px var(--pad) 40px; }
+.mn { overflow: hidden; display: flex; align-items: baseline; gap: 26px; flex-wrap: wrap; }
+.mn > a { display: flex; align-items: baseline; gap: 22px; font-family: var(--f-heading); font-weight: 600; font-size: clamp(1.9rem, 3.7vw, 3.8rem); line-height: 1.08; color: rgba(245, 240, 233, .5); transition: color .5s, transform .7s var(--ease); will-change: transform; }
+.mn > a small { font-family: var(--f-body); font-size: .6rem; letter-spacing: .2em; color: var(--c-orange); width: 22px; }
+.mn > a:hover, .mn > a.on { color: var(--c-ivory); transform: translateX(14px); }
+.sub { display: flex; gap: 16px; flex-wrap: wrap; transform: translateY(-.4em); }
+.sub a { font-family: var(--f-body); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(245, 240, 233, .45); }
+.sub a:hover { color: var(--c-orange); }
+
+.pv { position: relative; margin: 120px var(--pad) 120px 0; overflow: hidden; }
+.pv img { object-fit: cover; opacity: 0; transform: scale(1.12); transition: opacity 1s var(--ease), transform 1.6s var(--ease); }
+.pv img.pvOn { opacity: 1; transform: scale(1); }
+
+.ft { position: absolute; left: var(--pad); right: var(--pad); bottom: 30px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; font-size: .72rem; color: rgba(245, 240, 233, .55); border-top: 1px solid var(--c-line); padding-top: 20px; }
+.arName { font-family: var(--f-arabic); font-size: 1.6rem; color: var(--c-orange); line-height: 1; }
+
+html[lang='ar'] .menu * { letter-spacing: 0; }
+
+@media (max-width: 860px) {
+  .menu { grid-template-columns: 1fr; }
+  .pv { display: none; }
+  .ft span:nth-child(2) { display: none; }
+}
