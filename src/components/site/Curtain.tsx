@@ -32,8 +32,13 @@ export default function Curtain() {
       document.documentElement.dataset.curtain = 'closed';
       lenisRef.current?.stop();
       gsap.timeline({ onComplete: () => {
+        /* a change of language loads the page afresh, as the prototype did (the whole page, html lang and dir
+           included, belongs to one language, and its preloader plays again) */
+        if (url.pathname.slice(0, 3) !== location.pathname.slice(0, 3)) { location.assign(url.href); return; }
         opening.current = () => open(el, pn);
         router.push(url.pathname + url.search + url.hash, { scroll: false });
+        /* never left closed: if the new page has not arrived in a few seconds, lift the panels anyway */
+        setTimeout(() => { const f = opening.current; opening.current = null; f?.(); }, 6000);
       } }).set(el, { visibility: 'visible' })
         .fromTo(pn, { yPercent: 100 }, { yPercent: 0, duration: .75, ease: 'expo.inOut', stagger: .07 });
     };
@@ -52,8 +57,17 @@ export default function Curtain() {
     return () => document.removeEventListener('click', onClick, true);
   }, [router]);
 
-  /* the new page is in: lift the panels */
-  useEffect(() => { const f = opening.current; opening.current = null; f?.(); }, [path]);
+  /* the new page is in: lift the panels. A page reached with the browser's back or forward buttons has no curtain
+     and starts at its top, as in the prototype. */
+  const last = useRef(path);
+  useEffect(() => {
+    if (last.current === path) return;
+    last.current = path;
+    const f = opening.current; opening.current = null;
+    if (f) { f(); return; }
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0);
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  }, [path]);
 
   return <div ref={root} className={s.c} aria-hidden><div className={`${s.pn} ${s.b}`} data-pn /><div className={s.pn} data-pn /></div>;
 }

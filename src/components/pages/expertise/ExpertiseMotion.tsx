@@ -19,6 +19,18 @@ export default function ExpertiseMotion({ className, children }: { className: st
     const q = gsap.utils.selector(el);
     el.querySelectorAll('.exsc .ln').forEach(p => p.setAttribute('pathLength', '1'));
     const mm = gsap.matchMedia();
+    /* reduced motion: pointer or focus on a tile shows its description and finished drawing, without movement */
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      const offs = (q('.ex-t') as HTMLElement[]).map(t => {
+        const w = t.querySelector<HTMLElement>('.exsc-w')!, ic = t.querySelector<HTMLElement>('.exic img')!;
+        const on = () => { t.classList.add('act'); w.style.opacity = '1'; w.style.clipPath = 'none'; ic.style.opacity = '0'; };
+        const out = () => { t.classList.remove('act'); w.style.opacity = ''; w.style.clipPath = ''; ic.style.opacity = ''; };
+        const evs: [string, () => void][] = [['mouseenter', on], ['mouseleave', out], ['focus', on], ['blur', out]];
+        evs.forEach(([e, f]) => t.addEventListener(e, f));
+        return () => { out(); evs.forEach(([e, f]) => t.removeEventListener(e, f)); };
+      });
+      return () => offs.forEach(f => f());
+    });
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const intro = gsap.timeline({ paused: true, delay: .25 })
         .from(q('.ex-h1 .ch'), { yPercent: 60, opacity: 0, duration: 1.3, stagger: .04, ease: 'expo.out' })

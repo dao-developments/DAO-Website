@@ -6,9 +6,10 @@
      it changing with it (no settling: scrolling alone moves it, as the audit requires)
    - the closing line rises; the achievements paragraph lights up word by word; the logos rise in a wave */
 import { useRef, type ReactNode } from 'react';
-import { gsap } from '@/components/motion/gsap';
+import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
 import { whenShown } from '@/components/motion/pageShown';
+import { loadSketch } from '@/components/motion/sketch';
 
 export default function StudioMotion({ className, ar, children }: { className: string; ar: boolean; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
@@ -18,7 +19,11 @@ export default function StudioMotion({ className, ar, children }: { className: s
     const one = (s: string) => el.querySelector<HTMLElement>(s)!;
     const ad = (t: number | string) => (ar ? String(t).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]) : String(t));
     const pad = (n: number) => String(n).padStart(2, '0'); /* the counter keeps Latin digits in Arabic, as the prototype */
+    /* the manifesto sketches: put in the page whole (as they stay with reduced motion, the first one showing) */
+    const ds = q('.wb-md .d'), cs = q('.wb-md figcaption span');
+    const sketches = Promise.all(ds.map(loadSketch));
     const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: reduce)', () => { ds[0]?.classList.add('on'); cs[0]?.classList.add('on'); });
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       /* entrance, held until the page is on screen */
       const intro = gsap.timeline({ paused: true, delay: .25 })
@@ -43,21 +48,23 @@ export default function StudioMotion({ className, ar, children }: { className: s
       let cur = 0, pick: ((i: number) => void) | null = null;
       gsap.set(WS.flat(), { opacity: 0, y: 28 });
       gsap.to(WS[0], { opacity: 1, y: 0, ease: 'power2.out', stagger: { amount: .6 }, scrollTrigger: { trigger: man, start: 'top 70%', end: 'top 5%', scrub: true } });
-      const tl = gsap.timeline({ scrollTrigger: { trigger: man, start: 'top top', end: () => '+=' + innerHeight * .9 * (N - 1), pin: true, scrub: true,
-        onUpdate: s => { const i = Math.min(N - 1, Math.round(s.progress * (N - 1))); if (i !== cur) { cur = i; nEl.textContent = pad(i + 1); pick?.(i); }
-          bar.style.transform = `scaleX(${(1 + s.progress * (N - 1)) / N})`; } } });
-      for (let i = 1; i < N; i++) {
-        tl.to(WS[i - 1], { opacity: 0, y: -24, ease: 'power2.in', duration: .32, stagger: { amount: .12 } }, i - 1 + .08)
-          .fromTo(WS[i], { opacity: 0, y: 28 }, { opacity: 1, y: 0, ease: 'power2.out', duration: .3, stagger: { amount: .3 } }, i - 1 + .42);
-      }
-      tl.to({}, { duration: .001 }, N - 1);
+      /* the section holds while the scroll passes; at each midpoint the statement changes. The change plays in time
+         (the old words drift away, then the new ones rise) rather than following the scroll, so wherever the
+         scroll stops the text reads cleanly: the prototype hid half-changed text with a snap, which we do not use */
+      const swap = (i: number, from: number) => {
+        const others = WS.filter((_, k) => k !== i && k !== from).flat();
+        gsap.killTweensOf(WS.flat()); gsap.set(others, { opacity: 0, y: 28 });
+        gsap.to(WS[from], { opacity: 0, y: -24, ease: 'power2.in', duration: .32, stagger: { amount: .12 } });
+        gsap.fromTo(WS[i], { opacity: 0, y: 28 }, { opacity: 1, y: 0, ease: 'power2.out', duration: .3, stagger: { amount: .3 }, delay: .34 });
+      };
+      ScrollTrigger.create({ trigger: man, start: 'top top', end: () => '+=' + innerHeight * .9 * (N - 1), pin: true,
+        onUpdate: s => { const i = Math.min(N - 1, Math.round(s.progress * (N - 1))); if (i !== cur) { swap(i, cur); cur = i; nEl.textContent = pad(i + 1); pick?.(i); }
+          bar.style.transform = `scaleX(${(1 + s.progress * (N - 1)) / N})`; } });
 
       /* the sketches beside the statements: one drawing at a time, each finishes before the next begins */
-      const ds = q('.wb-md .d'), cs = q('.wb-md figcaption span');
       let alive = true;
-      Promise.all(ds.map(d => fetch('/' + d.dataset.src).then(r => r.text()).then(t => { if (!alive) return; d.innerHTML = t;
-        d.querySelectorAll('path').forEach(p => { p.setAttribute('pathLength', '1'); p.style.strokeDasharray = '1'; p.style.strokeDashoffset = '1'; }); }).catch(() => {})))
-        .then(() => {
+      sketches.then(() => {
+          ds.forEach(d => d.querySelectorAll('path').forEach(p => { p.style.strokeDasharray = '1'; p.style.strokeDashoffset = '1'; }));
           if (!alive) return;
           let want = 0, on = -1, busy = false;
           const run = () => { if (busy || want === on || !ds[want]) return; busy = true; const i = want, prev = ds[on];
@@ -67,7 +74,7 @@ export default function StudioMotion({ className, ar, children }: { className: s
             if (prev) { prev.classList.remove('on'); cs.forEach(c => c.classList.remove('on')); setTimeout(() => alive && draw(), 380); } else draw(); };
           pick = i => { want = i; run(); };
           pick(cur);
-        });
+      });
 
       /* closing line */
       const leg = el.querySelector('.wb-leg');
