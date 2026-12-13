@@ -1,6 +1,7 @@
 /* The projects, shaped as the prototype shaped them in the browser (reference/app.js: wkP, txLoad, pN, catL, wImg,
    wLoc, wCard), once on the server per language. Content: content/work.json (+ work-tx.json for English stories,
    work-ar.json for Arabic ones), FACTS, PAR and CATAR from content/prototype-data.json. */
+import type { WorkData } from './workList';
 import RAW from '../../content/work.json';
 import TX from '../../content/work-tx.json';
 import XA from '../../content/work-ar.json';
@@ -52,3 +53,9 @@ export const attr = (t: unknown) => esc(t).replace(/"/g, '&quot;');
 /* a project card, as the prototype's wCard */
 export const wCard = (w: Work, l: Locale, p: Proj) =>
   `<a class="pc2" href="${href(l, p.s)}"><span class="im"><img src="${wImg(p)}" alt="${attr(pN(w, p))}" loading="lazy"><span class="k">${catL(w, p.c[0])}</span>${p.new ? `<span class="nw">${T(w, 'New', 'جديد')}</span>` : ''}</span><b>${pN(w, p)}</b><small>${[wLoc(w, p), catL(w, p.c[0])].filter(Boolean).join(' · ')}</small></a>`;
+
+/* the slim list the projects explorer filters in the browser (src/lib/workList.ts) */
+export const workData = (l: Locale): WorkData => {
+  const w = getWork(l);
+  return { ar: w.ar, l, cats: w.cats, p: w.p.map(p => ({ s: p.s, n: p.n, N: pN(w, p), c: p.c, img: wImg(p), hq: p.hq ? 1 : undefined, nw: p.new ? true : undefined, loc: wLoc(w, p) })) };
+};

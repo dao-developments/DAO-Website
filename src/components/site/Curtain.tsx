@@ -68,7 +68,9 @@ export default function Curtain() {
     last.current = path;
     const f = opening.current; opening.current = null;
     if (f) { f(); return; }
-    lenisRef.current?.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0);
+    const y = +(document.documentElement.dataset.restoreY || 0); delete document.documentElement.dataset.restoreY;
+    ScrollTrigger.refresh();
+    lenisRef.current?.scrollTo(y, { immediate: true, force: true }); window.scrollTo(0, y);
     requestAnimationFrame(() => ScrollTrigger.refresh());
   }, [path]);
 

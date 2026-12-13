@@ -22,7 +22,6 @@ export default function ProjectMotion({ className, imgs, isCase, ar, children }:
     const T = (en: string, a: string) => (ar ? a : en);
     const pad = (n: number) => String(n).padStart(2, '0');
     const offs: (() => void)[] = [];
-    sessionStorage.setItem('dao:from', 'project');
 
     /* lightbox */
     const LB = one('#lb')!, LI = one<HTMLImageElement>('#lbI')!, LC = one('#lbC')!;
@@ -110,6 +109,8 @@ export default function ProjectMotion({ className, imgs, isCase, ar, children }:
       }
       return whenShown(() => intro.play());
     });
+    /* the explorer, opened next, may return to where the visitor left it */
+    offs.push(() => { try { sessionStorage.setItem('dao:left', String(Date.now())); } catch { /* storage off */ } });
     return () => offs.forEach(f => f());
   }, { scope: root });
   return <main ref={root} className={className} data-v="project">{children}</main>;
