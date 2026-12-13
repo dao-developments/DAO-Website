@@ -1,0 +1,25 @@
+/* School of Thought (prototype view "school-of-thought"). */
+import type { Metadata } from 'next';
+import { isLocale, type Locale } from '@/lib/i18n';
+import { getHome } from '@/lib/content';
+import Footer from '@/components/site/Footer';
+import SotMotion from '@/components/pages/sot/SotMotion';
+import SotMarkup from '@/components/pages/sot/SotMarkup';
+import s from '@/components/pages/sot/Sot.module.css';
+import base from '@/components/pages/Base.module.css';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return { title: locale === 'ar' ? 'مدرستنا الفكرية' : 'School of Thought', alternates: { languages: { en: '/en/school-of-thought', ar: '/ar/school-of-thought' } } };
+}
+
+export default async function SotPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const l = (isLocale(locale) ? locale : 'en') as Locale;
+  return (
+    <>
+      <SotMotion className={`${base.v} ${s.v}`}><SotMarkup l={l} /></SotMotion>
+      <Footer c={getHome().footer} l={l} compact />
+    </>
+  );
+}
