@@ -44,7 +44,10 @@ export default function Curtain() {
     };
     const open = async (el: HTMLElement, pn: NodeListOf<Element>) => {
       const l = lenisRef.current;
-      l?.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0);
+      /* a page may ask to open where the visitor left it (the projects explorer, back from a project) */
+      const y = +(document.documentElement.dataset.restoreY || 0); delete document.documentElement.dataset.restoreY;
+      ScrollTrigger.refresh();
+      l?.scrollTo(y, { immediate: true, force: true }); window.scrollTo(0, y);
       const imgs = [...document.querySelectorAll<HTMLImageElement>('main img')].filter(i => i.getBoundingClientRect().top < innerHeight && i.offsetWidth).slice(0, 4);
       await Promise.race([Promise.all(imgs.map(i => { i.loading = 'eager'; return i.decode().catch(() => {}); })), new Promise(r => setTimeout(r, 900))]);
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));

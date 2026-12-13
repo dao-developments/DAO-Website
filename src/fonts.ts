@@ -19,8 +19,9 @@ export const body = localFont({
     { path: './fonts/aven-800.woff2', weight: '800', style: 'normal' },
   ],
 });
+/* no Arial stand-in: Latin words inside Arabic text fall to system-ui, as in the prototype */
 export const arabic = localFont({
-  variable: '--font-arabic', display: 'swap', preload: false,
+  variable: '--font-arabic', display: 'swap', preload: false, adjustFontFallback: false,
   src: [
     { path: './fonts/shamel-400.woff2', weight: '400', style: 'normal' },
     { path: './fonts/shamel-700.woff2', weight: '700', style: 'normal' },
