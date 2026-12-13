@@ -1,0 +1,25 @@
+/* Leadership (prototype view "rasem-badran"). */
+import type { Metadata } from 'next';
+import { isLocale, type Locale } from '@/lib/i18n';
+import { getHome } from '@/lib/content';
+import Footer from '@/components/site/Footer';
+import LeadershipMotion from '@/components/pages/leadership/LeadershipMotion';
+import LeadershipMarkup from '@/components/pages/leadership/LeadershipMarkup';
+import s from '@/components/pages/leadership/Leadership.module.css';
+import base from '@/components/pages/Base.module.css';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return { title: locale === 'ar' ? 'القيادة' : 'Leadership', alternates: { languages: { en: '/en/rasem-badran', ar: '/ar/rasem-badran' } } };
+}
+
+export default async function LeadershipPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const l = (isLocale(locale) ? locale : 'en') as Locale;
+  return (
+    <>
+      <LeadershipMotion className={`${base.v} ${s.v}`}><LeadershipMarkup l={l} /></LeadershipMotion>
+      <Footer c={getHome().footer} l={l} compact />
+    </>
+  );
+}

@@ -16,7 +16,7 @@ if (!el) throw new Error('no view ' + view);
 
 const VOID = new Set(['img', 'br', 'hr', 'input', 'meta', 'link', 'source', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'use', 'col', 'wbr']);
 const camel = a => a.replace(/-([a-z])/g, (m, c) => c.toUpperCase());
-const ATTR = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', colspan: 'colSpan', rowspan: 'rowSpan', crossorigin: 'crossOrigin', srcset: 'srcSet', 'xlink:href': 'href', 'xml:space': null, 'xmlns:xlink': null };
+const ATTR = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', colspan: 'colSpan', rowspan: 'rowSpan', crossorigin: 'crossOrigin', srcset: 'srcSet', viewbox: 'viewBox', preserveaspectratio: 'preserveAspectRatio', fetchpriority: 'fetchPriority', 'xlink:href': 'href', 'xml:space': null, 'xmlns:xlink': null };
 const q = s => JSON.stringify(s);
 const route = h => {
   h = h.replace(/^#/, '');
