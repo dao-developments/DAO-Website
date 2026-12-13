@@ -21,7 +21,8 @@ const own = new RegExp(re);
 const VARS = { '--gold': '--c-orange', '--ivory': '--c-ivory', '--ink': '--c-ink', '--esp': '--c-esp', '--serif': '--f-heading', '--hero': '--f-heading',
   '--sans': '--f-body', '--ar': '--f-arabic', '--line': '--c-ink-line', '--lineL': '--c-line', '--grey': '--c-grey', '--mut': '--c-grey', '--bronze': '--c-orange-deep' };
 const LIT = { '--paper': '#e5dac8', '--sand': '#ddb392', '--esp2': '#33291e' };
-const vars = v => v.replace(/var\((--[\w-]+)\)/g, (m, n) => LIT[n] ?? (VARS[n] ? `var(${VARS[n]})` : m));
+/* a variable with a fallback is renamed only in a font (pages also set their own --ar, an aspect ratio) */
+const vars = (v, prop = '') => v.replace(/var\((--[\w-]+)([,)])/g, (m, n, e) => (e === ')' && LIT[n]) || (VARS[n] && (e === ')' || prop === 'font-family') ? `var(${VARS[n]}${e}` : m));
 
 const viewRe = new RegExp(`^(?:\\.view)?\\[data-v=["']?${view.replace(/[-]/g, '\\-')}["']?\\](?:\\.on)?`);
 const otherView = /\[data-v=/;
@@ -29,7 +30,7 @@ const keep = sel => {
   let s = sel.trim();
   if (/body\.is-home|#ft\b|#nav\b|#menu\b|#dock\b|#curtain\b|#pre\b/.test(s)) return null;
   s = s.replace(/^body:not\(\.is-home\)\s+/, '');
-  const pre = (s.match(/^html\[(?:dir|lang)=[^\]]+\]\s*/) || [''])[0];
+  const pre = (s.match(/^(?:html)?\[(?:dir|lang)=[^\]]+\]\s+/) || [''])[0];  /* "[dir=rtl] .x" means the page's direction too */
   s = s.slice(pre.length);
   let root = false;
   if (viewRe.test(s)) { s = s.replace(viewRe, '').trim(); root = true; }
@@ -52,7 +53,7 @@ const copy = (node, into) => {
     const sels = node.selectors.map(keep).filter(Boolean);
     if (!sels.length) return;
     const r = node.clone({ selector: sels.join(',\n') });
-    r.walkDecls(d => { d.value = vars(d.value); if (/^animation(-name)?$/.test(d.prop)) d.value.split(/[\s,]+/).forEach(w => usedAnims.add(w)); });
+    r.walkDecls(d => { d.value = vars(d.value, d.prop); if (/^animation(-name)?$/.test(d.prop)) d.value.split(/[\s,]+/).forEach(w => usedAnims.add(w)); });
     into.append(r);
   } else if (node.type === 'atrule' && /media|supports/.test(node.name)) {
     const a = node.clone({ nodes: [] });

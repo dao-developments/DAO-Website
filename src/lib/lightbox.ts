@@ -1,0 +1,2 @@
+/* the prototype's full-screen picture viewer (#lb), shared by project pages and articles */
+export const LB = `<div class="lb" id="lb" aria-hidden="true"><img id="lbI" alt=""><button class="lb-x" id="lbX">Close <span>×</span></button><button class="lb-p" id="lbP" aria-label="Previous"><i class="chv l"></i></button><button class="lb-n" id="lbN" aria-label="Next"><i class="chv"></i></button><span class="lb-c" id="lbC"></span></div>`;

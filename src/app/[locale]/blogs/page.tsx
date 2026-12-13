@@ -1,0 +1,27 @@
+/* Blogs (prototype view "blogs"). */
+import type { Metadata } from 'next';
+import { isLocale, type Locale } from '@/lib/i18n';
+import { getHome } from '@/lib/content';
+import { getIns, blogsHTML } from '@/lib/insights';
+import Footer from '@/components/site/Footer';
+import InsightsMotion from '@/components/pages/insights/InsightsMotion';
+import BlogsMarkup from '@/components/pages/insights/BlogsMarkup';
+import base from '@/components/pages/Base.module.css';
+import s from '@/components/pages/insights/Insights.module.css';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return { title: locale === 'ar' ? 'المدونة' : 'Blogs', alternates: { languages: { en: '/en/blogs', ar: '/ar/blogs' } } };
+}
+
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const l = (isLocale(locale) ? locale : 'en') as Locale, I = { l, ar: l === 'ar' };
+  const r = blogsHTML(getIns(l));
+  return (
+    <>
+      <InsightsMotion className={`${base.v} ${s.v}`} kind="blogs" ar={I.ar}><BlogsMarkup l={l} meta={r.meta} body={r.body} /></InsightsMotion>
+      <Footer c={getHome().footer} l={l} compact />
+    </>
+  );
+}

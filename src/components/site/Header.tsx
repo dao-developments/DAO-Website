@@ -17,6 +17,9 @@ import s from './Header.module.css';
 
 /** which header key (and which tab) a path belongs to */
 function activeOf(path: string) {
+  /* an article belongs to Insights, a role to Careers (as the prototype's setNav) */
+  if (path.startsWith('post/')) return { key: 'insights', tab: '' };
+  if (path.startsWith('careers/')) return { key: 'careers', tab: '' };
   for (const n of NAV) {
     if (isGroup(n)) { const t = n.tabs.find(x => path === x.path || path.startsWith(x.path + '/')); if (t) return { key: n.key, tab: t.path }; }
     else if (path === n.path) return { key: n.key, tab: n.path };
