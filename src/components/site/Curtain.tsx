@@ -8,6 +8,14 @@ import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useLenis } from '@/components/motion/SmoothScroll';
 import s from './Curtain.module.css';
 
+/* the new page starts at y: moved there before its triggers are measured (so nothing below plays early), measured,
+   then moved again in case its pins made it taller */
+const toY = (y: number, l: { scrollTo: (y: number, o: { immediate: boolean; force: boolean }) => void } | null) => {
+  l?.scrollTo(y, { immediate: true, force: true }); window.scrollTo(0, y);
+  ScrollTrigger.refresh();
+  if (y) { l?.scrollTo(y, { immediate: true, force: true }); window.scrollTo(0, y); }
+};
+
 export default function Curtain() {
   const router = useRouter();
   const path = usePathname();
@@ -46,8 +54,7 @@ export default function Curtain() {
       const l = lenisRef.current;
       /* a page may ask to open where the visitor left it (the projects explorer, back from a project) */
       const y = +(document.documentElement.dataset.restoreY || 0); delete document.documentElement.dataset.restoreY;
-      ScrollTrigger.refresh();
-      l?.scrollTo(y, { immediate: true, force: true }); window.scrollTo(0, y);
+      toY(y, l);
       const imgs = [...document.querySelectorAll<HTMLImageElement>('main img')].filter(i => i.getBoundingClientRect().top < innerHeight && i.offsetWidth).slice(0, 4);
       await Promise.race([Promise.all(imgs.map(i => { i.loading = 'eager'; return i.decode().catch(() => {}); })), new Promise(r => setTimeout(r, 900))]);
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -69,8 +76,7 @@ export default function Curtain() {
     const f = opening.current; opening.current = null;
     if (f) { f(); return; }
     const y = +(document.documentElement.dataset.restoreY || 0); delete document.documentElement.dataset.restoreY;
-    ScrollTrigger.refresh();
-    lenisRef.current?.scrollTo(y, { immediate: true, force: true }); window.scrollTo(0, y);
+    toY(y, lenisRef.current);
     requestAnimationFrame(() => ScrollTrigger.refresh());
   }, [path]);
 

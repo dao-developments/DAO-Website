@@ -71,8 +71,9 @@ export default function ProjectMotion({ className, imgs, isCase, ar, children }:
     if (nxA) {
       const bar = nxA.querySelector<HTMLElement>('.bar i')!, nim = nxA.querySelector('img');
       let gone = false;
+      const reduceNow = matchMedia('(prefers-reduced-motion: reduce)').matches;  /* the bar still fills; the picture holds still */
       ScrollTrigger.create({ trigger: nxA, start: 'top top', end: '+=70%', pin: true, scrub: true,
-        onUpdate: s => { bar.style.transform = `scaleX(${s.progress})`; gsap.set(nim, { scale: 1.15 - .15 * s.progress }); },
+        onUpdate: s => { bar.style.transform = `scaleX(${s.progress})`; if (!reduceNow) gsap.set(nim, { scale: 1.15 - .15 * s.progress }); },
         onLeave: () => { if (!gone) { gone = true; nxA.click(); } } });
     }
 

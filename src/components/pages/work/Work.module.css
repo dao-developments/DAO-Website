@@ -7,7 +7,8 @@
 .v :global(.lnk i){display:inline-block;width:32px;height:1px;background:currentColor;position:relative;transition:width .7s var(--ease)}
 .v :global(.lnk i::after){content:'';position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}
 .v :global(.lnk:hover i){width:46px}
-/* (the prototype's walkthrough-canvas rule #wkC also caught the project count and hid it under the bar: left out) */
+/* the prototype's walkthrough-canvas rule also catches the project count and hides it under the bar: kept as in the prototype (open question for the client) */
+.v :global(#wkC){position:absolute;inset:0;width:100%;height:100%;display:block}
 .v :global(.wk-sh){position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 35%),linear-gradient(180deg,rgba(0,0,0,.4),transparent 22%)}
 .v :global(.wk-top){position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:104px;display:flex;justify-content:space-between}
 .v :global(.wk-cap){position:absolute;z-index:2;left:var(--pad);bottom:12vh}
