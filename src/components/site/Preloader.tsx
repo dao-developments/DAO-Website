@@ -63,7 +63,7 @@ setTimeout(function(){p.style.display='none'},1650)})})()`;
 export default function Preloader() {
   return (
     <>
-      <div id="pre" className={s.pre} style={ROOT} aria-hidden>
+      <div id="pre" className={s.pre} style={ROOT} aria-hidden suppressHydrationWarning>
         <div className={s.mk}>
           <svg viewBox={logo.viewBox}>
             {groups.map(([g, paths]) => (

@@ -14,16 +14,17 @@ const OFF: [string, string, string, string, string][] = [
   ['Baghdad', 'بغداد', 'dao-iraq@dao-badran.com', '(18) 42 St. Karrada, Baghdad, Iraq', '(18) شارع 42، الكرادة، بغداد، العراق'],
 ];
 
-export default function Footer({ c, l }: { c: Home['footer']; l: Locale }) {
+/* compact: every page but home ends on a short band with the links only (the prototype's body:not(.is-home) #ft) */
+export default function Footer({ c, l, compact }: { c: Home['footer']; l: Locale; compact?: boolean }) {
   const ar = l === 'ar';
   const T = (en: string, a: string) => (ar ? a : en);
   const href = (p: string) => `/${l}/${p}`;
   return (
-    <footer className={s.ft} data-navw>
-      <div className={s.bg}><Image src={c.image} alt="" fill sizes="100vw" quality={65} style={{ objectFit: 'cover', objectPosition: '0% 50%' }} /></div>
-      <div className={s.cap}>{t(c.credit, l)}</div>
+    <footer className={`${s.ft} ${compact ? s.compact : ''}`} data-navw>
+      {!compact && <div className={s.bg}><Image src={c.image} alt="" fill sizes="100vw" quality={65} style={{ objectFit: 'cover', objectPosition: '0% 50%' }} /></div>}
+      {!compact && <div className={s.cap}>{t(c.credit, l)}</div>}
       <div className={s.in}>
-        <Html as="div" html={t(c.title, l)} className={s.big} />
+        {!compact && <Html as="div" html={t(c.title, l)} className={s.big} />}
         <div className={s.g}>
           <div><Image src={ar ? '/img/logo-w-ar.png' : '/img/logo-w-en.png'} alt={T('Dar Al Omran · Rasem Badran', 'دار العمران · راسم بدران')} width={547} height={220} className={s.logo} /><br />
             <a className={s.lnk} href={href('contact')}>{t(c.cta, l)} <i /></a></div>

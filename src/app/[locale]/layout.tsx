@@ -5,6 +5,7 @@ import { dir, isLocale, locales } from '@/lib/i18n';
 import SmoothScroll from '@/components/motion/SmoothScroll';
 import Header from '@/components/site/Header';
 import Preloader from '@/components/site/Preloader';
+import Curtain from '@/components/site/Curtain';
 import '@/styles/globals.css';
 
 export const generateStaticParams = () => locales.map(locale => ({ locale }));
@@ -26,12 +27,13 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale} dir={dir(locale)} className={`${heading.variable} ${body.variable} ${arabic.variable}`}>
+    <html suppressHydrationWarning lang={locale} dir={dir(locale)} className={`${heading.variable} ${body.variable} ${arabic.variable}`}>
       <body>
         <Preloader />
         <SmoothScroll>
           <Header locale={locale} />
           {children}
+          <Curtain />
         </SmoothScroll>
       </body>
     </html>

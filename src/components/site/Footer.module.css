@@ -44,3 +44,10 @@
   .big { font-size: clamp(2.2rem, 11vw, 3.2rem); margin-bottom: 4vh; }
   .cap { display: none; }
 }
+
+/* every page but home: a compact band, the links only (prototype: body:not(.is-home) #ft) */
+.compact { height: auto; min-height: 0; background: #231d14; border-top: 2px solid var(--c-orange); }
+.compact::before, .compact::after { display: none; }
+.compact .in { position: relative; inset: auto; left: auto; right: auto; padding: clamp(44px, 7vh, 72px) var(--pad) 28px; }
+.compact .g { border-top: 0; padding-top: 0; }
+.compact .bot { border-top: 1px solid rgba(245, 240, 233, .1); padding-top: 20px; }

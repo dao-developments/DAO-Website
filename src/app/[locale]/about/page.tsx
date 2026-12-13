@@ -1,0 +1,25 @@
+/* Who we are (prototype view "studio"). */
+import type { Metadata } from 'next';
+import { isLocale, type Locale } from '@/lib/i18n';
+import { getHome } from '@/lib/content';
+import Footer from '@/components/site/Footer';
+import StudioMotion from '@/components/pages/about/StudioMotion';
+import StudioMarkup from '@/components/pages/about/StudioMarkup';
+import s from '@/components/pages/about/Studio.module.css';
+import base from '@/components/pages/Base.module.css';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return { title: locale === 'ar' ? 'من نحن' : 'Who we are', alternates: { languages: { en: '/en/about', ar: '/ar/about' } } };
+}
+
+export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const l = (isLocale(locale) ? locale : 'en') as Locale;
+  return (
+    <>
+      <StudioMotion className={`${base.v} ${s.v}`} ar={l === 'ar'}><StudioMarkup l={l} /></StudioMotion>
+      <Footer c={getHome().footer} l={l} compact />
+    </>
+  );
+}
