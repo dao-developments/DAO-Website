@@ -48,7 +48,7 @@ export default function Curtain() {
         /* never left closed: if the new page has not arrived in a few seconds, lift the panels anyway */
         setTimeout(() => { const f = opening.current; opening.current = null; f?.(); }, 6000);
       } }).set(el, { visibility: 'visible' })
-        .fromTo(pn, { yPercent: 100 }, { yPercent: 0, duration: .75, ease: 'expo.inOut', stagger: .07 });
+        .fromTo(pn, { y: 0, yPercent: 100 }, { y: 0, yPercent: 0, duration: .75, ease: 'expo.inOut', stagger: .07 });
     };
     const open = async (el: HTMLElement, pn: NodeListOf<Element>) => {
       const l = lenisRef.current;

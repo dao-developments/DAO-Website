@@ -1,4 +1,4 @@
 /* the prototype's #curtain */
 .c { position: fixed; inset: 0; z-index: 500; pointer-events: none; visibility: hidden; }
-.pn { position: absolute; inset: 0; background: var(--c-esp); transform: translateY(100%); }
+.pn { position: absolute; inset: 0; background: var(--c-esp); }  /* GSAP alone owns the panels' position, as in the prototype */
 .b { background: var(--c-orange-deep); }
