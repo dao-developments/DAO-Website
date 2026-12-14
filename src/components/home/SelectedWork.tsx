@@ -24,7 +24,7 @@ export default function SelectedWork({ c, l }: { c: Home['selectedWork']; l: Loc
             {c.items.map(p => (
               <a key={p.slug} href={`/${l}/work/${p.slug}`} className={s.pj} data-pj tabIndex={-1} aria-hidden>
                 <div className={s.sk} data-sk />
-                <FocusImage src={p.image!} alt="" sizes="(max-width: 900px) 100vw, 62vw" quality={75} />
+                <FocusImage src={p.image!} alt="" sizes="(max-width: 900px) 100vw, 62vw" unoptimized />
               </a>
             ))}
           </div>

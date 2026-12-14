@@ -21,7 +21,7 @@ export default function Footer({ c, l, compact }: { c: Home['footer']; l: Locale
   const href = (p: string) => `/${l}/${p}`;
   return (
     <footer className={`${s.ft} ${compact ? s.compact : ''}`} data-navw>
-      {!compact && <div className={s.bg}><Image src={c.image} alt="" fill sizes="100vw" quality={65} style={{ objectFit: 'cover', objectPosition: '0% 50%' }} /></div>}
+      {!compact && <div className={s.bg}><Image src={c.image} alt="" fill sizes="100vw" unoptimized style={{ objectFit: 'cover', objectPosition: '0% 50%' }} /></div>}
       {!compact && <div className={s.cap}>{t(c.credit, l)}</div>}
       <div className={s.in}>
         {!compact && <Html as="div" html={t(c.title, l)} className={s.big} />}

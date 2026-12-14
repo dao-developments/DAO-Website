@@ -13,7 +13,7 @@ export default function Standards({ c, l }: { c: Home['standards']; l: Locale })
   return (
     <StandardsMotion className={s.iso} id="standards" label={t(c.label, l).replace(/&amp;/g, "&")}>
       <div className={s.dk} data-dk aria-hidden />
-      <div className={s.bg} data-bg><div className={s.bgi} data-bgi><FocusImage src={c.image} alt="" sizes="100vw" quality={60} /></div></div>
+      <div className={s.bg} data-bg><div className={s.bgi} data-bgi><FocusImage src={c.image} alt="" sizes="100vw" unoptimized /></div></div>
       <div className={s.sh} />
       <div className={s.in}>
         <div className={s.wrap} data-wrap>

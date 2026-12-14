@@ -21,7 +21,7 @@ export default function Honours({ c, l }: { c: Home['honours']; l: Locale }) {
       <div className={s.ph} data-ph>
         <div className={s.bg}>
           {c.items.map((h, i) => (
-            <div key={i} data-bg><FocusImage src={h.image} alt="" sizes="(max-width: 900px) 100vw, 50vw" quality={75} /></div>
+            <div key={i} data-bg><FocusImage src={h.image} alt="" sizes="(max-width: 900px) 100vw, 50vw" unoptimized /></div>
           ))}
         </div>
         <div className={s.crw} data-crw aria-hidden>

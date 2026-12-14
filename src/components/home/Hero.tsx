@@ -61,7 +61,7 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
       <div className={s.scene}>
         <div className={s.next} data-next aria-hidden>
           <div className={s.nextIn} data-next-in>
-            <Image src={c.interior.src} alt="" fill sizes={COVER} quality={70} fetchPriority="low" className={s.nextImg} />
+            <Image src={c.interior.src} alt="" fill sizes={COVER} unoptimized fetchPriority="low" className={s.nextImg} />
             {/* pre-blurred copies, faded in with opacity instead of animating a CSS blur (scripts/make-blurs.mjs) */}
             <Image src={c.interior.blur10} alt="" fill unoptimized className={`${s.nextImg} ${s.veilBlur}`} data-veil-blur />
             <Image src={c.interior.blur6} alt="" fill unoptimized className={`${s.nextImg} ${s.outBlur}`} data-out-blur />

@@ -20,7 +20,7 @@ export default function Disciplines({ c, l }: { c: Home['disciplines']; l: Local
       <div className={s.st} data-mv>
         {c.items.map((d, i) => (
           <div key={i} className={s.img} data-img data-on={i ? undefined : ''}>
-            <FocusImage src={d.image} alt={t(d.credit, l)} sizes="100vw" quality={70} />
+            <FocusImage src={d.image} alt={t(d.credit, l)} sizes="100vw" unoptimized />
           </div>
         ))}
       </div>
