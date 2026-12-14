@@ -29,7 +29,7 @@ export default function WorkMotion({ className, d, children }: { className: stri
 
     /* hero film */
     const sl = all<HTMLImageElement>('#wkSl img'), now = one('#wkNow');
-    const load = (k: number) => { const im = sl[k]; if (im?.dataset.src) { im.sizes = im.dataset.sizes!; im.srcset = im.dataset.srcset!; im.src = im.dataset.src; delete im.dataset.src; } };
+    const load = (k: number) => { const im = sl[k]; if (im?.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } };
     let si = 0;
     const showS = () => {
       load(si); load((si + 1) % sl.length);

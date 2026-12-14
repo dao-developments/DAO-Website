@@ -18,7 +18,8 @@ export const counts = (d: WorkData) => { const o: Record<string, number> = {}; d
 export const hq = (d: WorkData) => d.p.filter(p => p.hq);
 
 /* only the first cover loads with the page; each next one is fetched while the one before is showing */
-export const slidesHTML = (d: WorkData) => hq(d).map((p, k) => `<img ${k ? 'data-' : ''}${pic(p.img!, [828, 1440, 1920, 2560], '100vw').replace(/" (srcset|sizes)=/g, `" ${k ? 'data-' : ''}$1=`)} alt="">`).join('');
+/* the full-screen film keeps the original q90 photos (no second compression on full-screen pictures) */
+export const slidesHTML = (d: WorkData) => hq(d).map((p, k) => `<img ${k ? 'data-src' : 'src'}="${p.img}" alt="">`).join('');
 
 export const catsHTML = (d: WorkData) => {
   const n = counts(d), all = d.p;
