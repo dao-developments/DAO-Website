@@ -5,10 +5,6 @@ export type Item = { s: string; n: string; N: string; c: string[]; img?: string;
 export type WorkData = { ar: boolean; l: string; cats: [string, string][]; p: Item[] };
 
 const pad = (n: number) => String(n).padStart(2, '0');
-/* sized copies from the site's image service (next/image, quality 75 as the home page's project photos) */
-const opt = (src: string, w: number) => `/_next/image?url=${encodeURIComponent(src)}&amp;w=${w}&amp;q=75`;
-const set = (src: string, ws: number[]) => ws.map(w => `${opt(src, w)} ${w}w`).join(', ');
-const pic = (src: string, ws: number[], sizes: string) => `src="${opt(src, ws[1] ?? ws[0])}" srcset="${set(src, ws)}" sizes="${sizes}"`;
 const attr = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const T = (d: WorkData, en: string, ar: string) => (d.ar ? ar : en);
 export const catL = (d: WorkData, c: string) => d.cats.find(x => x[0] === c)?.[1] || '';
@@ -24,7 +20,7 @@ export const slidesHTML = (d: WorkData) => hq(d).map((p, k) => `<img ${k ? 'data
 export const catsHTML = (d: WorkData) => {
   const n = counts(d), all = d.p;
   const cover = (c: string) => { const p = all.find(p => p.c[0] === c && p.hq) || all.find(p => p.c.includes(c) && p.hq) || all.find(p => p.c.includes(c) && p.img); return p?.img || ''; };
-  return `<div class="lbl l">${T(d, 'Sectors', 'القطاعات')}</div><h2>${T(d, 'Fourteen ways <em>we build.</em>', 'أربعة عشر <em>مجالًا نبني فيه.</em>')}</h2><div class="sc-g">${d.cats.map(([k, l]) => `<button class="sc" data-c="${k}"><img ${pic(cover(k), [640, 828, 1080], '(max-width: 900px) 50vw, 25vw')} alt="" loading="lazy"><span class="n">${n[k] || 0}</span><span class="t"><span>${T(d, 'Sector', 'قطاع')}</span><b>${l}</b></span></button>`).join('')}</div>`;
+  return `<div class="lbl l">${T(d, 'Sectors', 'القطاعات')}</div><h2>${T(d, 'Fourteen ways <em>we build.</em>', 'أربعة عشر <em>مجالًا نبني فيه.</em>')}</h2><div class="sc-g">${d.cats.map(([k, l]) => `<button class="sc" data-c="${k}"><img src="${cover(k)}" alt="" loading="lazy"><span class="n">${n[k] || 0}</span><span class="t"><span>${T(d, 'Sector', 'قطاع')}</span><b>${l}</b></span></button>`).join('')}</div>`;
 };
 
 export const chipsHTML = (d: WorkData, cat = 'all') => {
@@ -32,7 +28,7 @@ export const chipsHTML = (d: WorkData, cat = 'all') => {
   return `<button${cat === 'all' ? ' class="on"' : ''} data-c="all">${T(d, 'All work', 'جميع الأعمال')}<sup>${d.p.length}</sup></button>` + d.cats.map(([k, l]) => `<button${cat === k ? ' class="on"' : ''} data-c="${k}">${l}<sup>${n[k] || 0}</sup></button>`).join('');
 };
 
-const card = (d: WorkData, p: Item) => `<a class="pc2" href="${href(d, p.s)}"><span class="im"><img ${pic(p.img!, [640, 828, 1080], '(max-width: 900px) 100vw, 33vw')} alt="${attr(p.N)}" loading="lazy"><span class="k">${catL(d, p.c[0])}</span>${p.nw ? `<span class="nw">${T(d, 'New', 'جديد')}</span>` : ''}</span><b>${p.N}</b><small>${[p.loc, catL(d, p.c[0])].filter(Boolean).join(' · ')}</small></a>`;
+const card = (d: WorkData, p: Item) => `<a class="pc2" href="${href(d, p.s)}"><span class="im"><img src="${p.img}" alt="${attr(p.N)}" loading="lazy"><span class="k">${catL(d, p.c[0])}</span>${p.nw ? `<span class="nw">${T(d, 'New', 'جديد')}</span>` : ''}</span><b>${p.N}</b><small>${[p.loc, catL(d, p.c[0])].filter(Boolean).join(' · ')}</small></a>`;
 
 /* the explorer's title, count and list for a sector, view (g gallery, i index) and search */
 export const listHTML = (d: WorkData, cat: string, view: string, q: string) => {
@@ -47,7 +43,7 @@ export const listHTML = (d: WorkData, cat: string, view: string, q: string) => {
   } else {
     const groups = cat === 'all' ? d.cats.map(c => c[0]) : [cat]; let n = 0; const seen = new Set<string>();
     out = `<ul class="wi">${groups.map(gc => { const ps = list.filter(p => p.c.includes(gc) && (cat !== 'all' || (!seen.has(p.s) && !!seen.add(p.s)))); if (!ps.length) return '';
-      return `<li class="g"><b>${catL(d, gc)}</b><span>${ps.length}</span></li>` + ps.map(p => `<li><a href="${href(d, p.s)}" data-img="${p.img ? opt(p.img, 640) : ''}"><span class="no">${pad(++n)}</span><span class="nm">${p.N}</span><span class="cg">${p.c.map(c => catL(d, c)).join(' · ')}</span><span class="dt${p.img ? ' y' : ''}" title="${p.img ? 'Photographs' : 'No photographs yet'}"></span></a></li>`).join(''); }).join('')}</ul>`;
+      return `<li class="g"><b>${catL(d, gc)}</b><span>${ps.length}</span></li>` + ps.map(p => `<li><a href="${href(d, p.s)}" data-img="${p.img || ''}"><span class="no">${pad(++n)}</span><span class="nm">${p.N}</span><span class="cg">${p.c.map(c => catL(d, c)).join(' · ')}</span><span class="dt${p.img ? ' y' : ''}" title="${p.img ? 'Photographs' : 'No photographs yet'}"></span></a></li>`).join(''); }).join('')}</ul>`;
   }
   return { title, count, out };
 };

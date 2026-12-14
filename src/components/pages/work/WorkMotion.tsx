@@ -82,7 +82,7 @@ export default function WorkMotion({ className, d, children }: { className: stri
     const fl = one('#hfl2'), fx = gsap.quickTo(fl, 'x', { duration: .6, ease: 'power3' }), fy = gsap.quickTo(fl, 'y', { duration: .6, ease: 'power3' });
     const mv = (e: MouseEvent) => { fx(e.clientX + 30); fy(e.clientY - 120); };
     const ov = (e: MouseEvent) => { const a = (e.target as Element).closest<HTMLElement>('.wi a');
-      if (a && a.dataset.img) { fl.querySelector('img')!.src = a.dataset.img.replace(/&amp;/g, '&'); fl.style.opacity = '1'; fl.style.transform = 'scale(1)'; } else { fl.style.opacity = '0'; fl.style.transform = 'scale(.85)'; } };
+      if (a && a.dataset.img) { fl.querySelector('img')!.src = a.dataset.img; fl.style.opacity = '1'; fl.style.transform = 'scale(1)'; } else { fl.style.opacity = '0'; fl.style.transform = 'scale(.85)'; } };
     if (matchMedia('(hover:hover)').matches) { addEventListener('mousemove', mv); document.addEventListener('mouseover', ov); offs.push(() => { removeEventListener('mousemove', mv); document.removeEventListener('mouseover', ov); }); }
 
     /* the bar follows the header */
