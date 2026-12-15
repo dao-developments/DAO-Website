@@ -1,7 +1,7 @@
 'use client';
 /* The projects explorer: the prototype's V.projects (reference/app.js) in one scope.
    - hero: the best covers crossfade with a slow push-in, "Now showing" names each
-   - sectors: fourteen tiles open from the bottom; a tile filters the explorer below
+   - sectors: the tiles open from the bottom; a tile filters the explorer below
    - explorer: sector chips, search, Gallery / Index; cards open from the bottom as they arrive
    - Index: a small picture follows the pointer over a row
    - the bar sits under the header while the header shows
@@ -57,16 +57,41 @@ export default function WorkMotion({ className, d, children }: { className: stri
       }
     }
     offs.push(() => trigs.forEach(t => t.kill()));
-    /* moves to the explorer only after a press on a chip, a sector or a view */
-    const toTop = () => { const y = scrollY + one('#wkX').getBoundingClientRect().top; if (Math.abs(scrollY - y) > 4) lenisRef.current ? lenisRef.current.scrollTo(y, { duration: 1.1, force: true }) : window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); };
+    /* moves to the explorer only after a press on a chip, a sector or a view. The target ignores the explorer's own
+       drift (a transform while it is being covered), which had made the page land up to a tenth of a screen off. */
+    const toTop = (done: () => void) => {
+      const x = one('#wkX'), y = scrollY + x.getBoundingClientRect().top - (Number(gsap.getProperty(x, 'y')) || 0), dist = Math.abs(scrollY - y);
+      if (dist <= 4) return false;
+      const dur = Math.min(1.6, .8 + dist / 6000), t = window.setTimeout(done, dur * 1000 + 400);
+      const end = () => { clearTimeout(t); done(); };
+      if (lenisRef.current) lenisRef.current.scrollTo(y, { duration: dur, force: true, onComplete: end });
+      else { window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }
+      return true;
+    };
     const blur = () => (document.activeElement as HTMLElement | null)?.blur?.();
     const centre = (b: HTMLElement, dur: number) => gsap.to(chips, { scrollLeft: b.offsetLeft - chips.clientWidth / 2 + b.offsetWidth / 2, duration: dur, ease: 'power3.out' });
+    /* a new list: the old one fades out, the page travels to the explorer while it keeps the old list's height
+       (so a shorter list never cuts the page under the reader and jumps them thousands of pixels), the new list
+       comes in, and the height is let go once the page has arrived. Before, the list was swapped at once. */
+    let seq = 0;
+    function change(scroll: boolean) {
+      const id = ++seq; gsap.killTweensOf(out);
+      if (reduce) { render(false); ScrollTrigger.refresh(); if (scroll) toTop(() => {}); return; }
+      out.style.minHeight = out.offsetHeight + 'px';
+      let left = 2;
+      const step = () => { if (id !== seq || --left) return; out.style.minHeight = ''; ScrollTrigger.refresh(); };
+      if (!(scroll && toTop(step))) left--;
+      gsap.to(out, { opacity: 0, duration: .25, ease: 'power1.in', onComplete: () => {
+        if (id !== seq) return;
+        render(false); gsap.to(out, { opacity: 1, duration: .6, ease: 'power2.out' }); step();
+      } });
+    }
     function setCat(c: string, scroll: boolean) {
       cat = c; all<HTMLElement>('#wkChips button').forEach(b => b.classList.toggle('on', b.dataset.c === c));
       const on = chips.querySelector<HTMLElement>(`button[data-c="${c}"]`); if (on) centre(on, .7);
-      blur(); render(true); ScrollTrigger.refresh(); if (scroll) toTop();
+      blur(); change(scroll);
     }
-    function setView(v: string) { if (v === view) return; view = v; all<HTMLElement>('#wkV button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); blur(); render(true); ScrollTrigger.refresh(); toTop(); }
+    function setView(v: string) { if (v === view) return; view = v; all<HTMLElement>('#wkV button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); blur(); change(true); }
     const onClick = (e: MouseEvent) => {
       const t = e.target as Element;
       const c = t.closest<HTMLElement>('#wkChips button, .sc'); if (c) return setCat(c.dataset.c!, true);
