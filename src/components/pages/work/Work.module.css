@@ -43,6 +43,8 @@
 .v :global(.wk-cats){background:#211b13;color:var(--c-ivory);padding:clamp(90px,14vh,150px) var(--pad)}
 .v :global(.wk-cats>h2){font-size:clamp(1.73rem,3.6vw,3.89rem);margin:16px 0 50px}
 .v :global(.wk-cats>h2 em){color:var(--c-orange)}
+/* no sectors title (client, 15 Dec): the grid sits under the label */
+.v :global(.wk-cats>.lbl+.sc-g){margin-top:clamp(28px,4vh,44px)}
 /* sectors (client, 15 Dec): every name on one line. The name size follows the tile width (container units on the grid):
    a plain tile's text box divided by --fit, the width of the longest name on a plain tile in em (Residential Villas & Palaces
    13.9, the Arabic healthcare name 13.9); Urban Planning & Landscaping (16.2) sits on a wide tile. 13 tiles: three wide on

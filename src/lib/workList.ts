@@ -21,7 +21,7 @@ export const catsHTML = (d: WorkData) => {
   const n = counts(d), all = d.p;
   /* a sector's cover: the client's chosen photo (content/sector-covers.json), else its first highlighted project */
   const cover = (c: string) => { if (d.covers?.[c]) return d.covers[c]; const p = all.find(p => p.c[0] === c && p.hq) || all.find(p => p.c.includes(c) && p.hq) || all.find(p => p.c.includes(c) && p.img); return p?.img || ''; };
-  return `<div class="lbl l">${T(d, 'Sectors', 'القطاعات')}</div><h2>${T(d, 'What <em>we build.</em>', 'مجالات <em>نبني فيها.</em>')}</h2><div class="sc-g">${d.cats.map(([k, l]) => `<button class="sc" data-c="${k}"><img src="${cover(k)}" alt="" loading="lazy"><span class="n">${n[k] || 0}</span><span class="t"><span>${T(d, 'Sector', 'قطاع')}</span><b>${l}</b></span></button>`).join('')}</div>`;
+  return `<div class="lbl l">${T(d, 'Sectors', 'القطاعات')}</div><div class="sc-g">${d.cats.map(([k, l]) => `<button class="sc" data-c="${k}"><img src="${cover(k)}" alt="" loading="lazy"><span class="n">${n[k] || 0}</span><span class="t"><span>${T(d, 'Sector', 'قطاع')}</span><b>${l}</b></span></button>`).join('')}</div>`;
 };
 
 export const chipsHTML = (d: WorkData, cat = 'all') => {
