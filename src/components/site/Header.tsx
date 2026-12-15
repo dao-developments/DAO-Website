@@ -2,7 +2,9 @@
 /* Site header, a copy of the prototype's #nav (reference/index.html, app.js "NAV + MENU").
    - home: white logo and links over the photo; other pages: ivory bar once scrolled (> 60 px)
    - hides on a real scroll down, shows on a real scroll up (48 px of slack), never in the first 70% of a screen
-   - About and Insights open a dropdown with a photo preview; Work has one link and no dropdown
+   - About and Insights open a simple dropdown of links (client, 15 Dec: no photo preview); Work has one link and no dropdown.
+     The hover area covers the full header height and the chevron, the panel joins it with no gap, and it closes
+     0.2 s after the pointer leaves. Keyboard: focus opens it, Esc closes it. Touch: the first tap opens it.
    - phones: a Menu button opens the full-screen menu (Menu.tsx)
    Scroll state is written straight to the element's classes: no React render per scroll frame. */
 import { useEffect, useRef, useState } from 'react';
@@ -37,9 +39,13 @@ export default function Header({ locale }: { locale: Locale }) {
   const [menu, setMenu] = useState(false);
   const menuRef = useRef(false);
   menuRef.current = menu;
-  const [shut, setShut] = useState('');            // the dropdown just used stays closed until the pointer leaves it
-  const [armed, setArmed] = useState<Record<string, boolean>>({}); // preview photos load on first hover / focus
-  const [pv, setPv] = useState<Record<string, number>>({});
+  const [open, setOpen] = useState('');            // key of the open dropdown
+  const openRef = useRef('');
+  openRef.current = open;
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const show = (k: string) => { clearTimeout(timer.current); setOpen(k); };
+  const hideSoon = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(''), 200); };
+  const close = () => { clearTimeout(timer.current); setOpen(''); };
 
   /* white / solid / hidden, from the one scroll engine (or the native scroll when reduced motion turns Lenis off) */
   useEffect(() => {
@@ -57,6 +63,7 @@ export default function Header({ locale }: { locale: Locale }) {
       else if (lastY - y > 48) { el.classList.remove(s.hide); lastY = y; }
       else if (hidden ? y > lastY : y < lastY) lastY = y;
       el.toggleAttribute('data-hide', el.classList.contains(s.hide));
+      if (openRef.current && el.classList.contains(s.hide)) setOpen('');
     };
     state();
     if (lenis) lenis.on('scroll', state); else window.addEventListener('scroll', state, { passive: true });
@@ -67,9 +74,24 @@ export default function Header({ locale }: { locale: Locale }) {
     };
   }, [lenis, isHome, menu]);
 
+  /* a new page closes the dropdown; a tap outside or Esc closes it too */
+  useEffect(() => { close(); }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const down = (e: PointerEvent) => { if (!(e.target as Element).closest?.(`[data-dd="${open}"]`)) close(); };
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      document.querySelector<HTMLElement>(`[data-dd="${open}"] > a`)?.focus();
+      close();
+    };
+    document.addEventListener('pointerdown', down);
+    document.addEventListener('keydown', key);
+    return () => { document.removeEventListener('pointerdown', down); document.removeEventListener('keydown', key); };
+  }, [open]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
   const href = (p: string) => `/${locale}${p ? '/' + p : ''}`;
   const langHref = `/${other(locale)}${rest ? '/' + rest : ''}`;
-  const arm = (k: string) => { if (!armed[k]) setArmed(a => ({ ...a, [k]: true })); };
 
   return (
     <>
@@ -82,32 +104,29 @@ export default function Header({ locale }: { locale: Locale }) {
           {NAV.map(n => {
             const on = act.key === n.key ? s.on : '';
             if (!isGroup(n)) return <Link key={n.key} href={href(n.path)} className={`${s.top} ${on}`} prefetch={false}>{n.label[locale]}</Link>;
-            const solo = n.tabs.length < 2;
-            const cur = pv[n.key] ?? 0;
+            if (n.tabs.length < 2) return <div key={n.key} className={`${s.nd} ${s.solo}`}><Link href={href(n.path)} className={on} prefetch={false}>{n.label[locale]}</Link></div>;
+            const isOpen = open === n.key;
             return (
-              <div key={n.key} className={`${s.nd} ${solo ? s.solo : ''} ${shut === n.key ? s.shut : ''}`}
-                onPointerEnter={() => arm(n.key)} onFocus={() => arm(n.key)} onPointerLeave={() => shut === n.key && setShut('')}>
-                <Link href={href(n.path)} className={on} prefetch={false}>{n.label[locale]}</Link>
-                {!solo && (
-                  <div className={s.dd}>
-                    <div className={s.ddIn}>
-                      <div className={s.ddL}>
-                        <small>{n.group[locale]}</small>
-                        {n.tabs.map((t, i) => (
-                          <Link key={t.path} href={href(t.path)} prefetch={false} className={act.tab === t.path ? s.on : ''}
-                            onPointerEnter={() => setPv(p => ({ ...p, [n.key]: i }))}
-                            onClick={e => { setShut(n.key); (e.currentTarget as HTMLElement).blur(); }}>{t.label[locale]}</Link>
-                        ))}
-                      </div>
-                      <div className={s.ddP} aria-hidden>
-                        {armed[n.key] && n.tabs.map((t, i) => (
-                          <Image key={t.path} src={t.img} alt="" fill sizes="200px" quality={70}
-                            className={`${i === cur ? s.pvOn : ''} ${t.img.includes('dao-leadership') ? s.top22 : ''}`} />
-                        ))}
-                      </div>
-                    </div>
+              <div key={n.key} data-dd={n.key} className={`${s.nd} ${isOpen ? s.open : ''}`}
+                onPointerEnter={e => { if (e.pointerType !== 'touch') show(n.key); }}
+                onPointerLeave={e => { if (e.pointerType !== 'touch') hideSoon(); }}
+                onFocus={() => show(n.key)}
+                onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) hideSoon(); }}>
+                <Link href={href(n.path)} className={on} prefetch={false} aria-expanded={isOpen}
+                  onPointerDown={e => { (e.currentTarget as HTMLElement).dataset.pt = e.pointerType; }}
+                  onClick={e => {
+                    /* on a touch screen the first tap opens the list, the second follows the link */
+                    if ((e.currentTarget as HTMLElement).dataset.pt === 'touch' && !isOpen) { e.preventDefault(); show(n.key); }
+                  }}>{n.label[locale]}</Link>
+                <div className={s.dd}>
+                  <div className={s.ddIn}>
+                    {n.tabs.map(t => (
+                      <Link key={t.path} href={href(t.path)} prefetch={false} className={act.tab === t.path ? s.on : ''}
+                        tabIndex={isOpen ? 0 : -1}
+                        onClick={e => { close(); (e.currentTarget as HTMLElement).blur(); }}>{t.label[locale]}</Link>
+                    ))}
                   </div>
-                )}
+                </div>
               </div>
             );
           })}
