@@ -26,8 +26,11 @@ const vars = (v, prop = '') => v.replace(/var\((--[\w-]+)([,)])/g, (m, n, e) => 
 
 const viewRe = new RegExp(`^(?:\\.view)?\\[data-v=["']?${view.replace(/[-]/g, '\\-')}["']?\\](?:\\.on)?`);
 const otherView = /\[data-v=/;
+/* brand rule: no orange dash or line before labels and titles (the prototype draws them, then hides some) */
+const NO_DASH = /\.(?:wb-lbl|lp-role|cs-tl h5|(?:cs-row|cs-feat) \.k)::before\b/;
 const keep = sel => {
   let s = sel.trim();
+  if (NO_DASH.test(s)) return null;
   if (/body\.is-home|#ft\b|#nav\b|#menu\b|#dock\b|#curtain\b|#pre\b/.test(s)) return null;
   s = s.replace(/^body:not\(\.is-home\)\s+/, '');
   const pre = (s.match(/^(?:html)?\[(?:dir|lang)=[^\]]+\]\s+/) || [''])[0];  /* "[dir=rtl] .x" means the page's direction too */

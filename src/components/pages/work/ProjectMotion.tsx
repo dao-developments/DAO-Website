@@ -102,7 +102,6 @@ export default function ProjectMotion({ className, imgs, isCase, ar, children }:
           if (b) { const n = +b.dataset.n!, dp = +b.dataset.d!, o = { v: 0 };
             gsap.to(o, { v: n, duration: 1.8, delay: .2 + k * .12, ease: 'power3.out', scrollTrigger: st, onUpdate: () => { b.textContent = o.v.toLocaleString('en', { minimumFractionDigits: dp, maximumFractionDigits: dp }); } }); } });
         q('.pj-a').forEach(a => {
-          gsap.from(a.querySelector('.pj-ah i'), { scaleX: 0, duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: a, start: 'top 80%' } });
           gsap.from(a.querySelectorAll('.pj-ah .no, .pj-ah h2'), { yPercent: 60, opacity: 0, duration: 1.2, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: a, start: 'top 80%' } });
         });
         q('.pj-full, .pj-pair .pj-im').forEach(b => gsap.fromTo(b, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: b, start: 'top 90%' } }));

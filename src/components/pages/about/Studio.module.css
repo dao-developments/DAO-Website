@@ -3,8 +3,8 @@
 
 .v{background:var(--c-ivory);color:#2b2b2b}
 .v :global(.wb-hero){min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:14vh var(--pad) 12vh;position:relative}
-.v :global(.wb-lbl){font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#8a8278;display:flex;align-items:center;gap:16px}
-.v :global(.wb-lbl::before){content:'';width:40px;height:1px;background:var(--c-orange)}
+.v :global(.wb-lbl){font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#8a8278;display:block}
+
 .v :global(.wb-h1){font-size:clamp(3rem,7.2vw,8.4rem);line-height:.92;letter-spacing:-.02em;color:#2b2b2b;margin:4vh 0 0}
 .v :global(.wb-h1 .ch){display:inline-block}
 .v :global(.wb-rule){display:block;height:2px;width:min(260px,30vw);background:var(--c-orange);margin:5vh 0 4vh;transform-origin:0 50%}
@@ -132,5 +132,5 @@
 .v :global(.wb-mc s){position:absolute;inset:0;height:1px;background:var(--c-orange)!important;transform-origin:0 50%;transform:scaleX(.25);text-decoration:none}
 :global(html[dir=rtl]) .v :global(.wb-mc s){transform-origin:100% 50%}
 @media(max-width:900px){.v :global(.wb-man.mf){gap:4vh!important}.v :global(.wb-man.mf .wb-mh){grid-row:auto}.v :global(.wb-man.mf .wb-mc){grid-column:1;margin-top:0}.v :global(.wb-man.mf .wb-ml){height:46vh}}
-.v :global(.wb-lbl::before){display:none!important;content:none!important}
+
 @keyframes wbCue{to{top:110%}}

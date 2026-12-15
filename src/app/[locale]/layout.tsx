@@ -6,6 +6,7 @@ import SmoothScroll from '@/components/motion/SmoothScroll';
 import Header from '@/components/site/Header';
 import Preloader from '@/components/site/Preloader';
 import Curtain from '@/components/site/Curtain';
+import OpticalEdge from '@/components/ui/OpticalEdge';
 import '@/styles/globals.css';
 
 export const generateStaticParams = () => locales.map(locale => ({ locale }));
@@ -34,6 +35,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <Header locale={locale} />
           {children}
           <Curtain />
+          <OpticalEdge />
         </SmoothScroll>
       </body>
     </html>

@@ -18,3 +18,6 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Optical edge (OpticalEdge.tsx): a title line pulled back by its first letter's built-in side space */
+.oe { position: relative; inset-inline-start: var(--ox, 0); }
