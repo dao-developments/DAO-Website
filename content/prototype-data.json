@@ -1200,33 +1200,13 @@
    "أسامة البستنجي",
    "رئيس قسم الإنشاءات"
   ],
-  "Ehab Nabulsi": [
-   "إيهاب النابلسي",
-   "رئيس قسم الميكانيك"
-  ],
-  "Ismail Dawood": [
-   "إسماعيل داوود",
-   "رئيس قسم الكهرباء"
-  ],
   "Jumana Al Baik": [
    "جمانة البيك",
-   "رئيسة قسم حساب الكميات والعقود"
-  ],
-  "Rami Ghannam": [
-   "رامي غنام",
-   "مدير المشاريع · القائم بأعمال مدير قسم الإشراف"
+   "مديرة قسم إدارة الإشراف"
   ],
   "Ghandi Qutait": [
    "غاندي قطيط",
    "مدير مشاريع التصميم"
-  ],
-  "Samira Al Ghazzawi": [
-   "سميرة الغزاوي",
-   "مهندسة معمارية رائدة"
-  ],
-  "Shatha Abu-Alzait": [
-   "شذى أبو الزيت",
-   "مهندسة معمارية أولى"
   ],
   "Linda Jaidy": [
    "ليندا الجعيدي",
@@ -1234,7 +1214,7 @@
   ],
   "Waleed Abdallah": [
    "وليد عبدالله",
-   "مهندس ميكانيك أول"
+   "مهندس ميكانيك رائد"
   ],
   "Hamam Shelbayeh": [
    "همام شلباية",
@@ -1246,7 +1226,27 @@
   ],
   "Obada Issa": [
    "عبادة عيسى",
-   "مسؤول أول للموارد البشرية"
+   "مدير الموارد البشرية"
+  ],
+  "Shatha Abu Al Zait": [
+   "شذى أبو الزيت",
+   "نائبة رئيس القسم المعماري"
+  ],
+  "Islam Abu Zaid": [
+   "إسلام أبو زيد",
+   "رئيس المحاسبة"
+  ],
+  "Emad Tamimi": [
+   "عماد التميمي",
+   "مدير مشروع"
+  ],
+  "Abdelrahman Mousa": [
+   "عبدالرحمن موسى",
+   "مهندس معماري أول"
+  ],
+  "Huda Sammour": [
+   "هدى سمور",
+   "مهندسة معمارية أولى"
   ]
  },
  "PEOPLE": {
@@ -1567,8 +1567,17 @@
     "ph": false
    },
    {
+    "n": "Islam Abu Zaid",
+    "t": "Chief Accounting Officer",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "H",
+    "img": "img/people/placeholder.webp",
+    "ph": true
+   },
+   {
     "n": "Jumana Al Baik",
-    "t": "Head of QS & Contracts Section",
+    "t": "Supervision Management Department Manager",
     "s": "Amman",
     "sl": "Amman",
     "g": "H",
@@ -1576,12 +1585,12 @@
     "ph": false
    },
    {
-    "n": "Rami Ghannam",
-    "t": "Projects Manager · Acting Supervision Department Manager",
+    "n": "Obada Issa",
+    "t": "Human Resources Manager",
     "s": "Amman",
     "sl": "Amman",
     "g": "H",
-    "img": "img/people/rami-ghannam.webp",
+    "img": "img/people/obada-issa.webp",
     "ph": false
    },
    {
@@ -1594,17 +1603,17 @@
     "ph": false
    },
    {
-    "n": "Samira Al Ghazzawi",
-    "t": "Lead Architect",
+    "n": "Emad Tamimi",
+    "t": "Project Manager",
     "s": "Amman",
     "sl": "Amman",
     "g": "T",
-    "img": "img/people/samira-al-ghazzawi.webp",
-    "ph": false
+    "img": "img/people/placeholder.webp",
+    "ph": true
    },
    {
-    "n": "Shatha Abu-Alzait",
-    "t": "Senior Architect",
+    "n": "Shatha Abu Al Zait",
+    "t": "Deputy Head of Architectural Department",
     "s": "Amman",
     "sl": "Amman",
     "g": "T",
@@ -1622,7 +1631,7 @@
    },
    {
     "n": "Waleed Abdallah",
-    "t": "Senior Mechanical Engineer",
+    "t": "Lead Mechanical Engineer",
     "s": "Amman",
     "sl": "Amman",
     "g": "T",
@@ -1639,21 +1648,30 @@
     "ph": false
    },
    {
+    "n": "Abdelrahman Mousa",
+    "t": "Senior Architect",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "T",
+    "img": "img/people/placeholder.webp",
+    "ph": true
+   },
+   {
+    "n": "Huda Sammour",
+    "t": "Senior Architect",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "T",
+    "img": "img/people/placeholder.webp",
+    "ph": true
+   },
+   {
     "n": "Lamees Ahmad",
     "t": "Business Development Coordinator",
     "s": "Amman",
     "sl": "Amman",
     "g": "T",
     "img": "img/people/lamees-ahmad.webp",
-    "ph": false
-   },
-   {
-    "n": "Obada Issa",
-    "t": "Senior Human Resources Officer",
-    "s": "Amman",
-    "sl": "Amman",
-    "g": "T",
-    "img": "img/people/obada-issa.webp",
     "ph": false
    }
   ],
@@ -1974,8 +1992,17 @@
     "ph": false
    },
    {
+    "n": "إسلام أبو زيد",
+    "t": "رئيس المحاسبة",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "H",
+    "img": "img/people/placeholder.webp",
+    "ph": true
+   },
+   {
     "n": "جمانة البيك",
-    "t": "رئيسة قسم حساب الكميات والعقود",
+    "t": "مديرة قسم إدارة الإشراف",
     "s": "Amman",
     "sl": "عمّان",
     "g": "H",
@@ -1983,12 +2010,12 @@
     "ph": false
    },
    {
-    "n": "رامي غنام",
-    "t": "مدير المشاريع · القائم بأعمال مدير قسم الإشراف",
+    "n": "عبادة عيسى",
+    "t": "مدير الموارد البشرية",
     "s": "Amman",
     "sl": "عمّان",
     "g": "H",
-    "img": "img/people/rami-ghannam.webp",
+    "img": "img/people/obada-issa.webp",
     "ph": false
    },
    {
@@ -2001,17 +2028,17 @@
     "ph": false
    },
    {
-    "n": "سميرة الغزاوي",
-    "t": "مهندسة معمارية رائدة",
+    "n": "عماد التميمي",
+    "t": "مدير مشروع",
     "s": "Amman",
     "sl": "عمّان",
     "g": "T",
-    "img": "img/people/samira-al-ghazzawi.webp",
-    "ph": false
+    "img": "img/people/placeholder.webp",
+    "ph": true
    },
    {
     "n": "شذى أبو الزيت",
-    "t": "مهندسة معمارية أولى",
+    "t": "نائبة رئيس القسم المعماري",
     "s": "Amman",
     "sl": "عمّان",
     "g": "T",
@@ -2029,7 +2056,7 @@
    },
    {
     "n": "وليد عبدالله",
-    "t": "مهندس ميكانيك أول",
+    "t": "مهندس ميكانيك رائد",
     "s": "Amman",
     "sl": "عمّان",
     "g": "T",
@@ -2046,21 +2073,30 @@
     "ph": false
    },
    {
+    "n": "عبدالرحمن موسى",
+    "t": "مهندس معماري أول",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "T",
+    "img": "img/people/placeholder.webp",
+    "ph": true
+   },
+   {
+    "n": "هدى سمور",
+    "t": "مهندسة معمارية أولى",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "T",
+    "img": "img/people/placeholder.webp",
+    "ph": true
+   },
+   {
     "n": "لميس أحمد",
     "t": "منسقة تطوير الأعمال",
     "s": "Amman",
     "sl": "عمّان",
     "g": "T",
     "img": "img/people/lamees-ahmad.webp",
-    "ph": false
-   },
-   {
-    "n": "عبادة عيسى",
-    "t": "مسؤول أول للموارد البشرية",
-    "s": "Amman",
-    "sl": "عمّان",
-    "g": "T",
-    "img": "img/people/obada-issa.webp",
     "ph": false
    }
   ]
