@@ -25,8 +25,8 @@ export default function Honours({ c, l }: { c: Home['honours']; l: Locale }) {
           {c.items.map((h, i) => (
             <div key={i} data-bg>
               {/* a photo fills the half; Dr. Badran's portrait stands at the foot; an award graphic sits centred at no more than its own size */}
-              {fit(h) === 'badge' || fit(h) === 'banners'
-                ? <div className={fit(h) === 'badge' ? s.badge : s.banners}><FocusImage src={h.image} alt="" sizes="620px" unoptimized style={{ objectFit: 'contain' }} /></div>
+              {fit(h) === 'badge' || fit(h) === 'banners' || fit(h) === 'small'
+                ? <div className={s[fit(h) as 'badge' | 'banners' | 'small']}><FocusImage src={h.image} alt="" sizes="620px" unoptimized style={{ objectFit: 'contain' }} /></div>
                 : h.image.startsWith('/img/hon/')
                   /* the client's honour photos come in sized copies (scripts/make-honours-images.mjs) */
                   ? <FocusImage src={h.image} alt="" sizes="(max-width: 900px) 100vw, 50vw" widths={[828, 1440, 2048, 2880]} />

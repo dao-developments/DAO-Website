@@ -10,6 +10,8 @@
 .bg > div { position: absolute; inset: 0; opacity: 0; }
 /* an award graphic (small file): centred, never larger than it was made */
 .badge { position: absolute; left: 50%; top: 50%; width: min(400px, 60%); aspect-ratio: 1; transform: translate(-50%, -50%); }
+/* a small photo (the IAA Career Prize, 327 px): centred at its own size so it stays sharp */
+.small { position: absolute; left: 50%; top: 50%; width: min(327px, 80%); aspect-ratio: 327 / 184; transform: translate(-50%, -50%); }
 /* the three Arabian Property Awards banners, side by side */
 .banners { position: absolute; left: 50%; top: 50%; height: min(66%, 620px); aspect-ratio: 2310 / 2400; transform: translate(-50%, -50%); }
 .crw { position: absolute; z-index: 2; left: var(--pad); bottom: 5vh; }
