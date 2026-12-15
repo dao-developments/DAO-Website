@@ -5,6 +5,8 @@ import data from '../../../../content/prototype-data.json';
 
 type Svc = [string, string, string];
 const SVC = data.SVC as unknown as Record<'en' | 'ar', Svc[]>;
+/* the hover scenes: an Arabic file only where the scene has words of its own (scripts/make-service-scenes.mjs) */
+const SCN = data.SCN as unknown as Record<'en' | 'ar', Record<string, { svg: string }>>;
 /* letters of a title, each free to rise; Arabic words stay whole (the prototype's split, done on the server) */
 const Chars = ({ text, ar }: { text: string; ar: boolean }) => <>{text.split(' ').map((w, i) => <span key={i}>{i > 0 && ' '}<span style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>{(ar ? [w] : [...w]).map((c, k) => <span key={k} className="ch">{c}</span>)}</span></span>)}</>;
 
@@ -17,7 +19,7 @@ export default function ExpertiseMarkup({ l }: { l: Locale }) {
 <section className="ex-list"><p className="ex-hint" data-touch={ar ? "اسحب لتصفّح الخدمات" : "Swipe through the services"} dangerouslySetInnerHTML={{ __html: ar ? "مرّر المؤشر على خدمة لترى كيف تُبنى" : "Hover a service to see it built" }} /><div className="ex-grid" id="exGrid">{SVC[l].map((x, i) => (
   <div key={x[1]} className="ex-t" tabIndex={0} data-k={x[1]}>
     <span className="no">{String(i + 1).padStart(2, '0')}</span>
-    <span className="exic"><span className="exsk" data-src={`img/sk/ic/${x[1]}.svg`} aria-hidden="true" /></span>
+    <span className="exic"><span className="exsk" data-src={`img/sk/ic/${x[1]}.svg`} aria-hidden="true" /><span className="exsc" data-src={`img/sk/sc/${x[1]}${ar && SCN.ar[x[1]].svg !== SCN.en[x[1]].svg ? '-ar' : ''}.svg`} aria-hidden="true" /></span>
     <div className="exb"><h3 dangerouslySetInnerHTML={{ __html: x[0] }} /><p className="exd" dangerouslySetInnerHTML={{ __html: x[2] }} /></div>
   </div>))}</div></section>
 
