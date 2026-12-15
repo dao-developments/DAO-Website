@@ -47,7 +47,7 @@
 .v :global(.pj-back){transition:opacity .45s,transform .45s var(--ease),background .4s,color .4s}
 .v :global(.pj-back.away){opacity:0;transform:translateY(12px);pointer-events:none}
 .v{background:var(--c-ivory);color:#2b2b2b}
-.v :global(.in-hero){padding:20vh var(--pad) 8vh}
+.v :global(.in-hero){padding:14vh var(--pad) 8vh}
 .v :global(.in-hero .so-h1){margin-top:4vh}
 .v :global(.in-meta){margin-top:5vh;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:#8a8278}
 .v :global(.in-meta b){font-family:var(--f-heading);font-size:1.6rem;letter-spacing:0;color:var(--c-orange);font-weight:500;margin-inline-end:8px;vertical-align:-3px}
@@ -200,7 +200,7 @@
 .v :global(.po-doc b){text-transform:none}
 .v :global(.in-bk h2){text-transform:none}
 @media (max-width:900px){
-  .v :global(.in-hero){padding-top:17vh}
+  .v :global(.in-hero){padding-top:13vh}
   .v :global(.in-lead){grid-template-columns:1fr}
   .v :global(.in-rc){grid-template-columns:1fr;gap:44px}
   .v :global(.in-yr){grid-template-columns:1fr}

@@ -2,7 +2,7 @@
    Values are the prototype's; edit by re-running the script or with care. */
 
 .v{background:var(--c-ivory);color:#2b2b2b}
-.v :global(.wb-hero){min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:18vh var(--pad) 12vh;position:relative}
+.v :global(.wb-hero){min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:14vh var(--pad) 12vh;position:relative}
 .v :global(.wb-lbl){font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#8a8278;display:flex;align-items:center;gap:16px}
 .v :global(.wb-lbl::before){content:'';width:40px;height:1px;background:var(--c-orange)}
 .v :global(.wb-h1){font-size:clamp(3rem,7.2vw,8.4rem);line-height:.92;letter-spacing:-.02em;color:#2b2b2b;margin:4vh 0 0}
@@ -65,8 +65,8 @@
 :global(html[lang=ar]) .v :global(.wb-h1){line-height:1.25}
 @media(max-width:900px){.v :global(.wb-found),
 .v :global(.wb-man),
-.v :global(.wb-ach){grid-template-columns:1fr;gap:5vh}.v :global(.wb-mt){position:static}.v :global(.wb-og){grid-template-columns:1fr;gap:5vh}.v :global(.wb-certs){grid-template-columns:1fr}.v :global(.wb-ml li){grid-template-columns:44px 1fr;gap:10px}.v :global(.wb-pim){aspect-ratio:4/3}.v :global(.wb-hero){padding-top:16vh}}
-.v :global(.wb-hero){display:grid;grid-template-columns:1.05fr .95fr;column-gap:5vw;align-content:center}
+.v :global(.wb-ach){grid-template-columns:1fr;gap:5vh}.v :global(.wb-mt){position:static}.v :global(.wb-og){grid-template-columns:1fr;gap:5vh}.v :global(.wb-certs){grid-template-columns:1fr}.v :global(.wb-ml li){grid-template-columns:44px 1fr;gap:10px}.v :global(.wb-pim){aspect-ratio:4/3}.v :global(.wb-hero){padding-top:13vh}}
+.v :global(.wb-hero){display:grid;grid-template-columns:1.05fr .95fr;column-gap:5vw;align-content:start}
 .v :global(.wb-hero>*:not(.wb-hpic):not(.wb-cue)){grid-column:1}
 /* the figure is as wide as its photo (4:5, at most 72vh tall), so the caption sits right under the photo */
 .v :global(.wb-hpic){grid-column:2;grid-row:1/span 4;align-self:center;margin:0;width:min(100%,57.6vh)}

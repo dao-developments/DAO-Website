@@ -56,7 +56,7 @@
 .v :global(.wb-lbl::before){content:'';width:40px;height:1px;background:var(--c-orange)}
 :global(html[dir=rtl]) .v :global(.wb-lbl){transform-origin:100% 50%}
 .v{background:var(--c-ivory);color:#2b2b2b}
-.v :global(.ex-hero){padding:22vh var(--pad) 8vh}
+.v :global(.ex-hero){padding:14vh var(--pad) 8vh}
 .v :global(.ex-top){display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:end}
 .v :global(.ex-h1){font-size:clamp(3rem,8vw,8.6rem);line-height:.92;letter-spacing:-.02em;margin:4vh 0 0;color:#2b2b2b}
 .v :global(.ex-h1 em){font-style:normal;color:var(--c-orange)}
