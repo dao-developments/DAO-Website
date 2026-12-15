@@ -25,8 +25,8 @@ export default function Honours({ c, l }: { c: Home['honours']; l: Locale }) {
           {c.items.map((h, i) => (
             <div key={i} data-bg>
               {/* a photo fills the half; Dr. Badran's portrait stands at the foot; an award graphic sits centred at no more than its own size */}
-              {fit(h) === 'badge'
-                ? <div className={s.badge}><FocusImage src={h.image} alt="" sizes="400px" unoptimized style={{ objectFit: 'contain' }} /></div>
+              {fit(h) === 'badge' || fit(h) === 'banners'
+                ? <div className={fit(h) === 'badge' ? s.badge : s.banners}><FocusImage src={h.image} alt="" sizes="620px" unoptimized style={{ objectFit: 'contain' }} /></div>
                 : h.image.startsWith('/img/hon/')
                   /* the client's honour photos come in sized copies (scripts/make-honours-images.mjs) */
                   ? <FocusImage src={h.image} alt="" sizes="(max-width: 900px) 100vw, 50vw" widths={[828, 1440, 2048, 2880]} />
@@ -55,7 +55,7 @@ export default function Honours({ c, l }: { c: Home['honours']; l: Locale }) {
         <div className={s.aw}>
           {c.items.map((h, i) => (
             <div key={i} data-aw>
-              <span className={s.k}><span className={s.ln}><span data-ln>{t(h.for, l)}</span></span></span>
+              {t(h.for, l) && <span className={s.k}><span className={s.ln}><span data-ln>{t(h.for, l)}</span></span></span>}
               <h3>{lines(t(h.title, l)).map((x, j) => <span key={j} className={s.ln}><span data-ln>{x}</span></span>)}</h3>
               <p>{t(h.body, l)}</p>
             </div>

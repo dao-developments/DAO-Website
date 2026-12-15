@@ -690,6 +690,27 @@
     }
    },
    {
+    "year": "2020",
+    "title": {
+     "en": "Arabian Property Awards",
+     "ar": "جوائز العقارات العربية"
+    },
+    "for": {
+     "en": "",
+     "ar": ""
+    },
+    "body": {
+     "en": "Three awards across office interiors, office architecture and retail architecture, including a Five-Star Award for the Ministry of Culture’s Private Office.",
+     "ar": "ثلاث جوائز في التصميم الداخلي للمكاتب وعمارة المكاتب وعمارة التجزئة، منها جائزة الخمس نجوم للمكتب الخاص لوزارة الثقافة."
+    },
+    "image": "/img/hon/arabian-property-awards.webp",
+    "fit": "banners",
+    "credit": {
+     "en": "Arabian Property Awards",
+     "ar": "جوائز العقارات العربية"
+    }
+   },
+   {
     "year": "2023",
     "title": {
      "en": "Riyadh Municipality Award",

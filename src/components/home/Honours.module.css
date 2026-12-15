@@ -10,6 +10,8 @@
 .bg > div { position: absolute; inset: 0; opacity: 0; }
 /* an award graphic (small file): centred, never larger than it was made */
 .badge { position: absolute; left: 50%; top: 50%; width: min(400px, 60%); aspect-ratio: 1; transform: translate(-50%, -50%); }
+/* the three Arabian Property Awards banners, side by side */
+.banners { position: absolute; left: 50%; top: 50%; height: min(66%, 620px); aspect-ratio: 2310 / 2400; transform: translate(-50%, -50%); }
 .crw { position: absolute; z-index: 2; left: var(--pad); bottom: 5vh; }
 .cr { display: none; gap: 10px; align-items: center; font-family: var(--f-heading); font-size: .66rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgba(245, 240, 233, .8); }
 .cr[data-on] { display: flex; }

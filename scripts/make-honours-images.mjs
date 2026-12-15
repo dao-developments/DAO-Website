@@ -31,6 +31,14 @@ if (MEDIA) for (const [n, rel] of MAP) {
   if (/wa100|enr/.test(rel)) continue;
   for (const w of W) await sharp(path.join(MEDIA, n)).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 90, smartSubsample: true }).toFile(path.join('public/img', rel + '-' + w + '.webp'));
 }
+/* 2020 Arabian Property Awards: the Word file gives three tall award banners; they sit side by side as one picture */
+if (MEDIA) {
+  const H = 2400, G = 120, ims = await Promise.all(['image4.jpeg', 'image5.jpeg', 'image6.jpeg'].map(n => sharp(path.join(MEDIA, n)).resize({ height: H }).toBuffer({ resolveWithObject: true })));
+  const w = ims.reduce((a, i) => a + i.info.width, 0) + G * 2;
+  let x = 0; const comp = ims.map(i => { const c = { input: i.data, left: x, top: 0 }; x += i.info.width + G; return c; });
+  await sharp({ create: { width: w, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite(comp).webp({ quality: 90 }).toFile('public/img/hon/arabian-property-awards.webp');
+  console.log('hon/arabian-property-awards', w + 'x' + H);
+}
 if (INTERIOR) await out(INTERIOR, 'in/interior-dining-hall');
 /* the home Landscape Design photo (client, 15 Dec: the red pool image, C_07.png, 2500 px wide, so kept at 2500) */
 if (LANDSCAPE) await out(LANDSCAPE, 'in/royal-art-museum-landscape');
