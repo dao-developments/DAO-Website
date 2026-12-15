@@ -1,13 +1,13 @@
 /* Footer: values copied from the prototype's #ft (reference/index.html, the home rules). */
 .ft { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; color: var(--c-ivory); background: var(--c-esp); line-height: 1.7; }
 .bg { position: absolute; inset: 0; overflow: hidden; }
-.ft::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(23, 18, 12, .78) 0%, rgba(23, 18, 12, .2) 46%, rgba(23, 18, 12, .15) 100%); }
+.ft::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(23, 18, 12, .9) 0%, rgba(23, 18, 12, .72) 22%, rgba(23, 18, 12, .3) 50%, rgba(23, 18, 12, .15) 100%); }  /* client, 15 Dec: darker bottom so the office details read clearly */
 /* a little more darkness along the very bottom, so it reads as the end of the page */
-.ft::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22vh; z-index: 1; pointer-events: none; background: linear-gradient(0deg, rgba(12, 9, 6, .9) 0%, rgba(12, 9, 6, .45) 45%, rgba(12, 9, 6, 0) 100%); }
+.ft::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34vh; z-index: 1; pointer-events: none; background: linear-gradient(0deg, rgba(12, 9, 6, .92) 0%, rgba(12, 9, 6, .6) 45%, rgba(12, 9, 6, 0) 100%); }
 .cap { position: absolute; z-index: 2; right: var(--pad); top: 14vh; font-size: .6rem; letter-spacing: .26em; text-transform: uppercase; color: rgba(245, 240, 233, .7); }
 .in { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 0; padding-bottom: 30px; }
 .big { font-family: var(--f-heading); font-weight: 600; font-size: clamp(2.16rem, 6.05vw, 6.91rem); line-height: .95; margin-bottom: 6vh; }
-.big :global(em) { font-style: normal; font-weight: 300; color: inherit; }
+.big :global(em) { font-style: normal; font-weight: 300; color: var(--c-orange); }  /* one keyword in orange (client, 15 Dec) */
 .g { word-break: break-word; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 24px; border-top: 1px solid rgba(245, 240, 233, .18); padding-top: 26px; font-size: .78rem; color: rgba(245, 240, 233, .72); }
 .g h5 { font-size: .58rem; letter-spacing: .26em; text-transform: uppercase; color: var(--c-orange); font-weight: 500; margin-bottom: 10px; }
 .g a:hover { color: #fff; }

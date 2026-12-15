@@ -23,7 +23,7 @@ export default function Footer({ c, l, compact }: { c: Home['footer']; l: Locale
     <footer className={`${s.ft} ${compact ? s.compact : ''}`} data-navw>
       {!compact && <div className={s.bg}><Image src={c.image} alt="" fill sizes="100vw" unoptimized style={{ objectFit: 'cover', objectPosition: '0% 50%' }} /></div>}
       {!compact && <div className={s.cap}>{t(c.credit, l)}</div>}
-      <div className={s.in}>
+      <div className={s.in} data-ftin>
         {!compact && <Html as="div" html={t(c.title, l)} className={s.big} />}
         <div className={s.g}>
           <div><Image src={ar ? '/img/logo-w-ar.png' : '/img/logo-w-en.png'} alt={T('Dar Al Omran · Rasem Badran', 'دار العمران · راسم بدران')} width={547} height={220} className={s.logo} /><br />

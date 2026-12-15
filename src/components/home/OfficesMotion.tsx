@@ -3,8 +3,8 @@
    - the map paths (content/map.json, about 120 KB) load as their own file when the section is a screen and a half away
    - the map draws itself while the section rises (from 0.9 to 0.15 screens before the pin), so it is whole when it arrives
    - a city (in the list or on the map) focuses the map on its country; again to let go
-   - a short pin (0.7 screens): the words fade, the camera dives into Riyadh, an orange ring spreads, and a circle opens
-     from Riyadh onto the footer, which is a layer of this section; its words appear once it is fully open
+   - a short pin (0.55 screens): the words fade, the camera dives into Riyadh, an orange ring spreads, and a circle opens
+     from Riyadh onto the footer, which is a layer of this section; once it is fully open its words rise in with the scroll
    Fixes against the prototype: the camera has one writer at a time (a city focus is dropped at once when the dive starts);
    on a phone, where the section is taller than the screen, the pin holds its bottom edge so nothing is cut off; the ring
    animation of a focused city is stopped when the focus changes; the footer cannot be reached while it is shut.
@@ -135,26 +135,31 @@ export default function OfficesMotion({ className, id, label, words, footer, chi
       gy = stage.offsetHeight - gate.offsetHeight;
     };
     let zoomed = false, open = false;
+    /* client, 15 Dec: the circle is fully open at 70% of the pin (it was 100%), so the photo shows whole while the words come in */
+    const OPEN = .7;
+    const ftw = [...gate.querySelectorAll<HTMLElement>('[data-ftin] > *')];
     const setOpen = (o: boolean) => { if (o === open) return; open = o; gate.toggleAttribute('data-open', o); gate.inert = !o; };
     const upd = (p: number) => {
       pinP = p;
       if (D) {
-        const z = seg(p, .12, 1);
+        const z = seg(p, .12, OPEN);
         if (z > 0 && foc) focus(null, true);
         if (z > 0 || zoomed) { zoomed = z > 0; const R = D.s.Riyadh, sc = 1 + 5 * eio(z); camTw?.kill(); Object.assign(cam, { s: sc, x: R[0] * (1 - sc), y: R[1] * (1 - sc) }); apply(); }
       }
-      const [x, y] = dot, Rr = Math.hypot(innerWidth, innerHeight), g = eio(seg(p, .3, 1));
+      const [x, y] = dot, Rr = Math.hypot(innerWidth, innerHeight), g = eio(seg(p, .3, OPEN));
       gate.style.clipPath = `circle(${(g * Rr).toFixed(1)}px at ${x.toFixed(1)}px ${(y - gy).toFixed(1)}px)`;
       gsap.set(ring, { left: x, top: y, opacity: seg(p, .14, .2) * (1 - seg(p, .3, .4)), scale: 1 + 40 * eio(seg(p, .18, .6)) });
       gsap.set(q('[data-fade], [data-key]'), { opacity: 1 - seg(p, .12, .3) });
-      setOpen(p >= .999);
+      setOpen(p >= OPEN);
+      /* the footer's words rise in one after another while the last part of the pin is scrolled */
+      ftw.forEach((w, i) => { const e = eio(seg(p, OPEN + i * .07, OPEN + i * .07 + .16)); w.style.opacity = String(e); w.style.transform = `translateY(${((1 - e) * 40).toFixed(1)}px)`; });
     };
 
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gate.inert = true;
       /* on a phone the section is taller than the screen: the pin holds its bottom edge, so the whole of it is seen */
-      const pin = ScrollTrigger.create({ trigger: el, start: () => el.offsetHeight > innerHeight + 1 ? 'bottom bottom' : 'top top', end: '+=70%', pin: true, scrub: true,
+      const pin = ScrollTrigger.create({ trigger: el, start: () => el.offsetHeight > innerHeight + 1 ? 'bottom bottom' : 'top top', end: '+=55%', pin: true, scrub: true,
         onUpdate: st => upd(st.progress), onRefresh: st => { measure(); upd(st.progress); } });
       ScrollTrigger.create({ trigger: el, start: () => pin.start - innerHeight * .9, end: () => pin.start - innerHeight * .15, scrub: true,
         onUpdate: st => { drawP = st.progress; tl?.progress(drawP); }, onRefresh: st => { drawP = st.progress; tl?.progress(drawP); } });
@@ -166,7 +171,7 @@ export default function OfficesMotion({ className, id, label, words, footer, chi
         const e = n as HTMLElement, to = +e.dataset.n!, o = { v: 0 }; e.textContent = '0';
         ScrollTrigger.create({ trigger: e, start: 'top 92%', once: true, onEnter: () => { gsap.to(o, { v: to, duration: 2.2, ease: 'power3.out', onUpdate: () => { e.textContent = Math.round(o.v).toLocaleString('en'); } }); } });
       });
-      return () => { gate.inert = false; gate.removeAttribute('data-open'); open = false; gate.style.clipPath = ''; };
+      return () => { gate.inert = false; gate.removeAttribute('data-open'); open = false; gate.style.clipPath = ''; ftw.forEach(w => { w.style.opacity = ''; w.style.transform = ''; }); };
     });
     mm.add('(prefers-reduced-motion: reduce)', () => { gate.inert = false; gate.setAttribute('data-open', ''); });
 
