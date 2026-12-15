@@ -1,7 +1,7 @@
 'use client';
 /* School of Thought: the prototype's motion (reference/app.js V['school-of-thought']) in one scope. Quiet: the title
-   rises once and a loose sketch of the Grand Mosque courtyard draws itself; each divider draws and its photo opens
-   as the principle arrives. */
+   rises once and a loose sketch of the Grand Mosque courtyard draws itself; each divider draws and its photo, which runs to
+   the screen edge, opens from that edge as the principle arrives. */
 import { useRef, type ReactNode } from 'react';
 import { gsap } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
@@ -26,7 +26,11 @@ export default function SotMotion({ className, children }: { className: string; 
       q('.so-l li').forEach(li => {
         const st = { trigger: li, start: 'top 80%' };
         gsap.from(li.querySelector('i'), { scaleX: 0, duration: 1.4, ease: 'expo.inOut', scrollTrigger: st });
-        gsap.fromTo(li.querySelector('.so-im .im'), { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut', scrollTrigger: st });
+        /* the photo opens from the screen edge it runs to, towards the text */
+        const im = li.querySelector<HTMLElement>('.so-im .im')!, r = im.getBoundingClientRect();
+        const fromRight = r.left + r.width / 2 > window.innerWidth / 2;
+        gsap.fromTo(im, { clipPath: fromRight ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut', scrollTrigger: st });
+        gsap.from(li.querySelector('.so-im figcaption'), { opacity: 0, duration: 1, delay: 1, scrollTrigger: st });
         gsap.fromTo(li.querySelector('.so-im img'), { scale: 1.2 }, { scale: 1, duration: 2.2, ease: 'expo.out', scrollTrigger: st });
       });
       return () => { alive = false; off(); };

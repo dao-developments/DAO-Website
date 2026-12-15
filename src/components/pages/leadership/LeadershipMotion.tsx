@@ -1,8 +1,8 @@
 'use client';
 /* Leadership: the prototype's motion (reference/app.js V['rasem-badran']) in one scope.
    - the title's letters rise; a loose sketch of the Justice Palace draws itself beside it
-   - each leader: the portrait opens from the bottom while orange crop marks draw around it, then drifts gently with
-     the scroll; the name rises word by word; the key dates count up */
+   - each leader: the portrait opens from the bottom while orange crop marks draw around it, then holds still while
+     the text scrolls past it (client, 15 Dec: no drift); the name rises word by word; the key dates count up */
 import { useRef, type ReactNode } from 'react';
 import { gsap } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
@@ -33,7 +33,6 @@ export default function LeadershipMotion({ className, children }: { className: s
         gsap.fromTo(img, { scale: 1.3 }, { scale: 1.04, duration: 2.4, ease: 'expo.out', scrollTrigger: st });
         cm.setAttribute('pathLength', '1');
         gsap.fromTo(cm, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, delay: .7, ease: 'power2.inOut', scrollTrigger: st });
-        gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
         gsap.from(s('.lp-cap'), { opacity: 0, y: 16, duration: 1, delay: 1, ease: 'expo.out', scrollTrigger: st });
         gsap.from(s('.lp-role'), { opacity: 0, x: -24, duration: 1.1, ease: 'expo.out', scrollTrigger: st });
         gsap.from(s('.lp-nm small, .lp-nm .w'), { yPercent: 70, opacity: 0, duration: 1.4, stagger: .12, ease: 'expo.out', scrollTrigger: st });

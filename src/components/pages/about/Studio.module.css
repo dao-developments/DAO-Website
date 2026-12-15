@@ -68,7 +68,8 @@
 .v :global(.wb-ach){grid-template-columns:1fr;gap:5vh}.v :global(.wb-mt){position:static}.v :global(.wb-og){grid-template-columns:1fr;gap:5vh}.v :global(.wb-certs){grid-template-columns:1fr}.v :global(.wb-ml li){grid-template-columns:44px 1fr;gap:10px}.v :global(.wb-pim){aspect-ratio:4/3}.v :global(.wb-hero){padding-top:16vh}}
 .v :global(.wb-hero){display:grid;grid-template-columns:1.05fr .95fr;column-gap:5vw;align-content:center}
 .v :global(.wb-hero>*:not(.wb-hpic):not(.wb-cue)){grid-column:1}
-.v :global(.wb-hpic){grid-column:2;grid-row:1/span 4;align-self:center;margin:0}
+/* the figure is as wide as its photo (4:5, at most 72vh tall), so the caption sits right under the photo */
+.v :global(.wb-hpic){grid-column:2;grid-row:1/span 4;align-self:center;margin:0;width:min(100%,57.6vh)}
 .v :global(.wb-hpic .im){overflow:hidden;aspect-ratio:4/5;max-height:72vh}
 .v :global(.wb-hpic img){width:100%;height:100%;object-fit:cover;display:block}
 .v :global(.wb-hpic figcaption){margin-top:10px;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:#8a8278;text-align:right}
@@ -94,7 +95,7 @@
 .v :global(.wb-logos a:hover){background:#fbf8f3}
 .v :global(.wb-logos a:hover img){transform:scale(1.07)}
 :global(html[dir=rtl]) .v :global(.wb-hpic figcaption){text-align:left}
-@media(max-width:900px){.v :global(.wb-hero){grid-template-columns:1fr}.v :global(.wb-hero>*){grid-column:1!important}.v :global(.wb-hpic){grid-row:auto;margin-top:5vh}.v :global(.wb-hpic .im){aspect-ratio:4/3}.v :global(.wb-ab){grid-template-columns:1fr;gap:3vh}.v :global(.wb-logos),
+@media(max-width:900px){.v :global(.wb-hero){grid-template-columns:1fr}.v :global(.wb-hero>*){grid-column:1!important}.v :global(.wb-hpic){grid-row:auto;margin-top:5vh;width:100%}.v :global(.wb-hpic .im){aspect-ratio:4/3}.v :global(.wb-ab){grid-template-columns:1fr;gap:3vh}.v :global(.wb-logos),
 .v :global(.wb-logos.isob){grid-template-columns:repeat(2,1fr)}.v :global(.wb-logos a){height:120px;padding:18px}.v :global(.wb-logos.aw img){max-height:72px}.v :global(.wb-sk figcaption){flex-direction:column;gap:4px}}
 .v :global(.wb-man){grid-template-columns:1fr 1.15fr!important;gap:6vw!important}
 .v :global(.wb-mh){position:sticky;top:14vh;align-self:start}
