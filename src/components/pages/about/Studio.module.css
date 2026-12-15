@@ -66,11 +66,14 @@
 @media(max-width:900px){.v :global(.wb-found),
 .v :global(.wb-man),
 .v :global(.wb-ach){grid-template-columns:1fr;gap:5vh}.v :global(.wb-mt){position:static}.v :global(.wb-og){grid-template-columns:1fr;gap:5vh}.v :global(.wb-certs){grid-template-columns:1fr}.v :global(.wb-ml li){grid-template-columns:44px 1fr;gap:10px}.v :global(.wb-pim){aspect-ratio:4/3}.v :global(.wb-hero){padding-top:13vh}}
-.v :global(.wb-hero){display:grid;grid-template-columns:1.05fr .95fr;column-gap:5vw;align-content:start}
+.v :global(.wb-hero){display:grid;grid-template-columns:1.05fr .95fr;grid-template-rows:auto auto auto auto 1fr;column-gap:5vw;align-content:start}
 .v :global(.wb-hero>*:not(.wb-hpic):not(.wb-cue)){grid-column:1}
-/* the figure is as wide as its photo (4:5, at most 72vh tall), so the caption sits right under the photo */
-.v :global(.wb-hpic){grid-column:2;grid-row:1/span 4;align-self:center;margin:0;width:min(100%,57.6vh)}
-.v :global(.wb-hpic .im){overflow:hidden;aspect-ratio:4/5;max-height:72vh}
+/* the figure is as wide as its photo (4:5, 66vh tall when the column allows), so the caption sits right under it; it sits on
+   the page's right edge, spans every row (the last row is 1fr and takes its height, so the text rows keep their
+   spacing) and its top is level with the title's capitals (label, the title's 4vh margin, and the space
+   above the capitals: .113 of the title size in Montserrat at line-height .92) */
+.v :global(.wb-hpic){grid-column:2;grid-row:1/-1;align-self:start;justify-self:end;margin:calc(.62rem * 1.5 + 4vh + clamp(3rem,7.2vw,8.4rem) * .113) 0 0;width:min(100%,52.8vh)}
+.v :global(.wb-hpic .im){overflow:hidden;aspect-ratio:4/5}
 .v :global(.wb-hpic img){width:100%;height:100%;object-fit:cover;display:block}
 .v :global(.wb-hpic figcaption){margin-top:10px;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:#8a8278;text-align:right}
 .v :global(.wb-sk){margin:2vh var(--pad) 0;padding:6vh 0 2vh;border-top:1px solid rgba(43,43,43,.1)}
@@ -95,7 +98,7 @@
 .v :global(.wb-logos a:hover){background:#fbf8f3}
 .v :global(.wb-logos a:hover img){transform:scale(1.07)}
 :global(html[dir=rtl]) .v :global(.wb-hpic figcaption){text-align:left}
-@media(max-width:900px){.v :global(.wb-hero){grid-template-columns:1fr}.v :global(.wb-hero>*){grid-column:1!important}.v :global(.wb-hpic){grid-row:auto;margin-top:5vh;width:100%}.v :global(.wb-hpic .im){aspect-ratio:4/3}.v :global(.wb-ab){grid-template-columns:1fr;gap:3vh}.v :global(.wb-logos),
+@media(max-width:900px){.v :global(.wb-hero){grid-template-columns:1fr;grid-template-rows:none}.v :global(.wb-hero>*){grid-column:1!important}.v :global(.wb-hpic){grid-row:auto;margin-top:5vh;width:100%;justify-self:stretch}.v :global(.wb-hpic .im){aspect-ratio:4/3}.v :global(.wb-ab){grid-template-columns:1fr;gap:3vh}.v :global(.wb-logos),
 .v :global(.wb-logos.isob){grid-template-columns:repeat(2,1fr)}.v :global(.wb-logos a){height:120px;padding:18px}.v :global(.wb-logos.aw img){max-height:72px}.v :global(.wb-sk figcaption){flex-direction:column;gap:4px}}
 .v :global(.wb-man){grid-template-columns:1fr 1.15fr!important;gap:6vw!important}
 .v :global(.wb-mh){position:sticky;top:14vh;align-self:start}
