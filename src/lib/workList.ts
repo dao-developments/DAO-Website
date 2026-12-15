@@ -2,7 +2,7 @@
    Pure functions over a slim list, so the server sends the first view as HTML and the browser
    rebuilds the same markup when a visitor filters, searches or switches view. */
 export type Item = { s: string; n: string; N: string; c: string[]; img?: string; hq?: number; nw?: boolean; loc: string };
-export type WorkData = { ar: boolean; l: string; cats: [string, string][]; p: Item[] };
+export type WorkData = { ar: boolean; l: string; cats: [string, string][]; covers?: Record<string, string>; p: Item[] };
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const attr = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -19,8 +19,9 @@ export const slidesHTML = (d: WorkData) => hq(d).map((p, k) => `<img ${k ? 'data
 
 export const catsHTML = (d: WorkData) => {
   const n = counts(d), all = d.p;
-  const cover = (c: string) => { const p = all.find(p => p.c[0] === c && p.hq) || all.find(p => p.c.includes(c) && p.hq) || all.find(p => p.c.includes(c) && p.img); return p?.img || ''; };
-  return `<div class="lbl l">${T(d, 'Sectors', 'القطاعات')}</div><h2>${T(d, 'Fourteen ways <em>we build.</em>', 'أربعة عشر <em>مجالًا نبني فيه.</em>')}</h2><div class="sc-g">${d.cats.map(([k, l]) => `<button class="sc" data-c="${k}"><img src="${cover(k)}" alt="" loading="lazy"><span class="n">${n[k] || 0}</span><span class="t"><span>${T(d, 'Sector', 'قطاع')}</span><b>${l}</b></span></button>`).join('')}</div>`;
+  /* a sector's cover: the client's chosen photo (content/sector-covers.json), else its first highlighted project */
+  const cover = (c: string) => { if (d.covers?.[c]) return d.covers[c]; const p = all.find(p => p.c[0] === c && p.hq) || all.find(p => p.c.includes(c) && p.hq) || all.find(p => p.c.includes(c) && p.img); return p?.img || ''; };
+  return `<div class="lbl l">${T(d, 'Sectors', 'القطاعات')}</div><h2>${T(d, 'What <em>we build.</em>', 'مجالات <em>نبني فيها.</em>')}</h2><div class="sc-g">${d.cats.map(([k, l]) => `<button class="sc" data-c="${k}"><img src="${cover(k)}" alt="" loading="lazy"><span class="n">${n[k] || 0}</span><span class="t"><span>${T(d, 'Sector', 'قطاع')}</span><b>${l}</b></span></button>`).join('')}</div>`;
 };
 
 export const chipsHTML = (d: WorkData, cat = 'all') => {

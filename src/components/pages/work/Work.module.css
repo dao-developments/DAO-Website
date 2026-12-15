@@ -43,17 +43,24 @@
 .v :global(.wk-cats){background:#211b13;color:var(--c-ivory);padding:clamp(90px,14vh,150px) var(--pad)}
 .v :global(.wk-cats>h2){font-size:clamp(1.73rem,3.6vw,3.89rem);margin:16px 0 50px}
 .v :global(.wk-cats>h2 em){color:var(--c-orange)}
-.v :global(.sc-g){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+/* sectors (client, 15 Dec): every name on one line. The name size follows the tile width (container units on the grid):
+   a plain tile's text box divided by --fit, the width of the longest name on a plain tile in em (Residential Villas & Palaces
+   13.9, the Arabic healthcare name 13.9); Urban Planning & Landscaping (16.2) sits on a wide tile. 13 tiles: three wide on
+   4 columns, two on 3, one on 2. */
+.v :global(.sc-g){display:grid;--cols:4;--fit:14.3;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px;container-type:inline-size}
 .v :global(.sc){position:relative;aspect-ratio:4/5;overflow:hidden;display:block;background:#181818;text-align:left;cursor:pointer;color:#fff}
-.v :global(.sc:nth-child(1)),
-.v :global(.sc:nth-child(6)){grid-column:span 2;aspect-ratio:auto}
+.v :global(.sc[data-c="religious"]),
+.v :global(.sc[data-c="urban-planning"]),
+.v :global(.sc[data-c="healthcare"]){grid-column:span 2;aspect-ratio:auto}
 .v :global(.sc img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62);transition:transform 1.4s var(--ease),filter .8s}
 .v :global(.sc:hover img){transform:scale(1.07);filter:brightness(.8)}
 .v :global(.sc .t){position:absolute;left:22px;right:22px;bottom:20px}
-.v :global(.sc .t b){display:block;font-family:var(--f-heading);font-weight:600;font-size:clamp(1.08rem,1.58vw,1.73rem);line-height:1.02}
+.v :global(.sc .t b){display:block;font-family:var(--f-heading);font-weight:600;font-size:min(1.73rem,calc(((100cqi - (var(--cols) - 1) * 12px) / var(--cols) - 44px) / var(--fit)));line-height:1.02;white-space:nowrap}
 .v :global(.sc .t span){font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--c-orange)}
 .v :global(.sc .n){position:absolute;top:18px;right:20px;font-family:var(--f-heading);font-style:normal;font-size:0.936rem;color:var(--c-orange)}
-@media(max-width:900px){.v :global(.sc-g){grid-template-columns:repeat(2,minmax(0,1fr))}.v :global(.sc:nth-child(n)){grid-column:auto;aspect-ratio:4/5}}
+@media(max-width:1279px){.v :global(.sc-g){--cols:3}.v :global(.sc[data-c="healthcare"]){grid-column:auto;aspect-ratio:4/5}}
+@media(max-width:959px){.v :global(.sc-g){--cols:2;--fit:16.4}.v :global(.sc:nth-child(n)){grid-column:auto;aspect-ratio:4/5}.v :global(.sc[data-c="religious"]){grid-column:span 2;aspect-ratio:16/9}}
+@media(max-width:699px){.v :global(.sc-g){--cols:1}.v :global(.sc:nth-child(n)){grid-column:auto;aspect-ratio:3/2}}
 .v :global(.wk-x){background:var(--c-ivory);padding:0 var(--pad) clamp(110px,16vh,190px);min-height:100vh}
 .v :global(.wkx-bar){position:sticky;top:0;z-index:40;margin:0 calc(-1 * var(--pad));padding:20px var(--pad) 16px;transition:top .9s var(--ease);background:rgba(245,240,233,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--c-ink-line);display:flex;flex-direction:column;gap:14px}
 .v :global(.wk-chips){flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}

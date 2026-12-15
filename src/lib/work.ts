@@ -6,6 +6,7 @@ import RAW from '../../content/work.json';
 import TX from '../../content/work-tx.json';
 import XA from '../../content/work-ar.json';
 import DATA from '../../content/prototype-data.json';
+import COVERS from '../../content/sector-covers.json';
 import type { Locale } from './i18n';
 
 export type Story = { t?: string; f: [string, string][]; a: [string, (string | string[])[]][] };
@@ -57,5 +58,5 @@ export const wCard = (w: Work, l: Locale, p: Proj) =>
 /* the slim list the projects explorer filters in the browser (src/lib/workList.ts) */
 export const workData = (l: Locale): WorkData => {
   const w = getWork(l);
-  return { ar: w.ar, l, cats: w.cats, p: w.p.map(p => ({ s: p.s, n: p.n, N: pN(w, p), c: p.c, img: wImg(p), hq: p.hq ? 1 : undefined, nw: p.new ? true : undefined, loc: wLoc(w, p) })) };
+  return { ar: w.ar, l, cats: w.cats, covers: Object.fromEntries(Object.entries(COVERS as Record<string, string>).map(([k, v]) => [k, '/' + v])), p: w.p.map(p => ({ s: p.s, n: p.n, N: pN(w, p), c: p.c, img: wImg(p), hq: p.hq ? 1 : undefined, nw: p.new ? true : undefined, loc: wLoc(w, p) })) };
 };
