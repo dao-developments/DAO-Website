@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260">
+  <!-- ISO 14001 mark drawn for the site (client asked for it 15 Dec 2026; their sample was a watermarked stock picture). Ivory, no blue. -->
+  <defs><path id="t" d="M40 130a90 90 0 0 1 180 0"/><path id="b" d="M30 130a100 100 0 0 0 200 0"/></defs>
+  <g fill="none" stroke="#f5f0e9">
+    <circle cx="130" cy="130" r="124" stroke-width="4"/>
+    <circle cx="130" cy="130" r="74" stroke-width="3"/>
+    <g stroke-width="1.6" opacity=".55">
+      <ellipse cx="130" cy="130" rx="30" ry="74"/><path d="M130 56v148M56 130h148M66 95h128M66 165h128"/>
+    </g>
+  </g>
+  <g fill="#f5f0e9" font-family="Montserrat, Arial, sans-serif" font-weight="700" text-anchor="middle">
+    <text font-size="21" letter-spacing="5"><textPath href="#t" startOffset="50%">CERTIFIED</textPath></text>
+    <text font-size="15" letter-spacing="3"><textPath href="#b" startOffset="50%">ENVIRONMENT</textPath></text>
+    <rect x="62" y="104" width="136" height="52" fill="#231d14"/>
+    <text x="130" y="129" font-size="30" letter-spacing="4">ISO</text>
+    <text x="130" y="153" font-size="21" font-weight="600" letter-spacing="3">14001</text>
+  </g>
+</svg>

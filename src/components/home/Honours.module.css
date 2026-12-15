@@ -8,6 +8,8 @@
 .ph::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(23, 18, 12, .5) 0%, rgba(23, 18, 12, 0) 24%), linear-gradient(0deg, rgba(23, 18, 12, .6) 0%, rgba(23, 18, 12, 0) 26%); }
 .bg { position: absolute; inset: 0; }
 .bg > div { position: absolute; inset: 0; opacity: 0; }
+/* an award graphic (small file): centred, never larger than it was made */
+.badge { position: absolute; left: 50%; top: 50%; width: min(400px, 60%); aspect-ratio: 1; transform: translate(-50%, -50%); }
 .crw { position: absolute; z-index: 2; left: var(--pad); bottom: 5vh; }
 .cr { display: none; gap: 10px; align-items: center; font-family: var(--f-heading); font-size: .66rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgba(245, 240, 233, .8); }
 .cr[data-on] { display: flex; }
@@ -28,7 +30,8 @@
 .dg b { display: block; height: .78em; line-height: .78; padding-top: .02em; text-align: center; font-weight: 700; color: var(--c-orange); }
 
 /* the honour: who, what, a line about it */
-.aw { position: relative; max-width: 34em; height: clamp(150px, 20vh, 210px); margin-top: 2vh; }
+/* tall enough for the longest honour in the client's timeline (four-line title, three-line text) */
+.aw { position: relative; max-width: 34em; height: clamp(190px, 26vh, 260px); margin-top: 2vh; }
 .aw > div { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; visibility: hidden; }
 .k { display: block; font-size: .6rem; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--c-orange); margin-bottom: 16px; overflow: hidden; }
 .aw h3 { font-size: clamp(1.25rem, 1.9vw, 2.1rem); font-weight: 700; line-height: 1.02; color: var(--c-ivory); margin-bottom: 18px; }
@@ -59,10 +62,11 @@
 
 @media (max-width: 900px) {
   .ph { width: auto; right: 0; bottom: auto; height: 40vh; --hx: linear-gradient(90deg, #000, #000); --hy: linear-gradient(180deg, transparent 0%, #000 14%, #000 78%, transparent 100%); }
-  :global(html[dir='rtl']) .ph { --hx: linear-gradient(90deg, #000, #000); }
+  :global(html[dir='rtl']) .ph { left: 0; --hx: linear-gradient(90deg, #000, #000); }
   .pn, :global(html[dir='rtl']) .pn { left: 0; right: 0; top: 40vh; padding: 3.5vh var(--pad) 4vh; }
   .yr { font-size: 20vw; margin-top: 1.5vh; }
-  .aw { height: 150px; }
+  .aw { height: 200px; }
+  .aw p { font-size: .85rem; line-height: 1.6; }
   .crw { bottom: 3vh; }
   .tk button { font-size: 0; padding: 0; }
   .tk button::before { position: static; display: block; margin: 0; }

@@ -6,8 +6,8 @@
    "ar": "دار العمران · منذ 1979"
   },
   "title": {
-   "en": "Designing the places<br/>that <em>endure.</em>",
-   "ar": "نصمّم الأماكن<br/>التي <em>تبقى.</em>"
+   "en": "We Shape<br/>Living <em>Legacies</em>",
+   "ar": "نصنع<br/>إرثاً <em>حيّاً</em>"
   },
   "statement": {
    "en": "For more than four decades we have shaped places that belong to their land, their people and their time, from the historic heart of Riyadh to cities across twenty countries.",
@@ -32,24 +32,24 @@
  },
  "rasem": {
   "label": {
-   "en": "Founder · Architect · since 1979",
-   "ar": "المؤسس · معماري · منذ 1979"
+   "en": "Founder & Chief Designer",
+   "ar": "المؤسس وكبير المصممين"
   },
   "name": {
    "en": "Rasem<br/><em>Badran</em>",
    "ar": "راسم<br/><em>بدران</em>"
   },
   "tagline": {
-   "en": "He draws before he builds.",
-   "ar": "يرسم قبل أن يبني."
+   "en": "Architecture rooted in the identity of place.",
+   "ar": "عمارة متجذّرة في هوية المكان."
   },
   "body": {
-   "en": "Five decades of architecture grown from culture, climate and memory, from the historic heart of Riyadh to cities across the Arab world.",
-   "ar": "خمسة عقود من العمارة النابعة من الثقافة والمناخ والذاكرة، من قلب الرياض التاريخي إلى مدن العالم العربي."
+   "en": "For over five decades, Dr. Rasem Badran has shaped contemporary Arab architecture through a deep understanding of people, culture and the built environment. His approach continues to define the architectural philosophy of Dar Al Omran.",
+   "ar": "على مدى أكثر من خمسة عقود، أسهم الدكتور راسم بدران في تشكيل العمارة العربية المعاصرة من خلال فهم عميق للإنسان والثقافة والبيئة العمرانية، ولا يزال نهجه يحدّد الفلسفة المعمارية لدار العمران."
   },
   "milestonesHtml": {
-   "en": "<li><b>1979</b>Founded Dar Al Omran</li><li><b>1995</b>Aga Khan<br>Award</li><li><b>2019</b>Tamayouz Lifetime Achievement</li><li><b>2019</b>Al Fozan Lifetime Achievement</li>",
-   "ar": "<li><b>1979</b>تأسيس دار العمران</li><li><b>1995</b>جائزة الآغا خان للعمارة</li><li><b>2019</b>جائزة تميّز للإنجاز مدى الحياة</li><li><b>2019</b>جائزة الفوزان للإنجاز مدى الحياة</li>"
+   "en": "<li><b>1979</b>Founded Dar Al Omran</li><li><b>1995</b>Aga Khan<br>Award</li><li><b>2019</b>Tamayouz Lifetime Achievement</li><li><b>2025</b>IAA Career Prize</li>",
+   "ar": "<li><b>1979</b>تأسيس دار العمران</li><li><b>1995</b>جائزة الآغا خان للعمارة</li><li><b>2019</b>جائزة تميّز للإنجاز مدى الحياة</li><li><b>2025</b>جائزة مسيرة الأكاديمية الدولية للعمارة</li>"
   },
   "link": {
    "en": "His story",
@@ -330,23 +330,22 @@
    "ar": "ما نقوم به"
   },
   "title": {
-   "en": "Seven <em>disciplines.</em>",
-   "ar": "سبعة <em>تخصصات.</em>"
+   "en": "Our <em>Expertise</em>",
+   "ar": "<em>خبراتنا</em>"
   },
   "all": {
    "en": "All expertise",
    "ar": "جميع الخبرات"
   },
-  "_open": "The count \"seven\" is not from dao-badran.com. Decide the grouping before launch (see docs/BUILD-PLAN.md).",
   "items": [
    {
     "title": {
      "en": "Urban Design & Master Planning",
-     "ar": "التصميم والتخطيط العمراني"
+     "ar": "التصميم العمراني والتخطيط الشامل"
     },
     "body": {
-     "en": "Regional and urban planning, regeneration and urban design, from first surveys and analysis to masterplans built on a deep reading of place.",
-     "ar": "التخطيط الإقليمي والحضري وتجديد المناطق والتصميم العمراني، من المسوحات والتحليل الأولي إلى مخططات رئيسية تنطلق من فهم عميق للمكان."
+     "en": "Planning cities and communities that reflect local identity, respond to environmental conditions and accommodate future growth.",
+     "ar": "تخطيط مدن ومجتمعات تعكس الهوية المحلية، وتستجيب للظروف البيئية، وتستوعب النمو المستقبلي."
     },
     "image": "/img/al-khandaq-2.webp",
     "credit": {
@@ -360,8 +359,8 @@
      "ar": "التصميم المعماري"
     },
     "body": {
-     "en": "Buildings shaped by local life, culture and climate, following Dr. Rasem Badran’s vision, from concept to construction.",
-     "ar": "مبانٍ تشكّلها أنماط الحياة والثقافة والمناخ المحلي، وفق رؤية الدكتور راسم بدران، من الفكرة حتى التنفيذ."
+     "en": "Creating architecture rooted in the cultural and environmental context of each place, responding to contemporary needs and aspirations.",
+     "ar": "ابتكار عمارة متجذّرة في السياق الثقافي والبيئي لكل مكان، تستجيب للاحتياجات والتطلعات المعاصرة."
     },
     "image": "/img/royal-art-museum-1.webp",
     "credit": {
@@ -375,13 +374,13 @@
      "ar": "تصميم المناظر الطبيعية"
     },
     "body": {
-     "en": "Courtyards, gardens and public space designed for shade, water and the way people gather.",
-     "ar": "أفنية وحدائق وفضاءات عامة مصممة للظل والماء وطريقة اجتماع الناس."
+     "en": "Designing landscapes that respect the natural environment, enhance public spaces and strengthen the relationship between people and place.",
+     "ar": "تصميم مناظر طبيعية تحترم البيئة الطبيعية، وتثري الفضاءات العامة، وتعزّز العلاقة بين الإنسان والمكان."
     },
-    "image": "/img/al-khandaq-3.webp",
+    "image": "/img/in/royal-art-museum-landscape.webp",
     "credit": {
-     "en": "Al Khandaq · Madinah",
-     "ar": "الخندق · المدينة المنورة"
+     "en": "Royal Art Museum · Riyadh",
+     "ar": "متحف الفنون الملكي · الرياض"
     }
    },
    {
@@ -390,10 +389,10 @@
      "ar": "التصميم الداخلي"
     },
     "body": {
-     "en": "Creative ideas and precise technical solutions for interior space of the highest quality, original in every detail.",
-     "ar": "أفكار خلاقة وحلول تقنية دقيقة لفراغات داخلية عالية الجودة، بأصالة في كل تفصيل."
+     "en": "Creating distinctive and functional interiors through a thoughtful approach to space, materials, lighting and cultural identity.",
+     "ar": "ابتكار فراغات داخلية مميزة وعملية من خلال نهج مدروس في التعامل مع الفراغ والمواد والإضاءة والهوية الثقافية."
     },
-    "image": "/img/in/royal-art-museum-interior.webp",
+    "image": "/img/in/interior-dining-hall.webp",
     "credit": {
      "en": "Royal Art Museum · Riyadh",
      "ar": "متحف الفنون الملكي · الرياض"
@@ -405,8 +404,8 @@
      "ar": "التصميم الهندسي"
     },
     "body": {
-     "en": "Structural, mechanical and electrical engineering, coordinated across disciplines to international and local codes.",
-     "ar": "هندسة إنشائية وميكانيكية وكهربائية منسّقة بين التخصصات وفق المعايير الدولية والمحلية."
+     "en": "Integrating structural, mechanical and electrical engineering to deliver efficient, sustainable and technically coordinated design solutions.",
+     "ar": "تكامل الهندسة الإنشائية والميكانيكية والكهربائية لتقديم حلول تصميمية فعّالة ومستدامة ومنسّقة تقنياً."
     },
     "image": "/img/dx/arch.webp",
     "credit": {
@@ -416,12 +415,12 @@
    },
    {
     "title": {
-     "en": "Contract Documents",
-     "ar": "وثائق العقد"
+     "en": "Construction Supervision",
+     "ar": "الإشراف على التنفيذ"
     },
     "body": {
-     "en": "Specifications to CSI and NBS, conditions of contract under FIDIC and World Bank forms, and bills of quantities to international methods.",
-     "ar": "مواصفات وفق CSI وNBS، وشروط العقد وفق FIDIC والبنك الدولي، وجداول الكميات وفق طرق القياس الدولية."
+     "en": "Overseeing construction works to ensure compliance with approved designs, technical specifications and quality standards while safeguarding the client’s interests.",
+     "ar": "الإشراف على أعمال التنفيذ لضمان مطابقتها للتصاميم المعتمدة والمواصفات الفنية ومعايير الجودة، مع الحفاظ على مصالح العميل."
     },
     "image": "/img/feat/amman-city-hall.webp",
     "credit": {
@@ -431,12 +430,12 @@
    },
    {
     "title": {
-     "en": "Value Engineering & BIM Applications",
-     "ar": "هندسة القيمة وتطبيقات BIM"
+     "en": "Design Review, Value Engineering & BIM",
+     "ar": "مراجعة التصاميم وهندسة القيمة ونمذجة معلومات البناء BIM"
     },
     "body": {
-     "en": "The best balance of cost, reliability and performance through SAVE value methodology, and BIM from design to coordination.",
-     "ar": "أفضل توازن بين التكلفة والموثوقية والأداء وفق منهجية SAVE, ونمذجة معلومات البناء BIM من التصميم إلى التنسيق."
+     "en": "Reviewing and optimising designs to enhance performance, cost efficiency and constructability while preserving architectural intent through multidisciplinary coordination and digital modelling.",
+     "ar": "مراجعة التصاميم وتحسينها لرفع الأداء وكفاءة التكلفة وقابلية التنفيذ، مع الحفاظ على الفكرة المعمارية من خلال التنسيق بين التخصصات والنمذجة الرقمية."
     },
     "image": "/img/dx/bim.webp",
     "credit": {
@@ -589,23 +588,23 @@
   },
   "items": [
    {
-    "year": "1990",
+    "year": "1985",
     "title": {
-     "en": "Arab Architect Award",
-     "ar": "جائزة المعماري العربي"
+     "en": "Qasr Al-Hokm Design Competition",
+     "ar": "مسابقة تصميم قصر الحكم"
     },
     "for": {
-     "en": "Rasem Badran",
-     "ar": "راسم بدران"
+     "en": "Dr. Rasem Badran",
+     "ar": "د. راسم بدران"
     },
     "body": {
-     "en": "From the Arab Towns Organization, in its 3rd cycle.",
-     "ar": "من منظمة المدن العربية في دورتها الثالثة."
+     "en": "Dr. Rasem Badran won the competition to design the mosque and palace complex in central Riyadh.",
+     "ar": "فاز الدكتور راسم بدران بمسابقة تصميم مجمّع الجامع والقصر في وسط الرياض."
     },
-    "image": "/img/w/the-justice-palace-1.webp",
+    "image": "/img/hon/qasr-al-hokm.webp",
     "credit": {
-     "en": "Justice Palace · Riyadh",
-     "ar": "قصر العدل · الرياض"
+     "en": "Qasr Al-Hokm · Riyadh",
+     "ar": "قصر الحكم · الرياض"
     }
    },
    {
@@ -615,137 +614,99 @@
      "ar": "جائزة الآغا خان للعمارة"
     },
     "for": {
-     "en": "The Grand Mosque, Riyadh",
-     "ar": "الجامع الكبير، الرياض"
+     "en": "Great Mosque of Riyadh",
+     "ar": "جامع الرياض الكبير"
     },
     "body": {
-     "en": "For the Great Mosque and the redevelopment of Riyadh’s Old City Centre.",
-     "ar": "عن الجامع الكبير وإعادة تطوير مركز المدينة القديمة بالرياض."
+     "en": "The award recognised the mosque and the redevelopment of Riyadh’s historic centre.",
+     "ar": "كرّمت الجائزة الجامع وإعادة تطوير وسط الرياض التاريخي."
     },
-    "image": "/img/gm-hq2.webp",
+    "image": "/img/hon/great-mosque-riyadh.webp",
     "credit": {
      "en": "The Grand Mosque · Riyadh",
      "ar": "الجامع الكبير · الرياض"
     }
    },
    {
-    "year": "1997",
+    "year": "2007",
     "title": {
-     "en": "Arab Architect Award",
-     "ar": "جائزة المعماري العربي"
+     "en": "Islamic Architecture Award",
+     "ar": "جائزة العمارة الإسلامية"
     },
     "for": {
-     "en": "Rasem Badran",
-     "ar": "راسم بدران"
+     "en": "Al Kout Waterfront, Kuwait",
+     "ar": "واجهة الكوت البحرية، الكويت"
     },
     "body": {
-     "en": "From the Council of Arab Ministers of Housing, League of Arab States, Cairo.",
-     "ar": "من مجلس وزراء الإسكان العرب برعاية جامعة الدول العربية، القاهرة."
+     "en": "Cityscape Dubai honoured Dar Al Omran for the design of Al Kout on the Fahaheel waterfront.",
+     "ar": "كرّم معرض سيتي سكيب دبي دار العمران عن تصميم مشروع الكوت على واجهة الفحيحيل البحرية."
     },
-    "image": "/img/w/amman-city-hall-1.webp",
+    "image": "/img/hon/al-kout-waterfront.webp",
     "credit": {
-     "en": "Amman City Hall · Amman",
-     "ar": "مبنى أمانة عمّان · عمّان"
+     "en": "Al Kout Waterfront · Fahaheel",
+     "ar": "واجهة الكوت البحرية · الفحيحيل"
     }
    },
    {
-    "year": "2002",
+    "year": "2017",
     "title": {
-     "en": "Arab Architect Award",
-     "ar": "جائزة المعماري العربي"
+     "en": "Abdullatif Al Fozan Lifetime Achievement Award",
+     "ar": "جائزة عبداللطيف الفوزان للإنجاز مدى الحياة"
     },
     "for": {
-     "en": "Rasem Badran",
-     "ar": "راسم بدران"
+     "en": "Dr. Rasem Badran",
+     "ar": "د. راسم بدران"
     },
     "body": {
-     "en": "From the Arab Towns Organization, in its 7th cycle.",
-     "ar": "من منظمة المدن العربية في دورتها السابعة."
+     "en": "The Abdullatif Al Fozan Award for Mosque Architecture honoured Dr. Badran in Jeddah for his contributions to mosque design.",
+     "ar": "كرّمت جائزة عبداللطيف الفوزان لعمارة المساجد الدكتور بدران في جدة تقديراً لإسهاماته في تصميم المساجد."
     },
-    "image": "/img/w/king-abdulaziz-historical-center-1.webp",
+    "image": "/img/rasem/rasem-bw-1125.webp",
+    "fit": "portrait",
     "credit": {
-     "en": "King Abdulaziz Historical Center · Riyadh",
-     "ar": "مركز الملك عبدالعزيز التاريخي · الرياض"
-    }
-   },
-   {
-    "year": "2019",
-    "title": {
-     "en": "Al Fozan Lifetime Achievement",
-     "ar": "جائزة الإنجاز مدى الحياة"
-    },
-    "for": {
-     "en": "Rasem Badran",
-     "ar": "راسم بدران"
-    },
-    "body": {
-     "en": "From the Abdullatif Al Fozan Award for Mosque Architecture.",
-     "ar": "من جائزة عبداللطيف الفوزان لعمارة المساجد."
-    },
-    "image": "/img/w/king-abdul-aziz-mosque-1.webp",
-    "credit": {
-     "en": "King Abdul Aziz Mosque · Riyadh",
-     "ar": "جامع الملك عبدالعزيز · الرياض"
+     "en": "Dr. Rasem Badran",
+     "ar": "د. راسم بدران"
     }
    },
    {
     "year": "2019",
     "title": {
-     "en": "Tamayouz Lifetime Achievement",
+     "en": "Tamayouz Lifetime Achievement Award",
      "ar": "جائزة تميّز للإنجاز مدى الحياة"
     },
     "for": {
-     "en": "Rasem Badran",
-     "ar": "راسم بدران"
+     "en": "Dr. Rasem Badran",
+     "ar": "د. راسم بدران"
     },
     "body": {
-     "en": "For a lifetime shaping architecture across the Arab world.",
-     "ar": "تقديراً لمسيرة كاملة في عمارة العالم العربي."
+     "en": "Tamayouz honoured Dar Al Omran’s founder for his contribution to architecture in the Arab world.",
+     "ar": "كرّمت جائزة تميّز مؤسس دار العمران تقديراً لإسهامه في العمارة في العالم العربي."
     },
-    "image": "/img/quba-1-hq.webp",
+    "image": "/img/rasem/rasem-bw-1125.webp",
+    "fit": "portrait",
     "credit": {
-     "en": "Quba · Madinah",
-     "ar": "قباء · المدينة المنورة"
-    }
-   },
-   {
-    "year": "2021",
-    "title": {
-     "en": "MEED Projects Award",
-     "ar": "جوائز مشاريع ميد"
-    },
-    "for": {
-     "en": "UNWTO Regional Office",
-     "ar": "المكتب الإقليمي لمنظمة السياحة العالمية"
-    },
-    "body": {
-     "en": "Socio-cultural heritage project of the year.",
-     "ar": "مشروع التراث الثقافي الاجتماعي."
-    },
-    "image": "/img/w/united-nations-world-tourism-office-unwto-1.webp",
-    "credit": {
-     "en": "UNWTO Regional Office · Riyadh",
-     "ar": "المكتب الإقليمي لمنظمة السياحة العالمية · الرياض"
+     "en": "Dr. Rasem Badran",
+     "ar": "د. راسم بدران"
     }
    },
    {
     "year": "2023",
     "title": {
-     "en": "MEED Award · Innovative Design",
-     "ar": "جائزة ميد · التصميم المبتكر"
+     "en": "Riyadh Municipality Award",
+     "ar": "جائزة أمانة منطقة الرياض"
     },
     "for": {
-     "en": "Wadi Safar Experience Center",
-     "ar": "مركز تجربة وادي صفار"
+     "en": "Qasr Al-Hokm District, Riyadh",
+     "ar": "منطقة قصر الحكم، الرياض"
     },
     "body": {
-     "en": "Recognised for innovative design.",
-     "ar": "تقديراً للتصميم المبتكر."
+     "en": "Dr. Sami Al-Sabbagh accepted the award on behalf of Dar Al Omran for the district’s urban design.",
+     "ar": "تسلّم الدكتور سامي الصبّاغ الجائزة نيابة عن دار العمران عن التصميم العمراني للمنطقة."
     },
-    "image": "/img/w/wadi-safar-experience-center-1.webp",
+    "image": "/img/hon/riyadh-municipality-award.webp",
     "credit": {
-     "en": "Wadi Safar Experience Center · ",
-     "ar": "مركز تجربة وادي صفار · "
+     "en": "Award ceremony · Riyadh",
+     "ar": "حفل التكريم · الرياض"
     }
    },
    {
@@ -759,49 +720,92 @@
      "ar": "د. راسم بدران"
     },
     "body": {
-     "en": "The International Academy of Architecture honours a lifetime of work.",
-     "ar": "الأكاديمية الدولية للعمارة تكرّم مسيرة حافلة."
+     "en": "The International Academy of Architecture presented Dr. Badran with its Career Prize in Rome.",
+     "ar": "منحت الأكاديمية الدولية للعمارة الدكتور بدران جائزة المسيرة المهنية في روما."
     },
-    "image": "/img/royal-art-museum-3-hq.webp",
+    "image": "/img/rasem/rasem-bw-1125.webp",
+    "fit": "portrait",
     "credit": {
-     "en": "Royal Art Museum · Riyadh",
-     "ar": "متحف الفنون الملكي · الرياض"
+     "en": "Dr. Rasem Badran",
+     "ar": "د. راسم بدران"
     }
    },
    {
     "year": "2026",
     "title": {
-     "en": "ENR Top 225 · #149",
-     "ar": "قائمة ENR لأكبر 225 شركة · المرتبة 149"
+     "en": "Landscape Project of the Year",
+     "ar": "مشروع العام في تصميم المناظر الطبيعية"
     },
     "for": {
-     "en": "Dar Al Omran",
-     "ar": "دار العمران"
+     "en": "Darin Palace & Heritage Town Rehabilitation",
+     "ar": "إعادة تأهيل قصر دارين والبلدة التراثية"
     },
     "body": {
-     "en": "Our highest place yet among international design firms.",
-     "ar": "أعلى مرتبة نبلغها بين شركات التصميم الدولية."
+     "en": "Design Middle East Awards KSA recognised Dar Al Omran’s work with the Sharqia Development Authority.",
+     "ar": "كرّمت جوائز ديزاين ميدل إيست في المملكة أعمال دار العمران مع هيئة تطوير المنطقة الشرقية."
     },
-    "image": "/img/jubbah-1-hq.webp",
+    "image": "/img/hon/darin-palace.webp",
     "credit": {
-     "en": "Jubbah · Ha’il",
-     "ar": "جبة · حائل"
+     "en": "Darin Palace · Darin",
+     "ar": "قصر دارين · دارين"
+    }
+   },
+   {
+    "year": "2026",
+    "title": {
+     "en": "World Architecture 100",
+     "ar": "تصنيف WA100 العالمي"
+    },
+    "for": {
+     "en": "Dar Al Omran · Rasem Badran",
+     "ar": "دار العمران · راسم بدران"
+    },
+    "body": {
+     "en": "Dar Al Omran ranked 10th in the Middle East in Building Design’s WA100 rankings.",
+     "ar": "حلّت دار العمران في المرتبة العاشرة في الشرق الأوسط ضمن تصنيف WA100 الصادر عن Building Design."
+    },
+    "image": "/img/hon/wa100-2026.webp",
+    "fit": "badge",
+    "credit": {
+     "en": "Building Design · WA100",
+     "ar": "Building Design · WA100"
+    }
+   },
+   {
+    "year": "2026",
+    "title": {
+     "en": "ENR Top 225 International Design Firms",
+     "ar": "قائمة ENR لأكبر 225 شركة تصميم دولية"
+    },
+    "for": {
+     "en": "Dar Al Omran · Rasem Badran",
+     "ar": "دار العمران · راسم بدران"
+    },
+    "body": {
+     "en": "Dar Al Omran ranked 149th in Engineering News-Record’s international design rankings, its eighth consecutive year on the list.",
+     "ar": "حلّت دار العمران في المرتبة 149 في تصنيف Engineering News-Record لشركات التصميم الدولية، للعام الثامن على التوالي."
+    },
+    "image": "/img/hon/enr-top-225.webp",
+    "fit": "badge",
+    "credit": {
+     "en": "Engineering News-Record",
+     "ar": "Engineering News-Record"
     }
    }
   ]
  },
  "standards": {
   "label": {
-   "en": "Standards &amp; certification",
+   "en": "Standards &amp; Certifications",
    "ar": "المعايير والاعتمادات"
   },
   "title": {
-   "en": "Certified to the<br/><em>standards</em> we build by.",
-   "ar": "معتمدون وفق <em>المعايير</em><br>التي نبني بها."
+   "en": "Our Commitment<br/>to <em>Excellence</em>",
+   "ar": "التزامنا<br/><em>بالتميّز</em>"
   },
   "body": {
-   "en": "ISO 9001 certified since 1998, with integrated management systems certified to ISO 9001:2015, ISO 14001 and ISO 45001, and information security to ISO 27001.",
-   "ar": "حاصلون على شهادة ISO 9001 منذ عام 1998، مع أنظمة إدارة متكاملة معتمدة وفق ISO 9001:2015 وISO 14001 وISO 45001، وأمن المعلومات وفق ISO 27001."
+   "en": "Dar Al Omran holds internationally recognized certifications that reflect its commitment to quality, environmental responsibility, occupational health and safety, and information security across all aspects of its operations.",
+   "ar": "تحمل دار العمران شهادات معتمدة دولياً تعكس التزامها بالجودة والمسؤولية البيئية والصحة والسلامة المهنية وأمن المعلومات في جميع جوانب عملها."
   },
   "creditHtml": {
    "en": "<span class=\"cr\"><b>Ministry of Culture</b><span>Diriyah</span></span>",
@@ -822,6 +826,14 @@
     "href": "https://www.sgs.com/en/certified-clients-and-products/certified-client-directory",
     "name": "ISO 9001",
     "note": "System certification · SGS",
+    "width": 260,
+    "height": 260
+   },
+   {
+    "image": "/img/badges/iso-14001.svg",
+    "href": "https://www.sgs.com/en/certified-clients-and-products/certified-client-directory",
+    "name": "ISO 14001",
+    "note": "Environmental management",
     "width": 260,
     "height": 260
    },

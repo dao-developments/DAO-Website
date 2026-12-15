@@ -13,6 +13,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 /* the honour's name in lines of about 15 letters, whole words only (as the prototype) */
 const lines = (txt: string) => txt.split(' ').reduce<string[]>((r, w) => { if (!r.length || r[r.length - 1].length > 14) r.push(w); else r[r.length - 1] += ' ' + w; return r; }, []);
 
+const fit = (h: object) => ('fit' in h ? h.fit : undefined);
+
 export default function Honours({ c, l }: { c: Home['honours']; l: Locale }) {
   const n = c.items.length;
   return (
@@ -21,7 +23,16 @@ export default function Honours({ c, l }: { c: Home['honours']; l: Locale }) {
       <div className={s.ph} data-ph>
         <div className={s.bg}>
           {c.items.map((h, i) => (
-            <div key={i} data-bg><FocusImage src={h.image} alt="" sizes="(max-width: 900px) 100vw, 50vw" unoptimized /></div>
+            <div key={i} data-bg>
+              {/* a photo fills the half; Dr. Badran's portrait stands at the foot; an award graphic sits centred at no more than its own size */}
+              {fit(h) === 'badge'
+                ? <div className={s.badge}><FocusImage src={h.image} alt="" sizes="400px" unoptimized style={{ objectFit: 'contain' }} /></div>
+                : h.image.startsWith('/img/hon/')
+                  /* the client's honour photos come in sized copies (scripts/make-honours-images.mjs) */
+                  ? <FocusImage src={h.image} alt="" sizes="(max-width: 900px) 100vw, 50vw" widths={[828, 1440, 2048, 2880]} />
+                  : <FocusImage src={h.image} alt="" sizes="(max-width: 900px) 100vw, 50vw" unoptimized
+                    style={fit(h) === 'portrait' ? { objectFit: 'contain', objectPosition: '50% 100%' } : undefined} />}
+            </div>
           ))}
         </div>
         <div className={s.crw} data-crw aria-hidden>
