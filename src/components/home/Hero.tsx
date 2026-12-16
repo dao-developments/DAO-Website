@@ -49,8 +49,6 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
         <div className={s.media} data-media>
           {TRIAL ? (<>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={TRIAL} alt="" aria-hidden className={s.amb} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img data-img data-wait src={TRIAL} alt={l === 'ar' ? 'الجامع الكبير' : 'The Grand Mosque'} fetchPriority="high" decoding="async" className={`${s.img} ${s.imgGm}`} />
           </>) : (
           <picture>

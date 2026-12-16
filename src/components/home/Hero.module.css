@@ -20,30 +20,18 @@
 @container (max-aspect-ratio: 1315/1000) { .img { --k: .5; } }
 /* portrait screens get the square crop (Hero.tsx), already centred where the rule above would centre */
 @media (max-aspect-ratio: 1/1) { .img { object-position: 50% 0; } }
-/* trial photo (3:2), the client's framing on every screen (16 Dec): the band of the photo from 4% to 88% of its height,
-   minaret tip with sky above it down to the gate and the courtyard, is always shown whole.
-   - up to 1.786:1 (the band's own shape) the photo covers the screen and the band is centred in it
-   - wider screens: the photo is set at the band's height and centred; the sides beyond it are the same photo,
-     blurred and darkened (static, never animated), and the photo's edges fade into them */
+/* trial photo (3:2), fitted to every screen (client, 16 Dec): it always fills the screen (no bars, no blurred sides).
+   The band from just above the minaret's tip down to the gate and the courtyard is centred; on screens too wide for
+   all of it, the minaret's tip stays just below the menu and the photo gives up the courtyard first. */
 .img.imgGm {
   --iw: max(100cqw, 150cqh);
   --ih: max(100cqh, 66.6667cqw);
   --k: .56;
   object-position:
     calc(-1 * clamp(0px, var(--k) * var(--iw) - 50cqw, var(--iw) - 100cqw))
-    calc(-1 * clamp(0px, .46 * var(--ih) - 50cqh, var(--ih) - 100cqh));
+    calc(-1 * clamp(0px, min(.49 * var(--ih) - 50cqh, .125 * var(--ih) - 84px), var(--ih) - 100cqh));
 }
 @media (max-aspect-ratio: 1/1) { .img.imgGm { --k: .64; } }
-.amb { display: none; }
-@container (min-aspect-ratio: 1786/1000) {
-  .img.imgGm {
-    inset: auto; top: calc(-.04 * 100cqh / .84); left: calc(50cqw - 75cqh / .84);
-    width: calc(150cqh / .84); height: calc(100cqh / .84); object-position: 50% 50%;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-  }
-  .amb { display: block; position: absolute; inset: -140px; width: calc(100% + 280px); height: calc(100% + 280px); object-fit: cover; filter: blur(28px) brightness(.9); }
-}
 .birds { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .shade {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
