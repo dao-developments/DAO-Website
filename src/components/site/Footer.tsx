@@ -9,8 +9,8 @@ import Html from '@/components/ui/Html';
 import s from './Footer.module.css';
 
 const OFF: [string, string, string, string, string][] = [
-  ['Riyadh', 'الرياض', 'dao-saudia@daralomran.com.sa', '6925 Abu Bakr Al Razi St., P.O. Box 8187, Riyadh 11482, Saudi Arabia', '6925 شارع أبو بكر الرازي، ص.ب 8187، الرياض 11482، المملكة العربية السعودية'],
-  ['Amman', 'عمّان', 'dao-amman@dao-badran.com', 'Al-Baradah St., Amman, Jordan', '(29) شارع إبراهيم الخلدي، عمّان، الأردن'],
+  ['Riyadh', 'الرياض', 'dao-saudia@daralomran.com.sa', 'Abu Bakr Arrazi Street, Kattan Plaza, P.O.Box 8187, Riyadh 11482, Saudi Arabia', 'شارع أبو بكر الرازي، كتان بلازا، ص.ب 8187، الرياض 11482، المملكة العربية السعودية'],
+  ['Amman', 'عمّان', 'dao-amman@dao-badran.com', 'Al-Baradah St., Amman, Jordan', '(29) شارع إبراهيم الخالدي، عمّان، الأردن'],
   ['Baghdad', 'بغداد', 'dao-iraq@dao-badran.com', '(18) 42 St. Karrada, Baghdad, Iraq', '(18) شارع 42، الكرادة، بغداد، العراق'],
 ];
 

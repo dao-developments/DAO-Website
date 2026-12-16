@@ -62,8 +62,8 @@
   },
   {
    "at": "#ft > div.in > div.g > div > p.loc",
-   "en": "6925 Abu Bakr Al Razi St., P.O. Box 8187, Riyadh 11482, Saudi Arabia",
-   "ar": "6925 شارع أبو بكر الرازي، ص.ب 8187، الرياض 11482، المملكة العربية السعودية"
+   "en": "Abu Bakr Arrazi Street, Kattan Plaza, P.O.Box 8187, Riyadh 11482, Saudi Arabia",
+   "ar": "شارع أبو بكر الرازي، كتان بلازا، ص.ب 8187، الرياض 11482، المملكة العربية السعودية"
   },
   {
    "at": "#ft > div.in > div.g > div > h5",
@@ -73,7 +73,7 @@
   {
    "at": "#ft > div.in > div.g > div > p.loc",
    "en": "Al-Baradah St., Amman, Jordan",
-   "ar": "(29) شارع إبراهيم الخلدي، عمّان، الأردن"
+   "ar": "(29) شارع إبراهيم الخالدي، عمّان، الأردن"
   },
   {
    "at": "#ft > div.in > div.g > div > h5",
@@ -883,8 +883,8 @@
   },
   {
    "at": "#app > div.view.in-v > section.in-hero.ct-h > div > p.so-intro",
-   "en": "Dar Al Omran – Rasem Badran comprises four main offices located in Riyadh, Amman, and Baghdad – reach out to any of our regional offices for expert guidance.",
-   "ar": "تمتلك دار العمران – راسم بدران اربعة مكاتب رئيسية متواجدة في الرياض، عمان، وبغداد. للحصول على المساعدة بالامكان التواصل مع أي من مكاتبنا الإقليمية."
+   "en": "Dar Al Omran – Rasem Badran has three main offices located in Riyadh, Amman, and Baghdad – reach out to any of our regional offices for expert guidance.",
+   "ar": "تمتلك دار العمران – راسم بدران ثلاثة مكاتب رئيسية متواجدة في الرياض، عمان، وبغداد. للحصول على المساعدة بالامكان التواصل مع أي من مكاتبنا الإقليمية."
   },
   {
    "at": "#app > div.view.in-v > section.in-hero.ct-h > div > div.ct-soc > span",
