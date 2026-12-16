@@ -294,7 +294,7 @@
 .v :global(.pj-ab){max-width:46em}
 .v :global(.pj-ab p){font-size:clamp(1rem,1.15vw,1.14rem);line-height:1.85;color:#4a4540;margin:0 0 1.3em}
 .v :global(.pj-ab p.first){font-family:var(--f-heading);font-weight:600;font-size:clamp(1.2rem,1.75vw,1.65rem);line-height:1.5;color:#2b2b2b;letter-spacing:-.005em}
-.v :global(.pj-a.big .pj-ab p.first){font-size:clamp(1.2rem,1.7vw,1.6rem);line-height:1.5;padding-left:clamp(18px,2vw,30px);border-left:3px solid var(--c-orange)}
+.v :global(.pj-a.big .pj-ab p.first){font-size:clamp(1.2rem,1.7vw,1.6rem);line-height:1.5;}
 .v :global(.pj-im){display:block;position:relative;overflow:hidden;padding:0;border:0;background:#e4dccf;cursor:zoom-in;width:100%}
 .v :global(.pj-im img){display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .v :global(.pj-im:hover img){transform:scale(1.035)}
@@ -336,7 +336,8 @@
 .v :global(.pj-ab .bd.c2){column-count:2;column-gap:clamp(30px,3.5vw,56px)}
 .v :global(.pj-ab .bd.c2 p){break-inside:avoid-column}
 .v :global(.pj-ab .bd>p:first-child::first-letter){font-family:var(--f-heading);font-weight:800;float:left;font-size:3.3em;line-height:.8;margin:.08em .1em 0 0;color:var(--c-orange)}
-.v :global(.pj-a.big .pj-ab .lead){padding-left:clamp(18px,2vw,30px);border-left:3px solid var(--c-orange);font-size:clamp(1.6rem,2.7vw,2.7rem)}
+/* no orange bar beside the Impact lead (client, 16 Dec) */
+.v :global(.pj-a.big .pj-ab .lead){font-size:clamp(1.6rem,2.7vw,2.7rem)}
 @media(max-width:1100px){.v :global(.pj-ab .bd.c2){column-count:1}}
 @media(max-width:900px){.v :global(.pj-ab .lead),
 .v :global(.pj-a.big .pj-ab .lead){font-size:1.3rem;line-height:1.38}}
@@ -344,7 +345,6 @@
 :global(html[dir=rtl]) .v :global(.pj-back){left:auto;right:var(--pad)}
 :global(html[dir=rtl]) .v :global(.pj-back i){transform:scaleX(-1)}
 :global(html[dir=rtl]) .v :global(.pj-ab .bd>p:first-child::first-letter){float:right;margin:.08em 0 0 .1em}
-:global(html[dir=rtl]) .v :global(.pj-a.big .pj-ab .lead){padding-left:0;border-left:0;padding-right:clamp(18px,2vw,30px);border-right:3px solid var(--c-orange)}
 :global(html[dir=rtl]) .v :global(.pj-ab li){padding:10px 26px 10px 0}
 .v :global(.pj-ab li:dir(rtl)::before){transform:rotate(135deg)}
 :global(html[dir=rtl]) .v :global(.pj-cn .pg){transform-origin:100% 50%}
