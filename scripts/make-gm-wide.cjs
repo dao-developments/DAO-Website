@@ -1,30 +1,63 @@
-const sharp=require(process.cwd()+'/node_modules/sharp');const S=process.argv[2];const AR=+process.argv[3]||2.2;
-(async()=>{const src='public/img/hon/great-mosque-riyadh.webp';const W=3840,H=2561;
-const {data:o}=await sharp(src).removeAlpha().raw().toBuffer({resolveWithObject:true});
-const top=Math.round(.03*H),h=Math.round(.89*H),E=0,ER=Math.round(h*AR-W),NW=W+ER,F=90;
-const px=(x,y,c)=>o[((y+top)*W+x)*3+c];
-// column difference over the whole band (both columns compared row by row)
-const diff=(a,b)=>{let s=0;for(let y=0;y<h;y+=3)for(let c=0;c<3;c++)s+=Math.abs(px(a,y,c)-px(b,y,c));return s};
-// left: copy repeats a stretch of the photo further right; its shift is the one whose column best continues column 0
-let bl=0,bd=1e18;for(let t=E+10;t<E+1100;t++){const d=diff(0,t)+diff(1,t+1)+diff(2,t+2);if(d<bd){bd=d;bl=t}}
-const ROOF=1228-top;const diffB=(a,b)=>{let s=0;for(let y=ROOF+20;y<h;y+=2)for(let c=0;c<3;c++)s+=Math.abs(px(a,y,c)-px(b,y,c));return s};
-let br=0,bd2=1e18;for(let t=150;t<520;t++){const d=diffB(W-1,W-1-t)+diffB(W-2,W-2-t)+diffB(W-3,W-3-t);if(d<bd2){bd2=d;br=t}}
-console.log('E',E,'shiftL',bl,'shiftR',br);
-const SKY=[];for(let y=0;y<h;y++){const a=[0,0,0];for(let x=W-480;x<W;x++)for(let c=0;c<3;c++)a[c]+=px(x,y,c);SKY.push(a.map(v=>v/480))}
-const EDGE=[];for(let y=0;y<h;y++){const a=[0,0,0];for(let x=W-6;x<W;x++)for(let c=0;c<3;c++)a[c]+=px(x,y,c);EDGE.push(a.map(v=>v/6))}
-const skyAt=(d,y,c)=>{const w=Math.min(1,d/240),e=w*w*(3-2*w);return EDGE[y][c]*(1-e)+SKY[y][c]*e};
-// the child by the pillar would repeat with every bay: in the copies, that patch takes the pillar stone from just above
-const kid=(x,y)=>x>=3664&&x<=3706&&y+top>=2140&&y+top<=2252;
-const out=Buffer.alloc(NW*h*3);
-for(let y=0;y<h;y++)for(let x=0;x<NW;x++){const ox=x-E;const i=(y*NW+x)*3;
- for(let c=0;c<3;c++){let v;
-  if(ox>=0&&ox<W)v=px(ox,y,c);
-  else if(ox<0){const d=-ox;const m=px(Math.min(d-1,W-1),y,c),t=px(ox+bl,y,c);const w=Math.min(1,d/24);v=m*(1-w)+t*w}
-  else if(y<ROOF-30){v=skyAt(ox-W,y,c)}
-  else{const d=ox-W+1;let sx=ox;while(sx>=W)sx-=br;const t=kid(sx,y)?px(sx,y-120,c):px(sx,y,c),m=px(Math.max(W-d,0),y,c);const w=Math.min(1,d/40);let vv=m*(1-w)+t*w;
-   if(y<ROOF+6){const sk=skyAt(ox-W,y,c);const a=(y-(ROOF-30))/36;vv=sk*(1-a)+vv*a}v=vv}
-  out[i+c]=v}}
-const png=await sharp(out,{raw:{width:NW,height:h,channels:3}}).png().toBuffer();
-await sharp(png).webp({quality:92}).toFile(S+'/gm-wide.webp');await sharp(png).resize(1600).jpeg().toFile(S+'/gm-wide-prev.jpg');
-await sharp(png).extract({left:0,top:800,width:1700,height:1479}).resize(900).jpeg().toFile(S+'/w-l.jpg');
-await sharp(png).extract({left:NW-1700,top:800,width:1700,height:1479}).resize(900).jpeg().toFile(S+'/w-r.jpg');console.log(NW,h)})();
+/* Builds public/img/hero/gm-wide.webp: the Grand Mosque sunset photo (img/hon/great-mosque-riyadh.webp), widened for
+   wide screens by carrying the right-hand block's facade on, as the real building is (client's reference, 16 Dec):
+   the third semi-arch bay, a stretch of plain wall, the taller door, then more bays.
+   Every bay is the photo's own bay (one window over one semi-arch, 262 px), so windows and arches keep their exact size.
+   Run: node scripts/make-gm-wide.cjs [out-dir] */
+const sharp = require(process.cwd() + '/node_modules/sharp');
+const OUT = process.argv[2] || 'public/img/hero';
+(async () => {
+  const src = 'public/img/hon/great-mosque-riyadh.webp', W = 3840, H = 2561;
+  const { data: o } = await sharp(src).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const top = Math.round(.03 * H), h = Math.round(.89 * H), AR = 2.2, ER = Math.round(h * AR - W), NW = W + ER;
+  const P = (x, y, c) => o[(y * W + x) * 3 + c]; // y in photo rows
+  const ROOF = 1228, BASE = 2250, BAY0 = 3458, BAY = 262, OPEN = 217;
+  // bay slice with the child by the pillar and the cart taken out
+  const bay = (k, y, c) => {
+    let x = BAY0 + k;
+    if (x >= 3666 && x <= 3708 && y >= 2138 && y <= 2252) return P(x, y - 120, c);
+    if (x >= 3512 && x <= 3598 && y >= 2150 && y <= 2258) return P(Math.min(x + BAY, W - 1), y, c);
+    return P(x, y, c);
+  };
+  const SKY = [], FLOOR = [];
+  for (let y = 0; y < H; y++) { const a = [0, 0, 0], f = [0, 0, 0];
+    for (let x = W - 480; x < W; x++) for (let c = 0; c < 3; c++) a[c] += P(x, y, c);
+    for (let x = 3460; x < W; x++) for (let c = 0; c < 3; c++) f[c] += P(x, y, c);
+    SKY.push(a.map(v => v / 480)); FLOOR.push(f.map(v => v / 380)); }
+  const EDGE = y => [0, 1, 2].map(c => { let s = 0; for (let x = W - 6; x < W; x++) s += P(x, y, c); return s / 6; });
+  const sky = (d, y, c) => { const w = Math.min(1, d / 240), e = w * w * (3 - 2 * w); return EDGE(y)[c] * (1 - e) + SKY[y][c] * e; };
+  // the facade, column by column (d = distance past the photo's right edge)
+  const wall = (d, y, c) => {
+    if (d < 142) return bay(120 + d, y, c);              // the rest of the second bay
+    if (d < 404) return bay(d - 142, y, c);              // the third semi-arch bay
+    if (d < 534) return P(3290 + (d - 404), y, c);       // plain wall (the block's own, left of the arches)
+    if (d < 796) { const k = d - 534;                    // the door: taller than the arches, under its own window
+      if (k < OPEN && y >= 1800) return bay(k, Math.round(1910 + (y - 1800) * (BASE - 1910) / (BASE - 1800)), c) * .82;
+      return bay(k, y, c); }
+    return bay((d - 796) % BAY, y, c);                   // more bays
+  };
+  // even light along the new facade: each source column's brightness (wall rows, smoothed) is evened out, easing in
+  // from the photo's own edge, so the bays don't show as stripes where the sun's glow differs
+  const colMean = x => [0, 1, 2].map(c => { let t = 0, n = 0; for (let y = ROOF + 40; y < 1860; y += 2) { t += P(x, y, c); n++; } return t / n; });
+  const CM = []; for (let x = 0; x < W; x++) CM.push(x >= 3200 ? colMean(x) : null);
+  const SM = x => { const a = [0, 0, 0]; let n = 0; for (let k = -30; k <= 30; k++) { const v = CM[Math.min(W - 1, Math.max(3200, x + k))]; for (let c = 0; c < 3; c++) a[c] += v[c]; n++; } return a.map(v => v / n); };
+  const SMC = []; for (let x = 3200; x < W; x++) SMC[x] = SM(x);
+  const edgeM = SMC[W - 1], flat = [0, 1, 2].map(c => { let t = 0; for (let x = BAY0; x < BAY0 + BAY; x++) t += SMC[x][c]; return t / BAY; });
+  const srcX = d => d < 142 ? BAY0 + 120 + d : d < 404 ? BAY0 + d - 142 : d < 534 ? 3290 + d - 404 : d < 796 ? BAY0 + d - 534 : BAY0 + (d - 796) % BAY;
+  const GAIN = []; for (let d = 0; d < ER; d++) { const w = Math.min(1, d / 300), e = w * w * (3 - 2 * w), sx = srcX(d);
+    GAIN.push([0, 1, 2].map(c => (edgeM[c] * (1 - e) + flat[c] * e) / SMC[sx][c])); }
+  const out = Buffer.alloc(NW * h * 3);
+  for (let yy = 0; yy < h; yy++) { const y = yy + top;
+    for (let x = 0; x < NW; x++) { const i = (yy * NW + x) * 3;
+      for (let c = 0; c < 3; c++) { let v;
+        if (x < W) v = P(x, y, c);
+        else { const d = x - W;
+          if (y < ROOF - 30) v = sky(d, y, c);
+          else if (y < ROOF + 6) { const a = (y - (ROOF - 30)) / 36; v = sky(d, y, c) * (1 - a) + wall(d, y, c) * GAIN[d][c] * a; }
+          else if (y < BASE) v = wall(d, y, c) * GAIN[d][c];
+          else { const a = Math.min(1, d / 120); v = P(Math.max(W - 1 - d, 0), y, c) * (1 - a) + FLOOR[y][c] * a; }
+          if (d < 3) v = (v + P(W - 1, y, c)) / 2; }
+        out[i + c] = Math.max(0, Math.min(255, Math.round(v))); } } }
+  const png = await sharp(out, { raw: { width: NW, height: h, channels: 3 } }).png().toBuffer();
+  await sharp(png).webp({ quality: 92 }).toFile(OUT + '/gm-wide.webp');
+  console.log(NW, h);
+})();
