@@ -32,6 +32,8 @@
     calc(-1 * clamp(0px, min(.49 * var(--ih) - 50cqh, .125 * var(--ih) - 84px), var(--ih) - 100cqh));
 }
 @media (max-aspect-ratio: 1/1) { .img.imgGm { --k: .64; } }
+/* wide screens: the widened copy (2.2:1, starts just above the minaret); its left edge is the photo's own left edge */
+@media (min-aspect-ratio: 1786/1000) { .img.imgGm { object-position: 0 0; } }
 .birds { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .shade {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;

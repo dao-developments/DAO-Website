@@ -34,9 +34,13 @@ const INTRO = `(function(){var h=document.currentScript.parentNode,i=h.querySele
 /* trial (client, 16 Dec): the Grand Mosque at sunset as the opening photo. Served as the original file, untouched
    (3840 px, no resized copies made). Set to null to go back to the Royal Art Museum. */
 const TRIAL: string | null = '/img/hon/great-mosque-riyadh.webp';
+/* screens wider than 1.786:1 get a widened copy of the same photo (scripts/make-gm-wide.cjs): the band from the sky
+   above the minaret to the courtyard, carried further right along the same facade, so every screen sees the whole view */
+const TRIAL_WIDE = '/img/hero/gm-wide.webp';
+const WIDE = '(min-aspect-ratio: 1786/1000)';
 
 export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
-  if (TRIAL) preload(TRIAL, { as: 'image', fetchPriority: 'high' });
+  if (TRIAL) { preload(TRIAL_WIDE, { as: 'image', fetchPriority: 'high', media: WIDE }); preload(TRIAL, { as: 'image', fetchPriority: 'high', media: '(max-aspect-ratio: 1785/1000)' }); }
   else {
     preload(`/img/hero/${HERO}-2048.webp`, { as: 'image', imageSrcSet: HERO_SET, imageSizes: COVER, fetchPriority: 'high', media: '(min-aspect-ratio: 1001/1000)' });
     preload(`/img/hero/${HERO}-sq-1144.webp`, { as: 'image', imageSrcSet: SQ_SET, imageSizes: '98vh', fetchPriority: 'high', media: PORTRAIT });
@@ -47,10 +51,11 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
     <HeroMotion className={s.hero} label={t(c.label, l)}>
       <div className={s.stage}>
         <div className={s.media} data-media>
-          {TRIAL ? (<>
+          {TRIAL ? (<picture>
+            <source media={WIDE} srcSet={TRIAL_WIDE} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img data-img data-wait src={TRIAL} alt={l === 'ar' ? 'الجامع الكبير' : 'The Grand Mosque'} fetchPriority="high" decoding="async" className={`${s.img} ${s.imgGm}`} />
-          </>) : (
+          </picture>) : (
           <picture>
             <source media={`${PORTRAIT} and ${HI_DPR}`} srcSet={SQ_SET} sizes="67vh" />
             <source media={PORTRAIT} srcSet={SQ_SET} sizes="98vh" />
