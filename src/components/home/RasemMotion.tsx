@@ -86,7 +86,8 @@ export default function RasemMotion({ className, id, label, children }: { classN
       gsap.timeline({ scrollTrigger: { start: () => pinStart() + window.innerHeight * .55, end: () => pinStart() + window.innerHeight * 1.65, scrub: .6 } })
         .fromTo(q('[data-rb-dk]'), { opacity: 0 }, { opacity: 1, duration: .6, ease: 'power1.in' }, 0)
         .fromTo(q('[data-in],[data-ph]'), { y: 0 }, { y: -40, duration: .6, ease: 'power1.in', immediateRender: false }, 0)
-        .fromTo(q('[data-gmi]'), { opacity: 0 }, { opacity: 1, duration: .55, ease: 'power1.out' }, .4)
+        /* autoAlpha: hidden while it is clear, so the unseen Grand Mosque panel does not catch clicks meant for Rasem's School of Thought link */
+        .fromTo(q('[data-gmi]'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .55, ease: 'power1.out' }, .4)
         .fromTo(q('[data-gimg]'), { scale: 1.1 }, { scale: 1, duration: .6, ease: 'power2.out' }, .4)
         .fromTo(q('[data-gt] > *'), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .4, stagger: .04, ease: 'power2.out' }, .52)
         .fromTo(q('[data-gf] > div'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .3, stagger: .03, ease: 'power2.out' }, .66)

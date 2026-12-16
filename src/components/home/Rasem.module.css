@@ -79,7 +79,7 @@
 
 /* --- before JS: the Grand Mosque waits under Rasem (only when motion is on; reduced motion shows both, one after the other) --- */
 @media (prefers-reduced-motion: no-preference) {
-  .gmi { opacity: 0; }
+  .gmi { opacity: 0; visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   /* no pin: Rasem fills the first screen, the Grand Mosque follows below it */
