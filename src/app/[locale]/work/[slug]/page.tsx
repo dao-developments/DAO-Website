@@ -1,5 +1,8 @@
 /* One page per project, at a real URL (/en/work/al-rajhi-mosque): the prototype's project view (reference/app.js
    V.project), case studies included (content/cases.json). Every project has a page, as in the prototype. */
+import { alt } from '@/lib/seo';
+import JsonLd, { crumbs } from '@/components/ui/JsonLd';
+import { projectLD } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isLocale, locales, type Locale } from '@/lib/i18n';
@@ -22,7 +25,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const w = getWork(locale), p = w.by[slug];
   if (!p) return {};
   const img = wImg(p);
-  return { title: pN(w, p), alternates: { canonical: `/${locale}/work/${slug}`, languages: { en: `/en/work/${slug}`, ar: `/ar/work/${slug}` } }, openGraph: { images: img ? [img] : [] } };
+  return { title: pN(w, p), alternates: alt(locale as Locale, `/work/${slug}`), openGraph: { images: img ? [img] : [] } };
 }
 
 
@@ -34,6 +37,8 @@ export default async function ProjectPage({ params }: P) {
   const r = projectHTML(w, l, slug);
   return (
     <>
+      <JsonLd data={projectLD(l, w.by[slug], pN(w, w.by[slug]))} />
+      <JsonLd data={crumbs(l, [[l === 'ar' ? 'المشاريع' : 'Projects', '/work'], [pN(w, w.by[slug]), `/work/${slug}`]])} />
       <ProjectMotion className={`${base.v} ${s.v}`} imgs={r.imgs} isCase={r.isCase} ar={l === 'ar'}>
         <div id="prW" dangerouslySetInnerHTML={{ __html: r.html }} />
         <div dangerouslySetInnerHTML={{ __html: LB }} />

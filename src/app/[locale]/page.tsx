@@ -1,3 +1,5 @@
+import JsonLd from '@/components/ui/JsonLd';
+import { orgLD } from '@/lib/seo';
 /* Home: the sections in page order. Each section owns its layout and (later) its motion; see docs/MOTION-SPEC.md. */
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
@@ -17,6 +19,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const c = getHome();
   return (
     <>
+      <JsonLd data={orgLD(l)} />
       <main>
         <Hero c={c.hero} l={l} />
         <Rasem r={c.rasem} g={c.grandMosque} l={l} />

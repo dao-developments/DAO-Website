@@ -12,9 +12,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: '/', destination: '/en', permanent: false },
-      // Old WordPress URLs (BUILD-PLAN phase 4): add one per page; projects map straight across.
-      { source: '/portfolio/:slug', destination: '/en/work/:slug', permanent: true },
+      /* the old home page is the site's strongest URL: a permanent move to /en. The other old WordPress URLs
+         (both sites) are redirected by Netlify from public/_redirects (scripts/build-redirects.mjs), in one hop. */
+      { source: '/', destination: '/en', permanent: true },
     ];
   },
 };

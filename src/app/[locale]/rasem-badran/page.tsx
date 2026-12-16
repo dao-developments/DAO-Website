@@ -1,4 +1,5 @@
 /* Leadership (prototype view "rasem-badran"). */
+import { alt } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
@@ -10,7 +11,7 @@ import base from '@/components/pages/Base.module.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === 'ar' ? 'القيادة' : 'Leadership', alternates: { languages: { en: '/en/rasem-badran', ar: '/ar/rasem-badran' } } };
+  return { title: locale === 'ar' ? 'القيادة' : 'Leadership', alternates: alt(locale as Locale, '/rasem-badran') };
 }
 
 export default async function LeadershipPage({ params }: { params: Promise<{ locale: string }> }) {

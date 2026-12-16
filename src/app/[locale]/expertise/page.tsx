@@ -1,4 +1,5 @@
 /* Expertise (prototype view "expertise"). */
+import { alt } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
@@ -10,7 +11,7 @@ import base from '@/components/pages/Base.module.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === 'ar' ? 'الخبرات' : 'Expertise', alternates: { languages: { en: '/en/expertise', ar: '/ar/expertise' } } };
+  return { title: locale === 'ar' ? 'الخبرات' : 'Expertise', alternates: alt(locale as Locale, '/expertise') };
 }
 
 export default async function ExpertisePage({ params }: { params: Promise<{ locale: string }> }) {

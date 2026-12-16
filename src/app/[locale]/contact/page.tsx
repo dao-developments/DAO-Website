@@ -1,4 +1,7 @@
 /* Contact (prototype view "contact"). */
+import { alt } from '@/lib/seo';
+import JsonLd, { crumbs } from '@/components/ui/JsonLd';
+import { officesLD } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
@@ -11,7 +14,7 @@ import s from '@/components/pages/insights/Insights.module.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === 'ar' ? 'تواصل معنا' : 'Contact', alternates: { languages: { en: '/en/contact', ar: '/ar/contact' } } };
+  return { title: locale === 'ar' ? 'تواصل معنا' : 'Contact', alternates: alt(locale as Locale, '/contact') };
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
@@ -20,6 +23,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const opts = officeOptions(I).map(([n, k]) => `<option value="${k}">${n}</option>`).join('');
   return (
     <>
+      <JsonLd data={officesLD()} />
+      <JsonLd data={crumbs(l, [[I.ar ? 'تواصل معنا' : 'Contact', '/contact']])} />
       <InsightsMotion className={`${base.v} ${s.v}`} kind="contact" ar={I.ar}><ContactMarkup l={l} soc={socHTML()} offices={officesHTML(I)} options={opts} /></InsightsMotion>
       <Footer c={getHome().footer} l={l} compact />
     </>

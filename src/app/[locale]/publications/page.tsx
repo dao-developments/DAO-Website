@@ -1,4 +1,5 @@
 /* Publications (prototype view "publications"). */
+import { alt } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
@@ -11,7 +12,7 @@ import s from '@/components/pages/insights/Insights.module.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === 'ar' ? 'المنشورات' : 'Publications', alternates: { languages: { en: '/en/publications', ar: '/ar/publications' } } };
+  return { title: locale === 'ar' ? 'المنشورات' : 'Publications', alternates: alt(locale as Locale, '/publications') };
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {

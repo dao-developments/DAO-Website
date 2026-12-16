@@ -6,6 +6,8 @@ import { t, type Locale } from '@/lib/i18n';
 import type { Home } from '@/lib/content';
 import Html from '@/components/ui/Html';
 import FocusImage from '@/components/ui/FocusImage';
+import Link from 'next/link';
+import Chevron from '@/components/ui/Chevron';
 import HonoursMotion from './HonoursMotion';
 import s from './Honours.module.css';
 
@@ -67,6 +69,8 @@ export default function Honours({ c, l }: { c: Home['honours']; l: Locale }) {
           </div>
           <div className={s.pr}><i data-pr /></div>
         </div>
+        {/* the full list (the old site's Awards & Recognition page), 16 Dec 2026 */}
+        <Link href={`/${l}/awards`} prefetch={false} className={s.all}>{l === 'ar' ? 'جميع الجوائز' : 'View all awards'}<Chevron /></Link>
       </div>
     </HonoursMotion>
   );

@@ -1,4 +1,5 @@
 /* Blogs (prototype view "blogs"). */
+import { alt } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
@@ -11,7 +12,7 @@ import s from '@/components/pages/insights/Insights.module.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === 'ar' ? 'المدونة' : 'Blogs', alternates: { languages: { en: '/en/blogs', ar: '/ar/blogs' } } };
+  return { title: locale === 'ar' ? 'المدونة' : 'Blogs', alternates: alt(locale as Locale, '/blogs') };
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {

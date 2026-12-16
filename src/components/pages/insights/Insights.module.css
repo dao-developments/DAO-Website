@@ -393,3 +393,15 @@
 .v :global(.po-nx small i::before),
 .v :global(.po-nx small i::after){display:none!important}
 .v :global(.po-nx small i){border-color:var(--c-orange)}
+
+/* Awards & Recognition (not in the prototype): the News archive's year column, one row per award */
+.v :global(.aw-in){margin-top:5vh;font-size:clamp(1.05rem,1.4vw,1.35rem)}
+.v :global(.aw-ar){padding-top:clamp(50px,8vh,100px)}
+.v :global(.aw-ar .in-yr h2.yr){font-size:clamp(1.6rem,3vw,2.8rem);text-transform:none}
+.v :global(.aw-l){list-style:none;margin:0;padding:0}
+.v :global(.aw-l li){padding:28px 0}
+.v :global(.aw-l li+li){border-top:1px solid rgba(43,43,43,.09)}
+.v :global(.aw-l h3){font-size:clamp(1.02rem,1.35vw,1.36rem);line-height:1.35;color:#2b2b2b;font-weight:500;text-transform:none;max-width:44em}
+.v :global(.aw-l p){margin:10px 0 0;font-size:.92rem;line-height:1.6;color:#6b655d}
+.v :global(.aw-l small){display:block;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:#8a8278;margin-bottom:2px}
+:global(html[lang=ar]) .v :global(.aw-l small){letter-spacing:0;font-size:.72rem}

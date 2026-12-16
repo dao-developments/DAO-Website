@@ -14,7 +14,7 @@ import { useLenis } from '@/components/motion/SmoothScroll';
 import { whenShown } from '@/components/motion/pageShown';
 import { loadSketch } from '@/components/motion/sketch';
 
-export type Kind = 'journal' | 'blogs' | 'publications' | 'post' | 'careers' | 'job' | 'contact';
+export type Kind = 'journal' | 'awards' | 'blogs' | 'publications' | 'post' | 'careers' | 'job' | 'contact';
 type Mail = { to: string; subject: string; lines: string[] };
 
 const pad = (n: number) => String(n).padStart(2, '0');

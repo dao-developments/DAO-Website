@@ -1,3 +1,5 @@
+import { alt } from '@/lib/seo';
+import type { Locale } from '@/lib/i18n';
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { heading, body, arabic } from '@/fonts';
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL('https://www.dao-badran.com'),
     title: { default: ar ? 'دار العمران · راسم بدران' : 'Dar Al Omran · Rasem Badran', template: ar ? '%s · دار العمران' : '%s · Dar Al Omran' },
     description: ar ? 'دار العمران: عمارة وهندسة وتخطيط منذ 1979.' : 'Dar Al Omran: architecture, engineering and planning since 1979.',
-    alternates: { languages: { en: '/en', ar: '/ar' } },
+    alternates: alt(locale as Locale, ''),
   };
 }
 export const viewport: Viewport = { themeColor: '#231d14' };

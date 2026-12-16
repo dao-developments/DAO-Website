@@ -1,4 +1,7 @@
 /* One article (News or Blogs), at the live site's own address (/post/<slug>): the prototype's reader (view "post"). */
+import { alt } from '@/lib/seo';
+import JsonLd, { crumbs } from '@/components/ui/JsonLd';
+import { articleLD } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { isLocale, locales, type Locale } from '@/lib/i18n';
@@ -21,7 +24,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!isLocale(locale) || !getIns(locale).by[slug]) return {};
   const r = postHTML(getIns(locale), slug), other = locale === 'ar' ? 'en' : 'ar';
   return { title: r.title, description: r.x?.replace(/<[^>]+>/g, ''), openGraph: { images: r.img ? [r.img] : [] },
-    alternates: { languages: { [locale]: `/${locale}/post/${slug}`, ...(getIns(other).by[slug] ? { [other]: `/${other}/post/${slug}` } : {}) } } };
+    alternates: alt(locale, `/post/${slug}`, getIns(other).by[slug] ? undefined : locale) };
 }
 
 export default async function PostPage({ params }: P) {
@@ -29,9 +32,11 @@ export default async function PostPage({ params }: P) {
   if (!isLocale(locale)) notFound();
   const l = locale as Locale, I = getIns(l);
   if (!I.by[slug]) redirect(`/${l}/journal`);
-  const r = postHTML(I, slug);
+  const r = postHTML(I, slug), x = I.by[slug];
   return (
     <>
+      <JsonLd data={articleLD(l, x)} />
+      <JsonLd data={crumbs(l, [x.k === 'news' ? [I.ar ? 'الأخبار' : 'News', '/journal'] : [I.ar ? 'المدونة' : 'Blogs', '/blogs'], [x.t, `/post/${slug}`]])} />
       <InsightsMotion className={`${base.v} ${s.v}`} kind="post" ar={I.ar}>
         <div id="poW" dangerouslySetInnerHTML={{ __html: r.html }} />
         <div dangerouslySetInnerHTML={{ __html: LB }} />

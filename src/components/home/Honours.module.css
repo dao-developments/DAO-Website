@@ -51,6 +51,9 @@
 .tk button[data-on] { color: var(--c-ivory); }
 .tk button[data-on]::before { background: var(--c-orange); transform: scale(1.8); }
 .pr { height: 1px; background: rgba(245, 240, 233, .14); }
+.all { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin-top: 3.2vh; font-size: .62rem; letter-spacing: .26em; text-transform: uppercase; color: rgba(245, 240, 233, .78); transition: color .4s; }
+.all:hover { color: var(--c-orange); }
+:global(html[lang='ar']) .all { letter-spacing: 0; font-size: .8rem; }
 .pr i { display: block; height: 100%; background: var(--c-orange); transform-origin: 0 50%; transform: scaleX(0); }
 
 /* right to left: the photo on the right; the year and the timeline still read left to right */

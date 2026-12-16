@@ -1,4 +1,5 @@
 /* People (prototype view "people"). */
+import { alt } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
@@ -10,7 +11,7 @@ import base from '@/components/pages/Base.module.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === 'ar' ? 'فريقنا' : 'People', alternates: { languages: { en: '/en/people', ar: '/ar/people' } } };
+  return { title: locale === 'ar' ? 'فريقنا' : 'People', alternates: alt(locale as Locale, '/people') };
 }
 
 export default async function PeoplePage({ params }: { params: Promise<{ locale: string }> }) {
