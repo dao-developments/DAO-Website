@@ -27,16 +27,22 @@ const HI_DPR = '(min-resolution: 2.5dppx)';
 
 /* Starts the intro (Hero.module.css) the moment the photo is in, before any bundle has loaded: the headline
    is what phones measure as the page's main content. Also tells the birds (event 'hero:intro').
-   If the photo is slow, the intro starts anyway after 3 s, as before. On the first load the preloader holds it
+   If the photo is slow, the intro starts anyway after 3 s, as before. The headline starts rising the moment the preloader
+   begins to lift (dao:lift), so it comes up as the screen wipes away (client, 16 Dec). On the first load the preloader holds it
    (it waits for this photo itself) and releases it with the event 'dao:pre', when the prototype does. */
-const INTRO = `(function(){var h=document.currentScript.parentNode,i=h.querySelector('[data-img]'),p=document.getElementById('pre');h.addEventListener('animationend',function(e){if(e.target===i)h.dataset.settled='1'});function go(){if(h.dataset.intro)return;h.dataset.intro='1';h.dispatchEvent(new Event('hero:intro'))}if(p&&!p.hasAttribute('data-done')){document.addEventListener('dao:pre',go,{once:true});return}if(i&&i.complete&&i.naturalWidth)go();else{if(i){i.addEventListener('load',go);i.addEventListener('error',go)}setTimeout(go,3000)}})()`;
+const INTRO = `(function(){var h=document.currentScript.parentNode,i=h.querySelector('[data-img]'),p=document.getElementById('pre');h.addEventListener('animationend',function(e){if(e.target===i)h.dataset.settled='1'});function go(){if(h.dataset.intro)return;h.dataset.intro='1';h.dispatchEvent(new Event('hero:intro'))}if(p&&!p.hasAttribute('data-done')){if(p.hasAttribute('data-out'))go();else{document.addEventListener('dao:lift',go,{once:true});document.addEventListener('dao:pre',go,{once:true})}return}if(i&&i.complete&&i.naturalWidth)go();else{if(i){i.addEventListener('load',go);i.addEventListener('error',go)}setTimeout(go,3000)}})()`;
 
-/* trial (client, 16 Dec): the Grand Mosque at sunset as the opening photo. Served as the original file, untouched
-   (3840 px, no resized copies made). Set to null to go back to the Royal Art Museum. */
+/* trial (client, 16 Dec): the Grand Mosque at sunset as the opening photo. Set to null to go back to the Royal Art Museum.
+   Each screen takes the copy that fits it, from the sizes the honours section already uses (828 to 2880 px). The 1.3 MB
+   original on every screen held the preloader, and so the headline, for seconds on a first visit (client, 16 Dec). */
 const TRIAL: string | null = '/img/hon/great-mosque-riyadh.webp';
+const GM = '/img/hon/great-mosque-riyadh';
+const GM_SET = [828, 1440, 2048, 2880].map(w => `${GM}-${w}.webp ${w}w`).join(', ');
+/* the photo covers the screen at 3:2, so it is drawn at the larger of the screen's width and 1.5x its height */
+const GM_SIZES = '(max-aspect-ratio: 3/2) 150vh, 100vw';
 
 export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
-  if (TRIAL) preload(TRIAL, { as: 'image', fetchPriority: 'high' });
+  if (TRIAL) preload(`${GM}-2048.webp`, { as: 'image', imageSrcSet: GM_SET, imageSizes: GM_SIZES, fetchPriority: 'high' });
   else {
     preload(`/img/hero/${HERO}-2048.webp`, { as: 'image', imageSrcSet: HERO_SET, imageSizes: COVER, fetchPriority: 'high', media: '(min-aspect-ratio: 1001/1000)' });
     preload(`/img/hero/${HERO}-sq-1144.webp`, { as: 'image', imageSrcSet: SQ_SET, imageSizes: '98vh', fetchPriority: 'high', media: PORTRAIT });
@@ -49,7 +55,7 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
         <div className={s.media} data-media>
           {TRIAL ? (<>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img data-img data-wait src={TRIAL} alt={l === 'ar' ? 'الجامع الكبير' : 'The Grand Mosque'} fetchPriority="high" decoding="async" className={`${s.img} ${s.imgGm}`} />
+            <img data-img data-wait src={`${GM}-2048.webp`} srcSet={GM_SET} sizes={GM_SIZES} alt={l === 'ar' ? 'الجامع الكبير' : 'The Grand Mosque'} fetchPriority="high" decoding="async" className={`${s.img} ${s.imgGm}`} />
           </>) : (
           <picture>
             <source media={`${PORTRAIT} and ${HI_DPR}`} srcSet={SQ_SET} sizes="67vh" />

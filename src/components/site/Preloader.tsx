@@ -58,7 +58,7 @@ var fonts=document.fonts?document.fonts.ready:0;
 var imgs=new Promise(function(r){function go(){var l=[].slice.call(document.querySelectorAll('img[data-wait]')),n=0;if(!l.length)return r();
 l.forEach(function(i){function k(){n++;bar.style.transform='scaleX('+n/l.length+')';if(n===l.length)r()}if(i.complete&&i.naturalWidth)k();else{i.addEventListener('load',k,{once:true});i.addEventListener('error',k,{once:true})}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()});
-Promise.all([tl,fonts,imgs]).then(function(){bar.style.transitionDuration='.15s';bar.style.transform='scaleX(1)';p.setAttribute('data-out','');
+Promise.all([tl,fonts,imgs]).then(function(){bar.style.transitionDuration='.15s';bar.style.transform='scaleX(1)';p.setAttribute('data-out','');document.dispatchEvent(new Event('dao:lift'));
 setTimeout(function(){d.style.overflow='';p.setAttribute('data-done','');document.dispatchEvent(new Event('dao:pre'))},375);
 setTimeout(function(){p.style.display='none'},825)})})()`;
 
