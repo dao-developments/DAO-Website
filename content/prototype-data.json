@@ -1202,22 +1202,22 @@
   ],
   "Jumana Al Baik": [
    "جمانة البيك",
-   "مديرة قسم إدارة الإشراف"
+   "مديرة التصميم الهندسي · مديرة قسم إدارة الإشراف"
   ],
   "Ghandi Qutait": [
    "غاندي قطيط",
-   "مدير مشاريع التصميم"
+   "مدير مشاريع أول"
   ],
-  "Linda Jaidy": [
+  "Linda Al Jaidy": [
    "ليندا الجعيدي",
-   "مهندسة كهرباء رائدة"
+   "رئيسة قسم الكهرباء"
   ],
   "Waleed Abdallah": [
    "وليد عبدالله",
    "مهندس ميكانيك رائد"
   ],
-  "Hamam Shelbayeh": [
-   "همام شلباية",
+  "Hamam Abu Shelbayeh": [
+   "همام أبو شلباية",
    "مهندس إنشائي أول"
   ],
   "Lamees Ahmad": [
@@ -1234,9 +1234,9 @@
   ],
   "Islam Abu Zaid": [
    "إسلام أبو زيد",
-   "رئيس المحاسبة"
+   "رئيسة المحاسبة"
   ],
-  "Emad Tamimi": [
+  "Emad Al Tamimi": [
    "عماد التميمي",
    "مدير مشروع"
   ],
@@ -1276,7 +1276,7 @@
     "sl": "Amman",
     "g": "L",
     "img": "img/people/nour-abdelkarim.webp",
-    "ph": true
+    "ph": false
    },
    {
     "n": "Omar Al Sabbagh",
@@ -1567,17 +1567,26 @@
     "ph": false
    },
    {
+    "n": "Linda Al Jaidy",
+    "t": "Head of Electrical Section",
+    "s": "Amman",
+    "sl": "Amman",
+    "g": "H",
+    "img": "img/people/linda-jaidy.webp",
+    "ph": false
+   },
+   {
     "n": "Islam Abu Zaid",
     "t": "Chief Accounting Officer",
     "s": "Amman",
     "sl": "Amman",
     "g": "H",
-    "img": "img/people/placeholder.webp",
-    "ph": true
+    "img": "img/people/islam-abu-zaid.webp",
+    "ph": false
    },
    {
     "n": "Jumana Al Baik",
-    "t": "Supervision Management Department Manager",
+    "t": "Engineering Design Manager · Supervision Management Department Manager",
     "s": "Amman",
     "sl": "Amman",
     "g": "H",
@@ -1595,7 +1604,7 @@
    },
    {
     "n": "Ghandi Qutait",
-    "t": "Design Projects Manager",
+    "t": "Senior Project Manager",
     "s": "Amman",
     "sl": "Amman",
     "g": "T",
@@ -1603,30 +1612,21 @@
     "ph": false
    },
    {
-    "n": "Emad Tamimi",
+    "n": "Emad Al Tamimi",
     "t": "Project Manager",
     "s": "Amman",
     "sl": "Amman",
     "g": "T",
-    "img": "img/people/placeholder.webp",
-    "ph": true
+    "img": "img/people/emad-tamimi.webp",
+    "ph": false
    },
    {
     "n": "Shatha Abu Al Zait",
-    "t": "Deputy Head of Architectural Department",
+    "t": "Deputy Head of Architectural Section",
     "s": "Amman",
     "sl": "Amman",
     "g": "T",
     "img": "img/people/shatha-abu-alzait.webp",
-    "ph": false
-   },
-   {
-    "n": "Linda Jaidy",
-    "t": "Lead Electrical Engineer",
-    "s": "Amman",
-    "sl": "Amman",
-    "g": "T",
-    "img": "img/people/linda-jaidy.webp",
     "ph": false
    },
    {
@@ -1639,7 +1639,7 @@
     "ph": false
    },
    {
-    "n": "Hamam Shelbayeh",
+    "n": "Hamam Abu Shelbayeh",
     "t": "Senior Structural Engineer",
     "s": "Amman",
     "sl": "Amman",
@@ -1662,8 +1662,8 @@
     "s": "Amman",
     "sl": "Amman",
     "g": "T",
-    "img": "img/people/placeholder.webp",
-    "ph": true
+    "img": "img/people/huda-sammour.webp",
+    "ph": false
    },
    {
     "n": "Lamees Ahmad",
@@ -1701,7 +1701,7 @@
     "sl": "عمّان",
     "g": "L",
     "img": "img/people/nour-abdelkarim.webp",
-    "ph": true
+    "ph": false
    },
    {
     "n": "عمر الصباغ",
@@ -1992,17 +1992,26 @@
     "ph": false
    },
    {
-    "n": "إسلام أبو زيد",
-    "t": "رئيس المحاسبة",
+    "n": "ليندا الجعيدي",
+    "t": "رئيسة قسم الكهرباء",
     "s": "Amman",
     "sl": "عمّان",
     "g": "H",
-    "img": "img/people/placeholder.webp",
-    "ph": true
+    "img": "img/people/linda-jaidy.webp",
+    "ph": false
+   },
+   {
+    "n": "إسلام أبو زيد",
+    "t": "رئيسة المحاسبة",
+    "s": "Amman",
+    "sl": "عمّان",
+    "g": "H",
+    "img": "img/people/islam-abu-zaid.webp",
+    "ph": false
    },
    {
     "n": "جمانة البيك",
-    "t": "مديرة قسم إدارة الإشراف",
+    "t": "مديرة التصميم الهندسي · مديرة قسم إدارة الإشراف",
     "s": "Amman",
     "sl": "عمّان",
     "g": "H",
@@ -2020,7 +2029,7 @@
    },
    {
     "n": "غاندي قطيط",
-    "t": "مدير مشاريع التصميم",
+    "t": "مدير مشاريع أول",
     "s": "Amman",
     "sl": "عمّان",
     "g": "T",
@@ -2033,8 +2042,8 @@
     "s": "Amman",
     "sl": "عمّان",
     "g": "T",
-    "img": "img/people/placeholder.webp",
-    "ph": true
+    "img": "img/people/emad-tamimi.webp",
+    "ph": false
    },
    {
     "n": "شذى أبو الزيت",
@@ -2043,15 +2052,6 @@
     "sl": "عمّان",
     "g": "T",
     "img": "img/people/shatha-abu-alzait.webp",
-    "ph": false
-   },
-   {
-    "n": "ليندا الجعيدي",
-    "t": "مهندسة كهرباء رائدة",
-    "s": "Amman",
-    "sl": "عمّان",
-    "g": "T",
-    "img": "img/people/linda-jaidy.webp",
     "ph": false
    },
    {
@@ -2064,7 +2064,7 @@
     "ph": false
    },
    {
-    "n": "همام شلباية",
+    "n": "همام أبو شلباية",
     "t": "مهندس إنشائي أول",
     "s": "Amman",
     "sl": "عمّان",
@@ -2087,8 +2087,8 @@
     "s": "Amman",
     "sl": "عمّان",
     "g": "T",
-    "img": "img/people/placeholder.webp",
-    "ph": true
+    "img": "img/people/huda-sammour.webp",
+    "ph": false
    },
    {
     "n": "لميس أحمد",
