@@ -95,18 +95,25 @@ html[lang='ar'] .st { line-height: 1.55; }
 @media (prefers-reduced-motion: no-preference) {
   .hero { --expo: cubic-bezier(.16, 1, .3, 1); }
   @supports (animation-timing-function: linear(0, 1)) { .hero { --expo: linear(0 0%, 0.067 1%, 0.1294 2%, 0.2421 4%, 0.3402 6%, 0.4257 8%, 0.5 10%, 0.5939 13%, 0.6701 16%, 0.75 20%, 0.8232 25%, 0.875 30%, 0.9175 36%, 0.9492 43%, 0.9688 50%, 0.9844 60%, 0.9922 70%, 0.9972 85%, 1 100%); } } /* exactly GSAP's expo.out */
-  .lnIn { transform: translateY(110%); }
-  .r { opacity: 0; transform: translateY(20px); }
-  .hero[data-intro] .lnIn { animation: heroIn 1.1s var(--expo) .05s both; }
-  .hero[data-intro] .ln:nth-child(2) .lnIn { animation-delay: .15s; }
-  .hero[data-intro] .ln:nth-child(3) .lnIn { animation-delay: .25s; }
-  .hero[data-intro] .r { animation: heroIn 1.1s var(--expo) .35s both; }
-  .hero:not([data-intro]) .lnIn, .hero:not([data-intro]) .r { animation: heroIn 0s 4s forwards; }
+  /* Client, 16 Dec (second pass): nothing may pop. The photo comes up out of the dark ground as the preloader lifts,
+     and the lines drift up and fade in on a soft ease (no expo snap, which covered half the way in the first tenth). */
+  .hero { --soft: cubic-bezier(.25, .1, .25, 1); --glide: cubic-bezier(.22, .61, .36, 1); }
+  .img { opacity: 0; }
+  .lnIn { transform: translateY(60%); opacity: 0; }
+  .r { opacity: 0; transform: translateY(14px); }
+  .hero[data-intro] .img { animation: heroIn 1.8s var(--soft) both; }
+  .hero[data-intro] .lnIn { animation: heroIn 1.6s var(--glide) .45s both; }
+  .hero[data-intro] .ln:nth-child(2) .lnIn { animation-delay: .65s; }
+  .hero[data-intro] .ln:nth-child(3) .lnIn { animation-delay: .85s; }
+  .hero[data-intro] .r { animation: heroIn 1.6s var(--glide) 1.1s both; }
+  .hero:not([data-intro]) .img, .hero:not([data-intro]) .lnIn, .hero:not([data-intro]) .r { animation: heroShow 0s 4s forwards; } /* its own name: a running animation of the same name
+     would carry its elapsed time into the intro and finish it at once (the photo and lines popped in) */
 }
 @keyframes heroIn { to { transform: none; opacity: 1; } }
+@keyframes heroShow { to { transform: none; opacity: 1; } }
 /* once the photo has settled it stops being a scaled layer: a layer keeps the resolution it was first drawn at
    and the GPU stretches it, which made the photo look soft (data-settled, set by the same inline script) */
-.hero[data-settled] .img { animation: none; transform: none; will-change: auto; }
+.hero[data-settled] .img { animation: none; transform: none; opacity: 1; will-change: auto; }
 @media (prefers-reduced-motion: reduce) { .img { will-change: auto; } }
 
 /* ---- reduced motion: no pin; the statement is a second, still screen under the photo ---- */
