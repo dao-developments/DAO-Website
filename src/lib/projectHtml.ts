@@ -88,7 +88,7 @@ export function projectHTML(W: Work, L: Locale, slug: string): { html: string; i
     const mk = t => esc(t).replace(/(\d[\d,.]*(?:[\s-]?(?:by|x|×)[\s-]?\d[\d,.]*)?(?:[\s-]?(?:-?meters?|-?metres?|m²|m2|sqm|km|hectares|ha|%|SAR|USD|JOD|worshippers|visitors|people|rooms|beds|units|floors|storeys|stories|متر مربع|م²|كم|مصلٍّ|مصل|سرير|غرفة|طابق|هكتار))?)/g, '<mark>$1</mark>');
     return (lead ? `<p class="lead">${esc(lead)}</p>` : '') + (body.length ? `<div class="bd${fold ? ' fold' : ''}"><div class="bi">${body.map(t => Array.isArray(t) ? `<ul>${t.map(li => `<li>${mk(li)}</li>`).join('')}</ul>` : `<p>${mk(t)}</p>`).join('')}</div>${fold ? `<button class="more" type="button"><span>${T(w, 'Read more', 'اقرأ المزيد')}</span><i></i></button>` : ''}</div>` : ''); };
   const big = h => /impact|result|outcome|legacy|الأثر|التأثير/i.test(h);
-  const actsHTML = acts.map(([h, ps], i) => `<section class="pj-a${big(h) ? ' big' : ''}" id="pa${i}"><div class="pj-ah"><span class="no">${pad(i + 1)}</span><h2>${esc(h)}</h2></div>
+  const actsHTML = acts.map(([h, ps], i) => `<section class="pj-a${big(h) ? ' big' : ''}" id="pa${i}"><div class="pj-ah"><span class="no" data-optical>${pad(i + 1)}</span><h2>${esc(h)}</h2></div>
       <div class="pj-ab">${paras(ps)}</div></section>${i < acts.length - 1 ? media(i) : acts.length === 1 ? media(0) + media(1) : ''}`).join('');
   const left = rest.slice(ri);
   return `

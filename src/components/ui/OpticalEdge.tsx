@@ -96,8 +96,8 @@ function align(title: HTMLElement, rtl: boolean) {
 function run() {
   const main = document.body;
   clear(main);
-  const rtl = document.documentElement.dir === 'rtl';
-  main.querySelectorAll<HTMLElement>(TITLES).forEach(t => { if (!t.closest('[data-optical="off"]')) align(t, rtl); });
+  /* each title's own direction: English blocks inside Arabic pages (dir="ltr") line up on their left edge */
+  main.querySelectorAll<HTMLElement>(TITLES).forEach(t => { if (!t.closest('[data-optical="off"]')) align(t, getComputedStyle(t).direction === 'rtl'); });
 }
 
 export default function OpticalEdge() {
