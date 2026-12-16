@@ -34,7 +34,32 @@ export default function WorkMotion({ className, d, children }: { className: stri
     const sl = all<HTMLImageElement>('#wkSl img'), now = one('#wkNow');
     /* each photo is framed on its focal point, so a roofline is never cut (content/focus.json) */
     const fit = (k: number) => { const im = sl[k]; if (im?.naturalWidth) im.style.objectPosition = coverPosition(H[k].f, im.naturalWidth, im.naturalHeight, im.clientWidth, im.clientHeight); };
-    const fitAll = () => sl.forEach((_, k) => fit(k));
+    /* nothing over the building (client, 16 Dec): the title and intro stay inside the photo's open sky.
+       Where the sky ends on this screen is worked out from the photo's framing; the type shrinks until the block fits. */
+    const tx = one('.wk-tx'), h1 = tx.querySelector('h1')!, para = tx.querySelector('p')!;
+    const fitText = () => {
+      h1.style.fontSize = ''; para.style.fontSize = ''; tx.style.maxWidth = '';
+      const im = sl[0], sky = H[0]?.sky;
+      if (!sky || !im?.naturalWidth) return;
+      const cw = im.clientWidth, ch = im.clientHeight, s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+      const w = im.naturalWidth * s, h = im.naturalHeight * s;
+      const [px, py] = getComputedStyle(im).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+      const bottom = (ch - h) * (isNaN(py) ? .5 : py) + sky[1] * h - 28, right = (cw - w) * (isNaN(px) ? .5 : px) + sky[0] * w - 28;
+      const maxW = Math.max(220, Math.min(980, right - tx.offsetLeft));
+      tx.style.maxWidth = maxW + 'px';
+      const lines = Array.from(h1.querySelectorAll<HTMLElement>('.ln > span'));
+      let fs = parseFloat(getComputedStyle(h1).fontSize), pf = parseFloat(getComputedStyle(para).fontSize);
+      const over = () => tx.offsetTop + tx.offsetHeight > bottom || lines.some(l => l.scrollWidth > maxW + 1);
+      for (let i = 0; i < 60 && over(); i++) {
+        /* the title gives way first, down to a size that still reads as a headline; then the intro */
+        if (fs > 64) { fs *= .96; h1.style.fontSize = fs + 'px'; }
+        else if (pf > 15) { pf *= .96; para.style.fontSize = pf + 'px'; }
+        else if (fs > 40) { fs *= .96; h1.style.fontSize = fs + 'px'; }
+        else break;
+      }
+    };
+    const fitAll = () => { sl.forEach((_, k) => fit(k)); fitText(); };
+    document.fonts?.ready.then(fitText);
     sl.forEach((im, k) => im.addEventListener('load', () => fit(k)));
     fitAll(); addEventListener('resize', fitAll); offs.push(() => removeEventListener('resize', fitAll));
     const load = (k: number) => { const im = sl[k]; if (im?.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } };

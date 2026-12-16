@@ -3,8 +3,9 @@
    rebuilds the same markup when a visitor filters, searches or switches view. */
 import type { Focus } from './cover';
 export type Item = { s: string; n: string; N: string; c: string[]; img?: string; hq?: number; nw?: boolean; loc: string };
-/* film: the header slideshow, in order (content/work-film.json): a photo and the name shown under Now showing */
-export type WorkData = { ar: boolean; l: string; cats: [string, string][]; covers?: Record<string, string>; film: { img: string; N: string; f?: Focus }[]; p: Item[] };
+/* film: the header photo(s), in order (content/work-film.json): a photo and the name shown under Now showing.
+   sky: [right, bottom] of the open sky in the photo (0-1); the title and intro are kept inside it */
+export type WorkData = { ar: boolean; l: string; cats: [string, string][]; covers?: Record<string, string>; film: { img: string; N: string; f?: Focus; sky?: [number, number] }[]; p: Item[] };
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const attr = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
