@@ -185,6 +185,15 @@ export default function WorkMotion({ className, d, children }: { className: stri
            (many screens tall) jumped thousands of pixels and showed earlier rows again. Capped at 30% of a screen. */
         gsap.fromTo(sc, { y: 0 }, { y: () => .3 * Math.min(sc.offsetHeight, innerHeight), ease: 'none', immediateRender: false, scrollTrigger: { trigger: sc, start: 'bottom bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
       });
+      /* from the header to the sectors (client, 16 Dec): as the header leaves, the photo leans in, the title and intro lift
+         away faster than the page and fade, and the sectors rise over it as a card whose rounded top flattens on arrival */
+      const hd = one('.wk-h'), cats = one('#wkCats');
+      const out = { trigger: hd, start: 'top top', end: 'bottom top', scrub: true };
+      gsap.fromTo(one('#wkSl'), { scale: 1 }, { scale: 1.14, ease: 'none', immediateRender: false, scrollTrigger: out });
+      gsap.fromTo(one('.wk-tx'), { yPercent: 0, opacity: 1 }, { yPercent: -45, opacity: 0, ease: 'power1.in', immediateRender: false, scrollTrigger: { ...out, end: '65% top' } });
+      gsap.fromTo(all('.wk-now, .wk-dn'), { opacity: 1 }, { opacity: 0, ease: 'none', immediateRender: false, scrollTrigger: { ...out, end: '25% top' } });
+      const rr = Math.round(Math.min(44, Math.max(24, innerWidth * .03)));
+      gsap.fromTo(cats, { clipPath: `inset(0% 0% 0% 0% round ${rr}px ${rr}px 0px 0px)` }, { clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', ease: 'none', immediateRender: true, scrollTrigger: { trigger: cats, start: 'top bottom', end: 'top top', scrub: true } });
       gsap.from(all('.sc'), { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.3, stagger: .05, ease: 'expo.out', scrollTrigger: { trigger: one('.sc-g'), start: 'top 80%' } });
       return whenShown(() => intro.play());
     });
