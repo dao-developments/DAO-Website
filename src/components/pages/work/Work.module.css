@@ -30,8 +30,9 @@
 .v :global(.wk-sl){position:absolute;inset:0}
 .v :global(.wk-sl img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .v :global(.wk-sh){position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,8,8,.75),rgba(8,8,8,.1) 50%,rgba(8,8,8,.4))}
-.v :global(.wk-tx){position:absolute;z-index:2;left:var(--pad);bottom:12vh;max-width:760px}
-.v :global(.wk-tx h1){font-size:clamp(3.6rem,10.8vw,12.2rem);line-height:.82;letter-spacing:-.03em;margin:18px 0 30px}
+/* the title sits in the open sky (client, 16 Dec), not over the building */
+.v :global(.wk-tx){position:absolute;z-index:2;left:var(--pad);top:clamp(110px,17vh,190px);max-width:760px}
+.v :global(.wk-tx h1){font-size:clamp(3.6rem,10.8vw,12.2rem);line-height:.82;letter-spacing:-.03em;margin:0 0 30px}
 /* both lines start on the same edge as the label and the intro (client, 16 Dec: the prototype's half-em indent removed) */
 .v :global(.wk-tx h1 em){color:var(--c-orange)}
 .v :global(.wk-tx p){font-size:1.05rem;color:rgba(255,255,255,.82);max-width:32em}
@@ -93,7 +94,7 @@
 .v :global(.pc2:hover b){color:var(--c-orange-deep)}
 .v :global(.pc2 small){display:block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c-grey);margin-top:8px}
 .v :global(.wg-more){grid-column:1/-1;margin-top:120px;text-align:center;color:var(--c-grey)}
-@media(max-width:760px){.v :global(.wk-now){display:none}.v :global(.wk-tx){right:var(--pad);bottom:15vh}.v :global(.wk-q input){width:38vw}.v :global(.wk-tx p){font-size:.95rem}}
+@media(max-width:760px){.v :global(.wk-now){display:none}.v :global(.wk-tx){right:var(--pad);top:15vh}.v :global(.wk-q input){width:38vw}.v :global(.wk-tx p){font-size:.95rem}}
 @media(max-width:900px){.v :global(.wg){grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}.v :global(.wg .pc2:nth-child(n)){margin-top:0}.v :global(.wg .pc2:nth-child(2n)){margin-top:40px}}
 .v :global(.wi){list-style:none}
 .v :global(.wi .g){display:flex;justify-content:space-between;align-items:baseline;padding:50px 0 14px;border-bottom:1px solid var(--c-ink)}

@@ -42,13 +42,14 @@ export default function WorkMotion({ className, d, children }: { className: stri
     const showS = () => {
       load(si); load((si + 1) % sl.length);
       sl.forEach((im, k) => {
-        if (k === si) { gsap.to(im, { opacity: 1, duration: reduce ? 0 : FADE, ease: 'power2.out' }); if (!reduce) gsap.fromTo(im, { scale: 1.12 }, { scale: 1, duration: HOLD + FADE, ease: 'none' }); }
+        if (k === si) { gsap.to(im, { opacity: 1, duration: reduce ? 0 : FADE, ease: 'power2.out' }); if (!reduce && sl.length > 1) gsap.fromTo(im, { scale: 1.12 }, { scale: 1, duration: HOLD + FADE, ease: 'none' }); }
         else gsap.to(im, { opacity: 0, duration: reduce ? 0 : FADE });
       });
       now.textContent = H[si].N; si = (si + 1) % sl.length;
     };
     showS();
-    if (!reduce) { const film = setInterval(showS, HOLD * 1000); offs.push(() => clearInterval(film)); }
+    // one still photo (client, 16 Dec): the film only runs when there is more than one
+    if (!reduce && sl.length > 1) { const film = setInterval(showS, HOLD * 1000); offs.push(() => clearInterval(film)); }
 
     /* explorer */
     const out = one('#wkOut'), chips = one('#wkChips');
