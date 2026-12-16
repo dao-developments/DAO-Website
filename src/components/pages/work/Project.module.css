@@ -263,20 +263,21 @@
 /* Project data (client, 16 Dec): part of the page, not a panel. No box, borders, corner marks or rulers:
    the key figures sit large on the cream ground, the other facts follow in one quiet line, spaced by air only. */
 .v :global(.pj-fb){background:var(--c-ivory);color:#2b2b2b;padding:clamp(64px,11vh,120px) var(--pad) clamp(24px,4vh,48px)}
-.v :global(.pj-kf){display:flex;flex-wrap:wrap;gap:28px clamp(40px,7vw,130px);margin-bottom:clamp(40px,6.5vh,70px)}
+/* both rows run the full width (client, 16 Dec): the first item starts at the left margin, the last ends at the right */
+.v :global(.pj-kf){display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px clamp(40px,7vw,130px);margin-bottom:clamp(40px,6.5vh,70px)}
 .v :global(.pj-kf .l),
-.v :global(.pj-meta dt){display:block;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:#8a8278;margin:0 0 14px}
+.v :global(.pj-meta dt){display:block;font-family:var(--f-heading);font-weight:600;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#565656;margin:0 0 14px}
 .v :global(.pj-kf .v){display:flex;align-items:baseline;gap:10px;font-family:var(--f-heading);color:#2b2b2b}
 .v :global(.pj-kf .v b){font-weight:700;font-size:clamp(2.6rem,5vw,5rem);line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .v :global(.pj-kf .v small){font-weight:600;font-size:clamp(.95rem,1.35vw,1.35rem);color:var(--c-orange);letter-spacing:.02em}
-.v :global(.pj-meta){display:flex;flex-wrap:wrap;gap:26px clamp(40px,5.5vw,96px);margin:0}
+.v :global(.pj-meta){display:flex;flex-wrap:wrap;justify-content:space-between;gap:26px clamp(40px,5.5vw,96px);margin:0}
 .v :global(.pj-meta dt){margin-bottom:9px}
 .v :global(.pj-meta dd){margin:0;font-family:var(--f-heading);font-weight:600;font-size:clamp(.92rem,1.02vw,1.02rem);line-height:1.4;color:#2b2b2b}
 .v :global(.pj-meta .tags i){font-style:normal}
 .v :global(.pj-meta .tags i+i::before){content:'·';margin:0 .55em;color:var(--c-orange)}
 @media(max-width:760px){
-  .v :global(.pj-kf){gap:26px 36px}
-  .v :global(.pj-meta){gap:22px 28px}
+  .v :global(.pj-kf){gap:26px 36px;justify-content:flex-start}
+  .v :global(.pj-meta){gap:22px 28px;justify-content:flex-start}
   .v :global(.pj-meta>div){flex:1 1 40%}
   .v :global(.pj-meta>div.w){flex-basis:100%}
 }
