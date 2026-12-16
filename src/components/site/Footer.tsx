@@ -14,6 +14,8 @@ const OFF: [string, string, string, string, string][] = [
   ['Baghdad', 'بغداد', 'dao-iraq@dao-badran.com', '(18) 42 St. Karrada, Baghdad, Iraq', '(18) شارع 42، الكرادة، بغداد، العراق'],
 ];
 
+/* the photo is held at its top edge (client, 16 Dec: show it in full): the whole building and sky stay in view on any
+   screen, and only the ground under the office details is trimmed when the screen is wider than the photo */
 /* compact: every page but home ends on a short band with the links only (the prototype's body:not(.is-home) #ft) */
 export default function Footer({ c, l, compact }: { c: Home['footer']; l: Locale; compact?: boolean }) {
   const ar = l === 'ar';
@@ -21,7 +23,7 @@ export default function Footer({ c, l, compact }: { c: Home['footer']; l: Locale
   const href = (p: string) => `/${l}/${p}`;
   return (
     <footer className={`${s.ft} ${compact ? s.compact : ''}`} data-navw>
-      {!compact && <div className={s.bg}><Image src={c.image} alt="" fill sizes="100vw" unoptimized style={{ objectFit: 'cover', objectPosition: '0% 50%' }} /></div>}
+      {!compact && <div className={s.bg}><Image src={c.image} alt="" fill sizes="100vw" unoptimized style={{ objectFit: 'cover', objectPosition: '0% 0%' }} /></div>}
       {!compact && <div className={s.cap}>{t(c.credit, l)}</div>}
       <div className={s.in} data-ftin>
         {!compact && <Html as="div" html={t(c.title, l)} className={s.big} />}

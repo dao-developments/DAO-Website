@@ -17,17 +17,20 @@ export default function StandardsMotion({ className, id, label, children }: { cl
   useSectionMotion(() => {
     const el = root.current!;
     const q = gsap.utils.selector(el);
-    const wrap = q('[data-wrap]')[0] as HTMLElement, h2 = q('[data-h] h2')[0] as HTMLElement, ims = q('[data-badge]') as HTMLImageElement[];
+    const wrap = q('[data-wrap]')[0] as HTMLElement, h2 = q('[data-h] h2')[0] as HTMLElement, para = q('[data-h] p:last-child')[0] as HTMLElement | undefined, ims = q('[data-badge]') as HTMLImageElement[];
 
-    /* the badges share one height so that, with the gaps, the row is exactly as wide as the title, or 56% of the screen when
-       the title is shorter (client, 15 Dec: the logos were too small under the new two-line title) */
+    /* the badges share one height; the row runs from the start of the title to the end of the paragraph, which ends with the
+       last badge (client, 16 Dec: paragraph ends with the last logo, logos smaller: 0.72 of the height that would fill the
+       row with the minimum gap; the gaps take up the rest). The row is as wide as the title, or 56% of the screen when
+       the title is shorter (client, 15 Dec). */
     const fit = () => {
-      if (innerWidth <= 900) { wrap.style.width = ''; ims.forEach(m => { m.style.height = ''; }); return; }
+      if (innerWidth <= 900) { wrap.style.width = ''; if (para) para.style.minWidth = ''; ims.forEach(m => { m.style.height = ''; }); return; }
       const r = document.createRange(); r.selectNodeContents(h2); const tw = Math.max(Math.ceil(r.getBoundingClientRect().width), Math.round(innerWidth * .56));
       const gap = Math.max(18, Math.min(40, innerWidth * .024)), ar = ims.reduce((s, m) => s + (+m.getAttribute('width')! / +m.getAttribute('height')!), 0);
-      const bh = Math.max(48, Math.min(140, (tw - gap * (ims.length - 1)) / ar));
+      const bh = Math.max(44, Math.min(100, .72 * (tw - gap * (ims.length - 1)) / ar));
       ims.forEach(m => { m.style.height = bh.toFixed(1) + 'px'; });
       wrap.style.width = tw + 'px';
+      if (para) para.style.minWidth = '100%';
     };
     fit();
     let alive = true;
