@@ -1,5 +1,5 @@
 /* Contact (prototype view "contact"). */
-import { alt } from '@/lib/seo';
+import { alt, pageMeta } from '@/lib/seo';
 import JsonLd, { crumbs } from '@/components/ui/JsonLd';
 import { officesLD } from '@/lib/seo';
 import type { Metadata } from 'next';
@@ -14,7 +14,7 @@ import s from '@/components/pages/insights/Insights.module.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === 'ar' ? 'تواصل معنا' : 'Contact', alternates: alt(locale as Locale, '/contact') };
+  return { title: locale === 'ar' ? 'تواصل معنا' : 'Contact', alternates: alt(locale as Locale, '/contact'), ...pageMeta(locale as Locale, '/contact') };
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {

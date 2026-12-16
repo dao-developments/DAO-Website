@@ -1,6 +1,6 @@
 /* One page per project, at a real URL (/en/work/al-rajhi-mosque): the prototype's project view (reference/app.js
    V.project), case studies included (content/cases.json). Every project has a page, as in the prototype. */
-import { alt } from '@/lib/seo';
+import { alt, workDesc } from '@/lib/seo';
 import JsonLd, { crumbs } from '@/components/ui/JsonLd';
 import { projectLD } from '@/lib/seo';
 import type { Metadata } from 'next';
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const w = getWork(locale), p = w.by[slug];
   if (!p) return {};
   const img = wImg(p);
-  return { title: pN(w, p), alternates: alt(locale as Locale, `/work/${slug}`), openGraph: { images: img ? [img] : [] } };
+  return { title: pN(w, p), ...(workDesc(locale, slug) ? { description: workDesc(locale, slug) } : {}), alternates: alt(locale as Locale, `/work/${slug}`), openGraph: { images: img ? [img] : [] } };
 }
 
 

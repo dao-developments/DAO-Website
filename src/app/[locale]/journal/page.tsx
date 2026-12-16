@@ -1,5 +1,5 @@
 /* News (prototype view "journal"). */
-import { alt } from '@/lib/seo';
+import { alt, pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
@@ -12,7 +12,7 @@ import s from '@/components/pages/insights/Insights.module.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === 'ar' ? 'الأخبار' : 'News', alternates: alt(locale as Locale, '/journal') };
+  return { title: locale === 'ar' ? 'الأخبار' : 'News', alternates: alt(locale as Locale, '/journal'), ...pageMeta(locale as Locale, '/journal') };
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {

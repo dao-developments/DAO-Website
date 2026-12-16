@@ -1,5 +1,5 @@
 /* School of Thought (prototype view "school-of-thought"). */
-import { alt } from '@/lib/seo';
+import { alt, pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
@@ -11,7 +11,7 @@ import base from '@/components/pages/Base.module.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === 'ar' ? 'مدرستنا الفكرية' : 'School of Thought', alternates: alt(locale as Locale, '/school-of-thought') };
+  return { title: locale === 'ar' ? 'مدرستنا الفكرية' : 'School of Thought', alternates: alt(locale as Locale, '/school-of-thought'), ...pageMeta(locale as Locale, '/school-of-thought') };
 }
 
 export default async function SotPage({ params }: { params: Promise<{ locale: string }> }) {

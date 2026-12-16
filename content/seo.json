@@ -1,0 +1,131 @@
+{
+ "_": "Search titles and descriptions carried over from the old site's Yoast SEO settings (WordPress database, 16 Dec 2026). English as written there, small typos fixed (docs/CLIENT-CORRECTIONS.md); Arabic home description from the old Arabic site.",
+ "pages": {
+  "": {
+   "en": {
+    "title": "Dar Al Omran Rasem Badran (DAO-Badran) - KSA & Jordan",
+    "description": "Since 1979 DAO offers premier architecture and engineering consultancy services in Saudi Arabia, Jordan, and Iraq. Urban planning, landscape architecture, and cultural consultancy."
+   },
+   "ar": {
+    "description": "هي شركة استشارات هندسية و دار للتصميم العمراني و الحضري رائدة في المملكة العربية السعودية والأردن ولبنان والعراق."
+   }
+  },
+  "/about": {
+   "en": {
+    "title": "About Dar Al Omran | Saudi Arabia's Architecture & Engineering Consultants",
+    "description": "Discover the story of Dar Al Omran – Rasem Badran, a pioneering architecture and engineering consultancy rooted in Saudi Arabia and Jordan. Our legacy is built on design excellence, cultural relevance, and a passion for shaping future-ready spaces."
+   }
+  },
+  "/rasem-badran": {
+   "en": {
+    "title": "Leadership at Dar Al Omran | Saudi Arabia's Architecture & Engineering Consultants",
+    "description": "Meet the visionary leaders behind DAO. With decades of experience in architecture, engineering, and urban design, our leadership team drives innovation, inspires creativity, and steers the firm toward lasting impact."
+   }
+  },
+  "/school-of-thought": {
+   "en": {
+    "title": "School of Thought Dar Al Omran | Saudi Arabia's Architecture & Engineering Consultants",
+    "description": "Rooted in DAO’s pioneering philosophy, the DAO School of Thought guides every project with a deep respect for culture, people, and place."
+   }
+  },
+  "/expertise": {
+   "en": {
+    "title": "Expertise of Dar Al Omran | Saudi Arabia's Architecture & Engineering Consultants",
+    "description": "DAO crafts sustainable, culturally rooted solutions shaped by the unique identity of each place. From Riyadh to Amman and across the MENA region, we turn ideas into meaningful spaces driven by innovation and local insight."
+   }
+  },
+  "/work": {
+   "en": {
+    "title": "Work by Dar Al Omran | Architecture & Engineering Portfolio in Saudi Arabia",
+    "description": "DAO-Badran excels in responsive architecture, winning prestigious awards like the Aga Khan Award. Our expertise spans across Saudi Arabia, Jordan, Iraq and other regions, reflecting our commitment to excellence and cultural sensitivity in architecture, engineering, interior design, and urban planning."
+   }
+  },
+  "/journal": {
+   "en": {
+    "description": "Stay updated with the latest news, awards, projects, insights, and achievements from Dar Al Omran – Rasem Badran."
+   }
+  },
+  "/blogs": {
+   "en": {
+    "title": "Blogs | Dar Al Omran - Architecture & Engineering Experts in Saudi Arabia",
+    "description": "Stay updated with the latest news from Dar Al Omran, a leading Architecture & Engineering consultancy based in Saudi Arabia, and learn about our architects' and consultants' recent projects, events, and achievements."
+   }
+  },
+  "/publications": {
+   "en": {
+    "title": "Publications at Dar Al Omran | Saudi Arabia's Architecture & Engineering Consultants",
+    "description": "Dive into DAO – Rasem Badran’s latest publications and explore inspiring books, research, and ideas shaping the future of architecture and design."
+   }
+  },
+  "/contact": {
+   "en": {
+    "title": "Contact Dar Al Omran | Architecture & Engineering Consultants in Saudi Arabia",
+    "description": "Get in touch with Dar Al Omran, a leading Architecture & Engineering consultancy in Saudi Arabia. We're here to answer your inquiries, questions, or feedback and help you get started on your next project."
+   }
+  },
+  "/people": {
+   "en": {
+    "title": "People of Dar Al Omran | Saudi Arabia's Architecture & Engineering Consultants",
+    "description": "Discover the people of Dar Al Omran – Rasem Badran, a pioneering architecture and engineering consultancy rooted in Saudi Arabia and Jordan. Our legacy is built on design excellence, cultural relevance, and a passion for shaping future-ready spaces."
+   }
+  },
+  "/careers": {
+   "en": {
+    "description": "Build your career with DAO-Badran and help shape impactful projects across architecture, urbanism, and engineering."
+   }
+  }
+ },
+ "posts": {
+  "the-house-is-the-city": "Explore the connection between architecture, community, and urban identity through the concept that the house is the city.",
+  "dao-financial-statement-2023": "Review DAO-Badran’s 2023 financial statement, highlighting the firm’s financial performance, and growth during the year.",
+  "international-business-magazine-recognizes-dao-as-the-best-architecture-service-provider-and-leading": "DAO-Badran has been recognized by International Business Magazine as a leading architecture service provider for design excellence and innovation.",
+  "dar-al-omran-has-achieved-the-iso-iec-27001-certification-for-information-security-management": "Dar Al Omran has achieved ISO/IEC 27001 certification, demonstrating its commitment to information security management.",
+  "dar-al-omran-featured-in-the-business-year-saudi-arabia-2025-culture-context-climate": "Dar Al Omran was featured in The Business Year Saudi Arabia 2025, sharing insights on culture, context, climate, and sustainable development.",
+  "cultural-heritage-and-the-economy": "Learn how cultural heritage contributes to economic growth, sustainable development, and the identity of communities.",
+  "who-placed-the-souk-in-the-mall": "Explore how traditional souks have influenced modern retail spaces and shaped contemporary shopping experiences.",
+  "dar-al-omran-dao-badran-has-climbed-36-positions-in-the-prestigious-enr-225-ranking": "DAO BADRAN has climbed 36 positions in the prestigious ENR 225 ranking, a significant leap from last year's ranking.",
+  "sami-al-sabbagh-thebusinessyear": "Read insights from Dr. Sami Al Sabbagh on architecture, urban development, and the evolving design landscape across the Middle East.",
+  "dar-al-omran-earns-great-place-to-work-certification": "Dar Al Omran has earned the Great Place to Work Certification, recognizing its commitment to employee wellbeing, and workplace excellence.",
+  "empowering-local-talent-dao-s-csr-campaign-showcasing-cultural-art-and-community": "Discover DAO-Badran’s CSR initiative supporting local talent through cultural art, community engagement, and creative development programs.",
+  "wadi-safar-experience-center-wins-the-meed-middle-east-economic-digest-award-for-innovative-design-1": "Learn how the Wadi Safar Experience Center won the MEED Award for Innovative Design through a contemporary interpretation of Najdi architecture.",
+  "ascending-achievement-dao-rockets-up-28-places-to-claim-179th-position-in-the-enr-top-225": "Dar Al Omran – Rasem Badran climbed 28 places to rank 179th in ENR’s Top 225 International Design Firms list.",
+  "dao-statement-of-comprehensive-income-for-the-year-ended-december-31-2022": "View DAO-Badran’s statement of comprehensive income for the year ended December 31, 2022, outlining key financial results and performance.",
+  "discourse-between-heritage-contemporary-architectural-movements-in-arab-cities-the-case-of-riyadh": "Explore the relationship between heritage and contemporary architecture in Arab cities through insights from Riyadh’s evolving urban landscape.",
+  "first-grade-city-service-providers": "DAO has been classified as a First Grade City Service Provider, reflecting excellence in planning, design, and consultancy.",
+  "project-mep-awards-2021-congrats-to-the-shortlisted-people-and-firms": "Learn about the Project MEP Awards 2021 and the recognition of outstanding professionals and firms shaping the future of engineering.",
+  "riba-gulf-live-lunch-talk-dr-rasem-badran-riba-summary-story": "Explore key insights from Dr. Rasem Badran’s RIBA Gulf Live Lunch Talk on architecture, heritage, urban identity, and cultural continuity.",
+  "dar-al-omran-delivered-saraya-waterpark-on-time-and-within-budget": "Dar Al Omran successfully delivered the Saraya Waterpark project on time and within budget, demonstrating excellence in project management.",
+  "dar-al-omran-ensured-170000-safe-man-hours-on-saraya-waterpark": "Dar Al Omran achieved 170,000 safe man-hours during the Saraya Waterpark project, reflecting its strong commitment to safety standards.",
+  "rasem-badran-architectural-interpretations-of-heritage-and-culture": "Discover Dr. Rasem Badran’s approach to architecture, exploring how heritage, culture, and place inspire meaningful contemporary design.",
+  "dar-al-omran-reveal-obstacles-in-khorfakkan-amphitheatre-project": "Explore the challenges and innovative solutions behind the Khorfakkan Amphitheatre, one of the UAE’s most iconic cultural landmarks.",
+  "boca-do-lobo-amazing-interior-designers-from-riyadh": "DAO-Badran was recognized among Riyadh’s leading interior design firms for creating distinctive and innovative spaces.",
+  "sharjahs-new-landmark-the-khorfakkan-amphitheatre-is-open": "Discover the Khorfakkan Amphitheatre, a landmark destination in Sharjah that combines cultural heritage, architecture, and waterfront views.",
+  "construction-works-khorfakkan-amphitheatre-complete": "Construction of the Khorfakkan Amphitheatre is complete, marking a milestone in delivering one of the UAE’s most iconic cultural landmarks.",
+  "abdali-medical-center-set-to-bring-the-highest-standards": "Discover how Abdali Medical Center is setting new healthcare standards through innovative design and world-class facilities.",
+  "rasem-badran-director-of-dar-al-omran": "Discover how Dr. Rasem Badran has influenced architecture and urban design through a people-centered and heritage-driven approach.",
+  "jv-contract-aids-refugee-school-shortage": "Discover how a collaborative project helped address refugee school shortages through innovative planning, design, and community-focused solutions.",
+  "dar-al-omran-rasem-badran-recognized-for-the-7th-consecutive-year-in-enrs-top-225-international-design-firms": "DAO has been recognized in ENR’s Top 225 International Design Firms for the seventh consecutive year, reflecting global design excellence.",
+  "wadi-safar-experience-center-shortlisted-for-the-riba-award": "Explore why the Wadi Safar Experience Center was shortlisted for the RIBA Middle East Awards, recognizing excellence in architecture and design.",
+  "dr-rasem-badran-to-deliver-keynote-at-hear-baghdad-2025": "Dr. Rasem Badran will deliver a keynote at HEAR Baghdad 2025, sharing insights on architecture, heritage, and the future of Arab cities.",
+  "dr-rasem-badran-honored-with-the-career-prize-by-the-international-academy-of-architecture-iaa": "Dr. Rasem Badran received the Career Prize from the International Academy of Architecture, recognizing his contribution to architecture.",
+  "bridging-hand-and-pixel-dao-badrans-architectural-sketching-workshop": "Explore DAO-Badran’s architectural sketching workshop, connecting traditional hand drawing with modern digital design tools.",
+  "human-alienation-within-modern-architecture": "Explore the impact of modern architecture on human connection, identity, and the relationship between people and place.",
+  "golden-sponsor-in-the-desert-architecture-forum-2025": "DAO proudly participated as a Golden Sponsor of the Desert Architecture Forum 2025, supporting innovation and sustainable design solutions.",
+  "dar-al-omran-rasem-badran-recognized-in-the-world-architecture-100-wa100": "Discover how Dar Al Omran – Rasem Badran earned a place in the prestigious WA100 rankings, recognizing leading architecture firms worldwide.",
+  "dao-financial-statement-2024": "Review DAO-Badran’s 2024 financial statement, highlighting the firm’s financial performance, and growth during the year.",
+  "how-does-space-express-human-behavior-and-values": "Discover how architecture and space reflect human behavior, cultural values, and the way communities interact and connect.",
+  "design-middle-east-awards-ksa-2026": "Discover the winners, shortlisted projects, and industry leaders recognized at the Design Middle East Awards KSA 2026.",
+  "architectural-sketching-workshop": "Discover DAO-Badran's Architectural Sketching Workshop, blending freehand, watercolor, and digital sketching techniques.",
+  "the-museum-of-islamic-art-in-doha": "Rasem Badran’s participation in the international competition for the Museum of Islamic Art in Doha, Qatar.",
+  "dar-al-omran-rasem-badran-advances-to-149-in-enrs-2026-top-225": "We are proud to announce that Dar Al Omran – Rasem Badran has once again been recognized among the world’s leading international design firms, ranking #149 in Engineering News-Record’s (ENR) 2026 Top 225 International Design Firms.",
+  "rasem-badran-architecture-of-people-and-place": "One of the simplest and most profound ideas in Badran’s school of thought is that architecture is completed through the life that unfolds within and around a building.",
+  "dar-al-omran-rasem-badran-a-legacy-continued-a-direction-renewed": "Dar Al Omran - Rasem Badran (Planning, Architecture and Engineering) marks a new chapter in Jordan with a restructured partnership"
+ },
+ "work": {
+  "king-abdulaziz-historical-center": "Explore the King Abdulaziz Historical Center, a landmark cultural destination celebrating Saudi heritage and identity.",
+  "the-justice-palace": "Explore The Justice Palace, a landmark civic project that reflects excellence in architecture, identity, and public service.",
+  "dirriyah-governorate": "Discover the Dirriyah Governorate project, inspired by heritage, culture, and the identity of historic Diriyah.",
+  "ministry-of-culture": "Discover the Ministry of Culture project, blending architecture, innovation, and cultural identity in Riyadh.",
+  "the-grand-mosque-riyadh": "Explore The Grand Mosque Riyadh, a landmark religious project that reflects Islamic architectural heritage through contemporary design."
+ }
+}

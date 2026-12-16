@@ -1,5 +1,6 @@
 import JsonLd from '@/components/ui/JsonLd';
-import { orgLD } from '@/lib/seo';
+import { orgLD, alt, pageMeta } from '@/lib/seo';
+import type { Metadata } from 'next';
 /* Home: the sections in page order. Each section owns its layout and (later) its motion; see docs/MOTION-SPEC.md. */
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
@@ -12,6 +13,12 @@ import Standards from '@/components/home/Standards';
 import Offices from '@/components/home/Offices';
 import Footer from '@/components/site/Footer';
 import WalkthroughHost from '@/components/walkthrough/WalkthroughHost';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const l = (isLocale(locale) ? locale : 'en') as Locale;
+  return { alternates: alt(l, ''), ...pageMeta(l, '') };
+}
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

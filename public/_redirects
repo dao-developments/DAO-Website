@@ -216,6 +216,17 @@ https://ar.dao-badran.com/locations  https://www.dao-badran.com/ar/contact  301
 https://ar.dao-badran.com/locations/saudi-arabia  https://www.dao-badran.com/ar/contact  301
 https://ar.dao-badran.com/locations/amman-jordan  https://www.dao-badran.com/ar/contact  301
 https://ar.dao-badran.com/locations/iraq  https://www.dao-badran.com/ar/contact  301
+https://ar.dao-badran.com/service/%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D8%B9%D9%85%D8%A7%D8%B1%D9%8A%D8%8C-%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A  https://www.dao-badran.com/ar/expertise  301
+https://ar.dao-badran.com/service/%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%8C-%D8%A7%D9%84%D8%A5%D8%B4%D8%B1%D8%A7%D9%81  https://www.dao-badran.com/ar/expertise  301
+https://ar.dao-badran.com/portfolio/al-manshar-rotana-hotel  https://www.dao-badran.com/ar/work/hyatt-regency-hotel-al-kout-mall-al-manshar  301
+https://ar.dao-badran.com/portfolio/%D8%BA%D8%B1%D9%81%D8%A9-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A9  https://www.dao-badran.com/ar/work/chamber-of-commerce-industry  301
+https://ar.dao-badran.com/portfolio/ministry-of-culture-private-office  https://www.dao-badran.com/ar/work/ministry-of-culture-executive-office  301
+https://ar.dao-badran.com/service/%D8%A7%D9%84%D8%A5%D8%B4%D8%B1%D8%A7%D9%81  https://www.dao-badran.com/ar/expertise  301
+https://ar.dao-badran.com/service/%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D8%AB  https://www.dao-badran.com/ar/expertise  301
+https://ar.dao-badran.com/service/%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A  https://www.dao-badran.com/ar/expertise  301
+https://ar.dao-badran.com/service/%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D8%B9%D9%85%D8%A7%D8%B1%D9%8A  https://www.dao-badran.com/ar/expertise  301
+https://ar.dao-badran.com/service/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B8%D8%B1-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%D8%A9  https://www.dao-badran.com/ar/expertise  301
+https://ar.dao-badran.com/service/%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A  https://www.dao-badran.com/ar/expertise  301
 https://ar.dao-badran.com/*  https://www.dao-badran.com/ar  301
 
 # Old English site (www.dao-badran.com)
@@ -572,6 +583,49 @@ https://ar.dao-badran.com/*  https://www.dao-badran.com/ar  301
 /post/locations/iraq  /en/contact  301
 /post/locations/jordan  /en/contact  301
 /post/locations/saudi-arabia  /en/contact  301
+/post/the-space-language  /en/post/how-does-space-express-human-behavior-and-values  301
+/post/service/architecture  /en/expertise  301
+/post/service/engineering  /en/expertise  301
+/post/service/landscape  /en/expertise  301
+/post/service/masterplan-urban-design  /en/expertise  301
+/portfolio/jumaira-gateway-project-description  /en/work/jumaira-gateway  301
+/post/service/infrastructure  /en/expertise  301
+/post/service/infrastructure-enginerring  /en/expertise  301
+/portfolio/master-plans-for-arbat-darbandikhan-said-sadq  /en/work/arbat-darbandikhan-said-sadq  301
+/post/jobs/senior-document-control  /en/careers  301
+/post/jobs/sr-site-survey-engineer  /en/careers  301
+/post/jobs/sr-safety-environment-engineer  /en/careers  301
+/post/jobs/sr-planning-engineer  /en/careers  301
+/post/jobs/sr-control-engineer  /en/careers  301
+/post/jobs/resident-engineer-architectural  /en/careers  301
+/post/jobs/resident-engineer-electrical  /en/careers  301
+/post/jobs/senior-mep-fls-resident-engineer  /en/careers  301
+/post/jobs/resident-engineer-structural  /en/careers  301
+/post/jobs/resident-low-current-engineer  /en/careers  301
+/post/jobs/chief-resident-engineer  /en/careers  301
+/post/jobs/construction-manager  /en/careers  301
+/post/jobs/chief-quantity-surveyor  /en/careers  301
+/post/jobs/contracts-manager-2  /en/careers  301
+/post/jobs/qa-qc-manager  /en/careers  301
+/post/jobs/planning-manager  /en/careers  301
+/post/jobs/cost-manager  /en/careers  301
+/post/jobs/project-manager  /en/careers  301
+/post/jobs/project-director  /en/careers  301
+/portfolio/nabatean-castle-petra  /en/work/movenpick-nabatean-castle-hotel  301
+/portfolio/al-manshar-rotana-hotel  /en/work/hyatt-regency-hotel-al-kout-mall-al-manshar  301
+/portfolio/ministry-of-culture-private-office  /en/work/ministry-of-culture-executive-office  301
+/portfolio/beirut-arab-university-book-library  /en/work/beirut-arab-university-book-gallery  301
+/jobs  /en/careers  301
+/jobs/heritage-and-archaeological-site-specialist-  /en/careers  301
+/post/villa-sarah  /en/work  301
+/portfolio/royal-commission-for-riyadh-city-rcrc  /en/work  301
+/portfolio/saudi-health-specialities  /en/work  301
+/post/jobs/senior-electrical-engineer-d2-g-06-003  /en/careers  301
+/about  /en/about  301
+/post/copy-of-al-khore-mosque  /en/work/al-khore-mosque  301
+/post/specialty-hospital-1  /en/work/specialty-hospital  301
+/post/royal-commission-for-riyadh-city-rcrc  /en/work  301
+/portfolio/sudais-villas  /en/work/sudais-villa  301
 
 # Fallbacks for old pages not in the sitemaps
 /portfolio/*  /en/work  301
@@ -582,6 +636,9 @@ https://ar.dao-badran.com/*  https://www.dao-badran.com/ar  301
 /post/service/*  /en/expertise  301
 /post/portfolio-category/*  /en/work  301
 /post/locations/*  /en/contact  301
+/post/job-type/*  /en/careers  301
+/jobs-2/*  /en/careers  301
+/jobs/*  /en/careers  301
 /post/category/*  /en/journal  301
 /post/*  /en/journal  301
 /feed/*  /en/journal  301

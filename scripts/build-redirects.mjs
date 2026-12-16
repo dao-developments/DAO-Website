@@ -10,6 +10,7 @@ const W = JSON.parse(rd('content/work.json'));
 const INS = JSON.parse(rd('content/insights.json'));
 const JOBS = JSON.parse(rd('content/careers.json')).jobs;
 const AW = JSON.parse(rd('content/awards.json')).items;
+const WP = JSON.parse(rd('docs/seo/wp-redirects.json'));
 
 const work = new Set(W.p.map(p => p.s));
 const posts = { en: new Set(INS.en.map(x => x.s)), ar: new Set(INS.ar.map(x => x.s)) };
@@ -27,6 +28,7 @@ const PROJ = {
   'master-plans-for-arbat-darbandikhan-said-sadq': 'arbat-darbandikhan-said-sadq',
   'nabatean-castle-petra': 'movenpick-nabatean-castle-hotel',
   'king-abdul-aziz-mosque-2': 'king-abdul-aziz-mosque',
+  'sudais-villas': 'sudais-villa',
 };
 /* old Arabic-site posts whose slug differs here */
 const POST = {
@@ -40,7 +42,9 @@ const PAGES = {
   projects: 'work', 'projects/jordan': 'work', 'projects/ksa': 'work', 'projects/iraq': 'work', publications: 'publications',
   apply: 'careers', faq: 'contact', news: 'journal', 'who-we-are': 'about', 'awards-recognition': 'awards', careers: 'careers',
   leadership: 'rasem-badran', 'people-of-dao-badran': 'people', contact: 'contact', portfolio: 'work', locations: 'contact',
-  'locations.kml': 'contact', 'post/locations': 'contact', 'post/jobs': 'careers',
+  'locations.kml': 'contact', 'post/locations': 'contact', about: 'about', jobs: 'careers',
+  /* old post pages that were moved to projects (visits in the old site's statistics) */
+  'post/copy-of-al-khore-mosque': 'work/al-khore-mosque', 'post/specialty-hospital-1': 'work/specialty-hospital', 'post/royal-commission-for-riyadh-city-rcrc': 'work', 'post/jobs': 'careers',
 };
 
 /** the new page for an old path (no leading or trailing slash), in language l */
@@ -55,7 +59,7 @@ function target(path, l) {
   if (head === 'post/job-location') return to('careers');
   if (head === 'post/locations' || head === 'locations') return to('contact');
   if (head === 'post/country') return to('work');
-  if (head === 'post/service') return to('expertise');
+  if (head === 'post/service' || head === 'service') return to('expertise');
   if (head === 'post/portfolio-category') return to('work') + '?cat=' + (CAT[last] || last);
   if (head === 'post/category' || head === 'category') return to(last === 'news' ? 'journal' : 'blogs');
   /* posts: /post/<slug> on the English site, /<slug> on the Arabic one */
@@ -84,6 +88,14 @@ for (const u of rd('docs/seo/old-urls-ar.txt').split(/\s+/).filter(Boolean)) {
   if (!to) { missing.push(u); continue; }
   add(`https://ar.dao-badran.com/${enc(path)}`, `https://www.dao-badran.com${to}`, 'ar', u);
 }
+/* the redirects the old sites had set in Yoast, followed to their new page */
+const wpTo = (src, dst, l) => target(dst.replace(/\/$/, ''), l) || target(src, l);
+const AR_URLS = new Set(map.map(m => m[0]));
+for (const [src, dst] of WP.ar) {
+  const to = wpTo(src, dst, 'ar'), u = `https://ar.dao-badran.com/${src}`;
+  if (!to) { missing.push(u); continue; }
+  if (!AR_URLS.has(u + '/')) add(`https://ar.dao-badran.com/${enc(src)}`, `https://www.dao-badran.com${to}`, 'ar', u);
+}
 lines.push('https://ar.dao-badran.com/*  https://www.dao-badran.com/ar  301', '', '# Old English site (www.dao-badran.com)');
 for (const u of rd('docs/seo/old-urls-en.txt').split(/\s+/).filter(Boolean)) {
   const path = decodeURIComponent(new URL(u).pathname).replace(/^\/|\/$/g, '');
@@ -92,11 +104,18 @@ for (const u of rd('docs/seo/old-urls-en.txt').split(/\s+/).filter(Boolean)) {
   if (!to) { missing.push(u); continue; }
   add(`/${enc(path)}`, to, 'en', u);
 }
+for (const [src, dst] of WP.en) {
+  const to = wpTo(src, dst, 'en') || ({ portfolio: '/en/work', 'post/jobs': '/en/careers', post: '/en/journal' })[src.split('/').slice(0, -1).join('/')];
+  if (!to) { missing.push(src); continue; }
+  add(`/${enc(src)}`, to, 'en', `https://www.dao-badran.com/${src}/`);
+}
+for (const src of ['about', 'post/copy-of-al-khore-mosque', 'post/specialty-hospital-1', 'post/royal-commission-for-riyadh-city-rcrc', 'portfolio/sudais-villas'])
+  add(`/${src}`, target(src, 'en'), 'en', `https://www.dao-badran.com/${src}/`);
 /* anything indexed that the sitemaps did not list */
 lines.push('', '# Fallbacks for old pages not in the sitemaps',
   '/portfolio/*  /en/work  301', '/post/award/*  /en/awards  301', '/post/jobs/*  /en/careers  301', '/post/job-location/*  /en/careers  301',
   '/post/country/*  /en/work  301', '/post/service/*  /en/expertise  301', '/post/portfolio-category/*  /en/work  301',
-  '/post/locations/*  /en/contact  301', '/post/category/*  /en/journal  301', '/post/*  /en/journal  301', '/feed/*  /en/journal  301');
+  '/post/locations/*  /en/contact  301', '/post/job-type/*  /en/careers  301', '/jobs-2/*  /en/careers  301', '/jobs/*  /en/careers  301', '/post/category/*  /en/journal  301', '/post/*  /en/journal  301', '/feed/*  /en/journal  301');
 
 if (missing.length) { console.error('No new page for:\n' + missing.join('\n')); process.exit(1); }
 writeFileSync(new URL('../public/_redirects', import.meta.url), lines.join('\n') + '\n');

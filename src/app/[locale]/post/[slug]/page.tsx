@@ -1,5 +1,5 @@
 /* One article (News or Blogs), at the live site's own address (/post/<slug>): the prototype's reader (view "post"). */
-import { alt } from '@/lib/seo';
+import { alt, postDesc } from '@/lib/seo';
 import JsonLd, { crumbs } from '@/components/ui/JsonLd';
 import { articleLD } from '@/lib/seo';
 import type { Metadata } from 'next';
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale) || !getIns(locale).by[slug]) return {};
   const r = postHTML(getIns(locale), slug), other = locale === 'ar' ? 'en' : 'ar';
-  return { title: r.title, description: r.x?.replace(/<[^>]+>/g, ''), openGraph: { images: r.img ? [r.img] : [] },
+  return { title: r.title, description: (locale === 'en' && postDesc(slug)) || r.x?.replace(/<[^>]+>/g, ''), openGraph: { images: r.img ? [r.img] : [] },
     alternates: alt(locale, `/post/${slug}`, getIns(other).by[slug] ? undefined : locale) };
 }
 
