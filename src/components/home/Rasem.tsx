@@ -36,7 +36,7 @@ export default function Rasem({ r, g, l }: { r: Home['rasem']; g: Home['grandMos
         <p className={s.st} data-up>{t(r.tagline, l)}</p>
         <p className={s.p} data-up>{t(r.body, l)}</p>
         <Html as="ul" html={t(r.milestonesHtml, l).replace(/<li>/g, '<li data-up>')} className={s.c} />
-        <a href={`/${l}/rasem-badran`} className={s.a} data-up>{t(r.link, l)}<i aria-hidden /></a>
+        {/* "His story" link removed (client, 16 Dec) */}
       </div>
 
       {/* the winning project: lives inside his pin and fades up in his place */}

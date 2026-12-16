@@ -121,7 +121,8 @@
 .v :global(.wk-sl img),
 .v :global(.sc img),
 .v :global(#hfl2 img){object-position:50% 28%}
-.v :global(.wk-sh){background:linear-gradient(0deg,rgba(8,8,8,.5),rgba(8,8,8,0) 42%),linear-gradient(180deg,rgba(8,8,8,.28),rgba(8,8,8,0) 22%)}
+/* dark bottom (client, 16 Dec): a deep shade under the title and intro so they read on any photo */
+.v :global(.wk-sh){background:linear-gradient(0deg,rgba(14,11,8,.9) 0%,rgba(14,11,8,.72) 24%,rgba(14,11,8,.3) 48%,rgba(14,11,8,0) 66%),linear-gradient(180deg,rgba(14,11,8,.38),rgba(14,11,8,0) 24%)}
 .v :global(.wk-cats){background:var(--c-ivory);color:#2b2b2b}
 .v :global(.wk-cats .lbl.l),
 .v :global(.wk-cats>.lbl){color:#8a8278}

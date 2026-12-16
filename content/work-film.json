@@ -1,10 +1,9 @@
 [
   { "img": "img/al-rajhi-mosque-1.webp", "s": "al-rajhi-mosque" },
-  { "img": "img/royal-art-museum-4-hq.webp", "s": "royal-art-museum" },
   { "img": "img/hon/great-mosque-riyadh.webp", "s": "the-grand-mosque-riyadh", "n": { "en": "The Grand Mosque", "ar": "الجامع الكبير" } },
   { "img": "img/hon/qasr-al-hokm.webp", "n": { "en": "Qasr Al-Hokm", "ar": "قصر الحكم" } },
-  { "img": "img/cultural-walk-3-hq.webp", "s": "dq-cultural-walk" },
-  { "img": "img/az-zal-market-2-hq.webp", "s": "azzal-market-2" },
+  { "img": "img/quba-1-hq.webp", "s": "quba" },
+  { "img": "img/jubbah-1-hq.webp", "s": "jubba-heritage-site" },
   { "img": "img/hon/darin-palace.webp", "n": { "en": "Darin Palace", "ar": "قصر دارين" } },
   { "img": "img/in/kfu-medical-colleges-dusk.webp", "s": "kfu-medical-colleges" }
 ]
