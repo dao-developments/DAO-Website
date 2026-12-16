@@ -32,28 +32,28 @@
  },
  "rasem": {
   "label": {
-   "en": "Founder & Chief Designer",
-   "ar": "المؤسس وكبير المصممين"
+   "en": "Dr. Rasem Badran’s School of Thought",
+   "ar": "المدرسة الفكرية للدكتور راسم بدران"
   },
   "name": {
    "en": "Rasem<br/><em>Badran</em>",
    "ar": "راسم<br/><em>بدران</em>"
   },
   "tagline": {
-   "en": "Architecture rooted in the identity of place.",
-   "ar": "عمارة متجذّرة في هوية المكان."
+   "en": "Architecture rooted in place.",
+   "ar": "عمارة متجذّرة في المكان."
   },
   "body": {
-   "en": "For over five decades, Dr. Rasem Badran has shaped contemporary Arab architecture through a deep understanding of people, culture and the built environment. His approach continues to define the architectural philosophy of Dar Al Omran.",
-   "ar": "على مدى أكثر من خمسة عقود، أسهم الدكتور راسم بدران في تشكيل العمارة العربية المعاصرة من خلال فهم عميق للإنسان والثقافة والبيئة العمرانية، ولا يزال نهجه يحدّد الفلسفة المعمارية لدار العمران."
+   "en": "Dr. Rasem Badran’s approach begins with an understanding of how people live, how climate shapes buildings, and what gives a place its identity. This philosophy guides Dar Al Omran’s work, from the design of a courtyard to the planning of a district.",
+   "ar": "يبدأ نهج الدكتور راسم بدران بفهم طريقة عيش الناس، وكيف يشكّل المناخ المباني، وما الذي يمنح المكان هويته. وتسترشد دار العمران بهذه الفلسفة في أعمالها، من تصميم الفناء إلى تخطيط الحي."
   },
   "milestonesHtml": {
    "en": "<li><b>1979</b>Founded Dar Al Omran</li><li><b>1995</b>Aga Khan<br>Award</li><li><b>2019</b>Tamayouz Lifetime Achievement</li><li><b>2025</b>IAA Career Prize</li>",
    "ar": "<li><b>1979</b>تأسيس دار العمران</li><li><b>1995</b>جائزة الآغا خان للعمارة</li><li><b>2019</b>جائزة تميّز للإنجاز مدى الحياة</li><li><b>2025</b>جائزة مسيرة الأكاديمية الدولية للعمارة</li>"
   },
   "link": {
-   "en": "His story",
-   "ar": "قصته"
+   "en": "School of Thought",
+   "ar": "المدرسة الفكرية"
   },
   "portrait": "/img/rasem/rasem-bw",
   "works": [

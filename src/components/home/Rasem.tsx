@@ -3,6 +3,7 @@
    Server-rendered markup; all motion lives in RasemMotion (one useGSAP scope). */
 import { t, type Locale } from '@/lib/i18n';
 import type { Home } from '@/lib/content';
+import Link from 'next/link';
 import Html from '@/components/ui/Html';
 import FocusImage from '@/components/ui/FocusImage';
 import RasemMotion from './RasemMotion';
@@ -36,7 +37,8 @@ export default function Rasem({ r, g, l }: { r: Home['rasem']; g: Home['grandMos
         <p className={s.st} data-up>{t(r.tagline, l)}</p>
         <p className={s.p} data-up>{t(r.body, l)}</p>
         <Html as="ul" html={t(r.milestonesHtml, l).replace(/<li>/g, '<li data-up>')} className={s.c} />
-        {/* "His story" link removed (client, 16 Dec) */}
+        {/* to the School of Thought page (client, 16 Dec; replaces the "His story" link) */}
+        <Link href={`/${l}/school-of-thought`} prefetch={false} className={s.a} data-up>{t(r.link, l)}<i aria-hidden /></Link>
       </div>
 
       {/* the winning project: lives inside his pin and fades up in his place */}
