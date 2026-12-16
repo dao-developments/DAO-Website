@@ -20,7 +20,11 @@ export default function Disciplines({ c, l }: { c: Home['disciplines']; l: Local
       <div className={s.st} data-mv>
         {c.items.map((d, i) => (
           <div key={i} className={s.img} data-img data-on={i ? undefined : ''}>
-            <FocusImage src={d.image} alt={t(d.credit, l)} sizes="100vw" unoptimized />
+            {'frame' in d && d.frame === 'stage'
+              /* a building model on its own dark ground (client, 16 Dec: "cinematic, not random"): the whole model, minarets
+                 included, sits to the right of the text and its cut edges melt into the ground */
+              ? <div className={s.stage}><FocusImage src={d.image} alt={t(d.credit, l)} sizes="64vw" unoptimized style={{ objectFit: 'contain', objectPosition: '50% 50%' }} /></div>
+              : <FocusImage src={d.image} alt={t(d.credit, l)} sizes="100vw" unoptimized />}
           </div>
         ))}
       </div>

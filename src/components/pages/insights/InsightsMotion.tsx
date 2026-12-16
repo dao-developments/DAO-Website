@@ -5,7 +5,7 @@
    - News: the archive years filter the list
    - an article: its pictures open full-screen (arrow keys, Escape); the back button steps aside at the footer
    - Careers: locations filter the roles; the general application opens over the page
-   - Contact: each office shows its local time; the Riyadh office sketch draws itself
+   - Contact: the Riyadh office sketch draws itself
    - forms check the required fields, then open the visitor's email app with the message ready, as the prototype did */
 import { useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger } from '@/components/motion/gsap';
@@ -109,18 +109,17 @@ export default function InsightsMotion({ className, kind, ar, jobMail, children 
         sent(f); });
     }
 
-    /* Contact: local times, the form, the sketch */
+    /* Contact: the form, the sketch (local times removed, client 16 Dec) */
     let sketch: Promise<SVGPathElement[]> | null = null;
     if (kind === 'contact') {
-      const tick = () => all('[data-tz]').forEach(b => { try { b.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: b.dataset.tz }).format(new Date()); } catch { /* unknown zone */ } });
-      tick(); const iv = setInterval(tick, 20000); offs.push(() => clearInterval(iv));
       const OFF = ['dao-saudia@daralomran.com.sa', 'dao-amman@dao-badran.com', 'dao-iraq@dao-badran.com'];
       const f = one<HTMLFormElement>('#ctForm')!;
       on(f, 'submit', e => { e.preventDefault(); if (!fmCheck(f)) return; const sel = f.elements.namedItem('office') as HTMLSelectElement;
         mailTo({ to: OFF[+sel.value], subject: `Website enquiry · ${val(f, 'name')}`, lines: [`Name: ${val(f, 'name')}`, `Email: ${val(f, 'email')}`, `Phone: ${val(f, 'phone')}`, `Office: ${sel.selectedOptions[0].text}`, '', val(f, 'msg')] });
         one('#ctNote')!.textContent = T('Your email app will open with your message ready to send.', 'سيفتح تطبيق البريد لديك والرسالة جاهزة للإرسال.'); });
-      const sk = one('.ct-sk .sk'); if (sk) sketch = loadSketch(sk);
     }
+    /* the header sketch beside the title (Contact: Kattan Plaza; Careers: the studio desk, client 16 Dec) draws itself */
+    const hsk = one('.ct-sk .sk'); if (hsk) sketch = loadSketch(hsk);
 
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -130,9 +129,10 @@ export default function InsightsMotion({ className, kind, ar, jobMail, children 
       if (kind === 'post') intro.from(all('.po-h > *'), { y: 30, opacity: 0, duration: 1.3, stagger: .08, ease: 'expo.out' }, .2).from(all('.po-f'), { y: 60, opacity: 0, duration: 1.4, ease: 'expo.out' }, .4);
       if (kind === 'job') intro.from(all('.jd-h > *'), { y: 30, opacity: 0, duration: 1.2, stagger: .07, ease: 'expo.out' }, .2).from(all('.jd-ap'), { y: 50, opacity: 0, duration: 1.3, ease: 'expo.out' }, .4);
       if (kind === 'careers') intro.from(all('.jb-l li'), { y: 24, opacity: 0, duration: 1, stagger: .04, ease: 'expo.out' }, .35);
-      if (kind === 'contact') {
-        intro.from(all('.ct-o'), { y: 40, opacity: 0, duration: 1.2, stagger: .1, ease: 'expo.out' }, .3).from(all('.ct-sk figcaption'), { opacity: 0, duration: 1 }, 3.2);
-        sketch?.then(ps => { if (!ps.length) return; gsap.set(ps, { strokeDasharray: 1, strokeDashoffset: 1 }); intro.to(ps, { strokeDashoffset: 0, duration: .5, ease: 'power1.out', stagger: { amount: 3.4 } }, .4); });
+      if (kind === 'contact') intro.from(all('.ct-o'), { y: 40, opacity: 0, duration: 1.2, stagger: .1, ease: 'expo.out' }, .3);
+      if (sketch) {
+        intro.from(all('.ct-sk figcaption'), { opacity: 0, duration: 1 }, 3.2);
+        sketch.then(ps => { if (!ps.length) return; gsap.set(ps, { strokeDasharray: 1, strokeDashoffset: 1 }); intro.to(ps, { strokeDashoffset: 0, duration: .5, ease: 'power1.out', stagger: { amount: 3.4 } }, .4); });
       }
       all('[data-in]').forEach(n => gsap.from(n, { y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: n, start: 'top 90%' } }));
       return whenShown(() => intro.play());

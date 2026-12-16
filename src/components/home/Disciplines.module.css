@@ -8,6 +8,13 @@
 .st { position: absolute; inset: 0; overflow: hidden; }
 .img { position: absolute; inset: 0; opacity: 0; transform: scale(1.1); transition: opacity 1.3s var(--ease), transform 7s cubic-bezier(.2, .6, .2, 1); }
 .img[data-on] { opacity: 1; transform: scale(1); }
+/* a model on its own dark ground (BIM): framed to the right of the text, edges faded into the model's black */
+.img:has(.stage) { background: #0a0908; }
+.stage { position: absolute; right: 2vw; top: 47%; width: min(64vw, 78vh * 5 / 3); aspect-ratio: 5 / 3; transform: translateY(-50%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 96%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 3%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 96%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 3%, #000 84%, transparent 100%); mask-composite: intersect; }
+:global(html[dir='rtl']) .stage { right: auto; left: 2vw; }
+@media (max-width: 900px) { .stage, :global(html[dir='rtl']) .stage { left: 50%; right: auto; top: 34%; width: 130vw; transform: translate(-50%, -50%); } }
 .sh { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(14, 11, 8, .62) 0%, rgba(14, 11, 8, .25) 38%, rgba(14, 11, 8, 0) 62%), linear-gradient(0deg, rgba(14, 11, 8, .72) 0%, rgba(14, 11, 8, .2) 30%, rgba(14, 11, 8, 0) 46%), linear-gradient(180deg, rgba(14, 11, 8, .45) 0%, rgba(14, 11, 8, 0) 22%); }
 
 /* section title, top left; "All expertise" top right */

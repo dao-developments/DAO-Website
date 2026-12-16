@@ -347,10 +347,10 @@
      "en": "Planning cities and communities that reflect local identity, respond to environmental conditions and accommodate future growth.",
      "ar": "تخطيط مدن ومجتمعات تعكس الهوية المحلية، وتستجيب للظروف البيئية، وتستوعب النمو المستقبلي."
     },
-    "image": "/img/al-khandaq-2.webp",
+    "image": "/img/dx/urban-al-waha.webp",
     "credit": {
-     "en": "Al Khandaq · Madinah",
-     "ar": "الخندق · المدينة المنورة"
+     "en": "Al Waha & Salah Eldeen · Riyadh",
+     "ar": "الواحة وصلاح الدين · الرياض"
     }
    },
    {
@@ -362,10 +362,10 @@
      "en": "Creating architecture rooted in the cultural and environmental context of each place, responding to contemporary needs and aspirations.",
      "ar": "ابتكار عمارة متجذّرة في السياق الثقافي والبيئي لكل مكان، تستجيب للاحتياجات والتطلعات المعاصرة."
     },
-    "image": "/img/royal-art-museum-1.webp",
+    "image": "/img/dx/arch-sudais-villa.webp",
     "credit": {
-     "en": "Royal Art Museum · Riyadh",
-     "ar": "متحف الفنون الملكي · الرياض"
+     "en": "Sudais Villa · Saudi Arabia",
+     "ar": "فيلا السديس · السعودية"
     }
    },
    {
@@ -438,6 +438,7 @@
      "ar": "مراجعة التصاميم وتحسينها لرفع الأداء وكفاءة التكلفة وقابلية التنفيذ، مع الحفاظ على الفكرة المعمارية من خلال التنسيق بين التخصصات والنمذجة الرقمية."
     },
     "image": "/img/dx/bim.webp",
+    "frame": "stage",
     "credit": {
      "en": "The Grand Mosque · Building model",
      "ar": "الجامع الكبير · نموذج المبنى"

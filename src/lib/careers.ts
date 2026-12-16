@@ -65,7 +65,7 @@ export const OFFC = [
     a: ['Abu Bakr Arrazi Street, Kattan Plaza\nP.O.Box 8187 – Riyadh 11482\nSaudi Arabia', 'شارع أبو بكر الرازي، كتان بلازا\nص.ب 8187 – الرياض 11482 –\nالمملكة العربية السعودية'],
     t: [['Tel.', 'هاتف', '+966 11 4652189'], ['Fax', 'فاكس', '+966 11 4640081'], ['Mobile', 'موبايل', '966 505 711 677']], e: 'dao-saudia@daralomran.com.sa', q: 'Dar Al Omran Riyadh' },
   { c: ['Amman, Jordan', 'عمان، الأردن'], tz: 'Asia/Amman', co: ['Dar Al Omran Planning, Architecture, Engineering.', 'دار العمران للتخطيط والعمارة والهندسة.'],
-    a: ['Al-Baradah St., P.O.Box 182571-Amman-11118-Jordan', '(29) شارع إبراهيم الخالدي\nص.ب 182571 – عمان – 11118 – الأردن'],
+    a: ['Al-Baradah St.\nP.O.Box 182571 – Amman 11118\nJordan', '(29) شارع إبراهيم الخالدي\nص.ب 182571 – عمان 11118\nالأردن'],
     t: [['Tel', 'هاتف', '+962 65604200'], ['Fax', 'فاكس', '+962 65606606']], e: 'dao-amman@dao-badran.com', q: 'Dar Al Omran Rasem Badran Amman', pid: 'ChIJ95yJK4agHBURd9T66NUGbfo' },
   { c: ['Baghdad, Iraq', 'بغداد، العراق'], tz: 'Asia/Baghdad', co: ['Dar Al Omran Planning, Architecture, Engineering', 'دار العمران للتخطيط والعمارة والهندسة.'],
     a: ['(18) 42 St. Karrada, Baghdad, Iraq', '(18) شارع 42، الكرادة، بغداد، العراق'],
@@ -77,8 +77,7 @@ const SOC = [['YouTube', 'https://www.youtube.com/channel/UCfv9l3B1-o6wQOL8q9nKN
   ['LinkedIn', 'https://sa.linkedin.com/company/dar-al-omran-rasem-badran', 'M6.9 21H3.2V9h3.7zM5 7.4a2.1 2.1 0 1 1 2.2-2.1A2.1 2.1 0 0 1 5 7.4zM21 21h-3.7v-5.8c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1V21H9.4V9h3.5v1.6a3.9 3.9 0 0 1 3.5-1.9c3.7 0 4.4 2.5 4.4 5.6z']];
 const telH = (n: string) => 'tel:+' + n.replace(/\D/g, '');
 export const socHTML = () => SOC.map(s => `<a href="${s[1]}" target="_blank" rel="noopener" aria-label="${s[0]}" title="${s[0]}"><svg viewBox="0 0 24 24"><path d="${s[2]}"/></svg></a>`).join('');
-export const officesHTML = (I: C) => OFFC.map(o => `<div class="ct-o"><div class="tm"><span>${T(I, 'Local time', 'التوقيت المحلي')}</span><b data-tz="${o.tz}" dir="ltr">--:--</b></div>
-    <h2>${T(I, o.c[0], o.c[1])}</h2><div class="co">${T(I, o.co[0], o.co[1])}</div><p class="ad">${T(I, o.a[0], o.a[1])}</p>
+export const officesHTML = (I: C) => OFFC.map(o => `<div class="ct-o"><h2>${T(I, o.c[0], o.c[1])}</h2><div class="co">${T(I, o.co[0], o.co[1])}</div><p class="ad">${T(I, o.a[0], o.a[1])}</p>
     <dl>${o.t.map(t => `<dt>${T(I, t[0], t[1])}</dt><dd><a href="${telH(t[2])}" dir="ltr">${t[2]}</a></dd>`).join('')}</dl>
     <a class="mail" href="mailto:${o.e}">${o.e}</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.q)}${o.pid ? '&query_place_id=' + o.pid : ''}" target="_blank" rel="noopener">${T(I, 'View on map', 'عرض على الخريطة')} <i class="chv"></i></a></div>`).join('');
 export const officeOptions = (I: C) => ([[T(I, 'Amman', 'عمان'), 1], [T(I, 'Riyadh', 'الرياض'), 0], [T(I, 'Baghdad', 'بغداد'), 2]] as [string, number][]);

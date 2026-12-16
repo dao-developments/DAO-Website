@@ -30,7 +30,17 @@ export default function StandardsMotion({ className, id, label, children }: { cl
       const bh = Math.max(44, Math.min(100, .72 * (tw - gap * (ims.length - 1)) / ar));
       ims.forEach(m => { m.style.height = bh.toFixed(1) + 'px'; });
       wrap.style.width = tw + 'px';
-      if (para) para.style.minWidth = '100%';
+      if (para) {
+        para.style.minWidth = '100%';
+        /* the paragraph's lines are ragged, so its box ends past its text: the row is narrowed to the paragraph's longest
+           line (never below the title), so the last logo ends where the text ends (client, 16 Dec). The longest line still
+           fits, so nothing reflows. */
+        const pr = document.createRange(); pr.selectNodeContents(para);
+        const lines = new Map<number, [number, number]>();
+        for (const x of pr.getClientRects()) { const k = Math.round(x.top), v = lines.get(k); lines.set(k, v ? [Math.min(v[0], x.left), Math.max(v[1], x.right)] : [x.left, x.right]); }
+        const pw = Math.max(0, ...[...lines.values()].map(v => v[1] - v[0]));
+        if (pw > 0) wrap.style.width = Math.ceil(Math.max(pw, r.getBoundingClientRect().width)) + 'px';
+      }
     };
     fit();
     let alive = true;
