@@ -1,8 +1,10 @@
 /* The projects explorer's lists, as the prototype built them (reference/app.js V.projects).
    Pure functions over a slim list, so the server sends the first view as HTML and the browser
    rebuilds the same markup when a visitor filters, searches or switches view. */
+import type { Focus } from './cover';
 export type Item = { s: string; n: string; N: string; c: string[]; img?: string; hq?: number; nw?: boolean; loc: string };
-export type WorkData = { ar: boolean; l: string; cats: [string, string][]; covers?: Record<string, string>; p: Item[] };
+/* film: the header slideshow, in order (content/work-film.json): a photo and the name shown under Now showing */
+export type WorkData = { ar: boolean; l: string; cats: [string, string][]; covers?: Record<string, string>; film: { img: string; N: string; f?: Focus }[]; p: Item[] };
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const attr = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -11,11 +13,10 @@ export const catL = (d: WorkData, c: string) => d.cats.find(x => x[0] === c)?.[1
 const href = (d: WorkData, s: string) => `/${d.l}/work/${s}`;
 
 export const counts = (d: WorkData) => { const o: Record<string, number> = {}; d.p.forEach(p => p.c.forEach(c => { o[c] = (o[c] || 0) + 1; })); return o; };
-export const hq = (d: WorkData) => d.p.filter(p => p.hq);
 
-/* only the first cover loads with the page; each next one is fetched while the one before is showing */
-/* the full-screen film keeps the original q90 photos (no second compression on full-screen pictures) */
-export const slidesHTML = (d: WorkData) => hq(d).map((p, k) => `<img ${k ? 'data-src' : 'src'}="${p.img}" alt="">`).join('');
+/* only the first photo loads with the page; each next one is fetched while the one before is showing */
+/* the full-screen film keeps the original photos as they are (no resizing, no second compression) */
+export const slidesHTML = (d: WorkData) => d.film.map((f, k) => `<img ${k ? 'data-src' : 'src'}="${f.img}" alt="">`).join('');
 
 export const catsHTML = (d: WorkData) => {
   const n = counts(d), all = d.p;

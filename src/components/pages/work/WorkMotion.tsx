@@ -1,6 +1,6 @@
 'use client';
 /* The projects explorer: the prototype's V.projects (reference/app.js) in one scope.
-   - hero: the best covers crossfade with a slow push-in, "Now showing" names each
+   - hero: the film (content/work-film.json) crossfades with a slow push-in, "Now showing" names each
    - sectors: the tiles open from the bottom; a tile filters the explorer below
    - explorer: sector chips, search, Gallery / Index; cards open from the bottom as they arrive
    - Index: a small picture follows the pointer over a row
@@ -11,9 +11,12 @@ import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
 import { useLenis } from '@/components/motion/SmoothScroll';
 import { whenShown } from '@/components/motion/pageShown';
-import { listHTML, hq, type WorkData } from '@/lib/workList';
+import { listHTML, type WorkData } from '@/lib/workList';
+import { coverPosition } from '@/lib/cover';
 
 const KEY = 'dao:wkst';
+/* header film (client, 16 Dec): each photo holds 8 s and crossfades over 2.4 s; the push-in lasts until the next has faded in */
+const HOLD = 8, FADE = 2.4;
 
 export default function WorkMotion({ className, d, children }: { className: string; d: WorkData; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
@@ -25,22 +28,27 @@ export default function WorkMotion({ className, d, children }: { className: stri
     const all = <E extends Element = HTMLElement>(s: string) => Array.from(el.querySelectorAll<E>(s));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const offs: (() => void)[] = [];
-    const H = hq(d);
+    const H = d.film;
 
     /* hero film */
     const sl = all<HTMLImageElement>('#wkSl img'), now = one('#wkNow');
+    /* each photo is framed on its focal point, so a roofline is never cut (content/focus.json) */
+    const fit = (k: number) => { const im = sl[k]; if (im?.naturalWidth) im.style.objectPosition = coverPosition(H[k].f, im.naturalWidth, im.naturalHeight, im.clientWidth, im.clientHeight); };
+    const fitAll = () => sl.forEach((_, k) => fit(k));
+    sl.forEach((im, k) => im.addEventListener('load', () => fit(k)));
+    fitAll(); addEventListener('resize', fitAll); offs.push(() => removeEventListener('resize', fitAll));
     const load = (k: number) => { const im = sl[k]; if (im?.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } };
     let si = 0;
     const showS = () => {
       load(si); load((si + 1) % sl.length);
       sl.forEach((im, k) => {
-        if (k === si) { gsap.to(im, { opacity: 1, duration: reduce ? 0 : 1.6, ease: 'power2.out' }); if (!reduce) gsap.fromTo(im, { scale: 1.12 }, { scale: 1, duration: 6.5, ease: 'none' }); }
-        else gsap.to(im, { opacity: 0, duration: reduce ? 0 : 1.6 });
+        if (k === si) { gsap.to(im, { opacity: 1, duration: reduce ? 0 : FADE, ease: 'power2.out' }); if (!reduce) gsap.fromTo(im, { scale: 1.12 }, { scale: 1, duration: HOLD + FADE, ease: 'none' }); }
+        else gsap.to(im, { opacity: 0, duration: reduce ? 0 : FADE });
       });
       now.textContent = H[si].N; si = (si + 1) % sl.length;
     };
     showS();
-    if (!reduce) { const film = setInterval(showS, 5200); offs.push(() => clearInterval(film)); }
+    if (!reduce) { const film = setInterval(showS, HOLD * 1000); offs.push(() => clearInterval(film)); }
 
     /* explorer */
     const out = one('#wkOut'), chips = one('#wkChips');

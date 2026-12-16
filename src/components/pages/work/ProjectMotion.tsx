@@ -4,7 +4,7 @@
    - key figures count up; chapters' rules draw; photos open from the bottom and drift
    - long chapters open as an excerpt with Read more; the gallery strip scrolls with its arrows
    - the chapter bar follows the reading; photos open full-screen (arrow keys, Escape)
-   - at the end the next project holds the screen while a bar fills, then opens it */
+   - the page ends on related work and the footer (the next-project screen was removed at the client's request, 16 Dec) */
 import { useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
@@ -66,17 +66,6 @@ export default function ProjectMotion({ className, imgs, isCase, ar, children }:
     }
     q('img').forEach(i => { const im = i as HTMLImageElement; if (!im.complete) im.addEventListener('load', () => ScrollTrigger.refresh(), { once: true }); });
 
-    /* next project: hold to arrive */
-    const nxA = one<HTMLAnchorElement>('#pjN');
-    if (nxA) {
-      const bar = nxA.querySelector<HTMLElement>('.bar i')!, nim = nxA.querySelector('img');
-      let gone = false;
-      const reduceNow = matchMedia('(prefers-reduced-motion: reduce)').matches;  /* the bar still fills; the picture holds still */
-      ScrollTrigger.create({ trigger: nxA, start: 'top top', end: '+=70%', pin: true, scrub: true,
-        onUpdate: s => { bar.style.transform = `scaleX(${s.progress})`; if (!reduceNow) gsap.set(nim, { scale: 1.15 - .15 * s.progress }); },
-        onLeave: () => { if (!gone) { gone = true; nxA.click(); } } });
-    }
-
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       let intro: gsap.core.Timeline;
@@ -93,10 +82,8 @@ export default function ProjectMotion({ className, imgs, isCase, ar, children }:
           .from(q('.pj-back'), { opacity: 0, x: -20, duration: 1, ease: 'expo.out' }, .6);
         if (imgs[0]) gsap.to(q('.pj-h img'), { yPercent: 14, scale: 1.08, ease: 'none', scrollTrigger: { trigger: one('.pj-h'), start: 'top top', end: 'bottom top', scrub: true } });
         const fb = one('.pj-fb');
-        gsap.from(q('.pj-bd'), { y: 40, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: fb, start: 'top 92%' } });
         gsap.from(q('.pj-meta>div'), { y: 20, opacity: 0, duration: 1.1, stagger: .05, ease: 'expo.out', scrollTrigger: { trigger: fb, start: 'top 88%' } });
         q('.pj-kf .kf').forEach((c, k) => { const st = { trigger: fb, start: 'top 85%' };
-          gsap.from(c.querySelector('.kfs'), { scaleX: 0, duration: 1.6, delay: .3 + k * .12, ease: 'expo.inOut', scrollTrigger: st });
           gsap.from(c.querySelectorAll('.v, .l'), { y: 26, opacity: 0, duration: 1.1, delay: .15 + k * .12, stagger: .08, ease: 'expo.out', scrollTrigger: st });
           const b = c.querySelector<HTMLElement>('b[data-n]');
           if (b) { const n = +b.dataset.n!, dp = +b.dataset.d!, o = { v: 0 };
