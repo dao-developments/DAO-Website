@@ -47,10 +47,12 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
     <HeroMotion className={s.hero} label={t(c.label, l)}>
       <div className={s.stage}>
         <div className={s.media} data-media>
-          {TRIAL ? (
-            // eslint-disable-next-line @next/next/no-img-element
+          {TRIAL ? (<>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={TRIAL} alt="" aria-hidden className={s.amb} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img data-img data-wait src={TRIAL} alt={l === 'ar' ? 'الجامع الكبير' : 'The Grand Mosque'} fetchPriority="high" decoding="async" className={`${s.img} ${s.imgGm}`} />
-          ) : (
+          </>) : (
           <picture>
             <source media={`${PORTRAIT} and ${HI_DPR}`} srcSet={SQ_SET} sizes="67vh" />
             <source media={PORTRAIT} srcSet={SQ_SET} sizes="98vh" />
