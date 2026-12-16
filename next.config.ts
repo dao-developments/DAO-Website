@@ -1,8 +1,9 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* production builds go to their own folder, so a build never breaks a running dev server (both used .next) */
-  distDir: process.env.NODE_ENV === 'production' ? '.next-prod' : '.next',
+  /* local production builds go to their own folder, so a build never breaks a running dev server (both used .next).
+     Netlify (NETLIFY=true) has no dev server and its Next.js adapter expects .next. */
+  distDir: process.env.NODE_ENV === 'production' && !process.env.NETLIFY ? '.next-prod' : '.next',
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 828, 1080, 1440, 1920, 2560, 3200],
