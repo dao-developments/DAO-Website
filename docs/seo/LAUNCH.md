@@ -24,9 +24,8 @@ Plan approved 16 Dec 2026. Same domain, so no Change of Address in Search Consol
 2. Search Console (old site): export Pages > Top pages and Links > Top linked pages. Any URL there that is not in
    `docs/seo/old-urls-*.txt` (PDFs under /wp-content, images) needs a rule or can be left to 404.
 3. Close any job that is no longer open: its JobPosting must not stay live.
-4. Three financial statement PDFs (2022, 2023, 2024 Arabic) are still linked from the old server's /wp-content/uploads.
-   Copy them into the new site and point the links and old URLs at them, or they break when WordPress goes.
-5. Opening hours: the old Yoast Local data has the Baghdad office open 7 days, 09:00 to 17:00. Confirm with the client.
+4. Done 16 Dec: the three financial statement PDFs now live in public/docs; their old /wp-content/uploads URLs redirect there.
+   Baghdad hours (7 days, 09:00 to 17:00) and the Beirut line in llms.txt kept as on the old site, at the client's request.
 
 ## Launch day
 1. After DNS switches, test redirects on the live domain: every line of `public/_redirects` should answer 301 to a 200 page.

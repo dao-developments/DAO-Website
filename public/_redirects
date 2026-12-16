@@ -626,6 +626,9 @@ https://ar.dao-badran.com/*  https://www.dao-badran.com/ar  301
 /post/specialty-hospital-1  /en/work/specialty-hospital  301
 /post/royal-commission-for-riyadh-city-rcrc  /en/work  301
 /portfolio/sudais-villas  /en/work/sudais-villa  301
+/wp-content/uploads/2025/06/Financial-Audited-Statement-2022English-Version.pdf  /docs/Financial-Audited-Statement-2022-English.pdf  301
+/wp-content/uploads/2025/06/Financial-Statement-2023.pdf  /docs/Financial-Statement-2023.pdf  301
+/wp-content/uploads/2026/02/Financial-Statement-2024-Arabic.pdf  /docs/Financial-Statement-2024-Arabic.pdf  301
 
 # Fallbacks for old pages not in the sitemaps
 /portfolio/*  /en/work  301

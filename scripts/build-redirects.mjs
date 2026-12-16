@@ -111,6 +111,10 @@ for (const [src, dst] of WP.en) {
 }
 for (const src of ['about', 'post/copy-of-al-khore-mosque', 'post/specialty-hospital-1', 'post/royal-commission-for-riyadh-city-rcrc', 'portfolio/sudais-villas'])
   add(`/${src}`, target(src, 'en'), 'en', `https://www.dao-badran.com/${src}/`);
+/* the financial statements, moved from WordPress uploads into public/docs */
+for (const [src, to] of [['wp-content/uploads/2025/06/Financial-Audited-Statement-2022English-Version.pdf', '/docs/Financial-Audited-Statement-2022-English.pdf'],
+  ['wp-content/uploads/2025/06/Financial-Statement-2023.pdf', '/docs/Financial-Statement-2023.pdf'], ['wp-content/uploads/2026/02/Financial-Statement-2024-Arabic.pdf', '/docs/Financial-Statement-2024-Arabic.pdf']])
+  add(`/${src}`, to, 'en', `https://www.dao-badran.com/${src}`);
 /* anything indexed that the sitemaps did not list */
 lines.push('', '# Fallbacks for old pages not in the sitemaps',
   '/portfolio/*  /en/work  301', '/post/award/*  /en/awards  301', '/post/jobs/*  /en/careers  301', '/post/job-location/*  /en/careers  301',

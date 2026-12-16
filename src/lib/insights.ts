@@ -30,7 +30,7 @@ const T = (I: { ar: boolean }, en: string, ar: string) => (I.ar ? ar : en);
 const post = (I: Ins, s: string) => `/${I.l}/post/${s}`;
 const docOnly = (x: Item) => !!x.pdf && !x.h.replace(/<[^>]+>/g, '').trim().replace(/Financial Statement 2023\.pdf|Download PDF/g, '').trim();
 const iHref = (I: Ins, x: Item) => (docOnly(x) ? x.pdf! : post(I, x.s));
-const iExt = (I: Ins, x: Item) => (iHref(I, x).startsWith('http') ? ' target="_blank" rel="noopener"' : '');
+const iExt = (I: Ins, x: Item) => (/^http|\.pdf$/.test(iHref(I, x)) ? ' target="_blank" rel="noopener"' : '');
 const IM = (p: string) => '/' + (IM_[p]?.[0] || p);
 const BIG = (p: string) => '/' + (IM_[p]?.[1] || IM_[p]?.[0] || p);
 const thumb = (x: Item) => (x.i ? `<img src="${IM(x.i)}" alt="" loading="lazy">` : `<span class="nim">DAO</span>`);
