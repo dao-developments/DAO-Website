@@ -32,7 +32,7 @@
 .v :global(.wk-sh){position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,8,8,.75),rgba(8,8,8,.1) 50%,rgba(8,8,8,.4))}
 .v :global(.wk-tx){position:absolute;z-index:2;left:var(--pad);bottom:12vh;max-width:760px}
 .v :global(.wk-tx h1){font-size:clamp(3.6rem,10.8vw,12.2rem);line-height:.82;letter-spacing:-.03em;margin:18px 0 30px}
-.v :global(.wk-tx h1 .ln:last-child){padding-left:.5em}
+/* both lines start on the same edge as the label and the intro (client, 16 Dec: the prototype's half-em indent removed) */
 .v :global(.wk-tx h1 em){color:var(--c-orange)}
 .v :global(.wk-tx p){font-size:1.05rem;color:rgba(255,255,255,.82);max-width:32em}
 .v :global(.wk-tx b){font-weight:500;color:#fff}
