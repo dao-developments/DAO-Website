@@ -255,11 +255,6 @@
 .v :global(.pj-r .wg .pc2 small){color:#8a8278}
 .v :global(.pj-r .pc2 .im){background:#e4dccf}
 .v{background:var(--c-ivory)}
-.v :global(.pj-back){position:fixed;z-index:60;left:var(--pad);bottom:clamp(18px,3.5vh,32px);display:inline-flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;border-radius:40px;background:rgba(245,240,233,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#2b2b2b;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;box-shadow:0 6px 24px rgba(0,0,0,.12);transition:background .4s,color .4s,padding .5s var(--ease)}
-.v :global(.pj-back i){position:relative;width:22px;height:1px;background:currentColor;transition:width .5s var(--ease)}
-.v :global(.pj-back i::before){content:'';position:absolute;left:0;top:-4px;width:8px;height:8px;border-left:1px solid;border-bottom:1px solid;transform:rotate(45deg)}
-.v :global(.pj-back:hover){background:var(--c-orange);color:#fff}
-.v :global(.pj-back:hover i){width:34px}
 /* Project data (client, 16 Dec): part of the page, not a panel. No box, borders, corner marks or rulers:
    the key figures sit large on the cream ground, the other facts follow in one quiet line, spaced by air only. */
 .v :global(.pj-fb){background:var(--c-ivory);color:#2b2b2b;padding:clamp(64px,11vh,120px) var(--pad) clamp(24px,4vh,48px)}
@@ -315,7 +310,7 @@
 .v :global(.pj-strip .tr::-webkit-scrollbar){display:none}
 .v :global(.pj-strip .pj-im){flex:0 0 auto;width:auto;height:min(58vh,520px);aspect-ratio:3/2;scroll-snap-align:start}
 .v :global(.pj-st .pj-src){display:inline-flex;margin:clamp(50px,8vh,90px) var(--pad) 0;color:var(--c-orange)}
-@media(max-width:900px){.v :global(.pj-back){bottom:16px}.v :global(.pj-cn){padding-left:var(--pad);overflow-x:auto;white-space:nowrap;gap:22px}.v :global(.pj-a){grid-template-columns:1fr;gap:26px}.v :global(.pj-ah){position:static;display:flex;align-items:baseline;gap:16px}.v :global(.pj-ah .no){font-size:3.4rem}.v :global(.pj-ah h2){margin:0}.v :global(.pj-pair){flex-direction:column}.v :global(.pj-pair .pj-im){flex:none;width:100%}.v :global(.pj-full .pj-im){height:auto;aspect-ratio:4/3}.v :global(.pj-strip .pj-im){height:52vw}}
+@media(max-width:900px){.v :global(.pj-cn){padding-left:var(--pad);overflow-x:auto;white-space:nowrap;gap:22px}.v :global(.pj-a){grid-template-columns:1fr;gap:26px}.v :global(.pj-ah){position:static;display:flex;align-items:baseline;gap:16px}.v :global(.pj-ah .no){font-size:3.4rem}.v :global(.pj-ah h2){margin:0}.v :global(.pj-pair){flex-direction:column}.v :global(.pj-pair .pj-im){flex:none;width:100%}.v :global(.pj-full .pj-im){height:auto;aspect-ratio:4/3}.v :global(.pj-strip .pj-im){height:52vw}}
 .v :global(.pj-ab ul){margin:0 0 1.3em;padding:0;list-style:none}
 .v :global(.pj-ab li){position:relative;padding:10px 0 10px 26px;border-top:1px solid rgba(43,43,43,.1);font-size:clamp(.96rem,1.08vw,1.06rem);line-height:1.6;color:#4a4540}
 .v :global(.pj-ab li::before){content:'';position:absolute;inset-inline-start:2px;width:6px;height:6px;border-right:1.3px solid var(--c-orange);border-bottom:1.3px solid var(--c-orange);transform:rotate(-45deg);top:1.05em}
@@ -342,8 +337,6 @@
 @media(max-width:900px){.v :global(.pj-ab .lead),
 .v :global(.pj-a.big .pj-ab .lead){font-size:1.3rem;line-height:1.38}}
 .v :global(.pc2 b),
-:global(html[dir=rtl]) .v :global(.pj-back){left:auto;right:var(--pad)}
-:global(html[dir=rtl]) .v :global(.pj-back i){transform:scaleX(-1)}
 :global(html[dir=rtl]) .v :global(.pj-ab .bd>p:first-child::first-letter){float:right;margin:.08em 0 0 .1em}
 :global(html[dir=rtl]) .v :global(.pj-ab li){padding:10px 26px 10px 0}
 .v :global(.pj-ab li:dir(rtl)::before){transform:rotate(135deg)}
@@ -362,8 +355,6 @@
 .v :global(.pj-ab .more i::after){transform:rotate(90deg)}
 .v :global(.pj-ab .bd.open .more i::after){transform:rotate(0)}
 .v :global(.pj-ab .more:hover){background:var(--c-orange);border-color:var(--c-orange);color:#fff}
-.v :global(.pj-back){transition:opacity .45s,transform .45s var(--ease),background .4s,color .4s}
-.v :global(.pj-back.away){opacity:0;transform:translateY(12px);pointer-events:none}
 .v :global(.pj-cn a.bk){display:inline-flex;align-items:center;gap:10px;color:#2b2b2b;padding-right:clamp(18px,3vw,44px);margin-right:4px;border-right:1px solid rgba(43,43,43,.15)}
 :global(html[dir=rtl]) .v :global(.pj-cn a.bk){padding-right:0;margin-right:0;padding-left:clamp(18px,3vw,44px);margin-left:4px;border-right:0;border-left:1px solid rgba(43,43,43,.15)}
 .v :global(.pj-cn a.bk i){position:relative;width:18px;height:1px;background:currentColor}
@@ -380,13 +371,23 @@
 :global(html[dir=rtl]) .v :global(.more:hover i){transform:translateX(-4px) rotate(135deg)!important}
 .v :global(.more i::after),
 .v :global(.more i::before){display:none!important}
-.v :global(.pj-back i),
 .v :global(.pj-cn a.bk i){width:6px!important;height:6px!important;background:none!important;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(135deg)!important;flex:none}
-:global(html[dir=rtl]) .v :global(.pj-back i),
 :global(html[dir=rtl]) .v :global(.pj-cn a.bk i){transform:rotate(-45deg)!important}
-.v :global(.pj-back i::before),
-.v :global(.pj-back i::after),
 .v :global(.pj-cn a.bk i::before),
 .v :global(.pj-cn a.bk i::after){display:none!important}
 .v :global(.cs-seq li+li::before){content:''!important;display:inline-block;width:7px;height:7px;border-right:1px solid var(--c-orange);border-bottom:1px solid var(--c-orange);transform:rotate(-45deg)}
 :global(html[dir=rtl]) .v :global(.cs-seq li+li::before){transform:rotate(135deg)}
+
+/* back to the explorer (client, 16 Dec): plain text with the small chevron, at the top of the opening photo, level with the counter */
+.v :global(.pj-bk){position:absolute;z-index:3;left:var(--pad);top:16vh;display:inline-flex;align-items:center;gap:10px;font-family:var(--f-heading);font-weight:600;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--c-ivory);text-shadow:0 1px 14px rgba(0,0,0,.7);transition:color .3s}
+.v :global(.pj-bk i){width:6px;height:6px;border-left:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:rotate(45deg);transition:transform .4s var(--ease)}
+.v :global(.pj-bk:hover){color:var(--c-orange)}
+.v :global(.pj-bk:hover i){transform:translateX(-3px) rotate(45deg)}
+:global(html[dir=rtl]) .v :global(.pj-bk){left:auto;right:var(--pad)}
+:global(html[dir=rtl]) .v :global(.pj-h .ix){right:auto;left:var(--pad);direction:ltr}
+:global(html[dir=rtl]) .v :global(.pj-bk i){transform:rotate(-135deg)}
+:global(html[dir=rtl]) .v :global(.pj-bk:hover i){transform:translateX(3px) rotate(-135deg)}
+:global(html[lang=ar]) .v :global(.pj-bk){font-family:var(--f-arabic);font-size:.85rem;letter-spacing:0}
+.v :global(.pj-h.noimg .pj-bk){top:20vh;color:#2b2b2b;text-shadow:none}
+.v :global(.pj-h.noimg .pj-bk:hover){color:var(--c-orange)}
+.v :global(.cs-hero .pj-bk){z-index:3}

@@ -59,8 +59,7 @@ export default function ProjectMotion({ className, imgs, isCase, ar, children }:
     /* chapter bar */
     const cn = one('.pj-cn');
     if (cn) {
-      const ls = Array.from(cn.querySelectorAll('a:not(.bk)')), pg = cn.querySelector<HTMLElement>('.pg')!, back = one('.pj-back');
-      ScrollTrigger.create({ trigger: one('.pj-st'), start: 'top 70%', end: 'bottom 40%', onToggle: st => back?.classList.toggle('away', st.isActive) });
+      const ls = Array.from(cn.querySelectorAll('a:not(.bk)')), pg = cn.querySelector<HTMLElement>('.pg')!;
       q('.pj-a').forEach((sc, k) => ScrollTrigger.create({ trigger: sc, start: 'top 55%', end: 'bottom 55%', onToggle: st => { if (st.isActive) ls.forEach((l, j) => l.classList.toggle('on', j === k)); } }));
       ScrollTrigger.create({ trigger: one('.pj-st'), start: 'top 60%', end: 'bottom 60%', onUpdate: st => { pg.style.transform = `scaleX(${st.progress})`; } });
     }
@@ -79,7 +78,7 @@ export default function ProjectMotion({ className, imgs, isCase, ar, children }:
       } else {
         intro = gsap.timeline({ paused: true })
           .from(q('.pj-h h1 .ln>span'), { yPercent: 110, duration: 1.4, stagger: .06, ease: 'expo.out' }, .25)
-          .from(q('.pj-back'), { opacity: 0, x: -20, duration: 1, ease: 'expo.out' }, .6);
+          .from(q('.pj-bk'), { opacity: 0, duration: 1, ease: 'power2.out' }, .6);
         if (imgs[0]) gsap.to(q('.pj-h img'), { yPercent: 14, scale: 1.08, ease: 'none', scrollTrigger: { trigger: one('.pj-h'), start: 'top top', end: 'bottom top', scrub: true } });
         const fb = one('.pj-fb');
         gsap.from(q('.pj-meta>div'), { y: 20, opacity: 0, duration: 1.1, stagger: .05, ease: 'expo.out', scrollTrigger: { trigger: fb, start: 'top 88%' } });

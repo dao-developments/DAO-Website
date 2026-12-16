@@ -39,8 +39,10 @@ function caseBlock(b) {
     case 'tl': return `<div class="cs-tl" data-cs><div class="lbl">${b.h}</div><div class="ax" style="grid-template-columns:repeat(${b.items.length},1fr)">${b.items.map(it => `<div class="${(b.hi || []).includes(it[0]) ? 'hi' : (b.ol || []).includes(it[0]) ? 'ol' : ''}"><em>${it[4] || ''}</em><i></i><span>${it[0]}</span></div>`).join('')}</div><ol>${b.items.map(it => `<li class="${(b.hi || []).includes(it[0]) ? 'hi' : (b.ol || []).includes(it[0]) ? 'ol' : ''}"><b>${it[0]}</b><div><h5>${it[1]}</h5><p>${it[2]}</p><small>Source: ${it[3]}</small></div></li>`).join('')}</ol></div>`;
   } return '';
 }
-function caseHTML(c, p) {
-  return `<section class="cs-hero" data-navw><img src="${c.hero}" alt="${c.title}"><div class="sh"></div>
+/* back to the explorer: a plain link at the top of the opening photo, level with the counter (client, 16 Dec: no floating pill) */
+const backA = (l, ar) => `<a class="pj-bk" href="/${l}/work"><i></i>${ar ? 'جميع المشاريع' : 'All projects'}</a>`;
+function caseHTML(c, p, l) {
+  return `<section class="cs-hero" data-navw><img src="${c.hero}" alt="${c.title}"><div class="sh"></div>${backA(l, false)}
     <div class="t"><div class="tg">${c.tag}</div><h1>${c.title.split(' ').map(w => `<span class="ln"><span>${w}</span></span>`).join(' ')}</h1><div class="ar">${c.ar}</div><p class="sb">${c.sub}</p></div>
     ${c.award ? `<div class="aw"><b>${c.award[0]}</b><span>${c.award[1]}</span></div>` : ''}<div class="hc">${c.heroCap || ''}</div></section>
   <section class="cs"><div class="cs-in">
@@ -55,7 +57,7 @@ export function projectHTML(W: Work, L: Locale, slug: string): { html: string; i
   const p = w.by[r.slug], f = facts(p) || Object.assign({}, p.f || {}, p.d ? { d: p.d[0], d2: p.d[1] } : {}), sib = w.p.filter(x => x.c.includes(p.c[0])), i = sib.indexOf(p);
   const imgs = p.img || [], lay = ['w', 'w2', 'f', 'h', 'h'];
   const CS = hasCase(w, p);
-  if (CS) return { html: `<a class="pj-back" href="/${l}/work" aria-label="Back to all projects"><i></i><span>All projects</span></a>` + caseHTML(CASES[p.s], p), imgs, isCase: true };
+  if (CS) return { html: caseHTML(CASES[p.s], p, l), imgs, isCase: true };
   const html = (() => {
   const X = (w.ar && p.xa) || p.x || null, rest = imgs.slice(1), LT = w.ar && !p.xa ? ' dir="ltr" lang="en"' : '';
   const facts = X && X.f.length ? [[T(w, 'Sector', 'القطاع'), p.c.map(c => catL(w, c)).join(' · ')], ...X.f] : [['Sector', p.c.map(c => catL(w, c)).join(' · ')], ...['Location', 'Client', 'Services', 'Area', 'Year', 'Status', 'Award'].filter(k => f[k]).map(k => [k, f[k]])];
@@ -92,8 +94,7 @@ export function projectHTML(W: Work, L: Locale, slug: string): { html: string; i
       <div class="pj-ab">${paras(ps)}</div></section>${i < acts.length - 1 ? media(i) : acts.length === 1 ? media(0) + media(1) : ''}`).join('');
   const left = rest.slice(ri);
   return `
-  <a class="pj-back" href="/${l}/work" aria-label="${T(w, 'Back to all projects', 'العودة إلى جميع المشاريع')}"><i></i><span>${T(w, 'All projects', 'جميع المشاريع')}</span></a>
-  <section class="pj-h${imgs[0] ? '' : ' noimg'}"${imgs[0] ? ' data-navw' : ''}>${imgs[0] ? `<img src="${imgs[0]}" alt="${pN(w, p)}">` : ''}<span class="ix">${pad(i + 1)} / ${pad(sib.length)}</span>
+  <section class="pj-h${imgs[0] ? '' : ' noimg'}"${imgs[0] ? ' data-navw' : ''}>${imgs[0] ? `<img src="${imgs[0]}" alt="${pN(w, p)}">` : ''}${backA(l, w.ar)}<span class="ix">${pad(i + 1)} / ${pad(sib.length)}</span>
     <div class="t"><div class="k">${p.c.map(c => `<a href="/${l}/work?cat=${c}" data-cat="${c}">${catL(w, c)}</a>`).join('')}</div><h1 dir="auto">${pN(w, p).split(' ').map(w => `<span class="ln"><span>${w}</span></span>`).join(' ')}</h1></div></section>
   <section class="pj-fb"${LT}>${kf.length ? `<div class="pj-kf">${kf.map(x => `<div class="kf"><span class="l">${esc(x.k)}</span><span class="v">${x.pre ? `<small>${esc(x.pre)}</small>` : ''}<b${x.n != null ? ` data-n="${x.n}" data-d="${x.dec}"` : ''}>${esc(x.show)}</b>${x.post ? `<small>${esc(x.post)}</small>` : ''}</span></div>`).join('')}</div>` : ''}
     <dl class="pj-meta">${meta.map(([k, v]) => `<div${/servic|الخدمات/i.test(k) ? ' class="w"' : ''}><dt>${esc(k)}</dt><dd>${fv(k, esc(v))}</dd></div>`).join('')}</dl></section>
