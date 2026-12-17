@@ -83,3 +83,17 @@
   .tk button { font-size: 0; padding: 0; }
   .tk button::before { position: static; display: block; margin: 0; }
 }
+
+/* phones (client, 17 Dec: simpler, no pinned scrolling; the award picture ran under the header): one plain block that
+   starts below the header: the picture, then the panel. A swipe or a dot changes the honour. */
+@media (max-width: 760px) {
+  .hon { height: auto; padding: 72px 0 6vh; touch-action: pan-y; }
+  .dk { display: none; }
+  .ph, :global(html[dir='rtl']) .ph { position: relative; inset: auto; width: auto; height: auto; aspect-ratio: 4 / 3; }
+  .pn, :global(html[dir='rtl']) .pn { position: relative; inset: auto; padding: 3vh var(--pad) 0; }
+  .yr { margin-top: 2vh; }
+  /* every honour in the same grid cell, so the block is as tall as the longest one */
+  .aw { height: auto; display: grid; }
+  .aw > div { position: static; grid-area: 1 / 1; }
+  .tk button { padding: 10px 0; }
+}

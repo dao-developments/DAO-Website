@@ -51,7 +51,7 @@
 /* progress: 01 ---- 06 */
 .wk { position: absolute; z-index: 4; left: var(--pad); right: var(--pad); bottom: clamp(30px, 5.5vh, 56px); display: flex; align-items: center; gap: 16px; font-family: var(--f-heading); font-size: .6rem; font-weight: 600; letter-spacing: .24em; color: rgba(245, 240, 233, .45); }
 .wk b { color: var(--c-orange); font-weight: 600; }
-.wk i { position: relative; flex: 1; max-width: 220px; height: 1px; background: rgba(245, 240, 233, .16); overflow: hidden; }
+.wk > i { position: relative; flex: 1; max-width: 220px; height: 1px; background: rgba(245, 240, 233, .16); overflow: hidden; }
 .wk s { position: absolute; inset: 0; height: 1px; background: var(--c-orange); transform-origin: 0 50%; transform: scaleX(0); text-decoration: none; }
 
 /* sinks into the warm ground as Honours arrives */
@@ -76,6 +76,26 @@
   .no { font-size: 2.6rem; margin-bottom: 14px; }
   .pl { margin-top: 0; }
   .tx p { display: none; }
+}
+.pv { display: none; }
+@media (max-width: 760px) {
+  /* phones (client, 17 Dec: simpler, no pinned scrolling; "just show the image, not the drawing"): one plain block:
+     the title, the photograph at its own proportions, the project's words, then the chevrons and the count.
+     A swipe or a chevron changes the project. */
+  .sel { height: auto; padding: 11vh 0 6vh; touch-action: pan-y; }
+  .hd { position: relative; left: auto; right: auto; top: auto; margin: 0 var(--pad); }
+  .g { position: relative; inset: auto; display: block; padding: 0 var(--pad); margin-top: 3vh; }
+  .fr { height: auto; aspect-ratio: 4 / 3.2; }
+  .m, :global(html[dir='rtl']) .m { inset: 0; }
+  .sk, .st, .pp { display: none; }
+  .pj { transition: opacity .6s var(--ease); }
+  .pj img { -webkit-mask-image: none; mask-image: none; transform: none !important; }
+  /* the words: every project in the same grid cell, so the block is as tall as the longest one */
+  .tx { display: grid; min-height: 0; margin-top: 3vh; }
+  .tx > a { position: static; transform: none; grid-area: 1 / 1; }
+  .wk { position: relative; left: auto; right: auto; bottom: auto; margin: 4vh var(--pad) 0; gap: 12px; }
+  .pv { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: 0 -10px; background: none; border: 0; padding: 0; color: var(--c-ivory); cursor: pointer; }
+  .pv i { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tx > a > *, .st b { transition: none !important; }

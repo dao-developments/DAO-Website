@@ -12,6 +12,7 @@ import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
 import { useLenis } from '@/components/motion/SmoothScroll';
 import { openWalkthrough } from '@/components/walkthrough/open';
+import { FULL, PHONE, PHONE_MOTION } from '@/components/motion/media';
 
 export default function RasemMotion({ className, id, label, children }: { className: string; id: string; label: string; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
@@ -28,7 +29,7 @@ export default function RasemMotion({ className, id, label, children }: { classN
     const sk = q('[data-sk]')[0] as HTMLElement;
     let drawn: (() => void) | null = null;
     const io = new IntersectionObserver(es => {
-      if (!es.some(e => e.isIntersecting)) return;
+      if (!es.some(e => e.isIntersecting) || matchMedia(PHONE).matches) return; /* phones do not show the sketch */
       io.disconnect();
       fetch('/img/gm-hq.svg').then(r => r.text()).then(svg => { if (!el.isConnected) return; sk.innerHTML = svg; drawn?.(); }).catch(() => {});
     }, { rootMargin: '200% 0px' });
@@ -56,7 +57,12 @@ export default function RasemMotion({ className, id, label, children }: { classN
     goBtn.addEventListener('click', openWalkthrough);
 
     const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    /* phones (client, 17 Dec): no pin; his page and the Grand Mosque are two plain blocks that fade up once as they arrive */
+    mm.add(PHONE_MOTION, () => {
+      [q('[data-ph]')[0], q('[data-in]')[0], q('[data-gt]')[0], q('[data-gimg]')[0]?.closest('figure')].forEach(t => t && gsap.fromTo(t, { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 1, ease: 'power2.out', scrollTrigger: { trigger: t, start: 'top 88%', once: true } }));
+    });
+    mm.add(FULL, () => {
       /* ---- arrival, played once ---- */
       gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 85%' } })
         /* the portrait arrives as on his own page (app.js V['rasem-badran']): it opens from the bottom and settles from a

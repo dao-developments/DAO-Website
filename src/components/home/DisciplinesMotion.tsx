@@ -10,6 +10,7 @@ import { useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
 import { useLenis } from '@/components/motion/SmoothScroll';
+import { FULL, SIMPLE, onSwipe } from '@/components/motion/media';
 
 export default function DisciplinesMotion({ className, id, label, children }: { className: string; id: string; label: string; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
@@ -45,7 +46,7 @@ export default function DisciplinesMotion({ className, id, label, children }: { 
     tabs.forEach(b => b.addEventListener('click', click));
 
     const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add(FULL, () => {
       const pin = ScrollTrigger.create({
         trigger: el, start: 'top top', end: () => '+=' + innerHeight * .75 * (N - 1), pin: true, anticipatePin: 1,
         onUpdate: s => show(Math.round(s.progress * (N - 1))),
@@ -65,7 +66,8 @@ export default function DisciplinesMotion({ className, id, label, children }: { 
         scrollTrigger: { start: () => pin.end, end: () => pin.end + innerHeight, scrub: true, invalidateOnRefresh: true } });
       return () => { go = i => show(i); };
     });
-    mm.add('(prefers-reduced-motion: reduce)', () => { gsap.set(q('[data-tp]'), { opacity: 0 }); });
+    /* phones and reduced motion: no pin; a swipe or a tab changes the discipline in place (client, 17 Dec) */
+    mm.add(SIMPLE, () => { gsap.set(q('[data-tp]'), { opacity: 0 }); return onSwipe(el, d => show(Math.min(N - 1, Math.max(0, k0 + d)))); });
 
     return () => tabs.forEach(b => b.removeEventListener('click', click));
   }, { scope: root });

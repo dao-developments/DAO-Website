@@ -10,6 +10,7 @@
 import { useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
+import { FULL } from '@/components/motion/media';
 
 export default function StandardsMotion({ className, id, label, children }: { className: string; id: string; label: string; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
@@ -48,7 +49,7 @@ export default function StandardsMotion({ className, id, label, children }: { cl
     addEventListener('resize', fit);
 
     const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add(FULL, () => { /* phones: no pin, nothing moves (client, 17 Dec) */
       gsap.fromTo(q('[data-h] > *'), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.3, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 65%' } });
       const pin = ScrollTrigger.create({ trigger: el, start: 'top top', end: '+=60%', pin: true });
       /* created after the pin with the section as trigger, as the prototype: it runs from the section's arrival

@@ -5,6 +5,7 @@ import { t, type Locale } from '@/lib/i18n';
 import type { Home } from '@/lib/content';
 import Html from '@/components/ui/Html';
 import FocusImage from '@/components/ui/FocusImage';
+import Chevron from '@/components/ui/Chevron';
 import SelectedWorkMotion from './SelectedWorkMotion';
 import s from './SelectedWork.module.css';
 
@@ -42,7 +43,12 @@ export default function SelectedWork({ c, l }: { c: Home['selectedWork']; l: Loc
           ))}
         </div>
       </div>
-      <div className={s.wk} data-in aria-hidden><b data-n>01</b><i><s data-bar /></i><span>{pad(n)}</span></div>
+      <div className={s.wk} data-in>
+        {/* phones: the previous and next project (with a swipe); hidden on larger screens, where the scroll moves through them */}
+        <button type="button" className={s.pv} data-prev aria-label={l === 'ar' ? 'المشروع السابق' : 'Previous project'}><Chevron dir="back" /></button>
+        <b data-n aria-hidden>01</b><i aria-hidden><s data-bar /></i><span aria-hidden>{pad(n)}</span>
+        <button type="button" className={s.pv} data-next aria-label={l === 'ar' ? 'المشروع التالي' : 'Next project'}><Chevron /></button>
+      </div>
       <div className={s.pp} data-pp aria-hidden />
     </SelectedWorkMotion>
   );

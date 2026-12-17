@@ -12,6 +12,7 @@
 import { useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
+import { FULL, SIMPLE } from '@/components/motion/media';
 import s from './Offices.module.css';
 
 type Pt = [number, number];
@@ -31,7 +32,8 @@ export default function OfficesMotion({ className, id, label, words, footer, chi
   useSectionMotion((_, contextSafe) => {
     const el = root.current!;
     const q = gsap.utils.selector(el);
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* phones and reduced motion: no dive; the map is drawn, the footer simply follows (client, 17 Dec) */
+    const reduce = window.matchMedia(SIMPLE).matches;
     const stage = q('[data-stage]')[0] as HTMLElement, svg = el.querySelector('[data-svg]') as SVGSVGElement, mapEl = q('[data-map]')[0] as HTMLElement;
     const gate = q('[data-gate]')[0] as HTMLElement, ring = q('[data-ring]')[0] as HTMLElement;
     const lis = q('[data-cities] li') as HTMLLIElement[], ul = q('[data-cities]')[0] as HTMLElement;
@@ -156,7 +158,7 @@ export default function OfficesMotion({ className, id, label, words, footer, chi
     };
 
     const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add(FULL, () => {
       gate.inert = true;
       /* on a phone the section is taller than the screen: the pin holds its bottom edge, so the whole of it is seen */
       const pin = ScrollTrigger.create({ trigger: el, start: () => el.offsetHeight > innerHeight + 1 ? 'bottom bottom' : 'top top', end: '+=55%', pin: true, scrub: true,
@@ -173,7 +175,7 @@ export default function OfficesMotion({ className, id, label, words, footer, chi
       });
       return () => { gate.inert = false; gate.removeAttribute('data-open'); open = false; gate.style.clipPath = ''; ftw.forEach(w => { w.style.opacity = ''; w.style.transform = ''; }); };
     });
-    mm.add('(prefers-reduced-motion: reduce)', () => { gate.inert = false; gate.setAttribute('data-open', ''); });
+    mm.add(SIMPLE, () => { gate.inert = false; gate.setAttribute('data-open', ''); });
 
     const onResize = () => measure();
     addEventListener('resize', onResize);

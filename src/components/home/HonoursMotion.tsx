@@ -11,6 +11,7 @@ import { useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
 import { useLenis } from '@/components/motion/SmoothScroll';
+import { FULL, SIMPLE, PHONE, onSwipe } from '@/components/motion/media';
 
 const clamp01 = (v: number) => v < 0 ? 0 : v > 1 ? 1 : v;
 const eio = (t: number) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -26,7 +27,8 @@ export default function HonoursMotion({ className, id, label, years, children }:
     const el = root.current!;
     const q = gsap.utils.selector(el);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const m = reduce ? 0 : 1; /* durations x0 under reduced motion: every change is instant */
+    /* durations x0 under reduced motion: every change is instant; phones get shorter changes (client, 17 Dec: fewer animations) */
+    const m = reduce ? 0 : matchMedia(PHONE).matches ? .55 : 1;
     const N = years.length;
     const bgs = q('[data-bg]') as HTMLElement[], aws = q('[data-aw]') as HTMLElement[], crs = q('[data-cr]') as HTMLElement[];
     const tks = q('[data-tk]') as HTMLButtonElement[], dg = q('[data-dg]') as HTMLElement[];
@@ -77,7 +79,7 @@ export default function HonoursMotion({ className, id, label, years, children }:
     tks.forEach(t => t.addEventListener('click', click));
 
     const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add(FULL, () => {
       const pin = ScrollTrigger.create({ trigger: el, start: 'top top', end: '+=' + N * 30 + '%', pin: true, onUpdate: s => upd(s.progress) });
       upd(0);
       go = k => {
@@ -94,7 +96,11 @@ export default function HonoursMotion({ className, id, label, years, children }:
         scrollTrigger: { start: () => pin.end, end: () => pin.end + innerHeight * .55, scrub: true } });
       return () => { go = k => { setV(years[k]); show(k); }; };
     });
-    mm.add('(prefers-reduced-motion: reduce)', () => { setV(years[0]); pr.style.transform = `scaleX(${1 / N})`; show(0); });
+    /* phones and reduced motion: no pin; a swipe or a year on the timeline changes the honour in place (client, 17 Dec) */
+    mm.add(SIMPLE, () => {
+      setV(years[0]); pr.style.transform = `scaleX(${1 / N})`; show(0);
+      return onSwipe(el, d => { const k = Math.min(N - 1, Math.max(0, ci + d)); if (k !== ci) go(k); });
+    });
 
     return () => tks.forEach(t => t.removeEventListener('click', click));
   }, { scope: root });

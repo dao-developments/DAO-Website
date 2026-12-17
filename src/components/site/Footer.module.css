@@ -45,6 +45,9 @@
   .cap { display: none; }
   /* phones (client, 17 Dec: no text over the photos): the words fill the screen here, so the photo shows only above
      them and the ground is near solid behind every line */
+  /* the words decide the height, so a long Arabic address never pushes the title off the top */
+  .ft { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
+  .in { position: relative; left: auto; right: auto; padding: 14vh var(--pad) 30px; }
   .ft::before { background: linear-gradient(0deg, #231d14 0%, rgba(35, 29, 20, .96) 72%, rgba(35, 29, 20, .7) 86%, rgba(35, 29, 20, .2) 100%); }
 }
 

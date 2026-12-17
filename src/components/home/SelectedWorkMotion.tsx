@@ -12,6 +12,7 @@
 import { useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
+import { PHONE, onSwipe } from '@/components/motion/media';
 
 type Stroke = SVGPathElement & { s0: number; v: number };
 const PRE = .48;
@@ -23,7 +24,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 export default function SelectedWorkMotion({ className, id, label, sketches, children }: { className: string; id: string; label: string; sketches: string[]; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
 
-  useSectionMotion(() => {
+  useSectionMotion((_, contextSafe) => {
     const el = root.current!;
     const q = gsap.utils.selector(el);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,7 +65,7 @@ export default function SelectedWorkMotion({ className, id, label, sketches, chi
     /* the sketches (about 70 KB each before compression) load once the section is within two screens */
     let dead = false;
     const io = new IntersectionObserver(es => {
-      if (!es.some(e => e.isIntersecting)) return;
+      if (!es.some(e => e.isIntersecting) || matchMedia(PHONE).matches) return; /* phones show the photographs only */
       io.disconnect();
       sketches.forEach((src, i) => src && fetch(src).then(r => r.text()).then(svgText => {
         if (dead) return;
@@ -78,14 +79,28 @@ export default function SelectedWorkMotion({ className, id, label, sketches, chi
     }, { rootMargin: '200% 0px' });
     io.observe(el);
 
-    const pin = ScrollTrigger.create({ trigger: el, start: 'top top', end: () => '+=' + innerHeight * .9 * N, pin: true,
-      onUpdate: s => draw(s.progress), onRefresh: s => draw(s.progress) });
-    const sp = el.parentElement?.classList.contains('pin-spacer') ? el.parentElement : el;
-    ScrollTrigger.create({ trigger: sp, start: 'top 55%', end: 'top top', onUpdate: s => { if (pin.progress <= 0) show(s.progress * PRE); } });
-    show(0);
-
     const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    /* phones (client, 17 Dec): no pin and no drawing; one finished project at a time, changed by a swipe or the
+       small chevrons */
+    mm.add(PHONE, () => {
+      let k = 0;
+      const to = (i: number) => { k = Math.min(N - 1, Math.max(0, i)); drawX(k + .9); };
+      to(0);
+      const prev = contextSafe!(() => to(k - 1)), next = contextSafe!(() => to(k + 1));
+      const [pb, nb] = [q('[data-prev]')[0], q('[data-next]')[0]];
+      pb.addEventListener('click', prev); nb.addEventListener('click', next);
+      const off = onSwipe(el, d => to(k + d));
+      return () => { off(); pb.removeEventListener('click', prev); nb.removeEventListener('click', next); };
+    });
+    /* larger screens: the pin (reduced motion too, where each project is shown finished); the arrival only with motion */
+    mm.add({ desk: '(min-width: 761px)', motion: '(prefers-reduced-motion: no-preference)' }, ctx => {
+      if (!ctx.conditions?.desk) return; /* this runs when either condition holds */
+      const pin = ScrollTrigger.create({ trigger: el, start: 'top top', end: () => '+=' + innerHeight * .9 * N, pin: true,
+        onUpdate: s => draw(s.progress), onRefresh: s => draw(s.progress) });
+      const sp = el.parentElement?.classList.contains('pin-spacer') ? el.parentElement : el;
+      ScrollTrigger.create({ trigger: sp, start: 'top 55%', end: 'top top', onUpdate: s => { if (pin.progress <= 0) show(s.progress * PRE); } });
+      show(0);
+      if (!ctx.conditions.motion) return;
       gsap.fromTo([...q('[data-hd] > *'), ...q('[data-in]')], { y: 30, opacity: 0 },
         { y: 0, opacity: 1, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 70%' } });
       /* in: the title and the picture rise out of the warm ground */

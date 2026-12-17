@@ -92,8 +92,12 @@
   .key { display: none; }
 }
 
-/* reduced motion: no dive; the footer simply follows the section */
+/* reduced motion and phones (client, 17 Dec): no dive; the footer simply follows the section */
 @media (prefers-reduced-motion: reduce) {
   .gate { position: relative; clip-path: none; }
   .cl li, .dt { transition: none; }
+}
+@media (max-width: 760px) {
+  .gate { position: relative; clip-path: none; }
+  .ring { display: none; }
 }

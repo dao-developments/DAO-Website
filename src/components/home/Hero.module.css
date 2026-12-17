@@ -124,3 +124,14 @@ html[lang='ar'] .st { line-height: 1.55; }
   .nextIn { transform: none; }
   .in { visibility: visible; }
 }
+
+/* ---- phones (client, 17 Dec: simpler, no pinned scrolling): the photo is the first screen, the statement a plain
+   block on the ground below it; the interior photo and its veils are not used ---- */
+@media (max-width: 760px) {
+  .hero { height: auto; background: var(--c-ground); }
+  .stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+  .scene { position: relative; inset: auto; }
+  .next, .veil, .out { display: none; }
+  .in { position: relative; inset: auto; visibility: visible; pointer-events: auto; padding: 12vh var(--pad) 10vh; }
+  .w { opacity: 1; }
+}

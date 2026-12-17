@@ -78,7 +78,7 @@
 .gph figcaption { position: absolute; right: var(--pad); bottom: clamp(26px, 5vh, 48px); margin: 0; z-index: 2; font-size: .56rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(245, 240, 233, .6); }
 
 /* --- before JS: the Grand Mosque waits under Rasem (only when motion is on; reduced motion shows both, one after the other) --- */
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
   .gmi { opacity: 0; visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -138,4 +138,15 @@
   .gf { margin-top: 2.4vh; grid-template-columns: 1fr 1fr; row-gap: 18px; }
   .gf > div { border: 0; }
   .ga { margin-top: 3vh; }
+}
+
+/* --- phones (client, 17 Dec: simpler, no pinned scrolling): his page, then the Grand Mosque below it, as plain blocks --- */
+@media (max-width: 760px) {
+  .rb { height: auto; padding-top: 72px; }
+  .ph { flex: none; height: 46vh; height: 46svh; min-height: 0; }
+  .in { padding-bottom: 8vh; }
+  .sk { display: none; }
+  .gmi { position: relative; inset: auto; min-height: 0; opacity: 1; visibility: visible; }
+  .gw { padding-bottom: 8vh; }
+  .skip { display: none; }
 }

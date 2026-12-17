@@ -10,6 +10,7 @@
    writes, no live CSS blur (pre-blurred copies are faded in instead). */
 import { useRef, type ReactNode } from 'react';
 import { gsap, useGSAP } from '@/components/motion/gsap';
+import { FULL } from '@/components/motion/media';
 
 const HK = 2.1 / 1.7;   // the prototype maps the pin onto p = 0 ... 1.235
 const IO = 'power2.inOut'; // = the prototype's cubic ease-in-out
@@ -20,7 +21,7 @@ export default function HeroMotion({ className, label, children }: { className: 
   useGSAP(() => {
     const el = root.current!;
     const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add(FULL, () => { /* phones: no pin; the statement is a plain block under the photo (Hero.module.css) */
       const q = gsap.utils.selector(el);
 
       /* ---- intro ----
