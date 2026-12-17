@@ -12,6 +12,9 @@
 .w { color: var(--c-ivory); }
 .w.solid { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .w::after { opacity: 0; }
+/* phones (client, 17 Dec): the page scrolls freely under the header, so once scrolled it gets the ground behind it
+   and never sits on a photo or on text */
+@media (max-width: 760px) { .w.solid { background: rgba(35, 29, 20, .94); } }
 
 .logo { position: relative; display: block; height: 46px; width: 116px; }
 .logo img { position: absolute; left: 0; top: 0; height: 100%; width: auto; transition: opacity .4s; }

@@ -90,7 +90,7 @@
   .tx p:last-child { font-size: .92rem; line-height: 1.55; text-shadow: none; }
   /* seven short numbered bars (the names were cut off at the screen's edges); tapping one shows it */
   .nav { position: relative; left: auto; right: auto; bottom: auto; margin: 4vh var(--pad) 0; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; overflow: visible; }
-  .nav button { font-size: 0; padding-top: 10px; }
+  .nav button { font-size: 0; padding: 10px 0 12px; }
   .nav button b { font-size: .6rem; margin: 0; }
   .nav button[data-on] i { transition: transform .4s var(--ease); }
 }

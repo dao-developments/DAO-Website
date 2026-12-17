@@ -95,5 +95,7 @@
   /* every honour in the same grid cell, so the block is as tall as the longest one */
   .aw { height: auto; display: grid; }
   .aw > div { position: static; grid-area: 1 / 1; }
-  .tk button { padding: 10px 0; }
+  /* each dot gets a finger-sized tap area (the dot itself stays 5 px) */
+  .tk { margin-bottom: 4px; }
+  .tk button { flex: 1 1 0; height: 32px; display: flex; align-items: center; justify-content: center; padding: 0; }
 }
