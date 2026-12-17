@@ -14,6 +14,7 @@
 .awp { background: var(--c-ivory); color: #2b2b2b; padding: clamp(80px, 12vh, 140px) var(--pad) clamp(40px, 6vh, 70px); }
 .cs .awp { padding-left: 0; padding-right: 0; background: none; }
 .awp-in { max-width: 1440px; margin: 0 auto; }
+.awp .awp-in .lbl { color: #8a8278; }
 .awp .awp-in h3 { font-size: clamp(1.44rem, 2.45vw, 2.45rem); margin: 16px 0 40px; color: #2b2b2b; }
 .awp .awp-in h3 em { font-style: normal; font-weight: 300; color: var(--c-orange); }
 .awg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 22px; }
@@ -26,6 +27,7 @@
 .awg.n1 { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 .awg.n1 .awc { display: contents; }
 .awg.n1 .awf { align-self: start; }
+.awg.n1:has(.awf.whole) { grid-template-columns: minmax(0, .45fr) minmax(0, 1fr); }
 .awg.n1 .awc .awt { align-self: center; padding: 0; }
 .awg.n1 .awc .awt h4 { font-size: clamp(1.2rem, 1.7vw, 1.6rem); }
 /* awards without a picture: a quiet list under the cards */
