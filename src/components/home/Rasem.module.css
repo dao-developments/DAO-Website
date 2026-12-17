@@ -108,17 +108,22 @@
 
 /* --- phones and narrow tablets --- */
 @media (max-width: 900px) {
-  .ph { right: 0; left: 0; height: 56vh; top: 4vh; bottom: auto; justify-content: center; }
+  /* phones (client, 17 Dec: "text over his face"): his portrait takes the space above the words and fades into the
+     ground; the words sit below his chin, never on him. One column: portrait, then the words, both in the flow. */
+  .rb { display: flex; flex-direction: column; padding-top: 72px; }
+  .ph, :global(html[dir='rtl']) .ph { position: relative; inset: auto; flex: 1 1 0; min-height: 30svh; height: auto; justify-content: center; }
   .fr { height: 100%; }
-  .ph::before { width: 46vh; height: 46vh; margin-left: -23vh; }
-  :global(html[dir='rtl']) .ph { left: 0; }
-  .in { width: auto; right: var(--pad); justify-content: flex-end; padding-bottom: 8vh; }
-  :global(html[dir='rtl']) .in { left: var(--pad); }
+  .ph::before { top: 4%; height: 84%; width: auto; aspect-ratio: 1; left: 50%; margin-left: 0; transform: translateX(-50%); }
+  .in, :global(html[dir='rtl']) .in { position: relative; inset: auto; flex: none; width: auto; height: auto; justify-content: flex-start; padding: 0 var(--pad) 5svh; }
+  .in::before, :global(html[dir='rtl']) .in::before { left: 0; right: 0; top: -6vh; bottom: 0; }
   .c { display: none; }
   .sk { width: 120%; top: auto; bottom: 0; }
-  .name { margin: 14px 0 18px; }
-  .p { margin-bottom: 24px; }
-  .a { margin-top: 96px; }
+  .name { margin: 10px 0 14px; font-size: clamp(2.6rem, 12vw, 3.4rem); }
+  .st { margin-bottom: 10px; }
+  .p { font-size: .95rem; line-height: 1.6; margin-bottom: 14px; }
+  .a { margin-top: 0; }
+  /* no 3D walkthrough on phones (client, 17 Dec): the button is not offered, so its code never loads */
+  .go { display: none; }
   .gmi { align-items: flex-start; }
   .gw { grid-template-columns: 1fr; gap: 40px; padding: calc(34vh + 8px) var(--pad) 4vh; }
   .gph { height: 34vh; width: auto; left: 0; right: 0; bottom: auto; }

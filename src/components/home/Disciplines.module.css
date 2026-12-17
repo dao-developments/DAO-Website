@@ -72,9 +72,23 @@
   .cap, .all { display: none; }
 }
 @media (max-width: 760px) {
-  .tx, :global(html[dir='rtl']) .tx { left: var(--pad); right: var(--pad); width: auto; }
-  .tx h3 { font-size: clamp(1.9rem, 9vw, 2.7rem); }
-  .tx p:last-child { font-size: .95rem; }
+  /* phones (client, 17 Dec: no text over the photos): title on the ground at the top, the photo in a band below it
+     that fades into the ground, then the discipline's words on the ground, then the numbered bars */
+  .dx { background: var(--c-ground); }
+  .top { top: 11svh; }
+  .st { top: 21svh; bottom: auto; height: 38svh;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 80%, transparent 100%); }
+  .stage, :global(html[dir='rtl']) .stage { top: 50%; width: 112vw; }
+  .sh { display: none; }
+  .tx, :global(html[dir='rtl']) .tx { left: var(--pad); right: var(--pad); width: auto; top: 60svh; bottom: auto; }
+  .tx > div, :global(html[dir='rtl']) .tx > div { top: 0; bottom: auto; }
+  .no { margin-bottom: 10px; }
+  .tx h3 { font-size: clamp(1.6rem, 7.6vw, 2.2rem); margin-bottom: 12px; text-shadow: none; }
+  .tx p:last-child { font-size: .92rem; line-height: 1.55; text-shadow: none; }
+  /* the tabs become seven short numbered bars (the names were cut off at the screen's edges) */
+  .nav { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; overflow: visible; bottom: 3svh; }
+  .nav button { font-size: 0; padding-top: 10px; }
+  .nav button b { font-size: .6rem; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .img, .tx > div, .cap span, .nav button i { transition: none !important; }

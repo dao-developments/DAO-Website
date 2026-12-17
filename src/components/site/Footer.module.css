@@ -43,6 +43,9 @@
   .g a { overflow-wrap: anywhere; }
   .big { font-size: clamp(2.2rem, 11vw, 3.2rem); margin-bottom: 4vh; }
   .cap { display: none; }
+  /* phones (client, 17 Dec: no text over the photos): the words fill the screen here, so the photo shows only above
+     them and the ground is near solid behind every line */
+  .ft::before { background: linear-gradient(0deg, #231d14 0%, rgba(35, 29, 20, .96) 72%, rgba(35, 29, 20, .7) 86%, rgba(35, 29, 20, .2) 100%); }
 }
 
 /* every page but home: a compact band, the links only (prototype: body:not(.is-home) #ft) */

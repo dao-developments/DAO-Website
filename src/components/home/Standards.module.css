@@ -29,6 +29,16 @@
   .wrap { width: auto; }
   .g { flex-wrap: wrap; justify-content: flex-start; row-gap: 30px; }
 }
+@media (max-width: 760px) {
+  /* phones (client, 17 Dec: no text over the photos): the photo is a band at the top that fades into the ground;
+     the words and badges sit below it on the ground, the credit at the foot of the photo */
+  .iso { align-items: flex-start; }
+  .bg { bottom: auto; height: 32svh; }
+  .sh { background: linear-gradient(180deg, #231d14 0, rgba(35, 29, 20, .3) 8svh, rgba(35, 29, 20, .1) 18svh, #231d14 32svh, #231d14 100%); }
+  .in { padding: 32svh var(--pad) 6svh; }
+  .h { margin-bottom: 4svh; }
+  .cr, :global(html[dir='rtl']) .cr { top: calc(32svh - 40px); bottom: auto; }
+}
 @media (prefers-reduced-motion: reduce) {
   .bgi { transform: none; }
   .b { transition: none; }

@@ -71,9 +71,9 @@
 
 @media (max-width: 900px) {
   .g { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 46px; padding: clamp(200px, 26vh, 240px) var(--pad) 110px; }
-  .tx { min-height: 150px; }
-  .no { position: absolute; right: 0; top: -6px; font-size: 3.2rem; }
-  :global(html[dir='rtl']) .no { right: auto; left: 0; }
+  /* the project number sits on its own line above the place, so long names and places never run under it (client, 17 Dec) */
+  .tx { min-height: 196px; }
+  .no { font-size: 2.6rem; margin-bottom: 14px; }
   .pl { margin-top: 0; }
   .tx p { display: none; }
 }
