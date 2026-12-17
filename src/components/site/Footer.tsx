@@ -36,7 +36,9 @@ export default function Footer({ c, l, compact }: { c: Home['footer']; l: Locale
           ))}
           <div><h5>{T('Explore', 'استكشف')}</h5>
             <a href={href('about')}>{T('Studio', 'من نحن')}</a> · <a href={href('work')}>{T('Projects', 'المشاريع')}</a><br />
-            <a href={href('journal')}>{T('Journal', 'الأخبار')}</a> · <a href={href('careers')}>{T('Careers', 'الوظائف')}</a></div>
+            <a href={href('journal')}>{T('Journal', 'الأخبار')}</a> · <a href={href('careers')}>{T('Careers', 'الوظائف')}</a><br />
+            {/* client, 17 Dec */}
+            <a href={href('publications')}>{T('Publications', 'المنشورات')}</a></div>
         </div>
         <div className={s.bot}><span>{t(c.copyright, l)}</span><span>ISO 9001 · 14001 · 27001 · 45001 · ENR Top 225</span></div>
       </div>

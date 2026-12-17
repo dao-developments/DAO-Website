@@ -3,13 +3,9 @@
 
 /* --- Rasem --- */
 .dk { position: absolute; inset: 0; z-index: 40; background: var(--c-ground); opacity: 0; pointer-events: none; }
-/* the whole Grand Mosque in the Contact page's pen (client, 17 Dec): standing on the floor of the page, behind his words */
-.sk { position: absolute; left: -2%; bottom: 3%; width: 66%; opacity: .85; pointer-events: none; }
-.sk :global(svg) { width: 100%; height: auto; display: block; overflow: visible; }
-.sk :global(path) { stroke: var(--c-orange); stroke-width: 1.25; }
-.sk :global(path.t) { stroke-width: .8; opacity: .75; }
-.sk :global(path.h) { stroke-width: .7; stroke: #c48a3c; opacity: .75; }
-.sk :global(path.c) { stroke-width: .5; stroke: #cbb796; }
+.sk { position: absolute; left: -4%; top: 6%; width: 62%; opacity: .72; pointer-events: none; }
+.sk :global(svg) { width: 100%; height: auto; display: block; }
+.sk :global(path) { stroke: var(--c-orange) !important; stroke-width: 1.1 !important; }
 
 .ph { position: absolute; bottom: 0; right: 0; height: 88vh; display: flex; align-items: flex-end; }
 /* the clip that opens from the bottom as he arrives (his own page's reveal) */
@@ -23,7 +19,7 @@
 
 .in { position: absolute; z-index: 2; left: var(--pad); top: 0; bottom: 0; width: min(52vw, 760px); display: flex; flex-direction: column; justify-content: center; isolation: isolate; }
 .in::before { content: ''; position: absolute; z-index: -1; left: calc(-1 * var(--pad)); right: -14%; top: -10vh; bottom: -10vh; pointer-events: none;
-  background: radial-gradient(ellipse 70% 60% at 30% 50%, rgba(35, 29, 20, .8) 0%, rgba(35, 29, 20, .55) 55%, rgba(35, 29, 20, 0) 100%); }
+  background: radial-gradient(ellipse 70% 60% at 30% 50%, rgba(35, 29, 20, .92) 0%, rgba(35, 29, 20, .75) 55%, rgba(35, 29, 20, 0) 100%); }
 
 .lbl { font-family: var(--f-heading); font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(245, 240, 233, .6); }
 .name { font-family: var(--f-heading); font-weight: 700; text-transform: uppercase; font-size: clamp(3rem, 7.4vw, 9rem); line-height: .86; letter-spacing: -.03em; margin: 22px 0 30px; }
@@ -100,8 +96,8 @@
 :global(html[dir='rtl']) .ph { right: auto; left: 0; }
 :global(html[dir='rtl']) .phImg { -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 24%), linear-gradient(270deg, transparent 0, #000 14%); mask-image: linear-gradient(0deg, transparent 0, #000 24%), linear-gradient(270deg, transparent 0, #000 14%); }
 :global(html[dir='rtl']) .in { left: auto; right: var(--pad); }
-:global(html[dir='rtl']) .in::before { left: -14%; right: calc(-1 * var(--pad)); background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(35, 29, 20, .8) 0%, rgba(35, 29, 20, .55) 55%, rgba(35, 29, 20, 0) 100%); }
-:global(html[dir='rtl']) .sk { left: auto; right: -2%; }
+:global(html[dir='rtl']) .in::before { left: -14%; right: calc(-1 * var(--pad)); background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(35, 29, 20, .92) 0%, rgba(35, 29, 20, .75) 55%, rgba(35, 29, 20, 0) 100%); }
+:global(html[dir='rtl']) .sk { left: auto; right: -4%; }
 :global(html[dir='rtl']) .a i { transform: rotate(135deg); }
 :global(html[dir='rtl']) .a { letter-spacing: 0; font-size: .82rem; }
 :global(html[dir='rtl']) .lbl { font-size: .8rem; }

@@ -25,13 +25,13 @@ export default function RasemMotion({ className, id, label, children }: { classN
     const q = gsap.utils.selector(el);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* the sketch (the whole mosque in the Contact page's pen, scripts/make-gm-sketch.mjs) is a 108 KB drawing: fetch it once the section is within two screens */
+    /* the sketch is a 46 KB drawing: fetch it once the section is within two screens */
     const sk = q('[data-sk]')[0] as HTMLElement;
     let drawn: (() => void) | null = null;
     const io = new IntersectionObserver(es => {
       if (!es.some(e => e.isIntersecting) || matchMedia(PHONE).matches) return; /* phones do not show the sketch */
       io.disconnect();
-      fetch('/img/sk/gm-rasem.svg').then(r => r.text()).then(svg => { if (!el.isConnected) return; sk.innerHTML = svg; drawn?.(); }).catch(() => {});
+      fetch('/img/gm-hq.svg').then(r => r.text()).then(svg => { if (!el.isConnected) return; sk.innerHTML = svg; drawn?.(); }).catch(() => {});
     }, { rootMargin: '200% 0px' });
     io.observe(el);
 

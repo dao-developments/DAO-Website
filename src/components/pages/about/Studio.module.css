@@ -138,3 +138,15 @@
 @media(max-width:900px){.v :global(.wb-man.mf){gap:4vh!important}.v :global(.wb-man.mf .wb-mh){grid-row:auto}.v :global(.wb-man.mf .wb-mc){grid-column:1;margin-top:0}.v :global(.wb-man.mf .wb-ml){height:46vh}}
 
 @keyframes wbCue{to{top:110%}}
+/* Who we are header photo (client, 17 Dec: "the way the image is put needs fixing"): on wide screens it no longer floats
+   small at the far right with an empty gap beside the words; it fills the right side of the header from under the menu
+   to the bottom, bleeding off the edge, with its caption on the photo. Phones keep the photo under the words. */
+@media(min-width:901px){
+  .v :global(.wb-hpic){position:absolute;top:clamp(96px,12vh,124px);bottom:0;right:0;width:44vw;margin:0;grid-area:auto;align-self:stretch;justify-self:auto}
+  :global(html[dir=rtl]) .v :global(.wb-hpic){right:auto;left:0}
+  .v :global(.wb-hpic .im){height:100%;aspect-ratio:auto}
+  .v :global(.wb-hpic img){object-position:58% 35%}
+  .v :global(.wb-hpic figcaption){position:absolute;right:var(--pad);bottom:clamp(20px,4vh,36px);margin:0;color:rgba(245,240,233,.85);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+  :global(html[dir=rtl]) .v :global(.wb-hpic figcaption){right:auto;left:var(--pad)}
+  .v :global(.wb-hero>*:not(.wb-hpic):not(.wb-cue)){max-width:calc(56vw - 2 * var(--pad))}
+}

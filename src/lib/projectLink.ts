@@ -6,6 +6,8 @@ import type { Locale } from './i18n';
 const SLUG: Record<string, string> = {
   'royal art museum': 'royal-art-museum',
   'wadi safar experience center': 'wadi-safar-experience-center',
+  'al-balad boutique hotels': 'al-balad-boutique-hotels',
+  'king abdul aziz mosque': 'king-abdul-aziz-mosque',
   'the grand mosque': 'the-grand-mosque-riyadh',
   'the grand mosque, qasr al hukm district': 'the-grand-mosque-riyadh',
   'qasr al hokm district': 'justice-palace-district',
