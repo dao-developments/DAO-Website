@@ -3,10 +3,12 @@
  "title": { "en": "Our Clients", "ar": "عملاؤنا" },
  "clients": [
   { "id": "tourism", "en": "Ministry of Tourism", "ar": "وزارة السياحة", "url": "https://mt.gov.sa" },
+  { "id": "diriyah-company", "en": "Diriyah Company", "ar": "شركة الدرعية", "url": "https://www.diriyahcompany.sa" },
   { "id": "riyadh-municipality", "en": "Riyadh Region Municipality", "ar": "أمانة منطقة الرياض", "url": "https://alriyadh.gov.sa" },
   { "id": "qiddiya", "en": "Qiddiya", "ar": "القدية", "url": "https://qiddiya.com" },
   { "id": "rcrc", "en": "Royal Commission for Riyadh City", "ar": "الهيئة الملكية لمدينة الرياض", "url": "https://www.rcrc.gov.sa" },
   { "id": "roshn", "en": "ROSHN Group", "ar": "مجموعة روشن", "url": "https://www.roshn.sa" },
+  { "id": "dgda", "en": "Diriyah Gate Development Authority", "ar": "هيئة تطوير بوابة الدرعية", "url": "https://www.dgda.gov.sa" },
   { "id": "sio", "en": "Saudi Irrigation Organization", "ar": "المؤسسة العامة للري", "url": "https://sio.gov.sa" },
   { "id": "scfhs", "en": "Saudi Commission for Health Specialties", "ar": "الهيئة السعودية للتخصصات الصحية", "url": "https://scfhs.org.sa" },
   { "id": "daso", "en": "Development Authorities Support Center", "ar": "مركز دعم هيئات التطوير", "url": "https://www.dasc.gov.sa" },
