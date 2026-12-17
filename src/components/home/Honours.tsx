@@ -10,6 +10,9 @@ import Link from 'next/link';
 import Chevron from '@/components/ui/Chevron';
 import HonoursMotion from './HonoursMotion';
 import s from './Honours.module.css';
+import SZ from '../../../content/hon-sizes.json';
+
+const hs = (src: string) => (SZ as Record<string, number[]>)[src.replace(/^\//, '')];
 
 const pad = (n: number) => String(n).padStart(2, '0');
 /* the honour's name in lines of about 15 letters, whole words only (as the prototype) */
@@ -27,7 +30,10 @@ export default function Honours({ c, l }: { c: Home['honours']; l: Locale }) {
           {c.items.map((h, i) => (
             <div key={i} data-bg>
               {/* a photo fills the half; Dr. Badran's portrait stands at the foot; an award graphic sits centred at no more than its own size */}
-              {fit(h) === 'badge' || fit(h) === 'banners' || fit(h) === 'small'
+              {fit(h) === 'poster'
+                /* a tall award graphic (WA100, ENR rankings): whole, centred, never cut */
+                ? <div className={s.poster} style={{ aspectRatio: `${hs(h.image)?.[0] ?? 4} / ${hs(h.image)?.[1] ?? 5}` }}><FocusImage src={h.image} alt="" sizes="(max-width: 900px) 60vw, 34vw" widths={[828, 1440, 2048]} style={{ objectFit: 'contain' }} /></div>
+                : fit(h) === 'badge' || fit(h) === 'banners' || fit(h) === 'small'
                 ? <div className={s[fit(h) as 'badge' | 'banners' | 'small']}><FocusImage src={h.image} alt="" sizes="620px" unoptimized style={{ objectFit: 'contain' }} /></div>
                 : h.image.startsWith('/img/hon/')
                   /* the client's honour photos come in sized copies (scripts/make-honours-images.mjs) */

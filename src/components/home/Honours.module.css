@@ -12,6 +12,8 @@
 .badge { position: absolute; left: 50%; top: 50%; width: min(371px, 60%); aspect-ratio: 1; transform: translate(-50%, -50%); }
 /* a small photo (the IAA Career Prize, 327 px): centred at its own size so it stays sharp */
 .small { position: absolute; left: 50%; top: 50%; width: min(327px, 80%); aspect-ratio: 327 / 184; transform: translate(-50%, -50%); }
+/* a tall award graphic (WA100, ENR rankings, client 16 Dec): whole, centred, at most 70% of the half's height */
+.poster { position: absolute; left: 50%; top: 50%; height: min(70%, 720px); max-width: 80%; transform: translate(-50%, -50%); }
 /* the three Arabian Property Awards banners, side by side */
 .banners { position: absolute; left: 50%; top: 50%; height: min(66%, 620px); aspect-ratio: 2310 / 2400; transform: translate(-50%, -50%); }
 .crw { position: absolute; z-index: 2; left: var(--pad); bottom: 5vh; }
@@ -68,11 +70,14 @@
 :global(html[lang='ar']) .aw h3 { line-height: 1.4; }
 
 @media (max-width: 900px) {
-  .ph { width: auto; right: 0; bottom: auto; height: 40vh; --hx: linear-gradient(90deg, #000, #000); --hy: linear-gradient(180deg, transparent 0%, #000 14%, #000 78%, transparent 100%); }
+  .ph { width: auto; right: 0; bottom: auto; height: 33vh; --hx: linear-gradient(90deg, #000, #000); --hy: linear-gradient(180deg, transparent 0%, #000 14%, #000 78%, transparent 100%); }
   :global(html[dir='rtl']) .ph { left: 0; --hx: linear-gradient(90deg, #000, #000); }
-  .pn, :global(html[dir='rtl']) .pn { left: 0; right: 0; top: 40vh; padding: 3.5vh var(--pad) 4vh; }
-  .yr { font-size: 20vw; margin-top: 1.5vh; }
-  .aw { height: 200px; }
+  .pn, :global(html[dir='rtl']) .pn { left: 0; right: 0; top: 33vh; padding: 3.5vh var(--pad) 4vh; }
+  /* the client's timeline v6 (16 Dec) has four-line honours: the photo, the year and the gaps give them room */
+  .yr { font-size: 16vw; margin-top: 1.5vh; }
+  .aw { height: 212px; flex: none; }
+  .tl { margin-top: 2vh; }
+  .all { margin-top: 2vh; }
   .aw p { font-size: .85rem; line-height: 1.6; }
   .crw { bottom: 3vh; }
   .tk button { font-size: 0; padding: 0; }

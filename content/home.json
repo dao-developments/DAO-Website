@@ -631,16 +631,36 @@
    {
     "year": "2007",
     "title": {
-     "en": "Islamic Architecture Award",
-     "ar": "جائزة العمارة الإسلامية"
+     "en": "International Awards for Liveable Communities, Gold Award",
+     "ar": "الجوائز الدولية للمجتمعات الملائمة للعيش، الجائزة الذهبية"
+    },
+    "for": {
+     "en": "King Abdulaziz Historical Centre, Riyadh",
+     "ar": "مركز الملك عبدالعزيز التاريخي، الرياض"
+    },
+    "body": {
+     "en": "The King Abdulaziz Historical Centre received the Gold Award and placed first in the Built Projects category.",
+     "ar": "نال مركز الملك عبدالعزيز التاريخي الجائزة الذهبية وحلّ أولاً في فئة المشاريع المنفّذة."
+    },
+    "image": "/img/hon/king-abdulaziz-historical-centre.webp",
+    "credit": {
+     "en": "King Abdulaziz Historical Centre · Riyadh",
+     "ar": "مركز الملك عبدالعزيز التاريخي · الرياض"
+    }
+   },
+   {
+    "year": "2008",
+    "title": {
+     "en": "Arab Towns Organization Architectural Project Award",
+     "ar": "جائزة منظمة المدن العربية للمشروع المعماري"
     },
     "for": {
      "en": "Al Kout Waterfront, Kuwait",
      "ar": "واجهة الكوت البحرية، الكويت"
     },
     "body": {
-     "en": "Cityscape Dubai honoured Dar Al Omran for the design of Al Kout on the Fahaheel waterfront.",
-     "ar": "كرّم معرض سيتي سكيب دبي دار العمران عن تصميم مشروع الكوت على واجهة الفحيحيل البحرية."
+     "en": "Al Kout Waterfront, designed by Dar Al Omran - Rasem Badran, took first place in the Architectural Project Award category.",
+     "ar": "حلّ مشروع واجهة الكوت البحرية، من تصميم دار العمران · راسم بدران، في المركز الأول في فئة جائزة المشروع المعماري."
     },
     "image": "/img/hon/al-kout-waterfront.webp",
     "credit": {
@@ -683,11 +703,10 @@
      "en": "Tamayouz honoured Dar Al Omran’s founder for his contribution to architecture in the Arab world.",
      "ar": "كرّمت جائزة تميّز مؤسس دار العمران تقديراً لإسهامه في العمارة في العالم العربي."
     },
-    "image": "/img/rasem/rasem-bw-1125.webp",
-    "fit": "portrait",
+    "image": "/img/hon/tamayouz-award.webp",
     "credit": {
-     "en": "Dr. Rasem Badran",
-     "ar": "د. راسم بدران"
+     "en": "Tamayouz Award ceremony",
+     "ar": "حفل جائزة تميّز"
     }
    },
    {
@@ -697,8 +716,8 @@
      "ar": "جوائز العقارات العربية"
     },
     "for": {
-     "en": "",
-     "ar": ""
+     "en": "Dar Al Omran · Rasem Badran",
+     "ar": "دار العمران · راسم بدران"
     },
     "body": {
      "en": "Three awards across office interiors, office architecture and retail architecture, including a Five-Star Award for the Ministry of Culture’s Private Office.",
@@ -709,6 +728,26 @@
     "credit": {
      "en": "Arabian Property Awards",
      "ar": "جوائز العقارات العربية"
+    }
+   },
+   {
+    "year": "2021",
+    "title": {
+     "en": "ENR Global Best Projects",
+     "ar": "جوائز ENR لأفضل المشاريع العالمية"
+    },
+    "for": {
+     "en": "Khorfakkan Amphitheatre",
+     "ar": "مسرح خورفكان"
+    },
+    "body": {
+     "en": "Best Project in the Cultural/Worship category at the 2021 ENR Global Best Projects Awards.",
+     "ar": "أفضل مشروع في فئة المباني الثقافية ودور العبادة ضمن جوائز ENR لأفضل المشاريع العالمية لعام 2021."
+    },
+    "image": "/img/hon/khorfakkan-amphitheatre.webp",
+    "credit": {
+     "en": "Khorfakkan Amphitheatre · Khorfakkan",
+     "ar": "مسرح خورفكان · خورفكان"
     }
    },
    {
@@ -732,6 +771,27 @@
     }
    },
    {
+    "year": "2024",
+    "title": {
+     "en": "ENR International Design Rankings",
+     "ar": "تصنيف ENR لشركات التصميم الدولية"
+    },
+    "for": {
+     "en": "Dar Al Omran · Rasem Badran",
+     "ar": "دار العمران · راسم بدران"
+    },
+    "body": {
+     "en": "Engineering News-Record ranked Dar Al Omran No. 143 in its Top 225 International Design Firms. The firm also ranked No. 8 in Religious & Cultural and No. 23 in Hotels, Motels and Convention Centers.",
+     "ar": "صنّفت Engineering News-Record دار العمران في المرتبة 143 ضمن أكبر 225 شركة تصميم دولية، وفي المرتبة 8 في فئة المباني الدينية والثقافية، والمرتبة 23 في فئة الفنادق والموتيلات ومراكز المؤتمرات."
+    },
+    "image": "/img/hon/enr-rankings-2024.webp",
+    "fit": "poster",
+    "credit": {
+     "en": "Engineering News-Record",
+     "ar": "Engineering News-Record"
+    }
+   },
+   {
     "year": "2025",
     "title": {
      "en": "IAA Career Prize",
@@ -746,7 +806,6 @@
      "ar": "منحت الأكاديمية الدولية للعمارة الدكتور بدران جائزة المسيرة المهنية في روما."
     },
     "image": "/img/hon/iaa-career-prize.webp",
-    "fit": "small",
     "credit": {
      "en": "IAA Career Prize · Rome",
      "ar": "جائزة مسيرة الأكاديمية الدولية للعمارة · روما"
@@ -763,13 +822,13 @@
      "ar": "إعادة تأهيل قصر دارين والبلدة التراثية"
     },
     "body": {
-     "en": "Design Middle East Awards KSA recognised Dar Al Omran’s work with the Sharqia Development Authority.",
+     "en": "Design Middle East Awards KSA recognized Dar Al Omran’s work with the Sharqia Development Authority.",
      "ar": "كرّمت جوائز ديزاين ميدل إيست في المملكة أعمال دار العمران مع هيئة تطوير المنطقة الشرقية."
     },
-    "image": "/img/hon/darin-palace.webp",
+    "image": "/img/hon/landscape-award-2026.webp",
     "credit": {
-     "en": "Darin Palace · Darin",
-     "ar": "قصر دارين · دارين"
+     "en": "Design Middle East Awards · KSA",
+     "ar": "جوائز ديزاين ميدل إيست · السعودية"
     }
    },
    {
@@ -783,11 +842,11 @@
      "ar": "دار العمران · راسم بدران"
     },
     "body": {
-     "en": "Dar Al Omran ranked 10th in the Middle East in Building Design’s WA100 rankings.",
-     "ar": "حلّت دار العمران في المرتبة العاشرة في الشرق الأوسط ضمن تصنيف WA100 الصادر عن Building Design."
+     "en": "Dar Al Omran ranked 91st worldwide in Building Design’s World Architecture 100 and No. 10 in the Middle East, No. 6 in Africa, and No. 7 globally in Cultural Architecture, Urban Design and Heritage.",
+     "ar": "حلّت دار العمران في المرتبة 91 عالمياً في تصنيف World Architecture 100 الصادر عن Building Design، وفي المرتبة 10 في الشرق الأوسط، و6 في أفريقيا، و7 عالمياً في العمارة الثقافية والتصميم العمراني والتراث."
     },
     "image": "/img/hon/wa100-2026.webp",
-    "fit": "badge",
+    "fit": "poster",
     "credit": {
      "en": "Building Design · WA100",
      "ar": "Building Design · WA100"
@@ -796,22 +855,21 @@
    {
     "year": "2026",
     "title": {
-     "en": "ENR Top 225 International Design Firms",
-     "ar": "قائمة ENR لأكبر 225 شركة تصميم دولية"
+     "en": "Architect of the Year",
+     "ar": "معماري العام"
     },
     "for": {
-     "en": "Dar Al Omran · Rasem Badran",
-     "ar": "دار العمران · راسم بدران"
+     "en": "Dr. Sami Al Sabbagh",
+     "ar": "د. سامي الصباغ"
     },
     "body": {
-     "en": "Dar Al Omran ranked 149th in Engineering News-Record’s international design rankings, its eighth consecutive year on the list.",
-     "ar": "حلّت دار العمران في المرتبة 149 في تصنيف Engineering News-Record لشركات التصميم الدولية، للعام الثامن على التوالي."
+     "en": "Dr. Sami Al Sabbagh, Group CEO of Dar Al Omran, was named Architect of the Year at the 2026 Design Middle East Awards KSA.",
+     "ar": "اختير الدكتور سامي الصباغ، الرئيس التنفيذي لمجموعة دار العمران، معماري العام في جوائز ديزاين ميدل إيست في المملكة لعام 2026."
     },
-    "image": "/img/hon/enr-top-225.webp",
-    "fit": "badge",
+    "image": "/img/hon/sami-al-sabbagh-bw.webp",
     "credit": {
-     "en": "Engineering News-Record",
-     "ar": "Engineering News-Record"
+     "en": "Dr. Sami Al Sabbagh",
+     "ar": "د. سامي الصباغ"
     }
    }
   ]

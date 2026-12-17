@@ -2,6 +2,7 @@
    which redirect here (public/_redirects). Reached from "View all awards" under the home honours. */
 import { alt, pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
+import '@/styles/awards.css';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
 import { awardsHTML } from '@/lib/awards';

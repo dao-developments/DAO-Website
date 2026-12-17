@@ -4,6 +4,7 @@ import { alt, workDesc } from '@/lib/seo';
 import JsonLd, { crumbs } from '@/components/ui/JsonLd';
 import { projectLD } from '@/lib/seo';
 import type { Metadata } from 'next';
+import '@/styles/awards.css';
 import { notFound } from 'next/navigation';
 import { isLocale, locales, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';

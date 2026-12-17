@@ -1,0 +1,46 @@
+/* Award pictures (client, 16 Dec 2026): on the Awards page beside each award, and as "Project awards" cards on each
+   project's page. Markup from src/lib/awards.ts. A photo fills its frame around its focal point; a graphic, banner or
+   badge is shown whole on the page's own ground (.whole). */
+.awf { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 3px; background: #e9e2d6; }
+.awp .awf img, .aw-l .awf img { position: absolute; inset: 0; display: block; max-width: none; width: 100% !important; height: 100% !important; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.awf.whole { background: none; }
+.awp .awf.whole img, .aw-l .awf.whole img { object-fit: contain; }
+
+/* Awards page: the award's words on the start side, its picture on the end side */
+.aw-l li.awi { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 24vw, 380px); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.aw-l li.awi:hover .awf:not(.whole) img { transform: scale(1.03); }
+
+/* a project's awards: after its story, before related work */
+.awp { background: var(--c-ivory); color: #2b2b2b; padding: clamp(80px, 12vh, 140px) var(--pad) clamp(40px, 6vh, 70px); }
+.cs .awp { padding-left: 0; padding-right: 0; background: none; }
+.awp-in { max-width: 1440px; margin: 0 auto; }
+.awp .awp-in h3 { font-size: clamp(1.44rem, 2.45vw, 2.45rem); margin: 16px 0 40px; color: #2b2b2b; }
+.awp .awp-in h3 em { font-style: normal; font-weight: 300; color: var(--c-orange); }
+.awg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 22px; }
+.awc .awt { padding-top: 18px; }
+.awp .y { font-family: var(--f-heading); font-weight: 600; font-size: .78rem; letter-spacing: .2em; color: var(--c-orange); }
+.awp .awt h4, .awp .awx h4 { margin: 8px 0 6px; letter-spacing: 0; font-family: var(--f-heading); font-size: clamp(1rem, 1.2vw, 1.18rem); font-weight: 500; line-height: 1.38; color: #2b2b2b; text-transform: none; }
+.awp .awt p, .awx p { margin: 0; font-size: .86rem; line-height: 1.55; color: #6b655d; }
+.awc:hover .awf:not(.whole) img { transform: scale(1.03); }
+/* one award: picture and words side by side */
+.awg.n1 { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.awg.n1 .awc { display: contents; }
+.awg.n1 .awf { align-self: start; }
+.awg.n1 .awc .awt { align-self: center; padding: 0; }
+.awg.n1 .awc .awt h4 { font-size: clamp(1.2rem, 1.7vw, 1.6rem); }
+/* awards without a picture: a quiet list under the cards */
+.awx { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 22px; }
+.awx li { border-top: 1px solid rgba(43, 43, 43, .16); padding: 18px 0 26px; }
+.awg + .awx { margin-top: 56px; }
+.awp-all { display: inline-flex; align-items: center; gap: 8px; margin-top: 44px; font-size: .62rem; letter-spacing: .26em; text-transform: uppercase; color: #565656; transition: color .4s; }
+.awp-all:hover { color: var(--c-orange); }
+html[lang='ar'] .awp-all, html[lang='ar'] .awp .y { letter-spacing: 0; font-size: .8rem; }
+
+@media (max-width: 900px) {
+  .aw-l li.awi { grid-template-columns: 1fr; gap: 18px; }
+  .aw-l li.awi .awf { max-width: 520px; }
+  .awg, .awg.n1, .awx { grid-template-columns: 1fr; gap: 40px; }
+  .awx { gap: 0; }
+  .awg.n1 .awc .awt { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .awf img { transition: none; } }

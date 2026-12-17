@@ -5,74 +5,466 @@
     "ar": "تعكس جوائزنا التزام دار العمران - راسم بدران بالعمارة والتخطيط العمراني والتراث والهندسة وبيئات عمرانية ذات معنى."
   },
   "items": [
-    { "year": "2026", "old": "darin-palace-and-heritage-town-landscape-project-of-the-year",
-      "title": { "en": "Darin Palace and Heritage Town – Landscape Project of the Year", "ar": "قصر دارين والبلدة التراثية – مشروع العام في تنسيق المواقع" },
-      "by": { "en": "BNC Design Middle East Awards", "ar": "جوائز BNC للتصميم في الشرق الأوسط" } },
-    { "year": "2023", "old": "the-municipality-award-for-architectural-urban-creativity-justice-palace",
-      "title": { "en": "The Municipality Award for Architectural & Urban Creativity – Justice Palace", "ar": "جائزة الأمانة للإبداع المعماري والعمراني – قصر العدل" },
-      "by": { "en": "Riyadh Municipality Award", "ar": "جائزة أمانة منطقة الرياض" } },
-    { "year": "2021", "old": "best-office-architecture-interior-for-the-united-world-tourism-organization-project",
-      "title": { "en": "Best Office Architecture & Interior – for the United World Tourism Organization project", "ar": "أفضل عمارة وتصميم داخلي للمكاتب – لمشروع منظمة السياحة العالمية" },
-      "by": { "en": "UNWTO Regional Office, Riyadh", "ar": "المكتب الإقليمي لمنظمة السياحة العالمية، الرياض" } },
-    { "year": "2020", "old": "best-retail-architecture-for-the-move-project",
-      "title": { "en": "Best Retail Architecture – for The Move Project", "ar": "أفضل عمارة تجارية – لمشروع ذا موف" },
-      "by": { "en": "International Property Awards Arabia", "ar": "جوائز العقارات الدولية، الجزيرة العربية" } },
-    { "year": "2020", "old": "best-office-interior-design-for-the-ministry-of-culture-project",
-      "title": { "en": "Best Office Interior Design – for the Ministry of Culture Project", "ar": "أفضل تصميم داخلي للمكاتب – لمشروع وزارة الثقافة" },
-      "by": { "en": "International Property Awards Arabia", "ar": "جوائز العقارات الدولية، الجزيرة العربية" } },
-    { "year": "2020", "old": "best-office-architecture-for-the-royal-commission-for-riyadh-city-hq-extension-project",
-      "title": { "en": "Best Office Architecture – for the Royal Commission for Riyadh City HQ Extension Project", "ar": "أفضل عمارة للمكاتب – لمشروع توسعة مقر الهيئة الملكية لمدينة الرياض" },
-      "by": { "en": "International Property Awards Arabia", "ar": "جوائز العقارات الدولية، الجزيرة العربية" } },
-    { "year": "2019", "old": "best-retail-development-for-the-bujairi-project",
-      "title": { "en": "Best Retail Development – for the Bujairi Project", "ar": "أفضل تطوير تجاري – لمشروع البجيري" },
-      "by": { "en": "International Property Awards Arabia", "ar": "جوائز العقارات الدولية، الجزيرة العربية" } },
-    { "year": "2017", "old": "lifetime-achievement-award-dr-rasem-badran",
-      "title": { "en": "Lifetime Achievement Award – Dr. Rasem Badran", "ar": "جائزة الإنجاز مدى الحياة – د. راسم بدران" },
-      "by": { "en": "Abdullatif Al Fozan Award for Mosque Architecture", "ar": "جائزة عبداللطيف الفوزان لعمارة المساجد" } },
-    { "year": "2013", "old": "best-public-service-architecture-for-the-sheikh-zayed-mosque-project",
-      "title": { "en": "Best Public Service Architecture – for the Sheikh Zayed Mosque project", "ar": "أفضل عمارة للخدمات العامة – لمشروع مسجد الشيخ زايد" },
-      "by": { "en": "International Property Awards Arabia in association with YAMAHA", "ar": "جوائز العقارات الدولية، الجزيرة العربية بالتعاون مع ياماها" } },
-    { "year": "2013", "old": "best-mixed-use-service-architecture-for-the-national-research-center-for-giftedness-and-creativity-project",
-      "title": { "en": "Best Mixed-use Service Architecture – for The National Research Center for Giftedness and Creativity project", "ar": "أفضل عمارة متعددة الاستخدامات – لمشروع المركز الوطني لأبحاث الموهبة والإبداع" },
-      "by": { "en": "International Property Awards Arabia in association with YAMAHA", "ar": "جوائز العقارات الدولية، الجزيرة العربية بالتعاون مع ياماها" } },
-    { "year": "2011", "old": "fcic-of-excellence",
-      "title": { "en": "FCIC of Excellence", "ar": "جائزة التميز من اتحاد الاستشاريين في الدول الإسلامية" },
-      "by": { "en": "Federation of Consultants from Islamic Countries", "ar": "اتحاد الاستشاريين في الدول الإسلامية" } },
-    { "year": "2010", "old": "highly-commended-community-future-for-the-abu-dhabi-court-complex-project",
-      "title": { "en": "Highly Commended – Community Future – for the Abu Dhabi Court Complex project", "ar": "تنويه خاص – فئة مستقبل المجتمع – لمشروع مجمع محاكم أبوظبي" },
-      "by": { "en": "Cityscape Abu Dhabi", "ar": "سيتي سكيب أبوظبي" } },
-    { "year": "2009", "old": "best-waterfront-development-for-the-al-kout-shopping-center-and-fahaheel-waterfront-projects",
-      "title": { "en": "Best Waterfront Development – for the Al-Kout Shopping Center and Fahaheel Waterfront Projects", "ar": "أفضل تطوير للواجهات البحرية – لمشروعي مجمع الكوت التجاري وواجهة الفحيحيل البحرية" },
-      "by": { "en": "Cityscape Abu Dhabi", "ar": "سيتي سكيب أبوظبي" } },
-    { "year": "2008", "old": "best-architecture-award-madinat-al-fahaheel-development-al-kout-waterfront-al-manshar-remodeling-complex",
-      "title": { "en": "Best Architecture Award – Madinat Al-Fahaheel Development (Al-Kout Waterfront, Al-Manshar Remodeling Complex)", "ar": "جائزة أفضل عمارة – تطوير مدينة الفحيحيل (واجهة الكوت البحرية، وإعادة تأهيل مجمع المنشر)" },
-      "by": { "en": "CBNC Arabian Property Awards", "ar": "جوائز CBNC العربية للعقارات" } },
-    { "year": "2008", "old": "best-high-rise-building-award-for-the-al-manshar-rotana-hotel-project",
-      "title": { "en": "Best High-Rise Building Award – for the Al-Manshar Rotana Hotel Project", "ar": "جائزة أفضل مبنى مرتفع – لمشروع فندق المنشر روتانا" },
-      "by": { "en": "CBNC Arabian Property Awards", "ar": "جوائز CBNC العربية للعقارات" } },
-    { "year": "2008", "old": "architectural-project-award-al-kout-shopping-center-and-fahaheel-waterfront-project",
-      "title": { "en": "Architectural Project Award – Al-Kout Shopping Center and Fahaheel Waterfront Project", "ar": "جائزة المشروع المعماري – مجمع الكوت التجاري وواجهة الفحيحيل البحرية" },
-      "by": { "en": "The Arab Towns Organization in its 9th Cycle", "ar": "منظمة المدن العربية في دورتها التاسعة" } },
-    { "year": "2007", "old": "international-design-and-development-award-for-the-madinat-al-fahaheel-development-project",
-      "title": { "en": "International Design and Development Award – for the Madinat Al-Fahaheel Development Project", "ar": "الجائزة الدولية للتصميم والتطوير – لمشروع تطوير مدينة الفحيحيل" },
-      "by": { "en": "The International Council of Shopping Centers (ICSC) in its 31st Cycle", "ar": "المجلس الدولي لمراكز التسوق (ICSC) في دورته الحادية والثلاثين" } },
-    { "year": "2007", "old": "islamic-architecture-award-for-the-al-kout-shopping-center-and-fahaheel-waterfront",
-      "title": { "en": "Islamic Architecture Award – for the Al-Kout Shopping Center and Fahaheel Waterfront", "ar": "جائزة العمارة الإسلامية – لمجمع الكوت التجاري وواجهة الفحيحيل البحرية" },
-      "by": { "en": "Cityscape Dubai", "ar": "سيتي سكيب دبي" } },
-    { "year": "2007", "old": "architectural-designer-of-the-year-al-kout-shopping-center",
-      "title": { "en": "Architectural Designer of the Year – Al-Kout Shopping Center", "ar": "المصمم المعماري للعام – مجمع الكوت التجاري" },
-      "by": { "en": "Retail City Award", "ar": "جائزة ريتيل سيتي" } },
-    { "year": "2006", "old": "award-of-excellence-al-manshar-remodeling-project",
-      "title": { "en": "Award of Excellence – Al-Manshar Remodeling Project", "ar": "جائزة التميز – مشروع إعادة تأهيل المنشر" },
-      "by": { "en": "The American Concrete Institute (ACI), Kuwait Chapter", "ar": "المعهد الأمريكي للخرسانة (ACI)، فرع الكويت" } },
-    { "year": "1995", "old": "aga-khan-award-for-architecture-for-the-grand-mosque-and-the-redevelopment-of-the-old-city-center-in-riyadh",
-      "title": { "en": "Aga Khan Award for Architecture – for the Grand Mosque, and the redevelopment of the Old City Center in Riyadh", "ar": "جائزة الآغا خان للعمارة – للجامع الكبير وإعادة تطوير وسط مدينة الرياض القديم" },
-      "by": { "en": "Aga Khan", "ar": "الآغا خان" } },
-    { "year": "1990", "old": "arab-architect-award",
-      "title": { "en": "Arab Architect Award", "ar": "جائزة المعماري العربي" },
-      "by": { "en": "The Arab Towns Organization in its 3rd Cycle", "ar": "منظمة المدن العربية في دورتها الثالثة" } },
-    { "year": "1984", "old": "napper-urban-design-prize",
-      "title": { "en": "Napper Urban Design Prize", "ar": "جائزة نابر للتصميم العمراني" },
-      "by": { "en": "The Royal Institute of British Architects", "ar": "المعهد الملكي للمعماريين البريطانيين" } }
+    {
+      "year": "2026",
+      "old": "darin-palace-and-heritage-town-landscape-project-of-the-year",
+      "title": {
+        "en": "Darin Palace and Heritage Town – Landscape Project of the Year",
+        "ar": "قصر دارين والبلدة التراثية – مشروع العام في تنسيق المواقع"
+      },
+      "by": {
+        "en": "BNC Design Middle East Awards",
+        "ar": "جوائز BNC للتصميم في الشرق الأوسط"
+      },
+      "img": "/img/hon/landscape-award-2026.webp",
+      "p": [
+        "dareen-tarout-island-development"
+      ]
+    },
+    {
+      "year": "2026",
+      "title": {
+        "en": "Architect of the Year, Dr. Sami Al Sabbagh",
+        "ar": "معماري العام، د. سامي الصباغ"
+      },
+      "by": {
+        "en": "Design Middle East Awards KSA",
+        "ar": "جوائز ديزاين ميدل إيست في المملكة"
+      },
+      "img": "/img/hon/sami-al-sabbagh-bw.webp",
+      "fit": "portrait"
+    },
+    {
+      "year": "2026",
+      "title": {
+        "en": "World Architecture 100",
+        "ar": "تصنيف World Architecture 100"
+      },
+      "by": {
+        "en": "Building Design",
+        "ar": "Building Design"
+      },
+      "img": "/img/hon/wa100-2026.webp",
+      "fit": "graphic"
+    },
+    {
+      "year": "2025",
+      "title": {
+        "en": "IAA Career Prize, Dr. Rasem Badran",
+        "ar": "جائزة المسيرة المهنية من الأكاديمية الدولية للعمارة، د. راسم بدران"
+      },
+      "by": {
+        "en": "International Academy of Architecture",
+        "ar": "الأكاديمية الدولية للعمارة"
+      },
+      "img": "/img/hon/iaa-career-prize.webp"
+    },
+    {
+      "year": "2024",
+      "title": {
+        "en": "ENR International Design Rankings: No. 143 of the Top 225 International Design Firms",
+        "ar": "تصنيف ENR لشركات التصميم الدولية: المرتبة 143 ضمن أكبر 225 شركة"
+      },
+      "by": {
+        "en": "Engineering News-Record",
+        "ar": "Engineering News-Record"
+      },
+      "img": "/img/hon/enr-rankings-2024.webp",
+      "fit": "graphic"
+    },
+    {
+      "year": "2023",
+      "old": "the-municipality-award-for-architectural-urban-creativity-justice-palace",
+      "title": {
+        "en": "The Municipality Award for Architectural & Urban Creativity – Justice Palace",
+        "ar": "جائزة الأمانة للإبداع المعماري والعمراني – قصر العدل"
+      },
+      "by": {
+        "en": "Riyadh Municipality Award",
+        "ar": "جائزة أمانة منطقة الرياض"
+      },
+      "img": "/img/hon/riyadh-municipality-award.webp",
+      "p": [
+        "the-justice-palace",
+        "justice-palace-district",
+        "justice-palace-phase-ii-urban-enhancement"
+      ]
+    },
+    {
+      "year": "2021",
+      "old": "best-office-architecture-interior-for-the-united-world-tourism-organization-project",
+      "title": {
+        "en": "Best Office Architecture & Interior – for the United World Tourism Organization project",
+        "ar": "أفضل عمارة وتصميم داخلي للمكاتب – لمشروع منظمة السياحة العالمية"
+      },
+      "by": {
+        "en": "UNWTO Regional Office, Riyadh",
+        "ar": "المكتب الإقليمي لمنظمة السياحة العالمية، الرياض"
+      },
+      "p": [
+        "united-nations-world-tourism-office-unwto"
+      ]
+    },
+    {
+      "year": "2021",
+      "title": {
+        "en": "Best Project, Cultural/Worship, for the Khorfakkan Amphitheatre",
+        "ar": "أفضل مشروع في فئة المباني الثقافية ودور العبادة، عن مسرح خورفكان"
+      },
+      "by": {
+        "en": "ENR Global Best Projects",
+        "ar": "جوائز ENR لأفضل المشاريع العالمية"
+      },
+      "img": "/img/hon/khorfakkan-amphitheatre.webp",
+      "p": [
+        "khorfakkan-ampitheater"
+      ]
+    },
+    {
+      "year": "2020",
+      "old": "best-retail-architecture-for-the-move-project",
+      "title": {
+        "en": "Best Retail Architecture – for The Move Project",
+        "ar": "أفضل عمارة تجارية – لمشروع ذا موف"
+      },
+      "by": {
+        "en": "International Property Awards Arabia",
+        "ar": "جوائز العقارات الدولية، الجزيرة العربية"
+      },
+      "img": "/img/hon/apa-the-move.webp",
+      "fit": "banner",
+      "p": [
+        "the-move-north-beach-crescent"
+      ]
+    },
+    {
+      "year": "2020",
+      "old": "best-office-interior-design-for-the-ministry-of-culture-project",
+      "title": {
+        "en": "Best Office Interior Design – for the Ministry of Culture Project",
+        "ar": "أفضل تصميم داخلي للمكاتب – لمشروع وزارة الثقافة"
+      },
+      "by": {
+        "en": "International Property Awards Arabia",
+        "ar": "جوائز العقارات الدولية، الجزيرة العربية"
+      },
+      "img": "/img/hon/apa-moc-private-office.webp",
+      "fit": "banner",
+      "p": [
+        "ministry-of-culture-private-office-2",
+        "ministry-of-culture-executive-office",
+        "ministry-of-culture"
+      ]
+    },
+    {
+      "year": "2020",
+      "old": "best-office-architecture-for-the-royal-commission-for-riyadh-city-hq-extension-project",
+      "title": {
+        "en": "Best Office Architecture – for the Royal Commission for Riyadh City HQ Extension Project",
+        "ar": "أفضل عمارة للمكاتب – لمشروع توسعة مقر الهيئة الملكية لمدينة الرياض"
+      },
+      "by": {
+        "en": "International Property Awards Arabia",
+        "ar": "جوائز العقارات الدولية، الجزيرة العربية"
+      },
+      "img": "/img/hon/apa-rcrc-hq.webp",
+      "fit": "banner",
+      "p": [
+        "royal-comission-for-riyadh-city"
+      ]
+    },
+    {
+      "year": "2019",
+      "old": "best-retail-development-for-the-bujairi-project",
+      "title": {
+        "en": "Best Retail Development – for the Bujairi Project",
+        "ar": "أفضل تطوير تجاري – لمشروع البجيري"
+      },
+      "by": {
+        "en": "International Property Awards Arabia",
+        "ar": "جوائز العقارات الدولية، الجزيرة العربية"
+      },
+      "p": [
+        "bujairi-heritage-quarter",
+        "bujairi"
+      ]
+    },
+    {
+      "year": "2019",
+      "title": {
+        "en": "Lifetime Achievement Award, Dr. Rasem Badran",
+        "ar": "جائزة الإنجاز مدى الحياة، د. راسم بدران"
+      },
+      "by": {
+        "en": "Tamayouz Excellence Award",
+        "ar": "جائزة تميّز"
+      },
+      "img": "/img/hon/tamayouz-award.webp"
+    },
+    {
+      "year": "2017",
+      "old": "lifetime-achievement-award-dr-rasem-badran",
+      "title": {
+        "en": "Lifetime Achievement Award – Dr. Rasem Badran",
+        "ar": "جائزة الإنجاز مدى الحياة – د. راسم بدران"
+      },
+      "by": {
+        "en": "Abdullatif Al Fozan Award for Mosque Architecture",
+        "ar": "جائزة عبداللطيف الفوزان لعمارة المساجد"
+      },
+      "img": "/img/hon/al-fozan-award.webp",
+      "fit": "badge"
+    },
+    {
+      "year": "2013",
+      "old": "best-public-service-architecture-for-the-sheikh-zayed-mosque-project",
+      "title": {
+        "en": "Best Public Service Architecture – for the Sheikh Zayed Mosque project",
+        "ar": "أفضل عمارة للخدمات العامة – لمشروع مسجد الشيخ زايد"
+      },
+      "by": {
+        "en": "International Property Awards Arabia in association with YAMAHA",
+        "ar": "جوائز العقارات الدولية، الجزيرة العربية بالتعاون مع ياماها"
+      },
+      "p": [
+        "sheikh-zayed-grand-mosque"
+      ]
+    },
+    {
+      "year": "2013",
+      "old": "best-mixed-use-service-architecture-for-the-national-research-center-for-giftedness-and-creativity-project",
+      "title": {
+        "en": "Best Mixed-use Service Architecture – for The National Research Center for Giftedness and Creativity project",
+        "ar": "أفضل عمارة متعددة الاستخدامات – لمشروع المركز الوطني لأبحاث الموهبة والإبداع"
+      },
+      "by": {
+        "en": "International Property Awards Arabia in association with YAMAHA",
+        "ar": "جوائز العقارات الدولية، الجزيرة العربية بالتعاون مع ياماها"
+      }
+    },
+    {
+      "year": "2011",
+      "old": "fcic-of-excellence",
+      "title": {
+        "en": "FCIC of Excellence",
+        "ar": "جائزة التميز من اتحاد الاستشاريين في الدول الإسلامية"
+      },
+      "by": {
+        "en": "Federation of Consultants from Islamic Countries",
+        "ar": "اتحاد الاستشاريين في الدول الإسلامية"
+      }
+    },
+    {
+      "year": "2010",
+      "old": "highly-commended-community-future-for-the-abu-dhabi-court-complex-project",
+      "title": {
+        "en": "Highly Commended – Community Future – for the Abu Dhabi Court Complex project",
+        "ar": "تنويه خاص – فئة مستقبل المجتمع – لمشروع مجمع محاكم أبوظبي"
+      },
+      "by": {
+        "en": "Cityscape Abu Dhabi",
+        "ar": "سيتي سكيب أبوظبي"
+      },
+      "p": [
+        "abu-dhabi-court-house-complex"
+      ]
+    },
+    {
+      "year": "2009",
+      "old": "best-waterfront-development-for-the-al-kout-shopping-center-and-fahaheel-waterfront-projects",
+      "title": {
+        "en": "Best Waterfront Development – for the Al-Kout Shopping Center and Fahaheel Waterfront Projects",
+        "ar": "أفضل تطوير للواجهات البحرية – لمشروعي مجمع الكوت التجاري وواجهة الفحيحيل البحرية"
+      },
+      "by": {
+        "en": "Cityscape Abu Dhabi",
+        "ar": "سيتي سكيب أبوظبي"
+      },
+      "p": [
+        "feheheel-waterfront-development"
+      ]
+    },
+    {
+      "year": "2008",
+      "old": "best-architecture-award-madinat-al-fahaheel-development-al-kout-waterfront-al-manshar-remodeling-complex",
+      "title": {
+        "en": "Best Architecture Award – Madinat Al-Fahaheel Development (Al-Kout Waterfront, Al-Manshar Remodeling Complex)",
+        "ar": "جائزة أفضل عمارة – تطوير مدينة الفحيحيل (واجهة الكوت البحرية، وإعادة تأهيل مجمع المنشر)"
+      },
+      "by": {
+        "en": "CBNC Arabian Property Awards",
+        "ar": "جوائز CBNC العربية للعقارات"
+      },
+      "p": [
+        "feheheel-waterfront-development",
+        "al-manshar-complex"
+      ]
+    },
+    {
+      "year": "2008",
+      "old": "best-high-rise-building-award-for-the-al-manshar-rotana-hotel-project",
+      "title": {
+        "en": "Best High-Rise Building Award – for the Al-Manshar Rotana Hotel Project",
+        "ar": "جائزة أفضل مبنى مرتفع – لمشروع فندق المنشر روتانا"
+      },
+      "by": {
+        "en": "CBNC Arabian Property Awards",
+        "ar": "جوائز CBNC العربية للعقارات"
+      },
+      "p": [
+        "hyatt-regency-hotel-al-kout-mall-al-manshar"
+      ]
+    },
+    {
+      "year": "2008",
+      "old": "architectural-project-award-al-kout-shopping-center-and-fahaheel-waterfront-project",
+      "title": {
+        "en": "Architectural Project Award – Al-Kout Shopping Center and Fahaheel Waterfront Project",
+        "ar": "جائزة المشروع المعماري – مجمع الكوت التجاري وواجهة الفحيحيل البحرية"
+      },
+      "by": {
+        "en": "The Arab Towns Organization in its 9th Cycle",
+        "ar": "منظمة المدن العربية في دورتها التاسعة"
+      },
+      "img": "/img/hon/al-kout-waterfront.webp",
+      "p": [
+        "feheheel-waterfront-development"
+      ]
+    },
+    {
+      "year": "2007",
+      "old": "international-design-and-development-award-for-the-madinat-al-fahaheel-development-project",
+      "title": {
+        "en": "International Design and Development Award – for the Madinat Al-Fahaheel Development Project",
+        "ar": "الجائزة الدولية للتصميم والتطوير – لمشروع تطوير مدينة الفحيحيل"
+      },
+      "by": {
+        "en": "The International Council of Shopping Centers (ICSC) in its 31st Cycle",
+        "ar": "المجلس الدولي لمراكز التسوق (ICSC) في دورته الحادية والثلاثين"
+      },
+      "p": [
+        "feheheel-waterfront-development"
+      ]
+    },
+    {
+      "year": "2007",
+      "old": "islamic-architecture-award-for-the-al-kout-shopping-center-and-fahaheel-waterfront",
+      "title": {
+        "en": "Islamic Architecture Award – for the Al-Kout Shopping Center and Fahaheel Waterfront",
+        "ar": "جائزة العمارة الإسلامية – لمجمع الكوت التجاري وواجهة الفحيحيل البحرية"
+      },
+      "by": {
+        "en": "Cityscape Dubai",
+        "ar": "سيتي سكيب دبي"
+      },
+      "img": "/img/hon/al-kout-waterfront.webp",
+      "p": [
+        "feheheel-waterfront-development"
+      ]
+    },
+    {
+      "year": "2007",
+      "old": "architectural-designer-of-the-year-al-kout-shopping-center",
+      "title": {
+        "en": "Architectural Designer of the Year – Al-Kout Shopping Center",
+        "ar": "المصمم المعماري للعام – مجمع الكوت التجاري"
+      },
+      "by": {
+        "en": "Retail City Award",
+        "ar": "جائزة ريتيل سيتي"
+      },
+      "p": [
+        "feheheel-waterfront-development"
+      ]
+    },
+    {
+      "year": "2007",
+      "title": {
+        "en": "Gold Award, first in Built Projects, for the King Abdulaziz Historical Centre",
+        "ar": "الجائزة الذهبية والمركز الأول في فئة المشاريع المنفّذة، عن مركز الملك عبدالعزيز التاريخي"
+      },
+      "by": {
+        "en": "International Awards for Liveable Communities",
+        "ar": "الجوائز الدولية للمجتمعات الملائمة للعيش"
+      },
+      "img": "/img/hon/king-abdulaziz-historical-centre.webp",
+      "p": [
+        "king-abdulaziz-historical-center"
+      ]
+    },
+    {
+      "year": "2006",
+      "old": "award-of-excellence-al-manshar-remodeling-project",
+      "title": {
+        "en": "Award of Excellence – Al-Manshar Remodeling Project",
+        "ar": "جائزة التميز – مشروع إعادة تأهيل المنشر"
+      },
+      "by": {
+        "en": "The American Concrete Institute (ACI), Kuwait Chapter",
+        "ar": "المعهد الأمريكي للخرسانة (ACI)، فرع الكويت"
+      },
+      "p": [
+        "al-manshar-complex"
+      ]
+    },
+    {
+      "year": "1995",
+      "old": "aga-khan-award-for-architecture-for-the-grand-mosque-and-the-redevelopment-of-the-old-city-center-in-riyadh",
+      "title": {
+        "en": "Aga Khan Award for Architecture – for the Grand Mosque, and the redevelopment of the Old City Center in Riyadh",
+        "ar": "جائزة الآغا خان للعمارة – للجامع الكبير وإعادة تطوير وسط مدينة الرياض القديم"
+      },
+      "by": {
+        "en": "Aga Khan",
+        "ar": "الآغا خان"
+      },
+      "img": "/img/hon/great-mosque-riyadh.webp",
+      "p": [
+        "the-grand-mosque-riyadh",
+        "the-justice-palace"
+      ]
+    },
+    {
+      "year": "1990",
+      "old": "arab-architect-award",
+      "title": {
+        "en": "Arab Architect Award",
+        "ar": "جائزة المعماري العربي"
+      },
+      "by": {
+        "en": "The Arab Towns Organization in its 3rd Cycle",
+        "ar": "منظمة المدن العربية في دورتها الثالثة"
+      },
+      "img": "/img/hon/rasem-badran-bw.webp",
+      "fit": "portrait"
+    },
+    {
+      "year": "1985",
+      "title": {
+        "en": "Qasr Al-Hokm Design Competition, won by Dr. Rasem Badran",
+        "ar": "مسابقة تصميم قصر الحكم، فاز بها د. راسم بدران"
+      },
+      "by": {
+        "en": "Riyadh Development Authority",
+        "ar": "الهيئة العليا لتطوير مدينة الرياض"
+      },
+      "img": "/img/hon/qasr-al-hokm.webp",
+      "p": [
+        "the-justice-palace",
+        "justice-palace-district"
+      ]
+    },
+    {
+      "year": "1984",
+      "old": "napper-urban-design-prize",
+      "title": {
+        "en": "Napper Urban Design Prize",
+        "ar": "جائزة نابر للتصميم العمراني"
+      },
+      "by": {
+        "en": "The Royal Institute of British Architects",
+        "ar": "المعهد الملكي للمعماريين البريطانيين"
+      }
+    }
   ]
 }

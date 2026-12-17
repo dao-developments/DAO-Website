@@ -7,6 +7,7 @@ import CS from '../../content/cases.json';
 import IS from '../../content/img-sizes.json';
 import { catL, esc, facts, pad, pN, T, wCard, wImg, type Proj, type Work } from './work';
 import type { Locale } from './i18n';
+import { projectAwardsHTML } from './awards';
 
 const CASES = CS.cases as Record<string, any>;
 const CS_SZ = (n: string) => { const k = String(n).replace(/^.*\//, '').replace(/\.webp$/, ''); const s = (CS.sz as any)[k]; return s ? ` width="${s[0]}" height="${s[1]}"` : ''; };
@@ -48,6 +49,7 @@ function caseHTML(c, p, l) {
   <section class="cs"><div class="cs-in">
     <div class="cs-open${c.emblem ? ' em' : ''}"><div><p class="st${c.bar ? ' bar' : ''}">${c.statement}</p><ul class="mt">${c.meta.map(m => `<li>${m}</li>`).join('')}</ul></div>${c.emblem ? `<img class="emb" src="${c.emblem}" alt="1995 Aga Khan Award"${CS_SZ(c.emblem)}>` : ''}</div>
     ${c.blocks.map(caseBlock).join('')}
+    ${projectAwardsHTML(p.s, l)}
   </div></section>`;
 }
 
@@ -103,6 +105,7 @@ export function projectHTML(W: Work, L: Locale, slug: string): { html: string; i
     ${left.length ? `<div class="pj-strip"><div class="hd"><span>${T(w, 'Gallery', 'المعرض')}</span><span class="pjc">${pad(left.length)} ${T(w, 'images', 'صور')}</span><button class="pv" aria-label="Previous"><i class="chv l"></i></button><button class="nx" aria-label="Next"><i class="chv"></i></button></div><div class="tr">${left.map(x => fig(x)).join('')}</div></div>` : ''}
     
   </article>
+  ${projectAwardsHTML(p.s, l)}
   ${rel.length ? `<section class="pj-r"><div class="lbl l" style="margin-bottom:16px">${T(w, 'More in', 'المزيد في')} ${catL(w, p.c[0])}</div><h3>${T(w, 'Related <em>work.</em>', 'أعمال <em>ذات صلة.</em>')}</h3><div class="wg">${rel.map(x => wCard(w, l, x)).join('')}</div></section>` : ''}`;
   })();
   return { html, imgs, isCase: false };
