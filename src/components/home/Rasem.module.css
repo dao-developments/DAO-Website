@@ -78,9 +78,9 @@
 .skip i { transform: rotate(45deg) translate(-2px, -2px); margin: 0; opacity: 1; }
 .skip:hover { color: var(--c-orange); }
 .gph { position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; width: 50vw; margin: 0; }
-/* the client (17 Dec): a deeper fade, but none on the side the words are on (a clean edge toward the text) */
+/* the client (17 Dec): the photo fades only on the side the words are on; top, bottom and outer edge stay clean */
 .m { position: absolute; inset: 0; overflow: hidden;
-  --gx: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%); --gy: linear-gradient(180deg, transparent 0%, #000 28%, #000 72%, transparent 100%);
+  --gx: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%); --gy: linear-gradient(180deg, #000, #000);
   -webkit-mask-image: var(--gx), var(--gy); -webkit-mask-composite: source-in; mask-image: var(--gx), var(--gy); mask-composite: intersect; }
 .gph figcaption { position: absolute; right: var(--pad); bottom: clamp(26px, 5vh, 48px); margin: 0; z-index: 2; font-size: .56rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(245, 240, 233, .6); }
 
@@ -109,7 +109,7 @@
 :global(html[lang='ar']) .name { text-transform: none; line-height: 1.3; }
 :global(html[lang='ar']) .gh { text-transform: none; line-height: 1.04; }
 :global(html[dir='rtl']) .gph { right: auto; left: 0; }
-:global(html[dir='rtl']) .m { --gx: linear-gradient(270deg, #000 0%, #000 84%, transparent 100%); }
+:global(html[dir='rtl']) .m { --gx: linear-gradient(270deg, transparent 0%, #000 22%, #000 100%); }
 :global(html[dir='rtl']) .gph figcaption { right: auto; left: var(--pad); }
 :global(html[dir='rtl']) .gf dd { text-align: right; }
 
@@ -136,7 +136,7 @@
   .gph { height: 34vh; width: auto; left: 0; right: 0; bottom: auto; }
   /* the RTL desktop rule (right: auto) would collapse the full-width phone photo to nothing; the prototype has this glitch */
   :global(html[dir='rtl']) .gph { right: 0; }
-  .m { --gx: linear-gradient(90deg, #000, #000); --gy: linear-gradient(180deg, transparent 0%, #000 22%, #000 72%, transparent 100%); }
+  .m { --gx: linear-gradient(90deg, #000, #000); --gy: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%); } /* phones: the words follow below, so only the bottom fades */
   :global(html[dir='rtl']) .m { --gx: linear-gradient(90deg, #000, #000); }
   .gph figcaption { right: var(--pad); bottom: 8px; }
   :global(html[dir='rtl']) .gph figcaption { right: auto; left: var(--pad); }

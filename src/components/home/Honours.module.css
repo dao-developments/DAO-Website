@@ -3,19 +3,17 @@
 /* sinks into the warm ground as Standards arrives */
 .dk { position: absolute; inset: 0; z-index: 40; background: var(--c-ground); opacity: 0; pointer-events: none; }
 
-/* the building behind the honour: left half, feathered deeply top, bottom and on the outer edge, but not toward the words (client, 17 Dec) */
-.ph { position: absolute; left: 0; top: 0; bottom: 0; width: 50vw; overflow: hidden; --hx: linear-gradient(90deg, transparent 0%, #000 16%, #000 100%); --hy: linear-gradient(180deg, transparent 0%, #000 26%, #000 74%, transparent 100%); -webkit-mask-image: var(--hx), var(--hy); -webkit-mask-composite: source-in; mask-image: var(--hx), var(--hy); mask-composite: intersect; }
-.ph::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(23, 18, 12, .5) 0%, rgba(23, 18, 12, 0) 24%), linear-gradient(0deg, rgba(23, 18, 12, .6) 0%, rgba(23, 18, 12, 0) 26%); }
+/* the building behind the honour: left half, faded only on the edge toward the words; top, bottom and outer edge clean (client, 17 Dec) */
+.ph { position: absolute; left: 0; top: 0; bottom: 0; width: 50vw; overflow: hidden; --hx: linear-gradient(90deg, #000 0%, #000 78%, transparent 100%); --hy: linear-gradient(180deg, #000, #000); -webkit-mask-image: var(--hx), var(--hy); -webkit-mask-composite: source-in; mask-image: var(--hx), var(--hy); mask-composite: intersect; }
+.ph::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(23, 18, 12, .45) 0%, rgba(23, 18, 12, 0) 14%); } /* only a little shade under the credit */
 .bg { position: absolute; inset: 0; }
 .bg > div { position: absolute; inset: 0; opacity: 0; }
 /* an award graphic (small file): centred, never larger than it was made */
 .badge { position: absolute; left: 50%; top: 50%; width: min(371px, 60%); aspect-ratio: 1; transform: translate(-50%, -50%); }
 /* a small photo (the IAA Career Prize, 327 px): centred at its own size so it stays sharp */
 .small { position: absolute; left: 50%; top: 50%; width: min(327px, 80%); aspect-ratio: 327 / 184; transform: translate(-50%, -50%); }
-/* a ceremony photo shown whole (the IAA Career Prize, client 17 Dec): centred with room on every side, its edges softly feathered */
-.framed { position: absolute; left: 50%; top: 50%; width: min(78%, 112vh); transform: translate(-50%, -50%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-composite: intersect; }
+/* a ceremony photo shown whole (the IAA Career Prize, client 17 Dec): centred with room on every side */
+.framed { position: absolute; left: 50%; top: 50%; width: min(78%, 112vh); transform: translate(-50%, -50%); }
 /* a tall award graphic (WA100, ENR rankings, client 16 Dec): whole, centred, at most 70% of the half's height */
 .poster { position: absolute; left: 50%; top: 50%; height: min(70%, 720px); max-width: 80%; transform: translate(-50%, -50%); }
 /* the three Arabian Property Awards banners, side by side */
@@ -63,7 +61,7 @@
 .pr i { display: block; height: 100%; background: var(--c-orange); transform-origin: 0 50%; transform: scaleX(0); }
 
 /* right to left: the photo on the right; the year and the timeline still read left to right */
-:global(html[dir='rtl']) .ph { left: auto; right: 0; --hx: linear-gradient(270deg, transparent 0%, #000 16%, #000 100%); }
+:global(html[dir='rtl']) .ph { left: auto; right: 0; --hx: linear-gradient(270deg, #000 0%, #000 78%, transparent 100%); }
 :global(html[dir='rtl']) .pn { left: 0; right: 50vw; padding: 15vh 5vw 7vh var(--pad); }
 :global(html[dir='rtl']) .crw { left: auto; right: var(--pad); }
 :global(html[dir='rtl']) .ix, :global(html[dir='rtl']) .yr, :global(html[dir='rtl']) .tl { direction: ltr; unicode-bidi: isolate; }
@@ -74,7 +72,7 @@
 :global(html[lang='ar']) .aw h3 { line-height: 1.4; }
 
 @media (max-width: 900px) {
-  .ph { width: auto; right: 0; bottom: auto; height: 33vh; --hx: linear-gradient(90deg, #000, #000); --hy: linear-gradient(180deg, transparent 0%, #000 14%, #000 78%, transparent 100%); }
+  .ph { width: auto; right: 0; bottom: auto; height: 33vh; --hx: linear-gradient(90deg, #000, #000); --hy: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%); } /* phones: the words follow below */
   :global(html[dir='rtl']) .ph { left: 0; --hx: linear-gradient(90deg, #000, #000); }
   .pn, :global(html[dir='rtl']) .pn { left: 0; right: 0; top: 33vh; padding: 3.5vh var(--pad) 4vh; }
   /* the client's timeline v6 (16 Dec) has four-line honours: the photo, the year and the gaps give them room */
