@@ -53,7 +53,6 @@ for (const f of fs.readdirSync(SRC).sort()) {
   if (f.endsWith('.svg')) {
     let svg = svgText(f);
     if (TINT[id]) svg = svg.replace(/(fill|stroke)(=")(white|#fff|#ffffff)"/gi, `$1$2${TINT[id]}"`).replace(/(fill|stroke):\s*(white|#fff|#ffffff)\b/gi, `$1:${TINT[id]}`);
-    if (id === 'rafal') svg = svg.replace(/<path d="M0 110[^>]*fill="white"\/>/, ''); // its footer file sits on a white box
     if (id === 'boutique') {
       // one file carries both wordmarks and shows one by page direction: make an English and an Arabic version
       const ink = svg.replace('fill="currentColor"', 'fill="#01272e"');
