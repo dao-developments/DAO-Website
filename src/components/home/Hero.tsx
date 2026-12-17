@@ -39,9 +39,10 @@ const INTRO = `(function(){var h=document.currentScript.parentNode,i=h.querySele
 const TRIAL: string | null = '/img/hon/great-mosque-riyadh.webp';
 
 /* trial (client, 17 Dec): a "living" photo on screens wider than a phone. The camera drifts left and right by under 1%,
-   a faint glow breathes on the sun, birds cross more often. Set to false to go back to the still photo;
+   a faint glow breathes on the sun, the palms on the left sway a little, birds cross more often. Set to false to go back to the still photo;
    add ?live=0 to the address to see the still photo for comparison. Only with the Grand Mosque photo. */
 const LIVE = true;
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 const STILL = `(function(){if(/[?&]live=0/.test(location.search))document.currentScript.parentNode.dataset.still='1'})()`;
 
 export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
@@ -61,6 +62,13 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
               <div className={s.live}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img data-img data-wait src={TRIAL} alt={l === 'ar' ? 'الجامع الكبير' : 'The Grand Mosque'} fetchPriority="high" decoding="async" className={`${s.img} ${s.imgGm}`} />
+                {/* the palm group on the left, cut out of the same photo (scripts/make-hero-palms.mjs), sways a little; phones and
+                    reduced motion get a 1 px blank instead of the file */}
+                <picture className={s.palms} aria-hidden>
+                  <source media={`(max-width: 760px), (prefers-reduced-motion: reduce)`} srcSet={BLANK} />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/img/hero/palms-left.webp" alt="" decoding="async" fetchPriority="low" className={s.palmL} />
+                </picture>
                 <div className={s.sun} aria-hidden><i className={s.glow} /><i className={s.rays} /></div>
               </div>
             ) : (
