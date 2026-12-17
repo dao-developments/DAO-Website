@@ -15,6 +15,7 @@ const SLUG: Record<string, string> = {
   'justice palace, qasr al hukm district': 'the-justice-palace',
   'amman city hall': 'amman-city-hall',
   'king abdulaziz historical centre': 'king-abdulaziz-historical-center',
+  'king abdulaziz historical center': 'king-abdulaziz-historical-center',
   'darat al-malik abdulaziz': 'king-abdulaziz-historical-center',
   'khorfakkan amphitheatre': 'khorfakkan-ampitheater',
   'ministry of culture': 'ministry-of-culture',

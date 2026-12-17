@@ -92,7 +92,8 @@ export default function StudioMotion({ className, ar, children }: { className: s
           onUpdate: s => { const k = Math.round(s.progress * ws.length); ws.forEach((w, i) => { w.style.opacity = i < k ? '1' : '.18'; }); } } });
       }
       gsap.from(q('.wb-ab>p'), { opacity: 0, y: 28, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: one('.wb-ach'), start: 'top 70%' } });
-      q('.wb-logos').forEach(g => gsap.from(g.querySelectorAll('a'), { opacity: 0, y: 30, duration: 1.1, stagger: .06, ease: 'expo.out', scrollTrigger: { trigger: g, start: 'top 85%' } }));
+      // the whole group arrives within about a second, however many logos it holds (41 clients)
+      q('.wb-logos').forEach(g => gsap.from(g.querySelectorAll('a'), { opacity: 0, y: 30, duration: 1.1, stagger: { amount: Math.min(.06 * (g.children.length - 1), .9) }, ease: 'expo.out', scrollTrigger: { trigger: g, start: 'top 85%' } }));
       return () => { alive = false; off(); };
     });
   }, { scope: root });

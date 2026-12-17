@@ -1,4 +1,4 @@
-/* Home "Our Expertise" (Disciplines) photos chosen 16 Dec 2026 from the client's high-resolution renders.
+/* Home "Our Expertise" (Disciplines) photos chosen 16 Dec 2026 (Urban replaced 17 Dec) from the client's high-resolution renders.
    One pass from the original file, WebP quality 90 at 3840 px wide (the full-screen recipe used for the hero and the
    interiors), so the photo is never compressed twice. Run: node scripts/make-discipline-images.mjs */
 import sharp from 'sharp';
@@ -6,7 +6,7 @@ import path from 'path';
 
 const SRC = process.argv[2] || 'C:/Users/m.arnaout/Desktop/WorkFiles/DAO website/Project Images/Enhanced';
 const JOBS = [
-  ['AL Waha & Salah eldeen/04.jpg', 'public/img/dx/urban-al-waha.webp'],      // Urban Design & Master Planning
+  ['King Abdulaziz Historical Center/1_KAHC.jpg', 'public/img/dx/urban-kahc.webp'], // Urban Design & Master Planning (client, 17 Dec: aerial)
   ['Sudias Villa/enhanced_02 Night.png', 'public/img/dx/arch-sudais-villa.webp'], // Architectural Design
 ];
 
