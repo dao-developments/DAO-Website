@@ -47,7 +47,7 @@ export default function Birds({ className, often = false }: { className?: string
       const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
       if (!vis || document.hidden) return;
       if (!W) size();
-      next -= dt; if (next <= 0) { spawn(); next = oft ? rnd(7, 13) : rnd(14, 26); }
+      next -= dt; if (next <= 0) { spawn(); next = oft ? rnd(5, 10) : rnd(14, 26); }
       cx.setTransform(R, 0, 0, R, 0, 0); cx.clearRect(0, 0, W, H); cx.fillStyle = 'rgba(34,29,25,.72)';
       flocks = flocks.filter(F => {
         F.t += dt; F.x += F.dir * F.v * dt;

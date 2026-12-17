@@ -137,7 +137,7 @@ html[lang='ar'] .st { line-height: 1.55; }
 }
 
 /* ---- living photo (client, 17 Dec trial; Hero.tsx LIVE): screens wider than a phone, motion allowed ----
-   The camera drifts left and right by .45% each way over 34 s (one wrapper, transform only; a fixed 1.2% overscale keeps
+   The camera drifts left and right by .9% each way over 22 s (client, 17 Dec: "a bit more visible"; one wrapper, transform only; a fixed 2.2% overscale keeps
    the edges covered). A faint glow sits on the sun and breathes, its rays turn by a degree or two. The glow uses the
    photo's own framing maths (.img.imgGm), so it stays on the sun at every size. Paused once the photo has faded out
    of the pin (data-calm, HeroMotion); ?live=0 shows the still photo (data-still). */
@@ -151,7 +151,7 @@ html[lang='ar'] .st { line-height: 1.55; }
 }
 @media (max-aspect-ratio: 1/1) { .live { --k: .64; } }
 .sun { position: absolute; left: calc(var(--ox) + .7645 * var(--iw)); top: calc(var(--oy) + .4086 * var(--ih)); width: 0; height: 0; pointer-events: none; display: none; }
-/* the left palm group (scripts/make-hero-palms.mjs prints the box): it bends from its foot, the tops move ~3 px */
+/* the left palm group (scripts/make-hero-palms.mjs prints the box): it bends from its foot, the tops move ~5 px */
 .palms { display: none; }
 .palmL { position: absolute; left: var(--ox); top: calc(var(--oy) + .4139 * var(--ih)); width: calc(.32813 * var(--iw)); height: calc(.43733 * var(--ih)); max-width: none; transform-origin: 40% 100%; pointer-events: none; }
 .glow, .rays { position: absolute; left: 0; top: 0; border-radius: 50%; mix-blend-mode: screen; }
@@ -168,20 +168,20 @@ html[lang='ar'] .st { line-height: 1.55; }
   opacity: .22;
 }
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-  .live { transform: scale(1.012); animation: liveDrift 34s cubic-bezier(.37, 0, .63, 1) -17s infinite alternate; }
+  .live { transform: scale(1.022); animation: liveDrift 22s cubic-bezier(.37, 0, .63, 1) -11s infinite alternate; }
   .sun { display: block; opacity: 0; transition: opacity 3s cubic-bezier(.25, .1, .25, 1); } /* comes up after the photo has settled */
   .hero[data-settled] .sun { opacity: 1; }
-  .glow { animation: liveGlow 11s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
-  .rays { animation: liveRays 23s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  .glow { animation: liveGlow 7s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  .rays { animation: liveRays 14s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
   .palms { display: block; opacity: 0; transition: opacity 3s cubic-bezier(.25, .1, .25, 1); }
   .hero[data-settled] .palms { opacity: 1; }
-  .palmL { animation: liveSway 9s ease-in-out infinite; }
+  .palmL { animation: liveSway 6s ease-in-out infinite; }
   .hero[data-calm] .live, .hero[data-calm] .glow, .hero[data-calm] .rays, .hero[data-calm] .palmL { animation-play-state: paused; }
   .hero[data-still] .live { animation: none; transform: none; }
   .hero[data-still] .sun, .hero[data-still] .palms { display: none; }
 }
-@keyframes liveDrift { from { transform: translateX(-.45%) scale(1.012); } to { transform: translateX(.45%) scale(1.012); } }
-@keyframes liveGlow { from { opacity: .3; transform: scale(.94); } to { opacity: .75; transform: scale(1.06); } }
-@keyframes liveRays { from { opacity: .12; transform: rotate(-2deg); } to { opacity: .3; transform: rotate(2deg); } }
+@keyframes liveDrift { from { transform: translateX(-.9%) scale(1.022); } to { transform: translateX(.9%) scale(1.022); } }
+@keyframes liveGlow { from { opacity: .25; transform: scale(.9); } to { opacity: .9; transform: scale(1.1); } }
+@keyframes liveRays { from { opacity: .1; transform: rotate(-3.5deg); } to { opacity: .38; transform: rotate(3.5deg); } }
 /* a light, uneven wind: never the same swing twice in a row */
-@keyframes liveSway { 0%, 100% { transform: skewX(-.12deg); } 28% { transform: skewX(.32deg); } 52% { transform: skewX(.06deg); } 76% { transform: skewX(.26deg); } }
+@keyframes liveSway { 0%, 100% { transform: skewX(-.25deg); } 28% { transform: skewX(.6deg); } 52% { transform: skewX(.1deg); } 76% { transform: skewX(.5deg); } }
