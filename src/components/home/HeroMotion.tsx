@@ -32,9 +32,14 @@ export default function HeroMotion({ className, label, children }: { className: 
       /* ---- pin ---- */
       const words = q('[data-w]');
       const step = .32 / words.length;
+      let calm = false;
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: el, start: 'top top', end: '+=210%', pin: true, scrub: true },
+        scrollTrigger: {
+          trigger: el, start: 'top top', end: '+=210%', pin: true, scrub: true,
+          /* the living photo (Hero.tsx LIVE) rests once the photo has faded out (p .46 of 1.235); written only on change */
+          onUpdate: self => { const c = self.progress > .4; if (c !== calm) { calm = c; el.toggleAttribute('data-calm', c); } },
+        },
       });
       tl.to({}, { duration: HK }, 0) // full length, so every position below is a prototype "p"
         .fromTo(q('[data-media]'), { scale: 1 }, { scale: 1.1, duration: .46, ease: IO }, 0)

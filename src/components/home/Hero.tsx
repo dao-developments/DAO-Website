@@ -38,6 +38,12 @@ const INTRO = `(function(){var h=document.currentScript.parentNode,i=h.querySele
    downsized copies of a full-screen photo without asking). The copies in /img/hon stay for the honours section. */
 const TRIAL: string | null = '/img/hon/great-mosque-riyadh.webp';
 
+/* trial (client, 17 Dec): a "living" photo on screens wider than a phone. The camera drifts left and right by under 1%,
+   a faint glow breathes on the sun, birds cross more often. Set to false to go back to the still photo;
+   add ?live=0 to the address to see the still photo for comparison. Only with the Grand Mosque photo. */
+const LIVE = true;
+const STILL = `(function(){if(/[?&]live=0/.test(location.search))document.currentScript.parentNode.dataset.still='1'})()`;
+
 export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
   if (TRIAL) preload(TRIAL, { as: 'image', fetchPriority: 'high' });
   else {
@@ -51,8 +57,16 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
       <div className={s.stage}>
         <div className={s.media} data-media>
           {TRIAL ? (<>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img data-img data-wait src={TRIAL} alt={l === 'ar' ? 'الجامع الكبير' : 'The Grand Mosque'} fetchPriority="high" decoding="async" className={`${s.img} ${s.imgGm}`} />
+            {LIVE ? (
+              <div className={s.live}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img data-img data-wait src={TRIAL} alt={l === 'ar' ? 'الجامع الكبير' : 'The Grand Mosque'} fetchPriority="high" decoding="async" className={`${s.img} ${s.imgGm}`} />
+                <div className={s.sun} aria-hidden><i className={s.glow} /><i className={s.rays} /></div>
+              </div>
+            ) : (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img data-img data-wait src={TRIAL} alt={l === 'ar' ? 'الجامع الكبير' : 'The Grand Mosque'} fetchPriority="high" decoding="async" className={`${s.img} ${s.imgGm}`} />
+            )}
           </>) : (
           <picture>
             <source media={`${PORTRAIT} and ${HI_DPR}`} srcSet={SQ_SET} sizes="67vh" />
@@ -61,7 +75,7 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
             <img data-img data-wait src={`/img/hero/${HERO}-2048.webp`} srcSet={HERO_SET} sizes={COVER} alt={t(c.image.alt, l)} fetchPriority="high" decoding="async" className={s.img} />
           </picture>
           )}
-          <Birds className={s.birds} />
+          <Birds className={s.birds} often={!!TRIAL && LIVE} />
         </div>
         <div className={s.shade} aria-hidden />
         <div className={s.txt} data-txt>
@@ -91,6 +105,7 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
         </div>
         <div className={s.out} data-out aria-hidden />
       </div>
+      {TRIAL && LIVE && <script dangerouslySetInnerHTML={{ __html: STILL }} />}
       <script dangerouslySetInnerHTML={{ __html: INTRO }} />
     </HeroMotion>
   );

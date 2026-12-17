@@ -135,3 +135,45 @@ html[lang='ar'] .st { line-height: 1.55; }
   .in { position: relative; inset: auto; visibility: visible; pointer-events: auto; padding: 12vh var(--pad) 10vh; }
   .w { opacity: 1; }
 }
+
+/* ---- living photo (client, 17 Dec trial; Hero.tsx LIVE): screens wider than a phone, motion allowed ----
+   The camera drifts left and right by .45% each way over 34 s (one wrapper, transform only; a fixed 1.2% overscale keeps
+   the edges covered). A faint glow sits on the sun and breathes, its rays turn by a degree or two. The glow uses the
+   photo's own framing maths (.img.imgGm), so it stays on the sun at every size. Paused once the photo has faded out
+   of the pin (data-calm, HeroMotion); ?live=0 shows the still photo (data-still). */
+.live {
+  position: absolute; inset: 0;
+  --iw: max(100cqw, 150cqh);
+  --ih: max(100cqh, 66.6667cqw);
+  --k: .56;
+  --ox: calc(-1 * clamp(0px, var(--k) * var(--iw) - 50cqw, var(--iw) - 100cqw));
+  --oy: calc(-1 * clamp(0px, min(.49 * var(--ih) - 50cqh, .125 * var(--ih) - 84px), var(--ih) - 100cqh));
+}
+@media (max-aspect-ratio: 1/1) { .live { --k: .64; } }
+.sun { position: absolute; left: calc(var(--ox) + .7645 * var(--iw)); top: calc(var(--oy) + .4086 * var(--ih)); width: 0; height: 0; pointer-events: none; display: none; }
+.glow, .rays { position: absolute; left: 0; top: 0; border-radius: 50%; mix-blend-mode: screen; }
+.glow {
+  width: calc(.2 * var(--iw)); height: calc(.2 * var(--iw)); margin: calc(-.1 * var(--iw)) 0 0 calc(-.1 * var(--iw));
+  background: radial-gradient(closest-side, rgba(255, 236, 196, .55), rgba(255, 196, 120, .22) 38%, rgba(255, 170, 90, .06) 70%, rgba(255, 170, 90, 0));
+  opacity: .5;
+}
+.rays {
+  width: calc(.34 * var(--iw)); height: calc(.34 * var(--iw)); margin: calc(-.17 * var(--iw)) 0 0 calc(-.17 * var(--iw));
+  background: repeating-conic-gradient(from 7deg, rgba(255, 220, 170, .5) 0deg .5deg, rgba(255, 220, 170, 0) 1.6deg 21deg, rgba(255, 220, 170, .5) 22.5deg 22.5deg);
+  -webkit-mask: radial-gradient(closest-side, #000 4%, rgba(0, 0, 0, .35) 30%, transparent 100%);
+  mask: radial-gradient(closest-side, #000 4%, rgba(0, 0, 0, .35) 30%, transparent 100%);
+  opacity: .22;
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .live { transform: scale(1.012); animation: liveDrift 34s cubic-bezier(.37, 0, .63, 1) -17s infinite alternate; }
+  .sun { display: block; opacity: 0; transition: opacity 3s cubic-bezier(.25, .1, .25, 1); } /* comes up after the photo has settled */
+  .hero[data-settled] .sun { opacity: 1; }
+  .glow { animation: liveGlow 11s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  .rays { animation: liveRays 23s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  .hero[data-calm] .live, .hero[data-calm] .glow, .hero[data-calm] .rays { animation-play-state: paused; }
+  .hero[data-still] .live { animation: none; transform: none; }
+  .hero[data-still] .sun { display: none; }
+}
+@keyframes liveDrift { from { transform: translateX(-.45%) scale(1.012); } to { transform: translateX(.45%) scale(1.012); } }
+@keyframes liveGlow { from { opacity: .3; transform: scale(.94); } to { opacity: .75; transform: scale(1.06); } }
+@keyframes liveRays { from { opacity: .12; transform: rotate(-2deg); } to { opacity: .3; transform: rotate(2deg); } }
