@@ -8,6 +8,7 @@ import type { Home } from '@/lib/content';
 import HeroMotion from './HeroMotion';
 import { Credit } from '@/components/ui/CreditLink';
 import Birds from './Birds';
+import PalmSway from './PalmSway';
 import s from './Hero.module.css';
 
 /* the photo is 16:9 and always covers the screen, so on narrower screens it is as wide as 178% of the height */
@@ -42,7 +43,6 @@ const TRIAL: string | null = '/img/hon/great-mosque-riyadh.webp';
    a faint glow breathes on the sun, the palms on the left sway a little, birds cross more often. Set to false to go back to the still photo;
    add ?live=0 to the address to see the still photo for comparison. Only with the Grand Mosque photo. */
 const LIVE = true;
-const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 const STILL = `(function(){if(/[?&]live=0/.test(location.search))document.currentScript.parentNode.dataset.still='1'})()`;
 
 export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
@@ -62,13 +62,8 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
               <div className={s.live}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img data-img data-wait src={TRIAL} alt={l === 'ar' ? 'الجامع الكبير' : 'The Grand Mosque'} fetchPriority="high" decoding="async" className={`${s.img} ${s.imgGm}`} />
-                {/* the palm group on the left, cut out of the same photo (scripts/make-hero-palms.mjs), sways a little; phones and
-                    reduced motion get a 1 px blank instead of the file */}
-                <picture className={s.palms} aria-hidden>
-                  <source media={`(max-width: 760px), (prefers-reduced-motion: reduce)`} srcSet={BLANK} />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/img/hero/palms-left.webp" alt="" decoding="async" fetchPriority="low" className={s.palmL} />
-                </picture>
+                {/* the palm group on the left sways (PalmSway: a small WebGL canvas over the palms; phones never load it) */}
+                <PalmSway className={`${s.palms} ${s.palmL}`} src="/img/hero/palms-left.webp" />
                 <div className={s.sun} aria-hidden><i className={s.glow} /><i className={s.rays} /></div>
               </div>
             ) : (

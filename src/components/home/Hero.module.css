@@ -31,6 +31,18 @@
     calc(-1 * clamp(0px, var(--k) * var(--iw) - 50cqw, var(--iw) - 100cqw))
     calc(-1 * clamp(0px, min(.49 * var(--ih) - 50cqh, .125 * var(--ih) - 84px), var(--ih) - 100cqh));
 }
+/* client, 17 Dec (screenshot): on landscape screens wider than a phone the photo shows the same band, from just above the
+   minaret's tip down to the people at the gate (about 83% of its height), so 16:10 screens look like 16:9 ones and only
+   lose a little of the sides; on very wide screens the width decides, as before (cut mostly from the left, where the palms continue) */
+@container (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  /* the photo is now larger than "cover" would make it, so the element itself takes the photo's size and position */
+  .img.imgGm {
+    --ih: max(118.2cqh, 66.6667cqw); --iw: calc(1.5 * var(--ih)); --k: .53;
+    inset: auto; width: var(--iw); height: var(--ih); max-width: none; object-position: 50% 50%;
+    left: calc(-1 * clamp(0px, var(--k) * var(--iw) - 50cqw, var(--iw) - 100cqw));
+    top: calc(-1 * clamp(0px, min(.49 * var(--ih) - 50cqh, .125 * var(--ih) - 84px), var(--ih) - 100cqh));
+  }
+}
 @media (max-aspect-ratio: 1/1) { .img.imgGm { --k: .64; } }
 .birds { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .shade {
@@ -138,7 +150,7 @@ html[lang='ar'] .st { line-height: 1.55; }
 
 /* ---- living photo (client, 17 Dec trial; Hero.tsx LIVE): screens wider than a phone, motion allowed ----
    The camera drifts left and right by .9% each way over 22 s (client, 17 Dec: "a bit more visible"; one wrapper, transform only; a fixed 2.2% overscale keeps
-   the edges covered). A faint glow sits on the sun and breathes, its rays turn by a degree or two. The glow uses the
+   the edges covered). A faint glow sits on the sun and breathes, its rays turn and brighten, one full cycle every 15 s (client, 17 Dec). The glow uses the
    photo's own framing maths (.img.imgGm), so it stays on the sun at every size. Paused once the photo has faded out
    of the pin (data-calm, HeroMotion); ?live=0 shows the still photo (data-still). */
 .live {
@@ -149,11 +161,12 @@ html[lang='ar'] .st { line-height: 1.55; }
   --ox: calc(-1 * clamp(0px, var(--k) * var(--iw) - 50cqw, var(--iw) - 100cqw));
   --oy: calc(-1 * clamp(0px, min(.49 * var(--ih) - 50cqh, .125 * var(--ih) - 84px), var(--ih) - 100cqh));
 }
+@container (min-width: 761px) and (min-aspect-ratio: 1/1) { .live { --ih: max(118.2cqh, 66.6667cqw); --iw: calc(1.5 * var(--ih)); --k: .53; } } /* as .img.imgGm */
 @media (max-aspect-ratio: 1/1) { .live { --k: .64; } }
 .sun { position: absolute; left: calc(var(--ox) + .7645 * var(--iw)); top: calc(var(--oy) + .4086 * var(--ih)); width: 0; height: 0; pointer-events: none; display: none; }
-/* the left palm group (scripts/make-hero-palms.mjs prints the box): it bends from its foot, the tops move ~5 px */
+/* the left palm group (scripts/make-hero-palms.mjs prints the box; PalmSway draws it) */
 .palms { display: none; }
-.palmL { position: absolute; left: var(--ox); top: calc(var(--oy) + .4139 * var(--ih)); width: calc(.32813 * var(--iw)); height: calc(.43733 * var(--ih)); max-width: none; transform-origin: 40% 100%; pointer-events: none; }
+.palmL { position: absolute; left: var(--ox); top: calc(var(--oy) + .4139 * var(--ih)); width: calc(.32813 * var(--iw)); height: calc(.43733 * var(--ih)); pointer-events: none; }
 .glow, .rays { position: absolute; left: 0; top: 0; border-radius: 50%; mix-blend-mode: screen; }
 .glow {
   width: calc(.2 * var(--iw)); height: calc(.2 * var(--iw)); margin: calc(-.1 * var(--iw)) 0 0 calc(-.1 * var(--iw));
@@ -161,27 +174,27 @@ html[lang='ar'] .st { line-height: 1.55; }
   opacity: .5;
 }
 .rays {
-  width: calc(.34 * var(--iw)); height: calc(.34 * var(--iw)); margin: calc(-.17 * var(--iw)) 0 0 calc(-.17 * var(--iw));
-  background: repeating-conic-gradient(from 7deg, rgba(255, 220, 170, .5) 0deg .5deg, rgba(255, 220, 170, 0) 1.6deg 21deg, rgba(255, 220, 170, .5) 22.5deg 22.5deg);
-  -webkit-mask: radial-gradient(closest-side, #000 4%, rgba(0, 0, 0, .35) 30%, transparent 100%);
-  mask: radial-gradient(closest-side, #000 4%, rgba(0, 0, 0, .35) 30%, transparent 100%);
+  width: calc(.5 * var(--iw)); height: calc(.5 * var(--iw)); margin: calc(-.25 * var(--iw)) 0 0 calc(-.25 * var(--iw));
+  /* a sunburst: rays of uneven length and strength (two spacings that only line up every 180 deg) */
+  background:
+    repeating-conic-gradient(from 7deg, rgba(255, 224, 176, .7) 0deg .6deg, rgba(255, 224, 176, 0) 1.8deg 22.5deg),
+    repeating-conic-gradient(from 18deg, rgba(255, 214, 160, .45) 0deg .4deg, rgba(255, 214, 160, 0) 1.3deg 36deg);
+  -webkit-mask: radial-gradient(closest-side, #000 3%, rgba(0, 0, 0, .55) 22%, rgba(0, 0, 0, .18) 55%, transparent 100%);
+  mask: radial-gradient(closest-side, #000 3%, rgba(0, 0, 0, .55) 22%, rgba(0, 0, 0, .18) 55%, transparent 100%);
   opacity: .22;
 }
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
   .live { transform: scale(1.022); animation: liveDrift 22s cubic-bezier(.37, 0, .63, 1) -11s infinite alternate; }
   .sun { display: block; opacity: 0; transition: opacity 3s cubic-bezier(.25, .1, .25, 1); } /* comes up after the photo has settled */
   .hero[data-settled] .sun { opacity: 1; }
-  .glow { animation: liveGlow 7s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
-  .rays { animation: liveRays 14s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  .glow { animation: liveGlow 7.5s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  .rays { animation: liveRays 7.5s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
   .palms { display: block; opacity: 0; transition: opacity 3s cubic-bezier(.25, .1, .25, 1); }
-  .hero[data-settled] .palms { opacity: 1; }
-  .palmL { animation: liveSway 6s ease-in-out infinite; }
-  .hero[data-calm] .live, .hero[data-calm] .glow, .hero[data-calm] .rays, .hero[data-calm] .palmL { animation-play-state: paused; }
+  .hero[data-settled] .palms[data-ready] { opacity: 1; }
+  .hero[data-calm] .live, .hero[data-calm] .glow, .hero[data-calm] .rays { animation-play-state: paused; }
   .hero[data-still] .live { animation: none; transform: none; }
   .hero[data-still] .sun, .hero[data-still] .palms { display: none; }
 }
 @keyframes liveDrift { from { transform: translateX(-.9%) scale(1.022); } to { transform: translateX(.9%) scale(1.022); } }
 @keyframes liveGlow { from { opacity: .25; transform: scale(.9); } to { opacity: .9; transform: scale(1.1); } }
-@keyframes liveRays { from { opacity: .1; transform: rotate(-3.5deg); } to { opacity: .38; transform: rotate(3.5deg); } }
-/* a light, uneven wind: never the same swing twice in a row */
-@keyframes liveSway { 0%, 100% { transform: skewX(-.25deg); } 28% { transform: skewX(.6deg); } 52% { transform: skewX(.1deg); } 76% { transform: skewX(.5deg); } }
+@keyframes liveRays { from { opacity: .3; transform: rotate(-4deg); } to { opacity: .75; transform: rotate(4deg); } }
