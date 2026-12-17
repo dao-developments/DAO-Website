@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Html from '@/components/ui/Html';
 import FocusImage from '@/components/ui/FocusImage';
 import RasemMotion from './RasemMotion';
+import CreditLink, { Credit } from '@/components/ui/CreditLink';
 import s from './Rasem.module.css';
 
 export default function Rasem({ r, g, l }: { r: Home['rasem']; g: Home['grandMosque']; l: Locale }) {
@@ -47,7 +48,7 @@ export default function Rasem({ r, g, l }: { r: Home['rasem']; g: Home['grandMos
         <div className={s.gw}>
           <div className={s.gt} data-gt>
             <p className={s.glbl}>{t(g.label, l)}</p>
-            <Html as="h2" html={t(g.title, l)} className={s.gh} />
+            <CreditLink en="The Grand Mosque" l={l}><Html as="h2" html={t(g.title, l)} className={s.gh} /></CreditLink>
             <p className={s.gp}>{t(g.body, l)}</p>
             <dl className={s.gf} data-gf>
               {g.facts.map(f => {
@@ -67,7 +68,7 @@ export default function Rasem({ r, g, l }: { r: Home['rasem']; g: Home['grandMos
             <div className={s.m}>
               <FocusImage src={g.image} alt={t(g.title, l).replace(/<[^>]+>/g, '')} sizes="(max-width: 900px) max(100vw, 52vh), max(50vw, 151vh)" widths={[640, 828, 1080, 1440, 2048]} data-gimg />
             </div>
-            <figcaption data-gcap>{t(g.credit, l)}</figcaption>
+            <figcaption data-gcap><Credit en={g.credit.en} text={t(g.credit, l)} l={l} /></figcaption>
           </figure>
         </div>
       </div>

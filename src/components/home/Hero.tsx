@@ -6,6 +6,7 @@ import { preload } from 'react-dom';
 import { t, type Locale } from '@/lib/i18n';
 import type { Home } from '@/lib/content';
 import HeroMotion from './HeroMotion';
+import { Credit } from '@/components/ui/CreditLink';
 import Birds from './Birds';
 import s from './Hero.module.css';
 
@@ -67,7 +68,7 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
           <h1 className={s.h1}>
             {lines.map((ln, i) => <span key={i} className={s.ln}><span className={s.lnIn} data-ln dangerouslySetInnerHTML={{ __html: ln }} /></span>)}
           </h1>
-          <div className={s.r} data-credit><p>{TRIAL ? (l === 'ar' ? 'الجامع الكبير · الرياض' : 'The Grand Mosque · Riyadh') : t(c.credit, l)}</p></div>
+          <div className={s.r} data-credit><p>{TRIAL ? <Credit en="The Grand Mosque · Riyadh" text={l === 'ar' ? 'الجامع الكبير · الرياض' : 'The Grand Mosque · Riyadh'} l={l} /> : <Credit en={c.credit.en} text={t(c.credit, l)} l={l} />}</p></div>
         </div>
         <div className={s.scroll} data-txt aria-hidden><i /></div>
       </div>

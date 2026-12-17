@@ -7,6 +7,7 @@ import type { Home } from '@/lib/content';
 import Html from '@/components/ui/Html';
 import FocusImage from '@/components/ui/FocusImage';
 import DisciplinesMotion from './DisciplinesMotion';
+import CreditLink from '@/components/ui/CreditLink';
 import s from './Disciplines.module.css';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -42,10 +43,10 @@ export default function Disciplines({ c, l }: { c: Home['disciplines']; l: Local
           </div>
         ))}
       </div>
-      <div className={s.cap} data-mv aria-hidden>
+      <div className={s.cap} data-mv>
         {c.items.map((d, i) => {
           const [name, ...rest] = t(d.credit, l).split(' · ');
-          return <span key={i} data-cap data-on={i ? undefined : ''}><b>{name}</b>{rest.join(' · ')}</span>;
+          return <span key={i} data-cap data-on={i ? undefined : ''}><b><CreditLink en={d.credit.en} l={l}>{name}</CreditLink></b>{rest.join(' · ')}</span>;
         })}
       </div>
       <a href={`/${l}/expertise`} className={s.all} data-mv>{t(c.all, l)}<i aria-hidden /></a>

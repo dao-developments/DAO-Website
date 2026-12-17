@@ -9,6 +9,7 @@ import FocusImage from '@/components/ui/FocusImage';
 import Link from 'next/link';
 import Chevron from '@/components/ui/Chevron';
 import HonoursMotion from './HonoursMotion';
+import CreditLink from '@/components/ui/CreditLink';
 import s from './Honours.module.css';
 import SZ from '../../../content/hon-sizes.json';
 
@@ -43,11 +44,11 @@ export default function Honours({ c, l }: { c: Home['honours']; l: Locale }) {
             </div>
           ))}
         </div>
-        <div className={s.crw} data-crw aria-hidden>
+        <div className={s.crw} data-crw>
           {c.items.map((h, i) => {
             const [name, ...rest] = t(h.credit, l).split(' · ');
             const city = rest.join(' · ').trim();
-            return <span key={i} className={s.cr} data-cr><b>{name}</b>{city && <span>{city}</span>}</span>;
+            return <span key={i} className={s.cr} data-cr><b><CreditLink en={h.credit.en} l={l}>{name}</CreditLink></b>{city && <span>{city}</span>}</span>;
           })}
         </div>
       </div>

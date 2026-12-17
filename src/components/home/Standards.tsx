@@ -7,6 +7,7 @@ import type { Home } from '@/lib/content';
 import Html from '@/components/ui/Html';
 import FocusImage from '@/components/ui/FocusImage';
 import StandardsMotion from './StandardsMotion';
+import CreditLink from '@/components/ui/CreditLink';
 import s from './Standards.module.css';
 
 export default function Standards({ c, l }: { c: Home['standards']; l: Locale }) {
@@ -31,7 +32,7 @@ export default function Standards({ c, l }: { c: Home['standards']; l: Locale })
           </div>
         </div>
       </div>
-      <div className={s.cr} data-cr><Html html={t(c.creditHtml, l)} /></div>
+      <div className={s.cr} data-cr><CreditLink en={c.creditHtml.en} l={l}><Html html={t(c.creditHtml, l)} /></CreditLink></div>
     </StandardsMotion>
   );
 }

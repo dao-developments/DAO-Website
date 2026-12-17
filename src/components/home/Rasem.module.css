@@ -131,7 +131,8 @@
   :global(html[dir='rtl']) .gph { right: 0; }
   .m { --gx: linear-gradient(90deg, #000, #000); --gy: linear-gradient(180deg, transparent 0%, #000 22%, #000 72%, transparent 100%); }
   :global(html[dir='rtl']) .m { --gx: linear-gradient(90deg, #000, #000); }
-  .gph figcaption { display: none; }
+  .gph figcaption { right: var(--pad); bottom: 8px; }
+  :global(html[dir='rtl']) .gph figcaption { right: auto; left: var(--pad); }
   .gt { max-width: none; }
   .gp { display: none; }
   .gh { margin-top: 1.4vh; }

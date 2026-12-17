@@ -21,3 +21,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Optical edge (OpticalEdge.tsx): a title line pulled back by its first letter's built-in side space */
 .oe { position: relative; inset-inline-start: var(--ox, 0); }
+
+/* a project name in a photo credit links to its page, with no underline (client, 17 Dec; src/lib/projectLink.ts) */
+a.pjl { transition: color .3s; }
+a.pjl:hover, a.pjl:focus-visible { color: var(--c-orange); }

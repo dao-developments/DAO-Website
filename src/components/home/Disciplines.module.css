@@ -22,7 +22,9 @@
 .lbl { font-family: var(--f-heading); font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(245, 240, 233, .7); }
 .h { font-size: var(--t-section); font-weight: 700; line-height: 1.04; margin-top: 10px; color: #fff; }
 .h :global(em) { font-style: normal; font-weight: 300; color: var(--c-orange); }
-.all { position: absolute; right: var(--pad); top: 15vh; z-index: 3; display: inline-flex; align-items: center; gap: 14px; font-size: .68rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; padding: 8px 0; color: #fff; }
+/* "All expertise" sits under the discipline's words, just above the tabs, in orange (client, 17 Dec: it was lost top right) */
+.all { position: absolute; left: var(--pad); bottom: calc(6vh + 84px); z-index: 3; display: inline-flex; align-items: center; gap: 14px; font-family: var(--f-heading); font-size: .72rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; padding: 8px 0; color: var(--c-orange); transition: color .4s; }
+.all:hover { color: #fff; }
 .all i { flex: none; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; margin: 0 2px; opacity: .85; transform: rotate(-45deg); transition: transform .5s var(--ease); }
 .all:hover i { transform: translateX(4px) rotate(-45deg); }
 
@@ -38,6 +40,7 @@
 .cap { position: absolute; right: var(--pad); bottom: 22vh; z-index: 3; min-width: 16em; height: 3em; text-align: right; font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: rgba(255, 255, 255, .75); }
 .cap span { display: block; position: absolute; right: 0; bottom: 0; white-space: nowrap; opacity: 0; transition: opacity .9s var(--ease); }
 .cap span[data-on] { opacity: 1; }
+.cap span:not([data-on]) { pointer-events: none; } /* only the credit shown can be pressed (its name opens the project) */
 .cap b { display: block; font-family: var(--f-heading); font-weight: 600; font-size: .72rem; letter-spacing: .2em; color: #fff; margin-bottom: 4px; }
 
 /* the numbered tabs: the one shown fills in orange, the ones passed stay faintly filled */
@@ -56,7 +59,7 @@
 :global(html[dir='rtl']) .tx > div { left: auto; right: 0; }
 :global(html[dir='rtl']) .cap { right: auto; left: var(--pad); text-align: left; }
 :global(html[dir='rtl']) .cap span { right: auto; left: 0; }
-:global(html[dir='rtl']) .all { right: auto; left: var(--pad); }
+:global(html[dir='rtl']) .all { left: auto; right: var(--pad); }
 :global(html[dir='rtl']) .all i { transform: rotate(135deg); }
 :global(html[dir='rtl']) .all:hover i { transform: translateX(-4px) rotate(135deg); }
 :global(html[dir='rtl']) .sh { transform: scaleX(-1); }
@@ -69,13 +72,14 @@
 @media (max-width: 900px) {
   .tx { width: auto; right: var(--pad); bottom: 26vh; }
   .nav { grid-template-columns: repeat(7, minmax(110px, 1fr)); overflow-x: auto; bottom: 4vh; }
-  .cap, .all { display: none; }
+  .cap { display: none; }
+  .all { bottom: calc(4vh + 84px); }
 }
 @media (max-width: 760px) {
   /* phones (client, 17 Dec: no text over the photos, no pinned scrolling): one plain block, in this order: the title,
      the photo (fading into the ground), the discipline's words, the numbered bars. A swipe or a bar changes the discipline. */
   .dx { height: auto; display: flex; flex-direction: column; background: var(--c-ground); padding: 11vh 0 7vh; touch-action: pan-y; }
-  .top { order: -1; }
+  .top { order: -1; } .cap { order: 1; } .tx { order: 2; } .all { order: 3; } .nav { order: 4; }
   .tp, .sh, .dk { display: none; }
   .top, :global(html[dir='rtl']) .top { position: relative; left: auto; right: auto; top: auto; padding: 0 var(--pad); }
   .st { position: relative; inset: auto; height: auto; aspect-ratio: 4 / 3.2; margin-top: 2vh;
@@ -89,7 +93,12 @@
   .tx h3 { font-size: clamp(1.6rem, 7.6vw, 2.2rem); margin-bottom: 12px; text-shadow: none; }
   .tx p:last-child { font-size: .92rem; line-height: 1.55; text-shadow: none; }
   /* seven short numbered bars (the names were cut off at the screen's edges); tapping one shows it */
-  .nav { position: relative; left: auto; right: auto; bottom: auto; margin: 4vh var(--pad) 0; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; overflow: visible; }
+  /* the photo's credit under it, its project name pressable */
+  .cap, :global(html[dir='rtl']) .cap { display: block; position: relative; left: auto; right: auto; bottom: auto; order: 0; height: 1.6em; min-width: 0; margin: 0 var(--pad) 2vh; text-align: start; font-size: .56rem; }
+  .cap span, :global(html[dir='rtl']) .cap span { left: 0; right: 0; bottom: auto; top: 0; display: flex; gap: 10px; }
+  .cap b { font-size: .6rem; margin: 0; }
+  .all, :global(html[dir='rtl']) .all { position: relative; left: auto; right: auto; bottom: auto; align-self: flex-start; margin: 2.5vh var(--pad) 0; }
+  .nav { position: relative; left: auto; right: auto; bottom: auto; margin: 3vh var(--pad) 0; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; overflow: visible; }
   .nav button { font-size: 0; padding: 10px 0 12px; }
   .nav button b { font-size: .6rem; margin: 0; }
   .nav button[data-on] i { transition: transform .4s var(--ease); }

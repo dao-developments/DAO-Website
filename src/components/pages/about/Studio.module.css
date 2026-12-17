@@ -115,6 +115,7 @@
 .v :global(.wb-md figcaption){position:relative;height:1.4em;margin-top:14px;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:#8a8278}
 .v :global(.wb-md figcaption span){position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s var(--ease)}
 .v :global(.wb-md figcaption span.on){opacity:1;transform:none}
+.v :global(.wb-md figcaption span:not(.on)){pointer-events:none} /* only the caption shown can be pressed */
 :global(html[dir=rtl]) .v :global(.wb-md figcaption span){left:auto;right:0}
 @media(max-width:900px){.v :global(.wb-mh){position:relative;top:0}.v :global(.wb-md){display:none}}
 @media(max-width:900px){.v :global(.wb-man){grid-template-columns:1fr!important;gap:4vh!important}.v :global(.wb-mh){position:relative!important;top:auto!important}}
