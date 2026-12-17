@@ -173,10 +173,12 @@ html[lang='ar'] .st { line-height: 1.55; }
   background: radial-gradient(closest-side, rgba(255, 236, 196, .55), rgba(255, 196, 120, .22) 38%, rgba(255, 170, 90, .06) 70%, rgba(255, 170, 90, 0));
   opacity: .5;
 }
-/* one thin white line through the sun (Hero.tsx RAYS gives its angle, length and start) */
+/* one soft streak of light through the sun (Hero.tsx RAYS gives its angle, length and start): a long, thin, blurred
+   ellipse in the sun's own warm colour, brightest at the sun and fading out to nothing, like a lens streak
+   (client, 17 Dec: no sharp white lines) */
 .ray {
-  position: absolute; left: calc(-1 * var(--l) * var(--iw)); top: -.75px; width: calc(2 * var(--l) * var(--iw)); height: 1.5px;
-  background: linear-gradient(90deg, rgba(255, 250, 240, 0), rgba(255, 250, 240, .9) 40%, rgba(255, 252, 245, 0) 49%, rgba(255, 252, 245, 0) 51%, rgba(255, 250, 240, .9) 60%, rgba(255, 250, 240, 0));
+  position: absolute; left: calc(-.6 * var(--l) * var(--iw)); top: calc(-.0025 * var(--iw)); width: calc(1.2 * var(--l) * var(--iw)); height: calc(.005 * var(--iw));
+  background: radial-gradient(closest-side, rgba(255, 228, 180, .75), rgba(255, 214, 160, .25) 45%, rgba(255, 210, 150, 0));
   mix-blend-mode: screen; opacity: 0; transform: rotate(var(--a));
 }
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
@@ -194,4 +196,4 @@ html[lang='ar'] .st { line-height: 1.55; }
 @keyframes liveDrift { from { transform: translateX(-.9%) scale(1.022); } to { transform: translateX(.9%) scale(1.022); } }
 @keyframes liveGlow { from { opacity: .3; transform: scale(.94); } to { opacity: .7; transform: scale(1.06); } }
 /* a ray turns 6 degrees over its cycle, showing softly in the middle of it and gone at both ends */
-@keyframes liveRay { 0% { opacity: 0; transform: rotate(calc(var(--a) - 3deg)); } 35%, 55% { opacity: .32; } 90%, 100% { opacity: 0; } 100% { transform: rotate(calc(var(--a) + 3deg)); } }
+@keyframes liveRay { 0% { opacity: 0; transform: rotate(calc(var(--a) - 3deg)); } 35%, 55% { opacity: .3; } 90%, 100% { opacity: 0; } 100% { transform: rotate(calc(var(--a) + 3deg)); } }
