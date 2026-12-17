@@ -13,7 +13,8 @@
 /* the picture (wide) and the words (narrow) */
 .g { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 90px); align-items: center; padding: clamp(200px, 26vh, 240px) var(--pad) clamp(96px, 13vh, 124px); }
 .fr { position: relative; height: 100%; min-height: 0; }
-.m { position: absolute; inset: 2% -3% 0 0; --fx: linear-gradient(90deg, transparent 0, #000 5%, #000 84%, transparent 100%); --fy: linear-gradient(180deg, transparent 0, #000 13%, #000 87%, transparent 100%); }
+.m { position: absolute; inset: 2% -3% 0 0; --fx: linear-gradient(90deg, transparent 0, #000 16%, #000 100%); --fy: linear-gradient(180deg, transparent 0, #000 24%, #000 76%, transparent 100%); }
+/* the client (17 Dec): a deeper fade, but none on the side the words follow (a clean edge toward the text) */
 /* one project: feathered edges are one still mask; only the sweep on the photo moves */
 .pj { position: absolute; inset: 0; opacity: 0; display: block; -webkit-mask-image: var(--fx), var(--fy); -webkit-mask-composite: source-in; mask-image: var(--fx), var(--fy); mask-composite: intersect; contain: paint; }
 .sk { position: absolute; inset: 0; z-index: 2; }
@@ -58,7 +59,7 @@
 .pp { position: absolute; inset: 0; z-index: 40; background: var(--c-ground); opacity: 0; pointer-events: none; }
 
 /* right to left */
-:global(html[dir='rtl']) .m { inset: 2% 0 0 -3%; --fx: linear-gradient(270deg, transparent 0, #000 5%, #000 84%, transparent 100%); }
+:global(html[dir='rtl']) .m { inset: 2% 0 0 -3%; --fx: linear-gradient(270deg, transparent 0, #000 16%, #000 100%); }
 :global(html[dir='rtl']) .pj img { --sw: 260deg; }
 :global(html[dir='rtl']) .st { left: auto; right: 0; letter-spacing: 0; }
 :global(html[dir='rtl']) .pl, :global(html[dir='rtl']) .v { letter-spacing: 0; }
@@ -86,7 +87,7 @@
   .hd { position: relative; left: auto; right: auto; top: auto; margin: 0 var(--pad); }
   .g { position: relative; inset: auto; display: block; padding: 0 var(--pad); margin-top: 3vh; }
   .fr { height: auto; aspect-ratio: 4 / 3.2; }
-  .m, :global(html[dir='rtl']) .m { inset: 0; }
+  .m, :global(html[dir='rtl']) .m { inset: 0; --fx: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); }
   .sk, .st, .pp { display: none; }
   .pj { transition: opacity .6s var(--ease); }
   .pj img { -webkit-mask-image: none; mask-image: none; transform: none !important; }

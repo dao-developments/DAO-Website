@@ -392,10 +392,10 @@
      "en": "Creating distinctive and functional interiors through a thoughtful approach to space, materials, lighting and cultural identity.",
      "ar": "ابتكار فراغات داخلية مميزة وعملية من خلال نهج مدروس في التعامل مع الفراغ والمواد والإضاءة والهوية الثقافية."
     },
-    "image": "/img/in/interior-dining-hall.webp",
+    "image": "/img/in/wadi-safar-experience-center-2.webp",
     "credit": {
-     "en": "Royal Art Museum · Riyadh",
-     "ar": "متحف الفنون الملكي · الرياض"
+     "en": "Wadi Safar Experience Center · Riyadh",
+     "ar": "مركز تجربة وادي صفار · الرياض"
     }
    },
    {
@@ -669,27 +669,6 @@
     }
    },
    {
-    "year": "2017",
-    "title": {
-     "en": "Abdullatif Al Fozan Lifetime Achievement Award",
-     "ar": "جائزة عبداللطيف الفوزان للإنجاز مدى الحياة"
-    },
-    "for": {
-     "en": "Dr. Rasem Badran",
-     "ar": "د. راسم بدران"
-    },
-    "body": {
-     "en": "The Abdullatif Al Fozan Award for Mosque Architecture honoured Dr. Badran in Jeddah for his contributions to mosque design.",
-     "ar": "كرّمت جائزة عبداللطيف الفوزان لعمارة المساجد الدكتور بدران في جدة تقديراً لإسهاماته في تصميم المساجد."
-    },
-    "image": "/img/hon/al-fozan-award.webp",
-    "fit": "badge",
-    "credit": {
-     "en": "Abdullatif Al Fozan Award · Jeddah",
-     "ar": "جائزة عبداللطيف الفوزان · جدة"
-    }
-   },
-   {
     "year": "2019",
     "title": {
      "en": "Tamayouz Lifetime Achievement Award",
@@ -806,6 +785,7 @@
      "ar": "منحت الأكاديمية الدولية للعمارة الدكتور بدران جائزة المسيرة المهنية في روما."
     },
     "image": "/img/hon/iaa-career-prize.webp",
+    "fit": "framed",
     "credit": {
      "en": "IAA Career Prize · Rome",
      "ar": "جائزة مسيرة الأكاديمية الدولية للعمارة · روما"

@@ -3,9 +3,13 @@
 
 /* --- Rasem --- */
 .dk { position: absolute; inset: 0; z-index: 40; background: var(--c-ground); opacity: 0; pointer-events: none; }
-.sk { position: absolute; left: -4%; top: 6%; width: 62%; opacity: .72; pointer-events: none; }
-.sk :global(svg) { width: 100%; height: auto; display: block; }
-.sk :global(path) { stroke: var(--c-orange) !important; stroke-width: 1.1 !important; }
+/* the whole Grand Mosque in the Contact page's pen (client, 17 Dec): standing on the floor of the page, behind his words */
+.sk { position: absolute; left: -2%; bottom: 3%; width: 66%; opacity: .85; pointer-events: none; }
+.sk :global(svg) { width: 100%; height: auto; display: block; overflow: visible; }
+.sk :global(path) { stroke: var(--c-orange); stroke-width: 1.25; }
+.sk :global(path.t) { stroke-width: .8; opacity: .75; }
+.sk :global(path.h) { stroke-width: .7; stroke: #c48a3c; opacity: .75; }
+.sk :global(path.c) { stroke-width: .5; stroke: #cbb796; }
 
 .ph { position: absolute; bottom: 0; right: 0; height: 88vh; display: flex; align-items: flex-end; }
 /* the clip that opens from the bottom as he arrives (his own page's reveal) */
@@ -19,7 +23,7 @@
 
 .in { position: absolute; z-index: 2; left: var(--pad); top: 0; bottom: 0; width: min(52vw, 760px); display: flex; flex-direction: column; justify-content: center; isolation: isolate; }
 .in::before { content: ''; position: absolute; z-index: -1; left: calc(-1 * var(--pad)); right: -14%; top: -10vh; bottom: -10vh; pointer-events: none;
-  background: radial-gradient(ellipse 70% 60% at 30% 50%, rgba(35, 29, 20, .92) 0%, rgba(35, 29, 20, .75) 55%, rgba(35, 29, 20, 0) 100%); }
+  background: radial-gradient(ellipse 70% 60% at 30% 50%, rgba(35, 29, 20, .8) 0%, rgba(35, 29, 20, .55) 55%, rgba(35, 29, 20, 0) 100%); }
 
 .lbl { font-family: var(--f-heading); font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(245, 240, 233, .6); }
 .name { font-family: var(--f-heading); font-weight: 700; text-transform: uppercase; font-size: clamp(3rem, 7.4vw, 9rem); line-height: .86; letter-spacing: -.03em; margin: 22px 0 30px; }
@@ -51,10 +55,12 @@
 .gh :global(em) { display: inline; font-weight: 300; color: var(--c-orange); }
 .gp { margin: 3.2vh 0 0; max-width: 30em; color: rgba(245, 240, 233, .72); font-size: clamp(.98rem, 1.1vw, 1.08rem); line-height: 1.8; }
 .gf { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 4vh 0 0; border-top: 1px solid rgba(245, 240, 233, .12); }
-.gf > div { min-width: 0; padding: 18px 14px 0 0; margin-inline-end: 14px; border-inline-end: 1px solid rgba(245, 240, 233, .1); }
+.gf > div { min-width: 0; padding: 18px 14px 0 0; margin-inline-end: 14px; border-inline-end: 1px solid rgba(245, 240, 233, .1);
+  /* the client (17 Dec): the numbers share one line even when a label runs to two ("Design to completion") */
+  display: flex; flex-direction: column; }
 .gf > div:last-child { border: 0; } /* the prototype keeps the 14 px end margin on every fact, phones included */
 .gf dt { font-size: .54rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(245, 240, 233, .45); margin-bottom: 10px; line-height: 1.5; }
-.gf dd { margin: 0; font-family: var(--f-heading); font-size: clamp(1.15rem, 1.6vw, 1.55rem); font-weight: 600; color: var(--c-ivory); white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.gf dd { margin: auto 0 0; font-family: var(--f-heading); font-size: clamp(1.15rem, 1.6vw, 1.55rem); font-weight: 600; color: var(--c-ivory); white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
 .gf dd small { display: inline; font-size: .6em; color: var(--c-orange); font-weight: 500; margin: 0 3px; }
 .ga { display: flex; align-items: center; flex-wrap: wrap; gap: 22px clamp(28px, 3.4vw, 56px); margin-top: 5vh; }
 .go { display: flex; align-items: center; gap: 18px; background: none; border: 0; padding: 0; color: var(--c-ivory); cursor: pointer; font: inherit; text-align: start; }
@@ -72,8 +78,9 @@
 .skip i { transform: rotate(45deg) translate(-2px, -2px); margin: 0; opacity: 1; }
 .skip:hover { color: var(--c-orange); }
 .gph { position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; width: 50vw; margin: 0; }
+/* the client (17 Dec): a deeper fade, but none on the side the words are on (a clean edge toward the text) */
 .m { position: absolute; inset: 0; overflow: hidden;
-  --gx: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%); --gy: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  --gx: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%); --gy: linear-gradient(180deg, transparent 0%, #000 28%, #000 72%, transparent 100%);
   -webkit-mask-image: var(--gx), var(--gy); -webkit-mask-composite: source-in; mask-image: var(--gx), var(--gy); mask-composite: intersect; }
 .gph figcaption { position: absolute; right: var(--pad); bottom: clamp(26px, 5vh, 48px); margin: 0; z-index: 2; font-size: .56rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(245, 240, 233, .6); }
 
@@ -93,8 +100,8 @@
 :global(html[dir='rtl']) .ph { right: auto; left: 0; }
 :global(html[dir='rtl']) .phImg { -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 24%), linear-gradient(270deg, transparent 0, #000 14%); mask-image: linear-gradient(0deg, transparent 0, #000 24%), linear-gradient(270deg, transparent 0, #000 14%); }
 :global(html[dir='rtl']) .in { left: auto; right: var(--pad); }
-:global(html[dir='rtl']) .in::before { left: -14%; right: calc(-1 * var(--pad)); background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(35, 29, 20, .92) 0%, rgba(35, 29, 20, .75) 55%, rgba(35, 29, 20, 0) 100%); }
-:global(html[dir='rtl']) .sk { left: auto; right: -4%; }
+:global(html[dir='rtl']) .in::before { left: -14%; right: calc(-1 * var(--pad)); background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(35, 29, 20, .8) 0%, rgba(35, 29, 20, .55) 55%, rgba(35, 29, 20, 0) 100%); }
+:global(html[dir='rtl']) .sk { left: auto; right: -2%; }
 :global(html[dir='rtl']) .a i { transform: rotate(135deg); }
 :global(html[dir='rtl']) .a { letter-spacing: 0; font-size: .82rem; }
 :global(html[dir='rtl']) .lbl { font-size: .8rem; }
@@ -102,7 +109,7 @@
 :global(html[lang='ar']) .name { text-transform: none; line-height: 1.3; }
 :global(html[lang='ar']) .gh { text-transform: none; line-height: 1.04; }
 :global(html[dir='rtl']) .gph { right: auto; left: 0; }
-:global(html[dir='rtl']) .m { --gx: linear-gradient(270deg, transparent 0%, #000 22%, #000 100%); }
+:global(html[dir='rtl']) .m { --gx: linear-gradient(270deg, #000 0%, #000 84%, transparent 100%); }
 :global(html[dir='rtl']) .gph figcaption { right: auto; left: var(--pad); }
 :global(html[dir='rtl']) .gf dd { text-align: right; }
 

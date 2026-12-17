@@ -34,6 +34,9 @@ export default function Honours({ c, l }: { c: Home['honours']; l: Locale }) {
               {fit(h) === 'poster'
                 /* a tall award graphic (WA100, ENR rankings): whole, centred, never cut */
                 ? <div className={s.poster} style={{ aspectRatio: `${hs(h.image)?.[0] ?? 4} / ${hs(h.image)?.[1] ?? 5}` }}><FocusImage src={h.image} alt="" sizes="(max-width: 900px) 60vw, 34vw" widths={[828, 1440, 2048]} style={{ objectFit: 'contain' }} /></div>
+                /* a ceremony photo shown whole, centred with room around it, so no one is cut at the edge (client, 17 Dec: the IAA prize) */
+                : fit(h) === 'framed'
+                ? <div className={s.framed} style={{ aspectRatio: `${hs(h.image)?.[0] ?? 4} / ${hs(h.image)?.[1] ?? 3}` }}><FocusImage src={h.image} alt="" sizes="(max-width: 900px) 80vw, 40vw" widths={[828, 1440, 2048]} /></div>
                 : fit(h) === 'badge' || fit(h) === 'banners' || fit(h) === 'small'
                 ? <div className={s[fit(h) as 'badge' | 'banners' | 'small']}><FocusImage src={h.image} alt="" sizes="620px" unoptimized style={{ objectFit: 'contain' }} /></div>
                 : h.image.startsWith('/img/hon/')
