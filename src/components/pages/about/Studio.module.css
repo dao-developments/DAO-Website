@@ -154,6 +154,7 @@
   :global(html[dir=rtl]) .v :global(.wb-hpic){right:auto;left:0}
   .v :global(.wb-hpic .im){height:100%;aspect-ratio:auto}
   .v :global(.wb-hpic img){object-position:50% 42%}
+  .v :global(.wb-hpic .im::after){content:'';position:absolute;inset:auto 0 0;height:22%;pointer-events:none;background:linear-gradient(0deg,rgba(23,18,12,.72),rgba(23,18,12,0))} /* keeps the caption readable over the light chair */
   .v :global(.wb-hpic figcaption){position:absolute;right:var(--pad);bottom:clamp(20px,4vh,36px);margin:0;color:rgba(245,240,233,.85);text-shadow:0 1px 8px rgba(0,0,0,.45)}
   :global(html[dir=rtl]) .v :global(.wb-hpic figcaption){right:auto;left:var(--pad)}
   .v :global(.wb-hero>*:not(.wb-hpic):not(.wb-cue)){max-width:calc(56vw - 2 * var(--pad))}
