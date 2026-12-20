@@ -23,6 +23,30 @@ export default function StudioMotion({ className, ar, children }: { className: s
     const ds = q('.wb-md .d'), cs = q('.wb-md figcaption span');
     const sketches = Promise.all(ds.map(loadSketch));
     const mm = gsap.matchMedia();
+    /* the header photo starts level with the top of the letters of "Who we are" (client, 20 Dec). The cap top is
+       found from the font itself (canvas metrics), so it holds in English (Montserrat) and Arabic (FF Shamel) */
+    mm.add('(min-width: 901px)', () => {
+      const h1 = one('.wb-h1'), pic = el.querySelector<HTMLElement>('.wb-hpic'), hero = one('.wb-hero');
+      if (!pic) return;
+      const cx = document.createElement('canvas').getContext('2d')!;
+      const place = () => {
+        const cs = getComputedStyle(h1);
+        cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const first = (h1.textContent || '').trim().split(/\s+/)[0] || 'W';
+        const m = cx.measureText(first);
+        const fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || fs * 1.2;
+        const asc = m.fontBoundingBoxAscent ?? fs * .968, desc = m.fontBoundingBoxDescent ?? fs * .251;
+        const capTop = (lh - asc - desc) / 2 + asc - m.actualBoundingBoxAscent;
+        /* offsetTop ignores the title's entrance transform, so the photo is placed where the title rests */
+        let top = capTop;
+        for (let n: HTMLElement | null = h1; n && n !== hero; n = n.offsetParent as HTMLElement | null) top += n.offsetTop;
+        pic.style.top = `${Math.round(top)}px`;
+      };
+      place();
+      document.fonts?.ready.then(place);
+      addEventListener('resize', place);
+      return () => { removeEventListener('resize', place); pic.style.top = ''; };
+    });
     mm.add('(prefers-reduced-motion: reduce)', () => { ds[0]?.classList.add('on'); cs[0]?.classList.add('on'); });
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       /* entrance, held until the page is on screen */

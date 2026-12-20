@@ -43,7 +43,8 @@
 /* --- Grand Mosque, over Rasem inside the same pin --- */
 .gmi { position: absolute; inset: 0; z-index: 45; display: flex; align-items: center; background: var(--c-ground); overflow: hidden; }
 .gdk { position: absolute; inset: 0; z-index: 40; background: var(--c-ground); opacity: 0; pointer-events: none; }
-.gw { position: relative; z-index: 2; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(36px, 6vw, 110px); align-items: center;
+/* static, so the photo (.gph) is placed against the whole panel and reaches its top and bottom (client, 20 Dec) */
+.gw { position: static; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(36px, 6vw, 110px); align-items: center;
   padding: clamp(90px, 13vh, 130px) var(--pad) clamp(60px, 9vh, 100px); }
 .gt { position: relative; z-index: 2; max-width: min(560px, 38vw); }
 .glbl { font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(245, 240, 233, .55); }
@@ -73,10 +74,11 @@
   color: rgba(245, 240, 233, .55); cursor: pointer; transition: color .4s; }
 .skip i { transform: rotate(45deg) translate(-2px, -2px); margin: 0; opacity: 1; }
 .skip:hover { color: var(--c-orange); }
-.gph { position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; width: 50vw; margin: 0; }
+.gph { position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; width: 56vw; margin: 0; }
 /* the client (17 Dec): the photo fades only on the side the words are on; top, bottom and outer edge stay clean */
 .m { position: absolute; inset: 0; overflow: hidden;
-  --gx: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%); --gy: linear-gradient(180deg, #000, #000);
+  /* a long, eased fade toward the words, so no edge reads as a line (client, 20 Dec: "make the fade more") */
+  --gx: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.04) 6%, rgba(0,0,0,.14) 13%, rgba(0,0,0,.32) 21%, rgba(0,0,0,.55) 29%, rgba(0,0,0,.78) 37%, rgba(0,0,0,.93) 45%, #000 54%, #000 100%); --gy: linear-gradient(180deg, #000, #000);
   -webkit-mask-image: var(--gx), var(--gy); -webkit-mask-composite: source-in; mask-image: var(--gx), var(--gy); mask-composite: intersect; }
 .gph figcaption { position: absolute; right: var(--pad); bottom: clamp(26px, 5vh, 48px); margin: 0; z-index: 2; font-size: .56rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(245, 240, 233, .6); }
 
@@ -105,7 +107,7 @@
 :global(html[lang='ar']) .name { text-transform: none; line-height: 1.3; }
 :global(html[lang='ar']) .gh { text-transform: none; line-height: 1.04; }
 :global(html[dir='rtl']) .gph { right: auto; left: 0; }
-:global(html[dir='rtl']) .m { --gx: linear-gradient(270deg, transparent 0%, #000 22%, #000 100%); }
+:global(html[dir='rtl']) .m { --gx: linear-gradient(270deg, transparent 0%, rgba(0,0,0,.04) 6%, rgba(0,0,0,.14) 13%, rgba(0,0,0,.32) 21%, rgba(0,0,0,.55) 29%, rgba(0,0,0,.78) 37%, rgba(0,0,0,.93) 45%, #000 54%, #000 100%); }
 :global(html[dir='rtl']) .gph figcaption { right: auto; left: var(--pad); }
 :global(html[dir='rtl']) .gf dd { text-align: right; }
 

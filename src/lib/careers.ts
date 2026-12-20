@@ -55,8 +55,9 @@ export const jobHTML = (I: C, j: Job) => {
   return `<a class="pj-back" href="${back}" aria-label="${all}"><i></i><span>${all}</span></a>
   <div class="jd"><div><header class="jd-h"><a class="po-bk" href="${back}"><i></i>${all}</a><div class="wb-lbl">${T(I, 'Careers', 'الوظائف')} · ${jCity(I, j.city)}</div>
     <h1 dir="ltr">${j.t}</h1><div class="jd-tags">${j.c ? `<span class="g" dir="ltr">${j.c}</span>` : ''}<span>${jCity(I, j.city)}, ${jCo(I, j.co)}</span><span>${T(I, 'Posted', 'نُشرت')} ${fdt(I, j.d)}</span></div></header>
-    <div class="jd-b" dir="ltr">${h}</div></div>
-    <aside class="jd-ap"><h2>${T(I, 'Apply for this job', 'قدّم على هذه الوظيفة')}</h2><p class="sub" dir="ltr">${j.t}${j.c ? ' – ' + j.c : ''}</p>${jobForm(I, j)}</aside></div>`;
+    <div class="jd-b fold" dir="ltr" id="jdB">${h}</div>
+    <button type="button" class="jd-more" aria-expanded="false" aria-controls="jdB" data-more="${T(I, 'Read more', 'اقرأ المزيد')}" data-less="${T(I, 'Read less', 'عرض أقل')}"><span>${T(I, 'Read more', 'اقرأ المزيد')}</span><i class="chv"></i></button></div>
+    <aside class="jd-ap ap-l"><h2>${T(I, 'Apply for this job', 'قدّم على هذه الوظيفة')}</h2><p class="sub" dir="ltr">${j.t}${j.c ? ' – ' + j.c : ''}</p>${jobForm(I, j)}</aside></div>`;
 };
 
 /* contact */

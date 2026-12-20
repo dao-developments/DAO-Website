@@ -37,12 +37,13 @@ const thumb = (x: Item) => (x.i ? `<img src="${IM(x.i)}" alt="" loading="lazy">`
 export const DOC = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M14 2v4h4M9 12h6M9 15h6M9 18h4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`;
 
 export const journalHTML = (I: Ins) => {
-  const N = I.n, lead = N[0], recent = N.slice(1, 4), rest = N.slice(4), yrs = [...new Set(rest.map(x => x.d.slice(0, 4)))];
+  const N = I.n, top = N.slice(0, 4), rest = N.slice(4), yrs = [...new Set(rest.map(x => x.d.slice(0, 4)))];
   const meta = `<b>${N.length}</b> ${T(I, 'stories', 'خبرًا')} · ${N[N.length - 1].d.slice(0, 4)} – ${N[0].d.slice(0, 4)}`;
   const row = (x: Item) => `<li><a href="${iHref(I, x)}"${iExt(I, x)}><span class="d">${fdt(I, x.d, true)}</span><div class="tx"><h4${dirA(I, x.t)}>${x.t}</h4>${x.x ? `<p${dirA(I, x.x)}>${x.x}</p>` : ''}${x.pdf ? `<span class="pdf">${DOC}${T(I, 'Download PDF', 'تحميل الملف')}</span>` : ''}</div><div class="th">${thumb(x)}</div></a></li>`;
   const body = `
-  <a class="in-lead" href="${post(I, lead.s)}" data-in><figure>${thumb(lead)}</figure><div class="t"><span class="d">${fdt(I, lead.d)} · ${rmin(I, lead.w)}</span><h2${dirA(I, lead.t)}>${lead.t}</h2><p${dirA(I, lead.x)}>${lead.x}</p><span class="more">${T(I, 'Read story', 'اقرأ الخبر')}<i></i></span></div></a>
-  <div class="in-rc">${recent.map(x => `<a href="${iHref(I, x)}"${iExt(I, x)} data-in><figure>${thumb(x)}</figure><span class="d">${fdt(I, x.d)}</span><h3${dirA(I, x.t)}>${x.t}</h3></a>`).join('')}</div>
+  <section class="in-car" aria-roledescription="carousel" aria-label="${T(I, 'Latest news', 'آخر الأخبار')}" data-in>
+  <div class="in-car-tr" id="inCar">${top.map((x, k) => `<a class="in-lead in-sl" href="${iHref(I, x)}"${iExt(I, x)} aria-label="${pad(k + 1)} / ${pad(top.length)}: ${x.t.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;')}" draggable="false"><figure>${thumb(x).replace(' loading="lazy"', '')}</figure><div class="t"><span class="d">${fdt(I, x.d)} · ${rmin(I, x.w)}</span><h2${dirA(I, x.t)}>${x.t}</h2>${x.x ? `<p${dirA(I, x.x)}>${x.x}</p>` : ''}<span class="more">${T(I, 'Read story', 'اقرأ الخبر')}<i></i></span></div></a>`).join('')}</div>
+  <div class="in-car-nav"><button type="button" class="pv" aria-label="${T(I, 'Previous', 'السابق')}"><i class="chv l"></i></button><span class="ct" dir="ltr"><b id="inCarN">01</b> / ${pad(top.length)}</span><button type="button" class="nx" aria-label="${T(I, 'Next', 'التالي')}"><i class="chv"></i></button><span class="hint">${T(I, 'Drag or use the arrows', 'اسحب أو استخدم الأسهم')}</span></div></section>
   <section class="in-ar"><div class="in-ar-h"><h2>${T(I, 'Archive', 'الأرشيف')}</h2><nav class="in-yrs" id="inYrs"><button class="on" data-y="">${T(I, 'All', 'الكل')}</button>${yrs.map(y => `<button data-y="${y}">${y}</button>`).join('')}</nav></div>
   ${yrs.map(y => `<div class="in-yr" data-y="${y}"><h3 class="yr">${y}</h3><ul class="in-l">${rest.filter(x => x.d.startsWith(y)).map(row).join('')}</ul></div>`).join('')}</section>`;
   return { meta, body };

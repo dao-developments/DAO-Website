@@ -55,6 +55,47 @@ export default function InsightsMotion({ className, kind, ar, jobMail, children 
       const a = one('.in-ar'); if (a) lenisRef.current ? lenisRef.current.scrollTo(a, { offset: -90, duration: 1 }) : a.scrollIntoView();
     });
 
+    /* News: the latest four slide sideways (client, 20 Dec). The row is a native scroller that snaps to each story:
+       a finger swipes it, the arrows step it, and a mouse can drag it. Only this row moves, never the page */
+    const tr = kind === 'journal' ? one('#inCar') : null;
+    if (tr) {
+      const slides = Array.from(tr.children) as HTMLElement[], n = one('#inCarN'), pv = one<HTMLButtonElement>('.in-car-nav .pv'), nx = one<HTMLButtonElement>('.in-car-nav .nx');
+      const w = () => tr.clientWidth || 1, sgn = ar ? -1 : 1; /* in Arabic the row runs right to left, so scrollLeft counts down */
+      const idx = () => Math.max(0, Math.min(slides.length - 1, Math.round(Math.abs(tr.scrollLeft) / w())));
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* the step is a short tween of the row's own scroll (snapping is held off while it runs, so the two never fight) */
+      const go = (i: number) => {
+        const left = sgn * Math.max(0, Math.min(slides.length - 1, i)) * w();
+        gsap.killTweensOf(tr);
+        if (reduce) { tr.scrollLeft = left; return; }
+        tr.classList.add('glide');
+        gsap.to(tr, { scrollLeft: left, duration: .9, ease: 'expo.out', onComplete: () => tr.classList.remove('glide') });
+      };
+      const show = () => { const i = idx(); if (n) n.textContent = pad(i + 1); if (pv) pv.disabled = i === 0; if (nx) nx.disabled = i === slides.length - 1; };
+      show();
+      on(tr, 'scroll', show);
+      if (pv) on(pv, 'click', () => go(idx() - 1));
+      if (nx) on(nx, 'click', () => go(idx() + 1));
+      on(tr, 'keydown', e => { const k = (e as KeyboardEvent).key; if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); go(idx() + ((k === 'ArrowRight') === !ar ? 1 : -1)); } });
+      /* a mouse drag: the row follows the pointer, then settles on the nearest story (or the next one after a flick) */
+      let x0 = 0, s0 = 0, t0 = 0, moved = false, down = false;
+      on(tr, 'pointerdown', e => { const p = e as PointerEvent; if (p.pointerType !== 'mouse' || p.button) return; gsap.killTweensOf(tr); tr.classList.remove('glide'); down = true; moved = false; x0 = p.clientX; s0 = tr.scrollLeft; t0 = performance.now(); });
+      on(window, 'pointermove', e => {
+        if (!down) return; const dx = (e as PointerEvent).clientX - x0;
+        if (!moved && Math.abs(dx) > 6) { moved = true; tr.classList.add('drag'); }
+        if (moved) tr.scrollLeft = s0 - dx;
+      });
+      on(window, 'pointerup', e => {
+        if (!down) return; down = false; if (!moved) return;
+        const dx = (e as PointerEvent).clientX - x0, fast = Math.abs(dx) / Math.max(1, performance.now() - t0) > .5;
+        const from = Math.round(Math.abs(s0) / w()), step = Math.abs(dx) > w() * .18 || fast ? (dx < 0) === !ar ? 1 : -1 : 0;
+        tr.classList.remove('drag'); go(Math.max(0, Math.min(slides.length - 1, from + step)));
+      });
+      /* a drag is not a click on the story */
+      on(tr, 'click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } });
+      on(window, 'resize', () => { tr.scrollLeft = sgn * idx() * w(); });
+    }
+
     /* the back button steps aside when the footer arrives */
     const pjb = one('.pj-back'), ft = document.querySelector('footer');
     if (pjb && ft) ScrollTrigger.create({ trigger: ft, start: 'top 92%', onToggle: st => pjb.classList.toggle('away', st.isActive) });
@@ -98,6 +139,19 @@ export default function InsightsMotion({ className, kind, ar, jobMail, children 
         mailTo({ to: br === 'Amman' ? 'dao-amman@dao-badran.com' : br === 'Riyadh' ? 'dao-saudia@daralomran.com.sa' : 'dao-iraq@dao-badran.com', subject: `Application · ${val(f, 'pos')} · ${val(f, 'name')}`,
           lines: [`Full Name: ${val(f, 'name')}`, `Email: ${val(f, 'email')}`, `Phone: ${val(f, 'phone')}`, `Branch: ${br}`, `Portfolio: ${val(f, 'pf')}`, `Position: ${val(f, 'pos')}`, `Valid Saudi Residency Permit: ${val(f, 'res')}`, '', val(f, 'msg'), '', '[Attach CV and Cover Letter]'] });
         sent(f); });
+    }
+
+    /* a job: the description folds after its opening; "Read more" opens it (client, 20 Dec). A short one stays open */
+    const jb = kind === 'job' ? one('#jdB') : null, jm = one<HTMLButtonElement>('.jd-more');
+    if (jb && jm) {
+      if (jb.scrollHeight <= jb.clientHeight + 40) { jb.classList.remove('fold'); jm.hidden = true; }
+      on(jm, 'click', () => {
+        const open = jb.classList.toggle('open');
+        jm.setAttribute('aria-expanded', String(open));
+        jm.querySelector('span')!.textContent = (open ? jm.dataset.less : jm.dataset.more) || '';
+        if (!open) { const top = jb.getBoundingClientRect().top; if (top < 0) lenisRef.current ? lenisRef.current.scrollTo(jb, { offset: -120, duration: .8 }) : jb.scrollIntoView(); }
+        ScrollTrigger.refresh();
+      });
     }
 
     /* a job: its application */

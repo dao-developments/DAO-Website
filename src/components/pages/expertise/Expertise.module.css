@@ -62,8 +62,8 @@
 .v :global(.ex-h1 em){font-style:normal;color:var(--c-orange)}
 .v :global(.ex-h1 .ch){display:inline-block}
 .v :global(.ex-k){margin-top:22px;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#8a8278}
-.v :global(.ex-intro){font-size:clamp(1.02rem,1.3vw,1.3rem);line-height:1.75;color:#565656;max-width:40em}
-.v :global(.ex-intro b){font-weight:600;color:#2b2b2b}
+.v :global(.ex-intro){font-size:clamp(1.15rem,1.55vw,1.6rem);line-height:1.55;color:#565656;max-width:26em} /* client, 20 Dec: short and strong */
+.v :global(.ex-intro b){display:block;margin-bottom:.5em;font-family:var(--f-heading);font-weight:600;color:#2b2b2b}
 .v :global(.ex-band){display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:12vh;padding-top:5vh;border-top:1px solid rgba(43,43,43,.12)}
 .v :global(.ex-band img){height:clamp(36px,3.9vw,64px);width:auto}
 .v :global(.ex-list){padding:10vh var(--pad) 12vh;display:flex;flex-direction:column;align-items:center}
