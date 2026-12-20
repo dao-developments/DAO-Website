@@ -6,6 +6,7 @@ import { isLocale, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
 import Hero from '@/components/home/Hero';
 import Rasem from '@/components/home/Rasem';
+import GrandMosque from '@/components/home/GrandMosque';
 import Disciplines from '@/components/home/Disciplines';
 import SelectedWork from '@/components/home/SelectedWork';
 import Honours from '@/components/home/Honours';
@@ -29,9 +30,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <JsonLd data={orgLD(l)} />
       <main>
         <Hero c={c.hero} l={l} />
-        <Rasem r={c.rasem} g={c.grandMosque} l={l} />
+        <Rasem r={c.rasem} l={l} />
         <Disciplines c={c.disciplines} l={l} />
         <SelectedWork c={c.selectedWork} l={l} />
+        <GrandMosque g={c.grandMosque} l={l} />
         <Honours c={c.honours} l={l} />
         <Standards c={c.standards} l={l} />
         {/* the footer is the last layer of Offices: the circle from Riyadh opens onto it */}

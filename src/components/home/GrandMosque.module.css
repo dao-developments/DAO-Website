@@ -1,0 +1,77 @@
+/* The Grand Mosque: values copied from the prototype (#gmi, .gmi-* in reference/index.html). A section of its own since 20 Dec. */
+.gm { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--c-ground); color: var(--c-ivory); line-height: 1.7; }
+.gmi { position: absolute; inset: 0; display: flex; align-items: center; background: var(--c-ground); overflow: hidden; }
+.gdk { position: absolute; inset: 0; z-index: 40; background: var(--c-ground); opacity: 0; pointer-events: none; }
+/* static, so the photo (.gph) is placed against the whole panel and reaches its top and bottom (client, 20 Dec) */
+.gw { position: static; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(36px, 6vw, 110px); align-items: center;
+  padding: clamp(90px, 13vh, 130px) var(--pad) clamp(60px, 9vh, 100px); }
+.gt { position: relative; z-index: 2; max-width: min(560px, 38vw); }
+.glbl { font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(245, 240, 233, .55); }
+.gh { font-family: var(--f-heading); font-weight: 700; text-transform: uppercase; font-size: var(--t-section); line-height: 1.04; letter-spacing: -.02em; margin: 3vh 0 0; color: var(--c-ivory); }
+.gh :global(em) { display: inline; font-weight: 300; color: var(--c-orange); }
+.gp { margin: 3.2vh 0 0; max-width: 30em; color: rgba(245, 240, 233, .72); font-size: clamp(.98rem, 1.1vw, 1.08rem); line-height: 1.8; }
+.gf { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 4vh 0 0; border-top: 1px solid rgba(245, 240, 233, .12); }
+.gf > div { min-width: 0; padding: 18px 14px 0 0; margin-inline-end: 14px; border-inline-end: 1px solid rgba(245, 240, 233, .1);
+  /* the client (17 Dec): the numbers share one line even when a label runs to two ("Design to completion") */
+  display: flex; flex-direction: column; }
+.gf > div:last-child { border: 0; } /* the prototype keeps the 14 px end margin on every fact, phones included */
+.gf dt { font-size: .54rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(245, 240, 233, .45); margin-bottom: 10px; line-height: 1.5; }
+.gf dd { margin: auto 0 0; font-family: var(--f-heading); font-size: clamp(1.15rem, 1.6vw, 1.55rem); font-weight: 600; color: var(--c-ivory); white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.gf dd small { display: inline; font-size: .6em; color: var(--c-orange); font-weight: 500; margin: 0 3px; }
+.ga { display: flex; align-items: center; flex-wrap: wrap; gap: 22px clamp(28px, 3.4vw, 56px); margin-top: 5vh; }
+.go { display: flex; align-items: center; gap: 18px; background: none; border: 0; padding: 0; color: var(--c-ivory); cursor: pointer; font: inherit; text-align: start; }
+.ring { position: relative; width: 60px; height: 60px; flex: none; display: grid; place-items: center; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: rgba(233, 135, 0, 0); stroke: var(--c-orange); stroke-width: 1.2; stroke-dasharray: 180; stroke-dashoffset: 0; transition: fill .5s, stroke-dashoffset 1.2s var(--ease); }
+.ring i { width: 0; height: 0; border-left: 11px solid var(--c-ivory); border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 4px; transition: border-color .4s; }
+.go:hover .ring circle { fill: var(--c-orange); }
+.ring::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 1px solid rgba(233, 135, 0, .35); animation: gmiPulse 2.6s ease-out infinite; }
+@keyframes gmiPulse { 0% { transform: scale(.85); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+.go b { display: block; font-family: var(--f-heading); font-weight: 600; font-size: 1rem; letter-spacing: .02em; }
+.go small { display: block; margin-top: 5px; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(245, 240, 233, .5); }
+.skip { display: inline-flex; align-items: center; gap: 12px; background: none; border: 0; padding: 6px 0; font: inherit; font-size: .6rem; letter-spacing: .24em; text-transform: uppercase;
+  color: rgba(245, 240, 233, .55); cursor: pointer; transition: color .4s; }
+.skip i { flex: none; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transition: transform .5s var(--ease); transform: rotate(45deg) translate(-2px, -2px); margin: 0; opacity: 1; }
+.skip:hover { color: var(--c-orange); }
+.gph { position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; width: 56vw; margin: 0; }
+/* the client (17 Dec): the photo fades only on the side the words are on; top, bottom and outer edge stay clean */
+.m { position: absolute; inset: 0; overflow: hidden;
+  /* a long, eased fade toward the words, so no edge reads as a line (client, 20 Dec: "make the fade more") */
+  --gx: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.04) 6%, rgba(0,0,0,.14) 13%, rgba(0,0,0,.32) 21%, rgba(0,0,0,.55) 29%, rgba(0,0,0,.78) 37%, rgba(0,0,0,.93) 45%, #000 54%, #000 100%); --gy: linear-gradient(180deg, #000, #000);
+  -webkit-mask-image: var(--gx), var(--gy); -webkit-mask-composite: source-in; mask-image: var(--gx), var(--gy); mask-composite: intersect; }
+.gph figcaption { position: absolute; right: var(--pad); bottom: clamp(26px, 5vh, 48px); margin: 0; z-index: 2; font-size: .56rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(245, 240, 233, .6); }
+
+/* --- Arabic --- */
+:global(html[lang='ar']) .glbl { text-transform: none; }
+:global(html[lang='ar']) .gh { text-transform: none; line-height: 1.04; }
+:global(html[dir='rtl']) .gph { right: auto; left: 0; }
+:global(html[dir='rtl']) .m { --gx: linear-gradient(270deg, transparent 0%, rgba(0,0,0,.04) 6%, rgba(0,0,0,.14) 13%, rgba(0,0,0,.32) 21%, rgba(0,0,0,.55) 29%, rgba(0,0,0,.78) 37%, rgba(0,0,0,.93) 45%, #000 54%, #000 100%); }
+:global(html[dir='rtl']) .gph figcaption { right: auto; left: var(--pad); }
+:global(html[dir='rtl']) .gf dd { text-align: right; }
+
+@media (max-width: 900px) {
+  /* no 3D walkthrough on phones (client, 17 Dec): the button is not offered, so its code never loads */
+  .go { display: none; }
+  .gmi { align-items: flex-start; }
+  .gw { grid-template-columns: 1fr; gap: 40px; padding: calc(34vh + 8px) var(--pad) 4vh; }
+  .gph { height: 34vh; width: auto; left: 0; right: 0; bottom: auto; }
+  /* the RTL desktop rule (right: auto) would collapse the full-width phone photo to nothing; the prototype has this glitch */
+  :global(html[dir='rtl']) .gph { right: 0; }
+  .m { --gx: linear-gradient(90deg, #000, #000); --gy: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%); } /* phones: the words follow below, so only the bottom fades */
+  :global(html[dir='rtl']) .m { --gx: linear-gradient(90deg, #000, #000); }
+  .gph figcaption { right: var(--pad); bottom: 8px; }
+  :global(html[dir='rtl']) .gph figcaption { right: auto; left: var(--pad); }
+  .gt { max-width: none; }
+  .gp { display: none; }
+  .gh { margin-top: 1.4vh; }
+  .gf { margin-top: 2.4vh; grid-template-columns: 1fr 1fr; row-gap: 18px; }
+  .gf > div { border: 0; }
+  .ga { margin-top: 3vh; }
+}
+
+@media (max-width: 760px) {
+  .gm { height: auto; }
+  .gmi { position: relative; inset: auto; min-height: 0; }
+  .gw { padding-bottom: 8vh; }
+  .skip { display: none; }
+}

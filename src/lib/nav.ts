@@ -12,9 +12,9 @@ const en = (s: string): Text => ({ en: s, ar: s });
 export const NAV: (NavGroup | (NavLink & { key: string }))[] = [
   { key: 'about', path: 'about', label: { en: 'About', ar: 'من نحن' }, group: en('About'), tabs: [
     { path: 'about', label: en('Who we are'), img: '/img/dao-leadership.webp' },
+    { path: 'school-of-thought', label: en('School of Thought'), img: '/img/gm-hq2.webp' },
     { path: 'rasem-badran', label: en('Leadership'), img: '/img/people/rasem-badran.webp' },
     { path: 'expertise', label: en('Expertise'), img: '/img/al-rajhi-mosque-4.webp' }, // after Leadership (client, 20 Dec)
-    { path: 'school-of-thought', label: en('School of Thought'), img: '/img/gm-hq2.webp' },
     { path: 'people', label: en('People'), img: '/img/people/sami-al-sabbagh.webp' },
   ] },
   { key: 'work', path: 'work', label: { en: 'Work', ar: 'أعمالنا' }, group: en('Work'), tabs: [

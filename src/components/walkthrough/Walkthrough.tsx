@@ -7,7 +7,7 @@
  *   - it plays by itself at the film's own speed (about 21 s)
  *   - scrolling down speeds it up (up to about 5x); scrolling up slows it, holds it and winds it back; letting go
  *     brings it back to its own pace after a moment. Pause / Play and Skip stay.
- *   - opening, Skip, the ending that settles into the brown ground and the hand-off to Disciplines are as before
+ *   - opening, Skip, the ending that settles into the brown ground and the hand-off to the next section (Honours) are as before
  *   - scrolling back up from the very start returns to the Grand Mosque
  * Reduced motion: one still per step (the stage bar becomes five buttons), no auto-play.
  */
@@ -61,9 +61,9 @@ export default function Walkthrough({ w, l, onClosed }: Props) {
     const L = q('[data-l]'), stage = q('[data-stage]'), coord = q('.' + s.coord);
     const lscrim = q('[data-lscrim]'), scrim = q('[data-scrim]'), dk = q('[data-dk]'), ctl = q('[data-ctl]');
     const L0 = lenisRef.current;
-    const page = document.getElementById('rasem');
+    const page = document.getElementById('grand-mosque');
     const spacer = page?.closest('.pin-spacer') as HTMLElement | null;
-    const next = (spacer ?? page)?.nextElementSibling as HTMLElement | null;   /* Disciplines */
+    const next = (spacer ?? page)?.nextElementSibling as HTMLElement | null;   /* Honours */
     const scrollNow = () => (L0 ? L0.scroll : window.scrollY);
     const topOf = (e: HTMLElement | null) => (e ? e.getBoundingClientRect().top + scrollNow() : 0);
     L0?.stop();
@@ -101,7 +101,7 @@ export default function Walkthrough({ w, l, onClosed }: Props) {
 
     const finish = () => {
       if (phase === 'out') return; phase = 'out'; ctl.classList.remove(s.on); v.pause();
-      /* it has settled into the ground: under it, put the page one screen above Disciplines, then both move up together */
+      /* it has settled into the ground: under it, put the page one screen above Honours, then both move up together */
       const vh = window.innerHeight, y0 = topOf(next) - vh;
       setPage(0);
       if (!L0) { window.scrollTo({ top: y0 + vh }); close(); return; }

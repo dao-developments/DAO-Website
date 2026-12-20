@@ -4,7 +4,7 @@ import { getWork } from '@/lib/work';
 import { getIns } from '@/lib/insights';
 import { JOBS } from '@/lib/careers';
 const BASE = 'https://www.dao-badran.com';
-const PAGES = ['', 'about', 'rasem-badran', 'expertise', 'school-of-thought', 'people', 'work', 'journal', 'blogs', 'publications', 'awards', 'careers', 'contact'];
+const PAGES = ['', 'about', 'school-of-thought', 'rasem-badran', 'expertise', 'people', 'work', 'journal', 'blogs', 'publications', 'awards', 'careers', 'contact'];
 /* each page lists its English and Arabic versions (hreflang); a post only where both exist */
 const langs = (p: string, both = true) => (both ? { languages: { en: `${BASE}/en${p}`, ar: `${BASE}/ar${p}`, 'x-default': `${BASE}/en${p}` } } : {});
 export default function sitemap(): MetadataRoute.Sitemap {
