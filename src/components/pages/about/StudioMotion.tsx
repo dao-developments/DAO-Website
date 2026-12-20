@@ -32,7 +32,7 @@ export default function StudioMotion({ className, ar, children }: { className: s
       const place = () => {
         const cs = getComputedStyle(h1);
         cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-        const first = (h1.textContent || '').trim().split(/\s+/)[0] || 'W';
+        const raw = (h1.textContent || '').trim().split(/\s+/)[0] || 'W', first = cs.textTransform === 'uppercase' ? raw.toUpperCase() : raw; /* measured as shown (the title is set in capitals) */
         const m = cx.measureText(first);
         const fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || fs * 1.2;
         const asc = m.fontBoundingBoxAscent ?? fs * .968, desc = m.fontBoundingBoxDescent ?? fs * .251;
