@@ -1,0 +1,77 @@
+{
+ "_note": "Our Services page: the full text of each service, shown in the panel that opens when a service is pressed. English is the client's wording (20 Dec 2026). Arabic is our translation, to be checked by the client. Keys match SVC in prototype-data.json.",
+ "intro": {
+  "en": "At Dar Al Omran – Rasem Badran, we bring architecture, engineering and urban planning together. Our work is shaped by an understanding of place, local culture and everyday life, from the design of a room to the planning of an entire district.",
+  "ar": "في دار العمران – راسم بدران، نجمع بين العمارة والهندسة والتخطيط الحضري. ويتشكّل عملنا من فهم المكان والثقافة المحلية والحياة اليومية، من تصميم الغرفة إلى تخطيط حيّ بأكمله."
+ },
+ "tagline": {
+  "en": "We shape <em>living legacies.</em>",
+  "ar": "نصنع <em>إرثًا حيًّا.</em>"
+ },
+ "text": {
+  "architecture": {
+   "en": "We design buildings in response to their setting, local climate and the way people will use them. Local building traditions inform how we arrange spaces, provide shade and select materials. These decisions shape the building’s layout, façades and details, which we develop into coordinated drawings and specifications for tender and construction.",
+   "ar": "نصمّم المباني استجابةً لموقعها ومناخها المحلي وطريقة استخدام الناس لها. وتلهمنا تقاليد البناء المحلية في ترتيب الفراغات وتوفير الظل واختيار المواد. وتحدّد هذه القرارات توزيع المبنى وواجهاته وتفاصيله، التي نطوّرها إلى مخططات ومواصفات منسّقة للطرح والتنفيذ."
+  },
+  "planning": {
+   "en": "Our approach draws on Dr. Rasem Badran’s school of thought, which considers how culture, climate and everyday use shape the built environment. We study the existing urban fabric, landscape and patterns of movement to identify what should be retained, adapted or developed. For new communities and existing districts, we prepare master plans and urban design frameworks that set out land use, density, street networks, public spaces and development phasing.",
+   "ar": "يستند نهجنا إلى المدرسة الفكرية للدكتور راسم بدران، التي تنظر في كيفية تشكيل الثقافة والمناخ والاستخدام اليومي للبيئة العمرانية. ندرس النسيج العمراني القائم والمشهد الطبيعي وأنماط الحركة لنحدّد ما ينبغي الحفاظ عليه أو تكييفه أو تطويره. وللمجتمعات الجديدة والأحياء القائمة، نُعدّ مخططات شاملة وأطرًا للتصميم الحضري تحدّد استخدامات الأراضي والكثافات وشبكات الشوارع والفراغات العامة ومراحل التطوير."
+  },
+  "landscape": {
+   "en": "We design parks, streetscapes, courtyards and civic spaces around how people move through them and use them throughout the day. The landform, climate and character of the site guide the placement of paths, planting and shaded areas. Our work includes grading, paving, planting and irrigation plans, specifications for materials and site furniture, and coordination with lighting and drainage.",
+   "ar": "نصمّم الحدائق والشوارع والأفنية والساحات العامة وفق حركة الناس فيها واستخدامهم لها على مدار اليوم. وتوجّه تضاريس الموقع ومناخه وطابعه أماكن الممرات والزراعة والمناطق المظللة. ويشمل عملنا مخططات التسوية والرصف والزراعة والري، ومواصفات المواد وأثاث الموقع، والتنسيق مع أعمال الإنارة والتصريف."
+  },
+  "interior": {
+   "en": "We use proportion, light and materials to establish the character of each interior. Space planning, finishes and joinery are developed together, drawing on local materials and craftsmanship where they suit the project. Design packages include floor and reflected ceiling plans, finish schedules, joinery drawings and specifications for furniture, fixtures and equipment (FF&E), coordinated with the building services.",
+   "ar": "نوظّف النِّسب والضوء والمواد لنمنح كل فراغ داخلي طابعه. ونطوّر توزيع الفراغات والتشطيبات وأعمال النجارة معًا، مستفيدين من المواد المحلية والحِرف حيثما تناسب المشروع. وتشمل حزم التصميم مخططات الأرضيات والأسقف المعكوسة، وجداول التشطيبات، ومخططات أعمال النجارة، ومواصفات الأثاث والتجهيزات والمعدات (FF&E)، بالتنسيق مع أنظمة المبنى."
+  },
+  "engineering": {
+   "en": "We develop the structural and civil designs and building services alongside the architecture. This allows foundations, structural grids, plant space and service routes to inform the building layout from an early stage. Deliverables include engineering calculations, coordinated drawings, equipment schedules and specifications for systems such as heating, ventilation and air conditioning, electrical power, lighting, plumbing and fire protection.",
+   "ar": "نطوّر التصاميم الإنشائية والمدنية وأنظمة المبنى بالتوازي مع التصميم المعماري. ويتيح ذلك للأساسات والشبكات الإنشائية وغرف المعدات ومسارات الخدمات أن تسهم في توزيع المبنى منذ مرحلة مبكرة. وتشمل المخرجات الحسابات الهندسية والمخططات المنسّقة وجداول المعدات ومواصفات الأنظمة، مثل التدفئة والتهوية وتكييف الهواء والطاقة الكهربائية والإنارة والسباكة والحماية من الحريق."
+  },
+  "pm": {
+   "en": "We establish the project program, define team responsibilities and identify when client decisions and approvals are needed. Throughout design and delivery, we coordinate consultants and specialists and track scope, budget and risks against agreed milestones. Updated programs, progress reports and decision records give the client a clear view of what is due and which issues could affect delivery.",
+   "ar": "نضع البرنامج الزمني للمشروع، ونحدّد مسؤوليات الفريق ومواعيد قرارات العميل وموافقاته. وخلال التصميم والتنفيذ، ننسّق بين الاستشاريين والمختصين، ونتابع النطاق والميزانية والمخاطر وفق المراحل المتفق عليها. وتمنح البرامج المحدّثة وتقارير التقدّم وسجلات القرارات العميلَ رؤية واضحة لما هو مستحق وللمسائل التي قد تؤثر في التسليم."
+  },
+  "construction": {
+   "en": "We monitor construction progress and inspect work against approved drawings, specifications and quality requirements. Our site teams review shop drawings and material submittals, document observations and follow up on corrective work. Depending on the appointment, the service also covers coordination between contractors and consultants, oversight of testing and commissioning, and review of handover documentation.",
+   "ar": "نتابع تقدّم التنفيذ ونفحص الأعمال وفق المخططات المعتمدة والمواصفات ومتطلبات الجودة. وتراجع فرقنا في الموقع المخططات التنفيذية واعتمادات المواد، وتوثّق الملاحظات وتتابع الأعمال التصحيحية. وبحسب نطاق التكليف، تشمل الخدمة أيضًا التنسيق بين المقاولين والاستشاريين، والإشراف على الاختبار والتشغيل، ومراجعة وثائق التسليم."
+  },
+  "bim": {
+   "en": "We bring architectural, structural, building services, interior and landscape models together to see how each discipline’s design fits with the others. A BIM Execution Plan defines responsibilities, model requirements and how information is shared. By reviewing the combined model, teams can identify and resolve conflicts at interfaces such as risers, ceilings and plant rooms. We issue coordinated models, clash reports and issue records at agreed stages.",
+   "ar": "نجمع النماذج المعمارية والإنشائية ونماذج أنظمة المبنى والتصميم الداخلي والمشهد الطبيعي لنرى كيف يتوافق تصميم كل تخصص مع غيره. وتحدّد خطة تنفيذ نمذجة معلومات البناء المسؤوليات ومتطلبات النماذج وآلية تبادل المعلومات. وبمراجعة النموذج المجمّع، تستطيع الفرق اكتشاف التعارضات وحلّها في مناطق الالتقاء، مثل المناور والأسقف وغرف المعدات. ونصدر النماذج المنسّقة وتقارير التعارضات وسجلات الملاحظات في المراحل المتفق عليها."
+  },
+  "qs": {
+   "en": "We assess how decisions about layout, materials and systems affect the budget as the design develops. Cost plans, quantity take-offs and bills of quantities provide a basis for tender pricing and comparison. During construction, the service can include reviewing interim valuations and variations and reporting their effect on the approved budget.",
+   "ar": "نقيّم أثر قرارات التوزيع والمواد والأنظمة في الميزانية مع تطوّر التصميم. وتوفّر خطط التكلفة وحصر الكميات وجداول الكميات أساسًا لتسعير العطاءات ومقارنتها. وخلال التنفيذ، يمكن أن تشمل الخدمة مراجعة المستخلصات المرحلية والأوامر التغييرية وبيان أثرها في الميزانية المعتمدة."
+  },
+  "technical": {
+   "en": "We help clients resolve specific technical questions by reviewing available records, assessing site constraints, comparing options and coordinating specialist input. We set out findings and recommended actions in technical notes or reports to support client decisions. The service can also include preparing technical submissions and responding to authority comments.",
+   "ar": "نساعد العملاء على حلّ مسائل فنية محددة من خلال مراجعة السجلات المتاحة، وتقييم محددات الموقع، ومقارنة الخيارات، وتنسيق آراء المختصين. ونعرض النتائج والإجراءات الموصى بها في مذكرات أو تقارير فنية تدعم قرارات العميل. ويمكن أن تشمل الخدمة أيضًا إعداد الملفات الفنية والرد على ملاحظات الجهات المختصة."
+  },
+  "review": {
+   "en": "We review designs against the client’s brief, applicable codes and authority requirements. We check drawings, models, calculations and specifications together to identify missing information, conflicts between disciplines and details that may be difficult to build. A review register documents the findings and tracks the design team’s responses through the agreed review stages.",
+   "ar": "نراجع التصاميم وفق متطلبات العميل والأكواد المعمول بها واشتراطات الجهات المختصة. وندقّق المخططات والنماذج والحسابات والمواصفات معًا لاكتشاف المعلومات الناقصة والتعارضات بين التخصصات والتفاصيل التي قد يصعب تنفيذها. ويوثّق سجل المراجعة النتائج ويتابع ردود فريق التصميم خلال مراحل المراجعة المتفق عليها."
+  },
+  "value": {
+   "en": "We evaluate how changes to layouts, materials, systems or construction methods affect cost, program, performance and long-term maintenance. Each option is assessed against the approved design intent and project requirements. We document the implications and recommendations so the client can decide which changes to incorporate into the design and cost plan.",
+   "ar": "نقيّم أثر التغييرات في التوزيع أو المواد أو الأنظمة أو أساليب البناء في التكلفة والبرنامج الزمني والأداء والصيانة على المدى الطويل. ويُقاس كل خيار على الفكرة التصميمية المعتمدة ومتطلبات المشروع. ونوثّق الآثار والتوصيات ليقرّر العميل أي التغييرات تُدرج في التصميم وخطة التكلفة."
+  },
+  "sustainability": {
+   "en": "We draw on local responses to climate to inform building orientation, shade, daylight and ventilation. We develop these decisions alongside strategies for energy efficiency, water use and material durability. Where required, we coordinate specialist energy modelling, life-cycle assessments and documentation to support certification under schemes such as LEED and Mostadam.",
+   "ar": "نستفيد من الحلول المحلية في التعامل مع المناخ لتوجيه المبنى وتوفير الظل وضوء النهار والتهوية. ونطوّر هذه القرارات إلى جانب استراتيجيات كفاءة الطاقة واستخدام المياه ومتانة المواد. وعند الحاجة، ننسّق نمذجة الطاقة المتخصصة وتقييمات دورة الحياة والوثائق اللازمة لدعم الحصول على شهادات مثل LEED ومستدام."
+  },
+  "laser": {
+   "en": "We record the geometry of existing buildings and sites as registered 3D point clouds, capturing features such as irregular walls, historic façades and complex interiors. Depending on the project, we develop the survey into measured plans, elevations, sections or a digital model of existing conditions. These outputs support conservation, refurbishment, design coordination and as-built documentation.",
+   "ar": "نوثّق هندسة المباني والمواقع القائمة في سُحب نقاط ثلاثية الأبعاد مترابطة، تلتقط عناصر مثل الجدران غير المنتظمة والواجهات التاريخية والفراغات الداخلية المعقّدة. وبحسب المشروع، نحوّل المسح إلى مساقط وواجهات ومقاطع مقيسة أو إلى نموذج رقمي للوضع القائم. وتدعم هذه المخرجات أعمال الحفاظ والتجديد وتنسيق التصميم وتوثيق المباني كما نُفّذت."
+  },
+  "drone": {
+   "en": "We use aerial surveys to document site conditions, map terrain and monitor changes during construction. Depending on the scope, we process aerial photographs into georeferenced maps and 3D surface models. These outputs support site analysis, master planning and grading studies, and provide a consistent record for comparing site conditions over time.",
+   "ar": "نستخدم المسح الجوي لتوثيق حالة الموقع ورسم تضاريسه ومتابعة التغيّرات أثناء التنفيذ. وبحسب نطاق العمل، نعالج الصور الجوية لإنتاج خرائط ذات مرجعية جغرافية ونماذج سطحية ثلاثية الأبعاد. وتدعم هذه المخرجات تحليل الموقع والتخطيط الشامل ودراسات التسوية، وتوفّر سجلًا متّسقًا لمقارنة حالة الموقع عبر الزمن."
+  },
+  "infrastructure": {
+   "en": "We design the roads, drainage and utility networks that serve a development and connect it to existing infrastructure. Working with the master plan, we assess access, site levels, projected demand and network capacity. Deliverables include road and grading plans, network layouts, profiles and construction details for stormwater drainage, water supply, wastewater and other utilities within the project scope.",
+   "ar": "نصمّم شبكات الطرق والتصريف والمرافق التي تخدم المشروع وتربطه بالبنية التحتية القائمة. وانطلاقًا من المخطط الشامل، ندرس مداخل الموقع ومناسيبه والطلب المتوقع وسعة الشبكات. وتشمل المخرجات مخططات الطرق والتسوية، وتوزيع الشبكات، والمقاطع الطولية، والتفاصيل التنفيذية لتصريف مياه الأمطار وإمدادات المياه والصرف الصحي وغيرها من المرافق ضمن نطاق المشروع."
+  }
+ }
+}

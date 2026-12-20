@@ -3116,7 +3116,7 @@
  "SVC": {
   "en": [
    [
-    "Architecture Design",
+    "Architectural Design",
     "architecture",
     "From the first sketch to a building rooted in its place."
    ],
@@ -3151,7 +3151,7 @@
     "On site, checking every floor is built as drawn."
    ],
    [
-    "Building Information Modeling",
+    "Building Information Modelling (BIM)",
     "bim",
     "One shared 3D model where every discipline fits together."
    ],
@@ -3233,7 +3233,7 @@
     "في الموقع، نتحقق أن كل طابق يُبنى كما رُسم."
    ],
    [
-    "نمذجة معلومات البناء",
+    "نمذجة معلومات البناء (BIM)",
     "bim",
     "نموذج ثلاثي الأبعاد مشترك تتكامل فيه جميع التخصصات."
    ],

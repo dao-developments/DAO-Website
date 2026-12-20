@@ -27,6 +27,7 @@ This is the approved behaviour, section by section, written as the experience ra
 ## 2. Rasem Badran
 - Black and white portrait on the right. Name "RASEM / BADRAN" (Badran in orange), "He draws before he builds.", a short paragraph, four milestones and the link "His story".
 - **As it arrives**, the portrait and words come in together; nothing waits on an empty screen. A pen drawing of a building behind him draws itself with the scroll, from the ground up.
+- **Changed on 20 Dec 2026 (client):** Our Expertise now follows Rasem directly, and the Grand Mosque is its own section after the selected work, just before Honours. The crossfade below describes the prototype.
 - **Then a crossfade to the Grand Mosque**, in one pinned stage:
   - Rasem's content lifts slightly and darkens.
   - The Grand Mosque panel fades in over the same spot.
