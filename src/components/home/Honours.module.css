@@ -6,14 +6,17 @@
 /* the building behind the honour: left half, faded only on the edge toward the words; top, bottom and outer edge clean (client, 17 Dec) */
 .ph { position: absolute; left: 0; top: 0; bottom: 0; width: 50vw; overflow: hidden; --hx: linear-gradient(90deg, #000 0%, #000 78%, transparent 100%); --hy: linear-gradient(180deg, #000, #000); -webkit-mask-image: var(--hx), var(--hy); -webkit-mask-composite: source-in; mask-image: var(--hx), var(--hy); mask-composite: intersect; }
 .ph::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(23, 18, 12, .45) 0%, rgba(23, 18, 12, 0) 14%); } /* only a little shade under the credit */
-.bg { position: absolute; inset: 0; }
+.bg { position: absolute; inset: 0; container-type: size; }
 .bg > div { position: absolute; inset: 0; opacity: 0; }
 /* an award graphic (small file): centred, never larger than it was made */
 .badge { position: absolute; left: 50%; top: 50%; width: min(371px, 60%); aspect-ratio: 1; transform: translate(-50%, -50%); }
 /* a small photo (the IAA Career Prize, 327 px): centred at its own size so it stays sharp */
 .small { position: absolute; left: 50%; top: 50%; width: min(327px, 80%); aspect-ratio: 327 / 184; transform: translate(-50%, -50%); }
-/* a ceremony photo shown whole (the IAA Career Prize, client 17 Dec): centred with room on every side */
-.framed { position: absolute; left: 50%; top: 50%; width: min(78%, 112vh); transform: translate(-50%, -50%); }
+/* a graphic made to fill the half (WA100, client 20 Dec): its text spans most of its height, so where the half is wider
+   than tall (ultra-wide screens, phones) it is shown whole instead */
+.fill { position: absolute; inset: 0; }
+.fill img { object-fit: cover; }
+@container (min-aspect-ratio: 98/100) { .fill { inset: 6% 0; } .fill img { object-fit: contain !important; } }
 /* a tall award graphic (WA100, ENR rankings, client 16 Dec): whole, centred, at most 70% of the half's height */
 .poster { position: absolute; left: 50%; top: 50%; height: min(70%, 720px); max-width: 80%; transform: translate(-50%, -50%); }
 /* the three Arabian Property Awards banners, side by side */

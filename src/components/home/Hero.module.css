@@ -44,6 +44,20 @@
   }
 }
 @media (max-aspect-ratio: 1/1) { .img.imgGm { --k: .64; } }
+/* the second photo, for comparing (HeroSwitch.tsx) */
+.second { position: absolute; inset: 0; opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; }
+.second[data-on] { opacity: 1; }
+.second .img { opacity: 1 !important; animation: none !important; transform: none; } /* no intro of its own: it fades with .second */
+.switch { position: absolute; z-index: 3; top: 50vh; top: 50svh; right: 10px; transform: translateY(-50%); display: flex; flex-direction: column; opacity: .55; transition: opacity .4s; }
+.switch:hover, .switch:focus-within { opacity: 1; }
+.switch button { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; background: none; border: 0; cursor: pointer; }
+.switch button::before { content: ''; width: 7px; height: 7px; border-radius: 50%; border: 1px solid #fff; transition: background .4s; }
+.switch button[aria-pressed='true']::before { background: #fff; }
+html[dir='rtl'] .switch { right: auto; left: 10px; }
+.hero[data-calm] .switch { opacity: 0; pointer-events: none; }
+.crB { display: none; }
+.hero[data-second] .crA { display: none; }
+.hero[data-second] .crB { display: block; }
 .birds { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .shade {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
@@ -64,13 +78,13 @@
 
 /* ---- the interior and the statement ---- */
 .next { position: absolute; inset: 0; z-index: 0; opacity: 0; pointer-events: none; }
-.next::after { content: ''; position: absolute; inset: 0; background: rgba(23, 18, 12, .5); }
+.next::after { content: ''; position: absolute; inset: 0; background: rgba(23, 18, 12, .2); } /* light: the wall photo is dark on the text's side already (client, 20 Dec) */
 .nextIn { position: absolute; inset: 0; transform: scale(1.1); transform-origin: 50% 55%; will-change: transform; }
-.nextImg { object-fit: cover; object-position: 50% 28%; }
+.nextImg { object-fit: cover; object-position: 50% 50%; }
 .veilBlur, .outBlur { opacity: 0; }
 /* the prototype blurs what sits behind its veil (backdrop-filter: blur(10px)) on the left, fading out by 78% */
 .veilBlur { -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 78%); mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 78%); }
-html[dir='rtl'] .veilBlur { -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 40%, transparent 78%); mask-image: linear-gradient(270deg, #000 0%, #000 40%, transparent 78%); }
+html[dir='rtl'] .nextImg { transform: scaleX(-1); } /* the wall's dark side stays behind the words; the blur's mask turns with it */
 .veil {
   position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0;
   background: linear-gradient(90deg, rgba(35, 29, 20, .86) 0%, rgba(35, 29, 20, .72) 32%, rgba(35, 29, 20, .38) 58%, rgba(35, 29, 20, 0) 82%);
@@ -148,11 +162,11 @@ html[lang='ar'] .st { line-height: 1.55; }
   .w { opacity: 1; }
 }
 
-/* ---- living photo (client, 17 Dec trial; Hero.tsx LIVE): screens wider than a phone, motion allowed ----
+/* ---- living photo (client, 17 Dec; HeroMosque.tsx, the second option): screens wider than a phone, motion allowed ----
    The camera drifts left and right by .9% each way over 22 s (client, 17 Dec: "a bit more visible"; one wrapper, transform only; a fixed 2.2% overscale keeps
    the edges covered). A faint glow sits on the sun and breathes, thin white lines through it turn, show and fade, each on its own 15 s cycle (client, 17 Dec). The glow uses the
    photo's own framing maths (.img.imgGm), so it stays on the sun at every size. Paused once the photo has faded out
-   of the pin (data-calm, HeroMotion); ?live=0 shows the still photo (data-still). */
+   of the pin (data-calm, HeroMotion). */
 .live {
   position: absolute; inset: 0;
   --iw: max(100cqw, 150cqh);
@@ -190,8 +204,6 @@ html[lang='ar'] .st { line-height: 1.55; }
   .palms { display: block; opacity: 0; transition: opacity 3s cubic-bezier(.25, .1, .25, 1); }
   .hero[data-settled] .palms[data-ready] { opacity: 1; }
   .hero[data-calm] .live, .hero[data-calm] .glow, .hero[data-calm] .ray { animation-play-state: paused; }
-  .hero[data-still] .live { animation: none; transform: none; }
-  .hero[data-still] .sun, .hero[data-still] .palms { display: none; }
 }
 @keyframes liveDrift { from { transform: translateX(-.9%) scale(1.022); } to { transform: translateX(.9%) scale(1.022); } }
 @keyframes liveGlow { from { opacity: .3; transform: scale(.94); } to { opacity: .7; transform: scale(1.06); } }

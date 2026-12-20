@@ -22,6 +22,7 @@ const SLUG: Record<string, string> = {
   'darat al-malik abdulaziz': 'king-abdulaziz-historical-center',
   'khorfakkan amphitheatre': 'khorfakkan-ampitheater',
   'ministry of culture': 'ministry-of-culture',
+  'dirriyah governorate': 'dirriyah-governorate',
   'al rajhi mosque': 'al-rajhi-mosque',
 };
 

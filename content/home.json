@@ -25,9 +25,9 @@
    }
   },
   "interior": {
-   "src": "/img/al-rajhi-mosque-7-hq.webp",
-   "blur6": "/img/fx/al-rajhi-mosque-7-hq-b6.webp",
-   "blur10": "/img/fx/al-rajhi-mosque-7-hq-b10.webp"
+   "src": "/img/statement-wall.webp",
+   "blur6": "/img/fx/statement-wall-b6.webp",
+   "blur10": "/img/fx/statement-wall-b10.webp"
   }
  },
  "rasem": {
@@ -370,10 +370,10 @@
      "en": "Overseeing construction works to ensure compliance with approved designs, technical specifications and quality standards while safeguarding the client’s interests.",
      "ar": "الإشراف على أعمال التنفيذ لضمان مطابقتها للتصاميم المعتمدة والمواصفات الفنية ومعايير الجودة، مع الحفاظ على مصالح العميل."
     },
-    "image": "/img/in/al-bashir-hospital-2.webp",
+    "image": "/img/in/dirriyah-governorate.webp",
     "credit": {
-     "en": "Al Bashir Hospital · Amman",
-     "ar": "مستشفى البشير · عمّان"
+     "en": "Dirriyah Governorate · Riyadh",
+     "ar": "محافظة الدرعية · الرياض"
     }
    },
    {
@@ -550,7 +550,7 @@
      "en": "Dr. Rasem Badran won the competition to design the mosque and palace complex in central Riyadh.",
      "ar": "فاز الدكتور راسم بدران بمسابقة تصميم مجمّع الجامع والقصر في وسط الرياض."
     },
-    "image": "/img/hon/qasr-al-hokm.webp",
+    "image": "/img/hon/home/qasr-al-hokm.webp",
     "credit": {
      "en": "Qasr Al-Hokm · Riyadh",
      "ar": "قصر الحكم · الرياض"
@@ -570,7 +570,7 @@
      "en": "The award recognised the mosque and the redevelopment of Riyadh’s historic centre.",
      "ar": "كرّمت الجائزة الجامع وإعادة تطوير وسط الرياض التاريخي."
     },
-    "image": "/img/hon/great-mosque-riyadh.webp",
+    "image": "/img/hon/home/aga-khan-award.webp",
     "credit": {
      "en": "The Grand Mosque · Riyadh",
      "ar": "الجامع الكبير · الرياض"
@@ -590,7 +590,7 @@
      "en": "The King Abdulaziz Historical Centre received the Gold Award and placed first in the Built Projects category.",
      "ar": "نال مركز الملك عبدالعزيز التاريخي الجائزة الذهبية وحلّ أولاً في فئة المشاريع المنفّذة."
     },
-    "image": "/img/hon/king-abdulaziz-historical-centre.webp",
+    "image": "/img/hon/home/liveable-communities.webp",
     "credit": {
      "en": "King Abdulaziz Historical Centre · Riyadh",
      "ar": "مركز الملك عبدالعزيز التاريخي · الرياض"
@@ -610,7 +610,7 @@
      "en": "Al Kout Waterfront, designed by Dar Al Omran - Rasem Badran, took first place in the Architectural Project Award category.",
      "ar": "حلّ مشروع واجهة الكوت البحرية، من تصميم دار العمران · راسم بدران، في المركز الأول في فئة جائزة المشروع المعماري."
     },
-    "image": "/img/hon/al-kout-waterfront.webp",
+    "image": "/img/hon/home/al-kout-waterfront.webp",
     "credit": {
      "en": "Al Kout Waterfront · Fahaheel",
      "ar": "واجهة الكوت البحرية · الفحيحيل"
@@ -630,7 +630,7 @@
      "en": "Tamayouz honoured Dar Al Omran’s founder for his contribution to architecture in the Arab world.",
      "ar": "كرّمت جائزة تميّز مؤسس دار العمران تقديراً لإسهامه في العمارة في العالم العربي."
     },
-    "image": "/img/hon/tamayouz-award.webp",
+    "image": "/img/hon/home/tamayouz-award.webp",
     "credit": {
      "en": "Tamayouz Award ceremony",
      "ar": "حفل جائزة تميّز"
@@ -671,7 +671,7 @@
      "en": "Best Project in the Cultural/Worship category at the 2021 ENR Global Best Projects Awards.",
      "ar": "أفضل مشروع في فئة المباني الثقافية ودور العبادة ضمن جوائز ENR لأفضل المشاريع العالمية لعام 2021."
     },
-    "image": "/img/hon/khorfakkan-amphitheatre.webp",
+    "image": "/img/hon/home/khorfakkan-amphitheatre.webp",
     "credit": {
      "en": "Khorfakkan Amphitheatre · Khorfakkan",
      "ar": "مسرح خورفكان · خورفكان"
@@ -691,7 +691,7 @@
      "en": "Dr. Sami Al-Sabbagh accepted the award on behalf of Dar Al Omran for the district’s urban design.",
      "ar": "تسلّم الدكتور سامي الصبّاغ الجائزة نيابة عن دار العمران عن التصميم العمراني للمنطقة."
     },
-    "image": "/img/hon/riyadh-municipality-award.webp",
+    "image": "/img/hon/home/riyadh-municipality-award.webp",
     "credit": {
      "en": "Award ceremony · Riyadh",
      "ar": "حفل التكريم · الرياض"
@@ -711,7 +711,7 @@
      "en": "Engineering News-Record ranked Dar Al Omran No. 143 in its Top 225 International Design Firms. The firm also ranked No. 8 in Religious & Cultural and No. 23 in Hotels, Motels and Convention Centers.",
      "ar": "صنّفت Engineering News-Record دار العمران في المرتبة 143 ضمن أكبر 225 شركة تصميم دولية، وفي المرتبة 8 في فئة المباني الدينية والثقافية، والمرتبة 23 في فئة الفنادق والموتيلات ومراكز المؤتمرات."
     },
-    "image": "/img/hon/enr-rankings-2024.webp",
+    "image": "/img/hon/home/enr-rankings-2024.webp",
     "fit": "poster",
     "credit": {
      "en": "Engineering News-Record",
@@ -732,8 +732,7 @@
      "en": "The International Academy of Architecture presented Dr. Badran with its Career Prize in Rome.",
      "ar": "منحت الأكاديمية الدولية للعمارة الدكتور بدران جائزة المسيرة المهنية في روما."
     },
-    "image": "/img/hon/iaa-career-prize.webp",
-    "fit": "framed",
+    "image": "/img/hon/home/iaa-career-prize.webp",
     "credit": {
      "en": "IAA Career Prize · Rome",
      "ar": "جائزة مسيرة الأكاديمية الدولية للعمارة · روما"
@@ -753,7 +752,7 @@
      "en": "Design Middle East Awards KSA recognized Dar Al Omran’s work with the Sharqia Development Authority.",
      "ar": "كرّمت جوائز ديزاين ميدل إيست في المملكة أعمال دار العمران مع هيئة تطوير المنطقة الشرقية."
     },
-    "image": "/img/hon/landscape-award-2026.webp",
+    "image": "/img/hon/home/landscape-award-2026.webp",
     "credit": {
      "en": "Design Middle East Awards · KSA",
      "ar": "جوائز ديزاين ميدل إيست · السعودية"
@@ -773,8 +772,8 @@
      "en": "Dar Al Omran ranked 91st worldwide in Building Design’s World Architecture 100 and No. 10 in the Middle East, No. 6 in Africa, and No. 7 globally in Cultural Architecture, Urban Design and Heritage.",
      "ar": "حلّت دار العمران في المرتبة 91 عالمياً في تصنيف World Architecture 100 الصادر عن Building Design، وفي المرتبة 10 في الشرق الأوسط، و6 في أفريقيا، و7 عالمياً في العمارة الثقافية والتصميم العمراني والتراث."
     },
-    "image": "/img/hon/wa100-2026.webp",
-    "fit": "poster",
+    "image": "/img/hon/home/wa100-2026.webp",
+    "fit": "fill",
     "credit": {
      "en": "Building Design · WA100",
      "ar": "Building Design · WA100"

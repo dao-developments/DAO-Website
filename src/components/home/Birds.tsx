@@ -7,13 +7,13 @@ import { useEffect, useRef } from 'react';
 type Bird = { dx: number; dy: number; s: number; ph: number; f: number; glide: number; drift: number };
 type Flock = { x: number; y: number; dir: number; v: number; b: Bird[]; t: number; rise: number };
 
-export default function Birds({ className, often = false }: { className?: string; often?: boolean }) {
+export default function Birds({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const cv = ref.current; if (!cv || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const cx = cv.getContext('2d'); if (!cx) return;
-    let W = 0, H = 0, R = 1, flocks: Flock[] = [], next = 3, last = 0, vis = true, raf = 0, on = false, oft = often;
+    let W = 0, H = 0, R = 1, flocks: Flock[] = [], next = 3, last = 0, vis = true, raf = 0, on = false, oft = false;
     const size = () => { R = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * R; cv.height = H * R; };
     const rnd = (a: number, b: number) => a + Math.random() * (b - a);
     const spawn = () => {
@@ -47,6 +47,7 @@ export default function Birds({ className, often = false }: { className?: string
       const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
       if (!vis || document.hidden) return;
       if (!W) size();
+      oft = !!hero && 'second' in hero.dataset; /* more birds over the Grand Mosque (HeroSwitch) */
       next -= dt; if (next <= 0) { spawn(); next = oft ? rnd(7, 13) : rnd(14, 26); }
       cx.setTransform(R, 0, 0, R, 0, 0); cx.clearRect(0, 0, W, H); cx.fillStyle = 'rgba(34,29,25,.72)';
       flocks = flocks.filter(F => {
@@ -65,13 +66,12 @@ export default function Birds({ className, often = false }: { className?: string
     const start = () => { if (on) return; on = true; size(); io.observe(cv); raf = requestAnimationFrame(loop); };
     /* begin with the hero intro (or after a few seconds), so the canvas never competes with the first paint */
     const hero = cv.closest('section');
-    oft = often && !hero?.dataset.still; /* ?live=0 shows the photo as it was, birds included */
     if (hero?.dataset.intro) start(); else hero?.addEventListener('hero:intro', start, { once: true });
     const late = window.setTimeout(start, 4000);
     /* size changes come from a ResizeObserver, so the frame loop never reads layout */
     const ro = new ResizeObserver(() => { W = 0; }); ro.observe(cv);
     return () => { ro.disconnect(); hero?.removeEventListener('hero:intro', start); window.clearTimeout(late); cancelAnimationFrame(raf); io.disconnect(); };
-  }, [often]);
+  }, []);
 
   return <canvas ref={ref} className={className} aria-hidden />;
 }

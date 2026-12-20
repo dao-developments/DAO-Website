@@ -1,5 +1,5 @@
 'use client';
-/* The palm group on the left of the hero photo, swaying (Hero.tsx LIVE, client 17 Dec: "make the palms move, not slide").
+/* The palm group on the left of the hero photo, swaying (HeroMosque.tsx, client 17 Dec: "make the palms move, not slide").
    A small WebGL2 canvas laid exactly over the palms draws their cut-out (scripts/make-hero-palms.mjs) with every frond
    nudged by its own blend of slow waves: tips move most, the foot of the group not at all, and each palm and leaf is a
    little out of step with the next, so the crowns bend and flutter instead of moving as one block.
@@ -34,7 +34,7 @@ export default function PalmSway({ className, src }: { className?: string; src: 
 
   useEffect(() => {
     const cv = ref.current; if (!cv || !window.matchMedia(FULL).matches) return;
-    const hero = cv.closest('section'); if (hero?.dataset.still) return;
+    const hero = cv.closest('section');
     const gl = cv.getContext('webgl2', { premultipliedAlpha: true, antialias: false }); if (!gl) return;
     let raf = 0, vis = true, alive = true, ok = false, tw = 1, th = 1;
     const t0 = performance.now();
