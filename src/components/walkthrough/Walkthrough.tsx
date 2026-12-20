@@ -4,7 +4,7 @@
  * Since 20 Dec it is the client's film (Grand_Mosque_V07_Scroll, 21 s, 24 fps, a keyframe every 6 frames, so it can be
  * wound back and forth), copied unchanged to /video. Five steps follow the film: the line drawing (massing), the built
  * mosque from the air, the prayer hall, the riwaq and sahn, the minarets.
- *   - it plays by itself, slower than the film on the drawing and the aerial (about 24 s in all)
+ *   - it plays by itself at the film's own speed (about 21 s)
  *   - scrolling down speeds it up (up to about 5x); scrolling up slows it, holds it and winds it back; letting go
  *     brings it back to its own pace after a moment. Pause / Play and Skip stay.
  *   - opening, Skip, the ending that settles into the brown ground and the hand-off to Disciplines are as before
@@ -23,7 +23,7 @@ import s from './Walkthrough.module.css';
 /* the film, in its own seconds (read frame by frame from the file) */
 const CUT = [0, 4.75, 8.85, 13.75, 16.6, 20.7];   /* step edges: drawing turns to stone at 4.75, into the hall at 8.85, out at 13.75, the minaret climb from 16.6 */
 const END = 20.7;                                  /* the film fades to white after this; the walkthrough settles into the ground instead */
-const RATE = [.7, .85, .9, .9, 1];                 /* each step's own pace, as a share of the film's speed */
+const RATE = [1, 1, 1, 1, 1];                      /* each step's own pace, as a share of the film's speed: the film's own speed (slower made it drop below 24 frames a second and drag) */
 /* subtitles over the walk: [from, to] */
 const SUBS: [number, number][] = [[9.1, 13.4], [14.05, 16.4], [16.9, 18.7], [18.8, 20.6]];
 const STILLS = [3.7, 6.6, 11.2, 15.2, 18.3];       /* reduced motion: one frame per step */
@@ -48,8 +48,8 @@ export default function Walkthrough({ w, l, onClosed }: Props) {
   const [fail, setFail] = useState(false);
   const [playing, setPlaying] = useState(true);
   const [reduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  /* the 1440p film for screens wider than 1920 device pixels, the 1080p one for the rest (both the client's own files) */
-  const [src] = useState(() => (window.innerWidth * Math.min(2, window.devicePixelRatio || 1) > 1920 ? '/video/grand-mosque-1440.mp4' : '/video/grand-mosque-1080.mp4'));
+  /* always the client's 1440p film (the walkthrough is desktop only; the 1080p one looked soft on 1920 screens) */
+  const src = '/video/grand-mosque-1440.mp4';
   const api = useRef<{ toggle: () => void; skip: () => void; still: (i: number) => void } | null>(null);
 
   useEffect(() => {
@@ -84,7 +84,7 @@ export default function Walkthrough({ w, l, onClosed }: Props) {
       coord.style.opacity = String(1 - seg(x, 4.2, 4.75));
       let j = -1; SUBS.forEach(([a, b], i) => { if (x >= a && x < b) j = i; });
       if (j !== sc) { sc = j; subs.forEach((d, i) => d.classList.toggle(s.on, i === j)); }
-      scrim.style.opacity = String((.6 + .4 * seg(x, 8.9, 9.3)) * (1 - seg(x, 19.9, 20.3)));   /* always a little shade under the stage bar, deeper under the subtitles */
+      scrim.style.opacity = String((.4 + .6 * seg(x, 8.9, 9.3)) * (1 - seg(x, 19.9, 20.3)));   /* always a little shade under the stage bar, deeper under the subtitles */
       /* the left column (and the shade behind it) lifts away as the camera goes into the hall */
       const eL = p1o(seg(x, CUT[2] - .45, CUT[2] - .05));
       L.style.opacity = String(1 - eL); L.style.transform = `translateY(${-20 * eL}px)`;
