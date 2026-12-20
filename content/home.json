@@ -139,8 +139,8 @@
    "ar": "ابدأ الجولة الكاملة"
   },
   "walkthroughSub": {
-   "en": "From the first plan to the prayer hall · five steps",
-   "ar": "من المخطط الأول إلى قاعة الصلاة · خمس مراحل"
+   "en": "From the first lines to the minarets · five steps",
+   "ar": "من الخطوط الأولى إلى المآذن · خمس مراحل"
   },
   "skip": {
    "en": "Skip to our disciplines",
@@ -176,32 +176,12 @@
   "steps": [
    {
     "title": {
-     "en": "The plan",
-     "ar": "المخطط"
-    },
-    "body": {
-     "en": "Invited in 1984 to the competition for the Qasr Al Hokm District, Badran set out the old city’s heart anew: the mosque, the Justice Palace and the squares between them.",
-     "ar": "دُعي بدران عام 1984 إلى مسابقة تطوير منطقة قصر الحكم، فأعاد رسم قلب المدينة القديمة: الجامع وقصر العدل والساحات بينهما."
-    }
-   },
-   {
-    "title": {
      "en": "The massing",
      "ar": "الكتلة"
     },
     "body": {
      "en": "A prayer hall crowned by a grid of lanterns, an arcaded sahn, two slender minarets marking the qibla, and two bridges crossing to the Justice Palace.",
      "ar": "بيت صلاة تعلوه شبكة من الفوانيس، وصحن تحيط به الأروقة، ومئذنتان رشيقتان تحدّدان القبلة، وجسران يعبران إلى قصر العدل."
-    }
-   },
-   {
-    "title": {
-     "en": "Structure &amp; services",
-     "ar": "الهيكل والخدمات"
-    },
-    "body": {
-     "en": "Re-imagined here as a building model: columns, riwaq roofs and the services woven through them, water, fire protection and air.",
-     "ar": "أُعيد تصوّره هنا نموذجاً للمبنى: الأعمدة وأسقف الأروقة والخدمات المنسوجة بينها، المياه والحماية من الحريق والهواء."
     }
    },
    {
@@ -213,16 +193,6 @@
      "en": "Riyadh limestone, rows of square and triangular openings, shaded squares lined with palms, set back into the old city around Al Masmak. Completed in 1992.",
      "ar": "حجر الرياض الجيري، وصفوف من الفتحات المربعة والمثلثة، وساحات مظللة بالنخيل، في قلب المدينة القديمة حول قصر المصمك. اكتمل عام 1992."
     }
-   },
-   {
-    "title": {
-     "en": "A walk through it",
-     "ar": "جولة في المكان"
-    },
-    "body": {
-     "en": "From the hush of the prayer hall, out through the arcades and up over the minarets, the place as it is lived.",
-     "ar": "من سكينة بيت الصلاة، عبر الأروقة وصعوداً فوق المآذن، المكان كما يُعاش."
-    }
    }
   ],
   "label": {
@@ -231,46 +201,24 @@
   },
   "stages": [
    {
-    "en": "Plan",
-    "ar": "المخطط"
-   },
-   {
     "en": "Massing",
     "ar": "الكتلة"
-   },
-   {
-    "en": "Structure · MEP",
-    "ar": "الهيكل · الخدمات"
    },
    {
     "en": "Built",
     "ar": "المنفّذ"
    },
    {
-    "en": "Walkthrough",
-    "ar": "الجولة"
-   }
-  ],
-  "legend": [
-   {
-    "c": "#8c8c8c",
-    "en": "Structure",
-    "ar": "الهيكل الإنشائي"
+    "en": "Prayer hall",
+    "ar": "بيت الصلاة"
    },
    {
-    "c": "#e98700",
-    "en": "Water",
-    "ar": "المياه"
+    "en": "Riwaq · Sahn",
+    "ar": "الرواق · الصحن"
    },
    {
-    "c": "#9e3b2c",
-    "en": "Fire protection",
-    "ar": "الحماية من الحريق"
-   },
-   {
-    "c": "#ddb392",
-    "en": "HVAC",
-    "ar": "التكييف والتهوية"
+    "en": "Minarets",
+    "ar": "المآذن"
    }
   ],
   "subs": [

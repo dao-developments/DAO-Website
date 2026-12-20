@@ -1,13 +1,11 @@
-/* The walkthrough layer: values copied from the prototype's computed styles (#aga and its .ag-* parts, after all overrides). */
+/* The walkthrough layer (the client's film since 20 Dec): values copied from the prototype's computed styles (#aga and its .ag-* parts, after all overrides). */
 .ag { position: fixed; inset: 0; z-index: 400; overflow: hidden; background: var(--c-ground); color: var(--c-ivory); touch-action: none; overscroll-behavior: contain; will-change: transform; }
 
-.sk { position: absolute; inset: 0; }
-.sk canvas { width: 100% !important; height: 100% !important; display: block; }
+.film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; background: var(--c-ground); pointer-events: none; }
 .fallback { position: absolute; inset: 0; }
 .fallback img { object-fit: cover; opacity: .55; }
-.black { position: absolute; inset: 0; z-index: 3; background: #000; opacity: 0; pointer-events: none; }
 .scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 48vh; z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(0deg, rgba(14, 11, 8, .66), rgba(14, 11, 8, 0)); }
-.lscrim { position: absolute; left: 0; top: 0; bottom: 0; width: 58vw; z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(18, 14, 10, .78) 0%, rgba(18, 14, 10, .5) 45%, rgba(18, 14, 10, 0) 100%); }
+.lscrim { position: absolute; left: 0; top: 0; bottom: 0; width: 58vw; z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(18, 14, 10, .86) 0%, rgba(18, 14, 10, .62) 45%, rgba(18, 14, 10, 0) 100%); }
 .dk { position: absolute; inset: 0; z-index: 8; background: var(--c-ground); opacity: 0; pointer-events: none; }
 
 /* Pause / Skip */
@@ -32,7 +30,7 @@
 .cap b { display: block; font-family: var(--f-heading); font-weight: 700; font-size: 1.2rem; line-height: 1.7; text-transform: uppercase; letter-spacing: .04em; color: var(--c-orange); margin-bottom: 12px; }
 .cap p { color: rgba(245, 240, 233, .82); font-size: 1.06rem; line-height: 1.65; max-width: 28em; margin: 0; }
 
-/* stage bar: 01 Plan ... 05 Walkthrough, each filling in orange */
+/* stage bar: 01 Massing ... 05 Minarets, each filling in orange */
 .stage { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 5vh; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
 .stage > * { position: relative; font: inherit; font-size: .6rem; letter-spacing: .26em; line-height: 1.7; text-transform: uppercase; text-align: start; color: rgba(245, 240, 233, .38); padding: 16px 0 0; background: none; border: 0; transition: color .6s; }
 .stage > button { cursor: pointer; }
@@ -41,10 +39,7 @@
 .stage > .on { color: var(--c-ivory); }
 .stage b { font-weight: 500; color: var(--c-orange); margin-inline-end: 10px; }
 
-/* top right: the legend of services (structure stage) and the coordinates (plan) */
-.legend { position: absolute; z-index: 3; right: var(--pad); top: 16vh; display: flex; flex-direction: column; gap: 10px; opacity: 0; }
-.legend span { font-size: .6rem; letter-spacing: .24em; line-height: 1.7; text-transform: uppercase; display: flex; align-items: center; gap: 12px; color: rgba(245, 240, 233, .75); }
-.legend span::before { content: ''; width: 22px; height: 2px; background: var(--c); }
+/* top right: the coordinates (line drawing step) */
 .coord { position: absolute; z-index: 3; right: var(--pad); top: 16vh; text-align: right; font-size: .6rem; letter-spacing: .24em; line-height: 1.7; text-transform: uppercase; color: rgba(245, 240, 233, .45); }
 
 /* subtitles over the walk: 01 / 04 ... */
@@ -57,7 +52,7 @@
 /* Arabic */
 :global(html[dir='rtl']) .ctl { right: auto; left: var(--pad); }
 :global(html[dir='rtl']) .l { left: auto; right: var(--pad); }
-:global(html[dir='rtl']) .legend, :global(html[dir='rtl']) .coord { right: auto; left: var(--pad); text-align: left; }
+:global(html[dir='rtl']) .coord { right: auto; left: var(--pad); text-align: left; }
 :global(html[dir='rtl']) .coord { direction: ltr; unicode-bidi: isolate; }
 :global(html[dir='rtl']) .stage i { transform-origin: 100% 50%; }
 :global(html[dir='rtl']) .lscrim { left: auto; right: 0; transform: scaleX(-1); }
@@ -74,14 +69,11 @@
   :global(html[dir='rtl']) .l { left: var(--pad); }
   .l .h { margin: 12px 0 18px; }
   .cap { min-height: 7em; }
-  .legend { top: auto; bottom: 13vh; }
   .coord { display: none; }
   .stage { grid-template-columns: repeat(3, 1fr); gap: 8px 16px; }
   .lscrim { width: 100%; bottom: auto; height: 60%; background: linear-gradient(180deg, rgba(18, 14, 10, .8), rgba(18, 14, 10, 0)); }
   :global(html[dir='rtl']) .lscrim { transform: none; }
 }
 @media (max-width: 760px) {
-  .legend { flex-direction: row; flex-wrap: wrap; gap: 8px 16px; left: var(--pad); right: var(--pad); bottom: 21vh; }
-  .legend span { font-size: .52rem; letter-spacing: .16em; }
   .stage > * { font-size: .52rem; letter-spacing: .18em; padding-top: 10px; }
 }
