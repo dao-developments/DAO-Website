@@ -9,10 +9,11 @@ import Html from '@/components/ui/Html';
 import { Credit } from '@/components/ui/CreditLink';
 import s from './Footer.module.css';
 
-const OFF: [string, string, string, string, string][] = [
+/* city, Arabic, email, address EN, address AR, mobile (Dr Sami's Jordan number, client 21 Dec; Baghdad uses Amman's contacts) */
+const OFF: [string, string, string, string, string, string?][] = [
   ['Riyadh', 'الرياض', 'dao-saudia@daralomran.com.sa', 'Abu Bakr Arrazi Street, Kattan Plaza, P.O.Box 8187, Riyadh 11482, Saudi Arabia', 'شارع أبو بكر الرازي، كتان بلازا، ص.ب 8187، الرياض 11482، المملكة العربية السعودية'],
-  ['Amman', 'عمّان', 'dao-amman@dao-badran.com', 'Al-Baradah St., Amman, Jordan', '(29) شارع إبراهيم الخالدي، عمّان، الأردن'],
-  ['Baghdad', 'بغداد', 'dao-amman@dao-badran.com', '(18) 42 St. Karrada, Baghdad, Iraq', '(18) شارع 42، الكرادة، بغداد، العراق'],
+  ['Amman', 'عمّان', 'dao-amman@dao-badran.com', 'Al-Baradah St., Amman, Jordan', '(29) شارع إبراهيم الخالدي، عمّان، الأردن', '+962 795538725'],
+  ['Baghdad', 'بغداد', 'dao-amman@dao-badran.com', '(18) 42 St. Karrada, Baghdad, Iraq', '(18) شارع 42، الكرادة، بغداد، العراق', '+962 795538725'],
 ];
 
 /* the photo is held at its top edge (client, 16 Dec: show it in full): the whole building and sky stay in view on any
@@ -31,8 +32,12 @@ export default function Footer({ c, l, compact }: { c: Home['footer']; l: Locale
         <div className={s.g}>
           <div><Image src={ar ? '/img/logo-w-ar.png' : '/img/logo-w-en.png'} alt={T('Dar Al Omran · Rasem Badran', 'دار العمران · راسم بدران')} width={547} height={220} className={s.logo} /><br />
             <a className={s.lnk} href={href('contact')}>{t(c.cta, l)} <i /></a></div>
-          {OFF.map(o => (
-            <div key={o[0]}><h5>{T(o[0], o[1])}</h5><a href={`mailto:${o[2]}`}>{o[2]}</a><p className={s.loc}>{T(o[3], o[4])}</p></div>
+          {/* each branch links to the Contact page with that office chosen in the form (client, 21 Dec) */}
+          {OFF.map((o, k) => (
+            <div key={o[0]}><h5>{T(o[0], o[1])}</h5><a href={`mailto:${o[2]}`}>{o[2]}</a>
+              {o[5] && <><br /><a href={`tel:+${o[5].replace(/\D/g, '')}`} dir="ltr">{o[5]}</a></>}
+              <p className={s.loc}>{T(o[3], o[4])}</p>
+              <a className={s.ofc} href={`${href('contact')}?office=${k}`}>{T(`Contact ${o[0]}`, `تواصل مع ${o[1]}`)} <i /></a></div>
           ))}
           <div><h5>{T('Explore', 'استكشف')}</h5>
             <a href={href('about')}>{T('Studio', 'من نحن')}</a> · <a href={href('work')}>{T('Projects', 'المشاريع')}</a><br />

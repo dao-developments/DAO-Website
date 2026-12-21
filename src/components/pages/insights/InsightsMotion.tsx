@@ -173,6 +173,9 @@ export default function InsightsMotion({ className, kind, ar, jobMail, children 
     if (kind === 'contact') {
       const OFF = ['dao-saudia@daralomran.com.sa', 'dao-amman@dao-badran.com', 'dao-amman@dao-badran.com'];
       const f = one<HTMLFormElement>('#ctForm')!;
+      /* arriving from a branch's "Contact" link in the footer: that office is already chosen */
+      const pick = new URLSearchParams(location.search).get('office'), osel = f.elements.namedItem('office') as HTMLSelectElement | null;
+      if (osel && pick && [...osel.options].some(o => o.value === pick)) osel.value = pick;
       on(f, 'submit', e => { e.preventDefault(); if (!fmCheck(f)) return; const sel = f.elements.namedItem('office') as HTMLSelectElement;
         mailTo({ to: OFF[+sel.value], subject: `Website enquiry · ${val(f, 'name')}`, lines: [`Name: ${val(f, 'name')}`, `Email: ${val(f, 'email')}`, `Phone: ${val(f, 'phone')}`, `Office: ${sel.selectedOptions[0].text}`, '', val(f, 'msg')] });
         one('#ctNote')!.textContent = T('Your email app will open with your message ready to send.', 'سيفتح تطبيق البريد لديك والرسالة جاهزة للإرسال.'); });
