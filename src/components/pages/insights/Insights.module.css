@@ -407,7 +407,7 @@
 .v :global(.in-car-tr::-webkit-scrollbar){display:none}
 .v :global(.in-car-tr.drag),.v :global(.in-car-tr.glide){scroll-snap-type:none}.v :global(.in-car-tr.drag){cursor:grabbing}
 .v :global(.in-car-tr.drag a){pointer-events:none}
-.v :global(.in-car .in-sl){flex:0 0 100%;margin:0;border-top:0;scroll-snap-align:start;scroll-snap-stop:always;-webkit-user-drag:none;user-select:none}
+.v :global(.in-car .in-sl){flex:0 0 calc(100% - var(--pk));margin:0;border-top:0;scroll-snap-align:start;scroll-snap-stop:always;-webkit-user-drag:none;user-select:none}
 .v :global(.in-car .in-sl img){-webkit-user-drag:none;pointer-events:none}
 .v :global(.in-car-nav){display:flex;align-items:center;gap:18px;padding:0 0 clamp(70px,11vh,130px)}
 .v :global(.in-car-nav button){display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(43,43,43,.22);border-radius:50%;color:#2b2b2b;transition:background .4s,color .4s,border-color .4s,opacity .4s}
@@ -418,6 +418,25 @@
 .v :global(.in-car-nav .hint){margin-inline-start:auto;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:#a39a8c}
 :global(html[lang=ar]) .v :global(.in-car-nav .hint){letter-spacing:0;font-size:.8rem}
 @media(max-width:900px){.v :global(.in-lead){grid-template-columns:1fr}.v :global(.in-lead figure){height:auto;max-width:none}.v :global(.in-lead figure img){width:100%;height:auto}.v :global(.in-car-nav .hint){display:none}}
+
+/* a peek of the next story at the screen's edge, behind a soft blur, so it is clear there are more (client, 21 Dec).
+   The row runs to the edge of the screen; each story is narrower than the row by the peek, and a spacer after the last
+   lets it settle at the start like the others. The blur is a fixed pane over the peek, never animated; it fades away on
+   the last story */
+.v :global(.in-car){--pk:clamp(90px,13vw,240px);--gp:clamp(28px,3.4vw,60px);margin-inline-end:0}
+.v :global(.in-car){border-top:0}
+.v :global(.in-car-w){position:relative}
+.v :global(.in-car-w::before){content:'';position:absolute;top:0;inset-inline-start:0;inset-inline-end:var(--pad);border-top:1px solid var(--c-ink-line)} /* the rule above stops at the margin, as before */
+.v :global(.in-car-tr){gap:var(--gp)}
+.v :global(.in-car-tr::after){content:'';flex:0 0 calc(var(--pk) - var(--gp))}
+.v :global(.in-car .in-lead figure){max-width:min(50vw,62%)}
+.v :global(.in-car-pk){position:absolute;top:0;bottom:0;inset-inline-end:0;width:var(--pk);pointer-events:none;
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);background:linear-gradient(90deg,rgba(245,240,233,0),rgba(245,240,233,.3));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%);transition:opacity .5s}
+:global(html[dir=rtl]) .v :global(.in-car-pk){background:linear-gradient(270deg,rgba(245,240,233,0),rgba(245,240,233,.3));-webkit-mask-image:linear-gradient(270deg,transparent,#000 38%);mask-image:linear-gradient(270deg,transparent,#000 38%)}
+.v :global(.in-car-w.end .in-car-pk){opacity:0}
+.v :global(.in-car-nav){padding-inline-end:var(--pad)}
+@media(max-width:900px){.v :global(.in-car){--pk:16vw;--gp:18px}}
 
 /* a job (client, 20 Dec): the description opens with "Read more" instead of running on, and the application sits
    beside it in a light card, not a long dark block */

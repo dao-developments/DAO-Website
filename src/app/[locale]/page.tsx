@@ -8,7 +8,6 @@ import Hero from '@/components/home/Hero';
 import Rasem from '@/components/home/Rasem';
 import GrandMosque from '@/components/home/GrandMosque';
 import Disciplines from '@/components/home/Disciplines';
-import SelectedWork from '@/components/home/SelectedWork';
 import Honours from '@/components/home/Honours';
 import Standards from '@/components/home/Standards';
 import Offices from '@/components/home/Offices';
@@ -32,7 +31,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <Hero c={c.hero} l={l} />
         <Rasem r={c.rasem} l={l} />
         <Disciplines c={c.disciplines} l={l} />
-        <SelectedWork c={c.selectedWork} l={l} />
         <GrandMosque g={c.grandMosque} l={l} />
         <Honours c={c.honours} l={l} />
         <Standards c={c.standards} l={l} />
