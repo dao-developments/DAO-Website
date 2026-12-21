@@ -22,10 +22,10 @@
 .lnk i { display: inline-block; flex: none; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; margin: 0 2px; transform: rotate(-45deg); transition: transform .5s var(--ease); }
 .lnk:hover i { transform: translateX(4px) rotate(-45deg); }
 /* under each branch: contact this office (opens the Contact page with the office chosen) */
-.ofc { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; padding: 9px 16px; border: 1px solid var(--c-orange); border-radius: 40px; color: var(--c-ivory); font-size: .58rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; transition: background .4s, color .4s; }
-.g a.ofc:hover, .ofc:focus-visible { background: var(--c-orange); color: #fff; }
-.ofc i { display: inline-block; flex: none; width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(-45deg); }
-:global(html[lang='ar']) .ofc { font-size: .74rem; letter-spacing: 0; text-transform: none; }
+.ofc { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; color: var(--c-orange); font-size: .54rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; transition: color .3s; }
+.g a.ofc:hover, .ofc:focus-visible { color: var(--c-ivory); }
+.ofc i { display: inline-block; flex: none; width: 4px; height: 4px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(-45deg); }
+:global(html[lang='ar']) .ofc { font-size: .68rem; letter-spacing: 0; text-transform: none; }
 :global(html[dir='rtl']) .ofc i { transform: rotate(135deg); }
 
 /* inside the Offices circle: the words only once the circle is fully open */
