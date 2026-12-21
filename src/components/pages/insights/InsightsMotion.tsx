@@ -141,7 +141,7 @@ export default function InsightsMotion({ className, kind, ar, jobMail, children 
       offs.push(() => { if (ov.classList.contains('on')) lenisRef.current?.start(); });
       const f = ov.querySelector('form')!;
       on(f, 'submit', e => { e.preventDefault(); if (!fmCheck(f)) return; const br = val(f, 'br');
-        mailTo({ to: br === 'Amman' ? 'dao-amman@dao-badran.com' : br === 'Riyadh' ? 'dao-saudia@daralomran.com.sa' : 'dao-iraq@dao-badran.com', subject: `Application · ${val(f, 'pos')} · ${val(f, 'name')}`,
+        mailTo({ to: br === 'Amman' ? 'dao-amman@dao-badran.com' : br === 'Riyadh' ? 'dao-saudia@daralomran.com.sa' : 'dao-amman@dao-badran.com', subject: `Application · ${val(f, 'pos')} · ${val(f, 'name')}`,
           lines: [`Full Name: ${val(f, 'name')}`, `Email: ${val(f, 'email')}`, `Phone: ${val(f, 'phone')}`, `Branch: ${br}`, `Portfolio: ${val(f, 'pf')}`, `Position: ${val(f, 'pos')}`, `Valid Saudi Residency Permit: ${val(f, 'res')}`, '', val(f, 'msg'), '', '[Attach CV and Cover Letter]'] });
         sent(f); });
     }
@@ -171,7 +171,7 @@ export default function InsightsMotion({ className, kind, ar, jobMail, children 
     /* Contact: the form, the sketch (local times removed, client 16 Dec) */
     let sketch: Promise<SVGPathElement[]> | null = null;
     if (kind === 'contact') {
-      const OFF = ['dao-saudia@daralomran.com.sa', 'dao-amman@dao-badran.com', 'dao-iraq@dao-badran.com'];
+      const OFF = ['dao-saudia@daralomran.com.sa', 'dao-amman@dao-badran.com', 'dao-amman@dao-badran.com'];
       const f = one<HTMLFormElement>('#ctForm')!;
       on(f, 'submit', e => { e.preventDefault(); if (!fmCheck(f)) return; const sel = f.elements.namedItem('office') as HTMLSelectElement;
         mailTo({ to: OFF[+sel.value], subject: `Website enquiry · ${val(f, 'name')}`, lines: [`Name: ${val(f, 'name')}`, `Email: ${val(f, 'email')}`, `Phone: ${val(f, 'phone')}`, `Office: ${sel.selectedOptions[0].text}`, '', val(f, 'msg')] });

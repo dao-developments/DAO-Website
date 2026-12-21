@@ -936,11 +936,6 @@
       "+966 11 4652189"
      ],
      [
-      "Fax",
-      "فاكس",
-      "+966 11 4640081"
-     ],
-     [
       "Mobile",
       "موبايل",
       "966 505 711 677"
@@ -972,6 +967,11 @@
       "Fax",
       "فاكس",
       "+962 65606606"
+     ],
+     [
+      "Mobile",
+      "موبايل",
+      "+962 795538725"
      ]
     ],
     "email": "dao-amman@dao-badran.com"
@@ -992,12 +992,22 @@
     "tz": "Asia/Baghdad",
     "phones": [
      [
-      "Phone",
+      "Tel",
       "هاتف",
-      "+964 78 1591 3711"
+      "+962 65604200"
+     ],
+     [
+      "Fax",
+      "فاكس",
+      "+962 65606606"
+     ],
+     [
+      "Mobile",
+      "موبايل",
+      "+962 795538725"
      ]
     ],
-    "email": "dao-iraq@dao-badran.com"
+    "email": "dao-amman@dao-badran.com"
    }
   ]
  },
@@ -1007,8 +1017,8 @@
    "ar": "لنبنِ معاً<br>ما <em>يبقى.</em>"
   },
   "cta": {
-   "en": "Start a conversation",
-   "ar": "ابدأ حواراً معنا"
+   "en": "Contact us",
+   "ar": "تواصل معنا"
   },
   "image": "/img/al-rajhi-mosque-1.webp",
   "credit": {

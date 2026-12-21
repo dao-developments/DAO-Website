@@ -29,11 +29,11 @@ const SAME = ['https://sa.linkedin.com/company/dar-al-omran-rasem-badran', 'http
 const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
 const OFFICES = [
   { id: 'riyadh', name: 'Dar Al Omran Engineering Consultancy', street: 'Abu Bakr Arrazi Street, Kattan Plaza, As Sulimaniyah', city: 'Riyadh', region: 'Riyadh', zip: '11482', co: 'SA',
-    tel: '+966 11 465 2189', fax: '+966 11 464 0081', email: 'dao-saudia@daralomran.com.sa', geo: [24.6919124, 46.7022789], days: WEEK, hours: ['08:00', '17:00'] },
+    tel: '+966 11 465 2189', email: 'dao-saudia@daralomran.com.sa', geo: [24.6919124, 46.7022789], days: WEEK, hours: ['08:00', '17:00'] },
   { id: 'amman', name: 'Dar Al Omran Planning, Architecture, Engineering', street: 'Al-Baradah Street', city: 'Amman', zip: '11118', co: 'JO',
     tel: '+962 6 560 4200', fax: '+962 6 560 6606', email: 'dao-amman@dao-badran.com', geo: [31.9488041, 35.9020215], days: WEEK, hours: ['08:00', '17:00'] },
   { id: 'baghdad', name: 'Dar Al Omran Planning, Architecture, Engineering', street: '(18) 42 St., Karrada', city: 'Baghdad', zip: '10001', co: 'IQ',
-    tel: '+964 78 1591 3711', email: 'dao-iraq@dao-badran.com', geo: [33.3029021, 44.4312577], days: [...WEEK, 'Friday', 'Saturday'], hours: ['09:00', '17:00'] },
+    tel: '+962 6 560 4200', fax: '+962 6 560 6606', email: 'dao-amman@dao-badran.com', geo: [33.3029021, 44.4312577], days: [...WEEK, 'Friday', 'Saturday'], hours: ['09:00', '17:00'] },
 ];
 const office = (o: (typeof OFFICES)[number]) => ({
   '@type': 'ProfessionalService', '@id': `${SITE}/#office-${o.id}`, name: `Dar Al Omran - Rasem Badran, ${o.city}`, legalName: o.name,

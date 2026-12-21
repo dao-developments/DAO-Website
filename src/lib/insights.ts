@@ -61,7 +61,7 @@ export const pubsHTML = (I: Ins) => {
   const rel = I.all.find(x => /^discourse-between-heritage/.test(x.s));
   return I.pub.map((b, i) => `<section class="in-bk" data-in><figure class="cv"><img src="${IM(I.cov[i])}" alt="${b.t}" loading="lazy"></figure>
     <div class="tx"><span class="n">${pad(i + 1)}</span><div class="by">${b.by}</div><h2>${b.t}</h2>${b.p.map((p, k) => `<p${k ? '' : ' class="lead"'}>${p}</p>`).join('')}
-    <div class="act"><a class="btn" href="${b.u}" target="_blank" rel="noopener">${b.btn}<i></i></a>${i === 0 && rel ? `<a class="rel" href="${post(I, rel.s)}"><small>${T(I, 'In the news', 'في الأخبار')}</small><span${dirA(I, rel.t)}>${rel.t}</span></a>` : ''}</div></div></section>`).join('');
+    <div class="act"><a class="btn" href="${b.u}" target="_blank" rel="noopener">${b.btn}<i></i></a>${/dar-dokka/.test(b.u) && rel ? `<a class="rel" href="${post(I, rel.s)}"><small>${T(I, 'In the news', 'في الأخبار')}</small><span${dirA(I, rel.t)}>${rel.t}</span></a>` : ''}</div></div></section>`).join('');
 };
 
 /* the article reader; the prototype's paragraph clean-ups (split <br> runs, short bold lines as subheads) are done here */

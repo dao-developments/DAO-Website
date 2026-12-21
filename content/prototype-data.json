@@ -987,7 +987,7 @@
    "بغداد",
    "Asia/Baghdad",
    "Planning, Architecture & Engineering",
-   "dao-iraq@dao-badran.com"
+   "dao-amman@dao-badran.com"
   ],
   [
    "Beirut",
@@ -2791,7 +2791,6 @@
     "شارع أبو بكر الرازي، كتان بلازا، ص.ب 8187، الرياض 11482، المملكة العربية السعودية"
    ],
    "tel": "+966 11 465 2189",
-   "fax": "+966 11 464 0081",
    "e": "dao-saudia@daralomran.com.sa"
   },
   "Amman": {
@@ -2806,7 +2805,7 @@
     "Baghdad, Iraq",
     "بغداد، العراق"
    ],
-   "e": "dao-iraq@dao-badran.com"
+   "e": "dao-amman@dao-badran.com"
   }
  },
  "CITYP": {

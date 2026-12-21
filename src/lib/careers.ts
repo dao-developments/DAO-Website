@@ -64,13 +64,13 @@ export const jobHTML = (I: C, j: Job) => {
 export const OFFC = [
   { c: ['Riyadh, KSA', 'الرياض، المملكة العربية السعودية'], tz: 'Asia/Riyadh', co: ['Dar Al Omran Engineering Consultancy', 'دار العمران للاستشارات الهندسية'],
     a: ['Abu Bakr Arrazi Street, Kattan Plaza\nP.O.Box 8187 – Riyadh 11482\nSaudi Arabia', 'شارع أبو بكر الرازي، كتان بلازا\nص.ب 8187 – الرياض 11482 –\nالمملكة العربية السعودية'],
-    t: [['Tel.', 'هاتف', '+966 11 4652189'], ['Fax', 'فاكس', '+966 11 4640081'], ['Mobile', 'موبايل', '966 505 711 677']], e: 'dao-saudia@daralomran.com.sa', q: 'Dar Al Omran Riyadh' },
+    t: [['Tel.', 'هاتف', '+966 11 4652189'], ['Mobile', 'موبايل', '966 505 711 677']], e: 'dao-saudia@daralomran.com.sa', q: 'Dar Al Omran Riyadh' },
   { c: ['Amman, Jordan', 'عمان، الأردن'], tz: 'Asia/Amman', co: ['Dar Al Omran Planning, Architecture, Engineering.', 'دار العمران للتخطيط والعمارة والهندسة.'],
     a: ['Al-Baradah St.\nP.O.Box 182571 – Amman 11118\nJordan', '(29) شارع إبراهيم الخالدي\nص.ب 182571 – عمان 11118\nالأردن'],
-    t: [['Tel', 'هاتف', '+962 65604200'], ['Fax', 'فاكس', '+962 65606606']], e: 'dao-amman@dao-badran.com', q: 'Dar Al Omran Rasem Badran Amman', pid: 'ChIJ95yJK4agHBURd9T66NUGbfo' },
+    t: [['Tel', 'هاتف', '+962 65604200'], ['Fax', 'فاكس', '+962 65606606'], ['Mobile', 'موبايل', '+962 795538725']], e: 'dao-amman@dao-badran.com', q: 'Dar Al Omran Rasem Badran Amman', pid: 'ChIJ95yJK4agHBURd9T66NUGbfo' },
   { c: ['Baghdad, Iraq', 'بغداد، العراق'], tz: 'Asia/Baghdad', co: ['Dar Al Omran Planning, Architecture, Engineering', 'دار العمران للتخطيط والعمارة والهندسة.'],
     a: ['(18) 42 St. Karrada, Baghdad, Iraq', '(18) شارع 42، الكرادة، بغداد، العراق'],
-    t: [['Phone', 'هاتف', '+964 78 1591 3711']], e: 'dao-iraq@dao-badran.com', q: 'Dar Al Omran Karrada Baghdad' }];
+    t: [['Tel', 'هاتف', '+962 65604200'], ['Fax', 'فاكس', '+962 65606606'], ['Mobile', 'موبايل', '+962 795538725']], e: 'dao-amman@dao-badran.com', q: 'Dar Al Omran Karrada Baghdad' }];
 const SOC = [['YouTube', 'https://www.youtube.com/channel/UCfv9l3B1-o6wQOL8q9nKNpg', 'M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8zM10 15.1V8.9l5.2 3.1z'],
   ['Instagram', 'https://www.instagram.com/dar_al_omran/', 'M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 8a5.4 5.4 0 0 0-1.5-3.9A5.4 5.4 0 0 0 16.5 2.6C15 2.5 9 2.5 7.5 2.6a5.4 5.4 0 0 0-3.9 1.5A5.4 5.4 0 0 0 2.1 8C2 9.5 2 14.5 2.1 16a5.4 5.4 0 0 0 1.5 3.9 5.4 5.4 0 0 0 3.9 1.5c1.5.1 7.5.1 9 0a5.4 5.4 0 0 0 3.9-1.5 5.4 5.4 0 0 0 1.5-3.9c.1-1.5.1-6.5 0-8z'],
   ['Facebook', 'https://www.facebook.com/DARALOMRANJORDAN', 'M14 8.5V6.6c0-.9.2-1.4 1.6-1.4h1.9V2.1A25 25 0 0 0 14.8 2c-2.7 0-4.5 1.6-4.5 4.6v1.9H7.3V12h3V22h3.7V12h3l.5-3.5z'],
