@@ -159,3 +159,28 @@
   :global(html[dir=rtl]) .v :global(.wb-hpic figcaption){right:auto;left:var(--pad)}
   .v :global(.wb-hero>*:not(.wb-hpic):not(.wb-cue)){max-width:calc(56vw - 2 * var(--pad))}
 }
+
+/* Our Manifesto (client, 21 Dec): one drawing beside the four paragraphs, no pin. The drawing has no hard edge: it fades
+   out on all four sides (two straight fades crossed, so the soft edge follows the box, not a circle). The text is one
+   piece read down then across, justified; the rows line up and the bold first paragraph is sized to end with the third */
+.v :global(.wb-mg){display:grid;grid-template-columns:.78fr 1.22fr;gap:5vw;align-items:center;padding:16vh var(--pad) 14vh}
+.v :global(.wb-mgk){font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:#8a8278;margin-bottom:2vh}
+:global(html[lang=ar]) .v :global(.wb-mgk){letter-spacing:0;font-size:.8rem}
+.v :global(.wb-mgt){font-size:var(--t-section,clamp(1.8rem,3vw,3rem));color:#2b2b2b;margin:0 0 4vh}
+.v :global(.wb-mgt em){font-style:normal;color:var(--c-orange)}
+.v :global(.wb-mgd){margin:0}
+.v :global(.wb-mgd .d){aspect-ratio:1200/766;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.v :global(.wb-mgd svg){width:100%;height:100%;display:block;overflow:visible}
+.v :global(.wb-mgd path){stroke:var(--c-orange);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.v :global(.wb-mgd path.h){stroke:#c48a3c;stroke-width:.7;opacity:.75}
+.v :global(.wb-mgd path.c){stroke:#cbb796;stroke-width:.5}
+.v :global(.wb-mgd figcaption){margin-top:14px;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:#8a8278}
+:global(html[lang=ar]) .v :global(.wb-mgd figcaption){letter-spacing:0;font-size:.8rem}
+.v :global(.wb-mgl){list-style:none;margin:0;padding:4vh 0 0;border-top:1px solid rgba(43,43,43,.14);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;column-gap:3.4vw;row-gap:4.4vh}
+.v :global(.wb-mgl p){margin:0;text-align:justify;text-align-last:start;font-size:clamp(1rem,1.2vw,1.25rem);line-height:1.55;color:#2b2b2b}
+:global(html[lang=ar]) .v :global(.wb-mgl p){line-height:1.8}
+.v :global(.wb-mgl li:first-child p){font-family:var(--f-heading);font-weight:600;line-height:1.45}
+:global(html[lang=ar]) .v :global(.wb-mgl li:first-child p){font-weight:700}
+@media(max-width:900px){.v :global(.wb-mg){grid-template-columns:1fr;gap:5vh;padding:10vh var(--pad)}.v :global(.wb-mgl){grid-template-columns:1fr;grid-auto-flow:row;row-gap:3.4vh}.v :global(.wb-mgl li:first-child p){font-size:clamp(1.1rem,4.6vw,1.3rem)!important;line-height:1.45!important}}

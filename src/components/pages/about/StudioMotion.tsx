@@ -2,11 +2,10 @@
 /* Who we are: the prototype's motion (reference/app.js V.studio) in one scope.
    - entrance: title letters rise, the label slides in, the orange rule draws, the belief follows; the picture opens
    - 1979 counts up from 1900 as the founding paragraph arrives
-   - manifesto: the section holds while one statement drifts away and the next rises word by word, the sketch beside
-     it changing with it (no settling: scrolling alone moves it, as the audit requires)
+   - manifesto (client, 21 Dec): no pin; the paragraphs rise in reading order and the one drawing is drawn line by line
    - the closing line rises; the achievements paragraph lights up word by word; the logos rise in a wave */
 import { useRef, type ReactNode } from 'react';
-import { gsap, ScrollTrigger } from '@/components/motion/gsap';
+import { gsap } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
 import { whenShown } from '@/components/motion/pageShown';
 import { loadSketch } from '@/components/motion/sketch';
@@ -18,11 +17,26 @@ export default function StudioMotion({ className, ar, children }: { className: s
     const q = gsap.utils.selector(el);
     const one = (s: string) => el.querySelector<HTMLElement>(s)!;
     const ad = (t: number | string) => (ar ? String(t).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]) : String(t));
-    const pad = (n: number) => String(n).padStart(2, '0'); /* the counter keeps Latin digits in Arabic, as the prototype */
-    /* the manifesto sketches: put in the page whole (as they stay with reduced motion, the first one showing) */
-    const ds = q('.wb-md .d'), cs = q('.wb-md figcaption span');
-    const sketches = Promise.all(ds.map(loadSketch));
+    /* the manifesto drawing: put in the page whole (as it stays with reduced motion) */
+    const mgd = el.querySelector<HTMLElement>('.wb-mgd .d');
+    const sketch = mgd ? loadSketch(mgd) : Promise.resolve([] as SVGPathElement[]);
     const mm = gsap.matchMedia();
+    /* the manifesto's first paragraph grows until it ends on the line where the third (beside it) ends; the line
+       height then closes the last few pixels. Wide screens only: on phones the paragraphs simply follow each other */
+    mm.add('(min-width: 901px)', () => {
+      const ps = q('.wb-mgl p'), a = ps[0] as HTMLElement | undefined, b = ps[2] as HTMLElement | undefined;
+      if (!a || !b) return;
+      const fit = () => {
+        a.style.fontSize = ''; a.style.lineHeight = '';
+        let lo = 12, hi = 64;
+        for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; a.style.fontSize = m + 'px'; if (a.offsetHeight > b.offsetHeight) hi = m; else lo = m; }
+        a.style.fontSize = lo + 'px';
+        const lh = parseFloat(getComputedStyle(a).lineHeight), n = Math.max(1, Math.round(a.offsetHeight / lh));
+        a.style.lineHeight = b.offsetHeight / n + 'px';
+      };
+      fit(); document.fonts?.ready.then(fit); addEventListener('resize', fit);
+      return () => { removeEventListener('resize', fit); a.style.fontSize = ''; a.style.lineHeight = ''; };
+    });
     /* the header photo starts level with the top of the letters of "Who we are" (client, 20 Dec). The cap top is
        found from the font itself (canvas metrics), so it holds in English (Montserrat) and Arabic (FF Shamel) */
     mm.add('(min-width: 901px)', () => {
@@ -47,7 +61,6 @@ export default function StudioMotion({ className, ar, children }: { className: s
       addEventListener('resize', place);
       return () => { removeEventListener('resize', place); pic.style.top = ''; };
     });
-    mm.add('(prefers-reduced-motion: reduce)', () => { ds[0]?.classList.add('on'); cs[0]?.classList.add('on'); });
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       /* entrance, held until the page is on screen */
       const intro = gsap.timeline({ paused: true, delay: .25 })
@@ -64,40 +77,14 @@ export default function StudioMotion({ className, ar, children }: { className: s
       gsap.to(y0, { v: 1979, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: one('.wb-found'), start: 'top 72%' }, onUpdate: () => { yb.textContent = ad(Math.round(y0.v)); } });
       gsap.from(q('.wb-ft p'), { opacity: 0, y: 34, duration: 1.3, stagger: .15, ease: 'expo.out', scrollTrigger: { trigger: one('.wb-found'), start: 'top 70%' } });
 
-      /* manifesto */
-      const man = one('.wb-man'), lis = q('.wb-ml li'), N = lis.length;
-      man.classList.add('mf');
-      const WS = lis.map(li => Array.from(li.querySelectorAll('.wd')));
-      const nEl = one('[data-mf-n]'), bar = one('[data-mf-bar]');
-      let cur = 0, pick: ((i: number) => void) | null = null;
-      gsap.set(WS.flat(), { opacity: 0, y: 28 });
-      gsap.to(WS[0], { opacity: 1, y: 0, ease: 'power2.out', stagger: { amount: .6 }, scrollTrigger: { trigger: man, start: 'top 70%', end: 'top 5%', scrub: true } });
-      /* the section holds while the scroll passes; at each midpoint the statement changes. The change plays in time
-         (the old words drift away, then the new ones rise) rather than following the scroll, so wherever the
-         scroll stops the text reads cleanly: the prototype hid half-changed text with a snap, which we do not use */
-      const swap = (i: number, from: number) => {
-        const others = WS.filter((_, k) => k !== i && k !== from).flat();
-        gsap.killTweensOf(WS.flat()); gsap.set(others, { opacity: 0, y: 28 });
-        gsap.to(WS[from], { opacity: 0, y: -24, ease: 'power2.in', duration: .32, stagger: { amount: .12 } });
-        gsap.fromTo(WS[i], { opacity: 0, y: 28 }, { opacity: 1, y: 0, ease: 'power2.out', duration: .3, stagger: { amount: .3 }, delay: .34 });
-      };
-      ScrollTrigger.create({ trigger: man, start: 'top top', end: () => '+=' + innerHeight * .9 * (N - 1), pin: true,
-        onUpdate: s => { const i = Math.min(N - 1, Math.round(s.progress * (N - 1))); if (i !== cur) { swap(i, cur); cur = i; nEl.textContent = pad(i + 1); pick?.(i); }
-          bar.style.transform = `scaleX(${(1 + s.progress * (N - 1)) / N})`; } });
-
-      /* the sketches beside the statements: one drawing at a time, each finishes before the next begins */
+      /* manifesto: the paragraphs rise in reading order and the drawing is drawn line by line as the section arrives */
+      const mg = one('.wb-mg');
+      gsap.from(q('.wb-mgl li'), { opacity: 0, y: 26, duration: 1.1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: mg, start: 'top 70%' } });
       let alive = true;
-      sketches.then(() => {
-          ds.forEach(d => d.querySelectorAll('path').forEach(p => { p.style.strokeDasharray = '1'; p.style.strokeDashoffset = '1'; }));
-          if (!alive) return;
-          let want = 0, on = -1, busy = false;
-          const run = () => { if (busy || want === on || !ds[want]) return; busy = true; const i = want, prev = ds[on];
-            const draw = () => { on = i; ds.forEach((d, k) => d.classList.toggle('on', k === i)); cs.forEach((c, k) => c.classList.toggle('on', k === i));
-              const ps = ds[i].querySelectorAll('path'); gsap.killTweensOf(ps); gsap.set(ps, { strokeDashoffset: 1 });
-              gsap.to(ps, { strokeDashoffset: 0, duration: .45, ease: 'power1.out', stagger: { amount: .65 }, onComplete: () => { busy = false; run(); } }); };
-            if (prev) { prev.classList.remove('on'); cs.forEach(c => c.classList.remove('on')); setTimeout(() => alive && draw(), 380); } else draw(); };
-          pick = i => { want = i; run(); };
-          pick(cur);
+      sketch.then(ps => {
+        if (!alive || !ps.length) return;
+        gsap.set(ps, { strokeDasharray: 1, strokeDashoffset: 1 });
+        gsap.to(ps, { strokeDashoffset: 0, duration: .9, ease: 'power1.out', stagger: { amount: 1.6 }, scrollTrigger: { trigger: mg, start: 'top 65%' } });
       });
 
       /* closing line */
