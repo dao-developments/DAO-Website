@@ -30,8 +30,8 @@ export default function Footer({ c, l, compact }: { c: Home['footer']; l: Locale
       <div className={s.in} data-ftin>
         {!compact && <Html as="div" html={t(c.title, l)} className={s.big} />}
         <div className={s.g}>
-          <div><Image src={ar ? '/img/logo-w-ar.png' : '/img/logo-w-en.png'} alt={T('Dar Al Omran · Rasem Badran', 'دار العمران · راسم بدران')} width={547} height={220} className={s.logo} /><br />
-            <a className={s.lnk} href={href('contact')}>{t(c.cta, l)} <i /></a></div>
+          <div><Image src={ar ? '/img/logo-w-ar.png' : '/img/logo-w-en.png'} alt={T('Dar Al Omran · Rasem Badran', 'دار العمران · راسم بدران')} width={547} height={220} className={s.logo} />
+            {/* the Contact us button was removed (client, 21 Dec): each branch has its own small Contact link */}</div>
           {/* each branch links to the Contact page with that office chosen in the form (client, 21 Dec) */}
           {OFF.map((o, k) => (
             <div key={o[0]}><h5>{T(o[0], o[1])}</h5><a href={`mailto:${o[2]}`}>{o[2]}</a>
