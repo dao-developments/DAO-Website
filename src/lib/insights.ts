@@ -34,6 +34,9 @@ const iExt = (I: Ins, x: Item) => (/^http|\.pdf$/.test(iHref(I, x)) ? ' target="
 const IM = (p: string) => '/' + (IM_[p]?.[0] || p);
 const BIG = (p: string) => '/' + (IM_[p]?.[1] || IM_[p]?.[0] || p);
 const thumb = (x: Item) => (x.i ? `<img src="${IM(x.i)}" alt="" loading="lazy">` : `<span class="nim">DAO</span>`);
+/* blog cards fill a 5:4 box from the large file; a square cover carries its title at the top, so it is cut at the bottom only */
+const TOP = new Set(['img/ins/dsc-2913-01-jpg-medium-2390.webp']);
+const cover = (x: Item) => (x.i ? `<img src="${BIG(x.i)}" alt="" loading="lazy"${TOP.has(x.i) ? ' style="object-position:50% 0"' : ''}>` : `<span class="nim">DAO</span>`);
 export const DOC = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M14 2v4h4M9 12h6M9 15h6M9 18h4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`;
 
 export const journalHTML = (I: Ins) => {
@@ -53,7 +56,7 @@ export const blogsHTML = (I: Ins) => {
   const B = I.b, f = B[0];
   const meta = `<b>${B.length}</b> ${T(I, 'essays', 'مقالات')} · ${B[B.length - 1].d.slice(0, 4)} – ${B[0].d.slice(0, 4)}`;
   const body = `<a class="in-lead bl-f" href="${post(I, f.s)}" data-in><figure>${thumb(f)}</figure><div class="t"><span class="n">01</span><span class="d">${fdt(I, f.d)} · ${rmin(I, f.w)}</span><h2${dirA(I, f.t)}>${f.t}</h2><p${dirA(I, f.x)}>${f.x}</p><span class="more">${T(I, 'Read essay', 'اقرأ المقال')}<i></i></span></div></a>
-  <div class="in-bg">${B.slice(1).map((x, i) => `<a href="${post(I, x.s)}" data-in><figure>${thumb(x)}</figure><span class="n">${pad(i + 2)}</span><span class="d">${fdt(I, x.d)} · ${rmin(I, x.w)}</span><h3${dirA(I, x.t)}>${x.t}</h3><p${dirA(I, x.x)}>${x.x}</p></a>`).join('')}</div>`;
+  <div class="in-bg">${B.slice(1).map((x, i) => `<a href="${post(I, x.s)}" data-in><figure>${cover(x)}</figure><span class="n">${pad(i + 2)}</span><span class="d">${fdt(I, x.d)} · ${rmin(I, x.w)}</span><h3${dirA(I, x.t)}>${x.t}</h3><p${dirA(I, x.x)}>${x.x}</p></a>`).join('')}</div>`;
   return { meta, body };
 };
 

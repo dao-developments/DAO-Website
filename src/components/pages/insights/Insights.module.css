@@ -91,14 +91,14 @@
 .v :global(.in-bg){display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,5vw,90px);row-gap:clamp(60px,10vh,120px);padding:clamp(60px,10vh,120px) var(--pad) clamp(110px,16vh,190px)}
 .v :global(.in-bg a){display:block}
 .v :global(.in-bg a:nth-child(even)){margin-top:clamp(60px,14vh,180px)}
-.v :global(.in-bg figure){overflow:hidden;margin-bottom:26px;aspect-ratio:4/3;background:#ebe4d9;display:flex;align-items:center;justify-content:center} /* every preview the same size, each picture whole inside it (client, 20 Dec) */
-.v :global(.in-bg img){display:block;width:100%;height:100%;object-fit:contain;transition:transform 1.5s var(--ease)}
+.v :global(.in-bg figure){overflow:hidden;margin-bottom:26px;aspect-ratio:5/4} /* every preview the same size, the 5:4 shape of the client's blog covers, filled to the edges (client, 22 Dec) */
+.v :global(.in-bg img){display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.5s var(--ease)}
 .v :global(.in-bg a:hover img){transform:scale(1.04)}
 .v :global(.in-bg h3){font-size:clamp(1.35rem,2.1vw,2.1rem);line-height:1.15;margin:14px 0 0;color:#2b2b2b;transition:color .4s}
 .v :global(.in-bg a:hover h3){color:var(--c-orange-deep)}
 .v :global(.in-bg p){margin:16px 0 0;color:#6b655d;font-size:.98rem;line-height:1.65;max-width:34em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .v :global(.in-bk){display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,110px);align-items:start;margin:0 var(--pad);padding:clamp(50px,9vh,110px) 0;border-top:1px solid var(--c-ink-line)}
-.v :global(.in-bk:last-child){margin-bottom:clamp(110px,16vh,190px)}
+.v :global(.in-bk:last-child){padding-bottom:calc(clamp(50px,9vh,110px) + clamp(110px,16vh,190px))} /* padding, not margin: a margin fell outside the page's ivory ground and showed as a brown strip above the footer (client, 22 Dec) */
 .v :global(.in-bk .cv){position:sticky;top:100px;overflow:hidden;background:#d9cdb9}
 .v :global(.in-bk .cv img){width:100%;display:block}
 .v :global(.in-bk .by){font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--c-orange-deep)}
