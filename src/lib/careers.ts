@@ -78,8 +78,8 @@ const SOC = [['YouTube', 'https://www.youtube.com/channel/UCfv9l3B1-o6wQOL8q9nKN
   ['X', 'https://x.com/dar_al_omran', 'M17.8 3h3.1l-6.7 7.6L22 21h-6.2l-4.8-6.3L5.5 21H2.4l7.2-8.2L2 3h6.3l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z'],
   ['LinkedIn', 'https://sa.linkedin.com/company/dar-al-omran-rasem-badran', 'M6.9 21H3.2V9h3.7zM5 7.4a2.1 2.1 0 1 1 2.2-2.1A2.1 2.1 0 0 1 5 7.4zM21 21h-3.7v-5.8c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1V21H9.4V9h3.5v1.6a3.9 3.9 0 0 1 3.5-1.9c3.7 0 4.4 2.5 4.4 5.6z']];
 const telH = (n: string) => 'tel:+' + n.replace(/\D/g, '');
-export const socHTML = () => SOC.map(s => `<a href="${s[1]}" target="_blank" rel="noopener" aria-label="${s[0]}" title="${s[0]}"><svg viewBox="0 0 24 24"><path d="${s[2]}"/></svg></a>`).join('');
+export const socHTML = () => SOC.map(s => `<a href="${tx(s[1], s[1], 'en')}" target="_blank" rel="noopener" aria-label="${s[0]}" title="${s[0]}"><svg viewBox="0 0 24 24"><path d="${s[2]}"/></svg></a>`).join('');
 export const officesHTML = (I: C) => OFFC.map(o => `<div class="ct-o"><h2>${T(I, o.c[0], o.c[1])}</h2><div class="co">${T(I, o.co[0], o.co[1])}</div><p class="ad">${T(I, o.a[0], o.a[1])}</p>
     <dl>${o.t.map(t => `<dt>${T(I, t[0], t[1])}</dt><dd><a href="${telH(one(I, t[2]))}" dir="ltr">${one(I, t[2])}</a></dd>`).join('')}</dl>
-    <a class="mail" href="mailto:${one(I, o.e)}">${one(I, o.e)}</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.q)}${o.pid ? '&query_place_id=' + o.pid : ''}" target="_blank" rel="noopener">${T(I, 'View on map', 'عرض على الخريطة')} <i class="chv"></i></a></div>`).join('');
+    <a class="mail" href="mailto:${one(I, o.e)}">${one(I, o.e)}</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(one(I, o.q))}${o.pid && one(I, o.q) === o.q ? '&query_place_id=' + o.pid : ''}" target="_blank" rel="noopener">${T(I, 'View on map', 'عرض على الخريطة')} <i class="chv"></i></a></div>`).join('');
 export const officeOptions = (I: C) => ([[T(I, 'Amman', 'عمان'), 1], [T(I, 'Riyadh', 'الرياض'), 0], [T(I, 'Baghdad', 'بغداد'), 2]] as [string, number][]);

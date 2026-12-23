@@ -1,7 +1,7 @@
 /* The projects, shaped as the prototype shaped them in the browser (reference/app.js: wkP, txLoad, pN, catL, wImg,
    wLoc, wCard), once on the server per language. Content: content/work.json (+ work-tx.json for English stories,
    work-ar.json for Arabic ones), FACTS, PAR and CATAR from content/prototype-data.json. */
-import type { WorkData } from './workList';
+import { LIST_TEXTS, type WorkData } from './workList';
 import { cms, once, pic, tx, type Content } from './cms';
 import { abs } from './cms/photo';
 import DATA from '../../content/prototype-data.json';
@@ -20,11 +20,11 @@ export const getWork = (l: Locale): Work => once('work-' + l, () => makeWork(l, 
 export function makeWork(l: Locale, { work: RAW, workTx: TX, workAr: XA, PAR }: Pick<Content, 'work' | 'workTx' | 'workAr' | 'PAR'>): Work {
   const ar = l === 'ar';
   const raw = RAW as unknown as { cats: [string, string][]; p: Proj[] };
-  const cats = raw.cats.map(([k, v]) => [k, ar && CATAR[k] ? CATAR[k] : v] as [string, string]);
+  const cats = raw.cats.map(([k, v]) => [k, tx(v, CATAR[k] || v, l)] as [string, string]);
   const p = raw.p.map(o => {
     const q: Proj = { ...o, img: o.img?.map(abs) };
-    const tx = (TX as unknown as Record<string, Story>)[q.s], xa = (XA as unknown as Record<string, Story>)[q.s];
-    if (tx) q.x = tx;
+    const story = (TX as unknown as Record<string, Story>)[q.s], xa = (XA as unknown as Record<string, Story>)[q.s];
+    if (story) q.x = story;
     if (ar && PAR[q.s] && !q.an) q.an = PAR[q.s][0];
     if (ar && xa) { q.xa = xa; if (!q.an) q.an = xa.t; }
     return q;
@@ -57,5 +57,6 @@ export const wCard = (w: Work, l: Locale, p: Proj) =>
 export const workData = (l: Locale): WorkData => {
   const w = getWork(l);
   const film = (FILM as { img: string; s?: string; n?: Record<Locale, string>; sky?: [number, number] }[]).map(f => ({ img: pic('/' + f.img), f: getFocus(pic('/' + f.img)), sky: f.sky, N: (f.n && tx(f.n.en, f.n.ar, l)) || (f.s && w.by[f.s] ? pN(w, w.by[f.s]) : '') }));
-  return { ar: w.ar, l, cats: w.cats, covers: Object.fromEntries(Object.entries(COVERS as Record<string, string>).map(([k, v]) => [k, pic('/' + v)])), film, p: w.p.map(p => ({ s: p.s, n: p.n, N: pN(w, p), c: p.c, img: wImg(p), hq: p.hq ? 1 : undefined, nw: p.new ? true : undefined, loc: wLoc(w, p) })) };
+  const words = Object.fromEntries(LIST_TEXTS.map(([en, ar]) => [w.ar ? ar : en, tx(en, ar, l)] as const).filter(([a, b]) => a !== b));
+  return { ...(Object.keys(words).length ? { tx: words } : {}), ar: w.ar, l, cats: w.cats, covers: Object.fromEntries(Object.entries(COVERS as Record<string, string>).map(([k, v]) => [k, pic('/' + v)])), film, p: w.p.map(p => ({ s: p.s, n: p.n, N: pN(w, p), c: p.c, img: wImg(p), hq: p.hq ? 1 : undefined, nw: p.new ? true : undefined, loc: wLoc(w, p) })) };
 };

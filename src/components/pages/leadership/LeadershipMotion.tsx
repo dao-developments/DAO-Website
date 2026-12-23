@@ -38,7 +38,7 @@ export default function LeadershipMotion({ className, children }: { className: s
         gsap.from(s('.lp-nm small, .lp-nm .w'), { yPercent: 70, opacity: 0, duration: 1.4, stagger: .12, ease: 'expo.out', scrollTrigger: st });
         const f = sec.querySelector('.lp-f')!, fst = { trigger: f, start: 'top 88%' };
         gsap.from(f.querySelectorAll('div'), { opacity: 0, y: 26, duration: 1.1, stagger: .1, ease: 'expo.out', scrollTrigger: fst });
-        f.querySelectorAll<HTMLElement>('dd[data-yr]').forEach(d => { const y = +d.dataset.yr!, o = { v: y - 40 }; d.textContent = String(o.v);
+        f.querySelectorAll<HTMLElement>('dd[data-yr]').forEach(d => { const y = +(d.textContent || ''); if (!y) return; const o = { v: y - 40 }; d.textContent = String(o.v);
           gsap.to(o, { v: y, duration: 1.8, ease: 'power3.out', scrollTrigger: fst, onUpdate: () => { d.textContent = String(Math.round(o.v)); } }); });
       });
       return () => { alive = false; off(); };

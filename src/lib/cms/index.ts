@@ -3,7 +3,7 @@
    through `cms()`. The store lives for one request (React cache), so a draft preview can never leak into a public page.
    Answers are kept by Next under the tag "cms" until /api/revalidate sees a new publish: a visit never calls Sanity.
    If Sanity cannot be reached the page fails to rebuild and the last good page stays online.
-   CMS_OFF=1 builds from content/ alone (used to compare). */
+   CMS_OFF=1 builds from content/ alone, CMS_DOCS=<file> from a file of documents (both only for checks). */
 import { cache } from 'react';
 import { draftMode } from 'next/headers';
 import home from '../../../content/home.json';
@@ -41,7 +41,7 @@ export const cms = () => store().c;
 export const once = <T,>(key: string, make: () => T): T => { const m = store().memo; if (!m.has(key)) m.set(key, make()); return m.get(key) as T; };
 
 const FIELDS = '_id,_type,...';
-const QUERIES = [`*[_type == "project" && order < 100]{${FIELDS}}`, `*[_type == "project" && !(order < 100)]{${FIELDS}}`, `*[_type in ["post","job"]]{${FIELDS}}`, `*[_type in ["award","person","book","pageCopy"]]{${FIELDS}}`];
+const QUERIES = [`*[_type == "project" && order < 100]{${FIELDS}}`, `*[_type == "project" && !(order < 100)]{${FIELDS}}`, `*[_type in ["post","job"]]{${FIELDS}}`, `*[_type in ["award","person","book","client","pageCopy"]]{${FIELDS}}`];
 async function ask(query: string, draft: boolean): Promise<Doc[]> {
   const url = `https://${PROJECT}.api.sanity.io/v2025-02-19/data/query/${DATASET}?perspective=${draft ? 'drafts' : 'published'}&query=${encodeURIComponent(query)}`;
   let err: unknown;
@@ -55,11 +55,20 @@ async function ask(query: string, draft: boolean): Promise<Doc[]> {
   throw err;
 }
 
+/** when the published content last changed, and how much of it there is; kept with the pages, to know later if they are old */
+export const stamp = async (fresh: boolean): Promise<{ at: string; n: number }> => {
+  const T = '["project","award","person","post","job","book","client","pageCopy"]';
+  const r = await fetch(`https://${PROJECT}.api.sanity.io/v2025-02-19/data/query/${DATASET}?query=${encodeURIComponent(`{"at": *[_type in ${T}] | order(_updatedAt desc)[0]._updatedAt, "n": count(*[_type in ${T}])}`)}`, fresh ? { cache: 'no-store' } : { cache: 'force-cache', next: { tags: [TAG] } });
+  if (!r.ok) throw new Error(`Sanity answered ${r.status}`);
+  return (await r.json()).result;
+};
+
 const LAST = 1e9;
 export function shape(docs: Doc[]): Content {
   const F: Record<string, number[]> = { ...base.focus }, orig = ASSETS as Record<string, string>;
-  const src = (p: Photo): string => {
-    const path = p.path || '', key = path.replace(/^\//, ''), ref = p.asset?._ref;
+  const src = (ph?: Photo): string => {
+    const p = ph ?? {};
+    const path = p?.path || '', key = path.replace(/^\//, ''), ref = p?.asset?._ref;
     const c = p.crop && (p.crop.top || p.crop.bottom || p.crop.left || p.crop.right) ? p.crop : undefined;
     const spot = (k: string, x: number, y: number, top?: number) => { F[k] = top === undefined ? [x, y] : [x, y, top]; };
     if (!ref) return path;
@@ -77,6 +86,7 @@ export function shape(docs: Doc[]): Content {
   const lay = <T,>(n: string, b: T): T => (copy(n) ? (C.overlay(b, copy(n), src) as T) : b);
   if (!has('project')) throw new Error('Sanity returned no projects');
   const w = C.projectsFrom(of('project').filter(d => d.slug?.current && d.nameEn), work.cats as any, src);
+  const slugs = new Map(of('project').map(d => [d._id as string, d.slug?.current as string | undefined]));
   const posts = C.postsFrom(of('post').filter(d => d.slug?.current && d.title && d.date), src);
   const words: Record<Locale, Words> = { en: {}, ar: {} }, pics: Record<string, string> = {};
   for (const d of docs) if (d._type === 'pageCopy' && d.fixed) {
@@ -84,16 +94,16 @@ export function shape(docs: Doc[]): Content {
     for (const x of d.photos ?? []) if (x.photo) { const u = src(x.photo); if (u && u !== x.key) pics[x.key] = u; }
   }
   return {
-    ...base, home: lay('home', home), services: lay('services', services), clients: lay('clients', clients), seo: lay('seo', seo),
+    ...base, home: lay('home', home), services: lay('services', services), clients: has('client') ? { ...clients, clients: C.clientsFrom(of('client').filter(d => d.nameEn), src) as any } : clients, seo: lay('seo', seo),
     work: w.work as any, workTx: w.tx as any, workAr: w.ar as any, cases: w.cases, FACTS: w.FACTS, PAR: { ...base.PAR, ...w.PAR },
-    people: C.peopleFrom(of('person').filter(d => d.nameEn), src), awards: { ...awards, intro: awards.intro, items: C.awardsFrom(of('award').filter(d => d.titleEn), src) as any },
+    people: C.peopleFrom(of('person').filter(d => d.nameEn), src), awards: { ...awards, intro: awards.intro, items: C.awardsFrom(of('award').filter(d => d.titleEn && d.year), src, (id: string) => slugs.get(id) ?? '') as any },
     insights: { ...posts, pub: C.pubsFrom(of('book').filter(d => d.titleEn), src) } as any, careers: C.jobsFrom(of('job').filter(d => d.slug?.current && d.title)) as any,
     focus: F, words, pics,
   };
 }
 
 /** the published content, outside a page (site map, list of addresses) */
-export const published = async (): Promise<Content> => (process.env.CMS_OFF ? base : shape((await Promise.all(QUERIES.map(q => ask(q, false)))).flat()));
+export const published = async (): Promise<Content> => (process.env.CMS_OFF ? base : process.env.CMS_DOCS ? shape(process.getBuiltinModule('node:fs').readFileSync(process.env.CMS_DOCS, 'utf8').split('\n').map(x => JSON.parse(x) as Doc)) : (await stamp(false), shape((await Promise.all(QUERIES.map(q => ask(q, false)))).flat())));
 const load = cache(async () => {
   if (process.env.CMS_OFF) return;
   const { isEnabled } = await draftMode();

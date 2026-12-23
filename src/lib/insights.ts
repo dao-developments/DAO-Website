@@ -22,7 +22,7 @@ export const makeIns = (l: Locale, R: Raw): Ins => {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const MON = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'] };
-export const fdt = (I: { l: Locale }, d: string, noY?: boolean) => { const [y, m, dd] = d.split('-'); return `${+dd} ${MON[I.l][+m - 1]}${noY ? '' : ' ' + y}`; };
+export const fdt = (I: { l: Locale }, d: string, noY?: boolean) => { if (!d) return ''; const [y, m, dd] = d.split('-'); return `${+dd} ${MON[I.l][+m - 1]}${noY ? '' : ' ' + y}`; };
 const rmin = (I: Ins, w: number) => { const m = Math.max(1, Math.round(w / 200)); return I.ar ? `${m} ${m > 2 && m < 11 ? 'دقائق' : 'دقيقة'} قراءة` : `${m} min read`; };
 const isAr = (s: string) => /[؀-ۿ]/.test((s || '').slice(0, 200));
 export const dirA = (I: { ar: boolean }, s: string) => (!I.ar && isAr(s) ? ' dir="rtl" lang="ar"' : I.ar && !isAr(s) ? ' dir="ltr" lang="en"' : '');
@@ -40,7 +40,8 @@ const cover = (x: Item) => (x.i ? `<img src="${BIG(x.i)}" alt="" loading="lazy"$
 export const DOC = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M14 2v4h4M9 12h6M9 15h6M9 18h4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`;
 
 export const journalHTML = (I: Ins) => {
-  const N = I.n, top = N.slice(0, 4), rest = N.slice(4), yrs = [...new Set(rest.map(x => x.d.slice(0, 4)))];
+  const N = I.n; if (!N.length) return { meta: '', body: '' };
+  const top = N.slice(0, 4), rest = N.slice(4), yrs = [...new Set(rest.map(x => x.d.slice(0, 4)))];
   const meta = `<b>${N.length}</b> ${T(I, 'stories', 'خبرًا')} · ${N[N.length - 1].d.slice(0, 4)} – ${N[0].d.slice(0, 4)}`;
   const row = (x: Item) => `<li><a href="${iHref(I, x)}"${iExt(I, x)}><span class="d">${fdt(I, x.d, true)}</span><div class="tx"><h4${dirA(I, x.t)}>${x.t}</h4>${x.x ? `<p${dirA(I, x.x)}>${x.x}</p>` : ''}${x.pdf ? `<span class="pdf">${DOC}${T(I, 'Download PDF', 'تحميل الملف')}</span>` : ''}</div><div class="th">${thumb(x)}</div></a></li>`;
   const body = `
@@ -53,7 +54,7 @@ export const journalHTML = (I: Ins) => {
 };
 
 export const blogsHTML = (I: Ins) => {
-  const B = I.b, f = B[0];
+  const B = I.b, f = B[0]; if (!f) return { meta: '', body: '' };
   const meta = `<b>${B.length}</b> ${T(I, 'essays', 'مقالات')} · ${B[B.length - 1].d.slice(0, 4)} – ${B[0].d.slice(0, 4)}`;
   const body = `<a class="in-lead bl-f" href="${post(I, f.s)}" data-in><figure>${thumb(f)}</figure><div class="t"><span class="n">01</span><span class="d">${fdt(I, f.d)} · ${rmin(I, f.w)}</span><h2${dirA(I, f.t)}>${f.t}</h2><p${dirA(I, f.x)}>${f.x}</p><span class="more">${T(I, 'Read essay', 'اقرأ المقال')}<i></i></span></div></a>
   <div class="in-bg">${B.slice(1).map((x, i) => `<a href="${post(I, x.s)}" data-in><figure>${cover(x)}</figure><span class="n">${pad(i + 2)}</span><span class="d">${fdt(I, x.d)} · ${rmin(I, x.w)}</span><h3${dirA(I, x.t)}>${x.t}</h3><p${dirA(I, x.x)}>${x.x}</p></a>`).join('')}</div>`;

@@ -13,6 +13,11 @@ const T = (d: WorkData, en: string, ar: string) => d.tx?.[d.ar ? ar : en] ?? (d.
 export const catL = (d: WorkData, c: string) => d.cats.find(x => x[0] === c)?.[1] || '';
 const href = (d: WorkData, s: string) => `/${d.l}/work/${s}`;
 
+/** the wordings above and below, given to the browser with the list (the editor can change them) */
+export const LIST_TEXTS: [string, string][] = [['All <em>work.</em>', '<em>جميع الأعمال.</em>'], ['All work', 'جميع الأعمال'], ['New', 'جديد'], ['Sector', 'قطاع'], ['Sectors', 'القطاعات'],
+  ['project', 'مشروع'], ['projects', 'مشروع'], ['more project without photographs yet, see them all in the', 'مشروعًا آخر بلا صور حتى الآن، تجدها جميعًا في'], ['more projects without photographs yet, see them all in the', 'مشروعًا آخر بلا صور حتى الآن، تجدها جميعًا في'], ['Index', 'الفهرس'],
+  ['No projects match.', 'No projects match.'], ['Photographs', 'Photographs'], ['No photographs yet', 'No photographs yet']];
+
 export const counts = (d: WorkData) => { const o: Record<string, number> = {}; d.p.forEach(p => p.c.forEach(c => { o[c] = (o[c] || 0) + 1; })); return o; };
 
 /* only the first photo loads with the page; each next one is fetched while the one before is showing */
@@ -38,15 +43,15 @@ export const listHTML = (d: WorkData, cat: string, view: string, q: string) => {
   const ql = q.trim().toLowerCase();
   const list = d.p.filter(p => (cat === 'all' || p.c.includes(cat)) && (!ql || p.n.toLowerCase().includes(ql) || p.N.includes(q.trim())));
   const title = cat === 'all' ? T(d, 'All <em>work.</em>', '<em>جميع الأعمال.</em>') : catL(d, cat).replace(' & ', ' &amp; ');
-  const count = d.ar ? `${list.length} مشروع` : `${list.length} project${list.length === 1 ? '' : 's'}`;
+  const count = `${list.length} ${list.length === 1 ? T(d, 'project', 'مشروع') : T(d, 'projects', 'مشروع')}`;
   let out: string;
   if (view === 'g') {
     const g = list.filter(p => p.img).sort((a, b) => (b.hq || 0) - (a.hq || 0)), rest = list.length - g.length;
-    out = `<div class="wg">${g.map(p => card(d, p)).join('')}${rest ? `<p class="wg-more">${d.ar ? `${rest} مشروعًا آخر بلا صور حتى الآن، تجدها جميعًا في <button class="lnk" data-go="i" style="display:inline-flex">الفهرس <i></i></button>` : `${rest} more project${rest > 1 ? 's' : ''} without photographs yet, see them all in the <button class="lnk" data-go="i" style="display:inline-flex">Index <i></i></button>`}</p>` : ''}${!list.length ? '<p class="wg-more">No projects match.</p>' : ''}</div>`;
+    out = `<div class="wg">${g.map(p => card(d, p)).join('')}${rest ? `<p class="wg-more">${rest} ${rest > 1 ? T(d, 'more projects without photographs yet, see them all in the', 'مشروعًا آخر بلا صور حتى الآن، تجدها جميعًا في') : T(d, 'more project without photographs yet, see them all in the', 'مشروعًا آخر بلا صور حتى الآن، تجدها جميعًا في')} <button class="lnk" data-go="i" style="display:inline-flex">${T(d, 'Index', 'الفهرس')} <i></i></button></p>` : ''}${!list.length ? `<p class="wg-more">${T(d, 'No projects match.', 'No projects match.')}</p>` : ''}</div>`;
   } else {
     const groups = cat === 'all' ? d.cats.map(c => c[0]) : [cat]; let n = 0; const seen = new Set<string>();
     out = `<ul class="wi">${groups.map(gc => { const ps = list.filter(p => p.c.includes(gc) && (cat !== 'all' || (!seen.has(p.s) && !!seen.add(p.s)))); if (!ps.length) return '';
-      return `<li class="g"><b>${catL(d, gc)}</b><span>${ps.length}</span></li>` + ps.map(p => `<li><a href="${href(d, p.s)}" data-img="${p.img || ''}"><span class="no">${pad(++n)}</span><span class="nm">${p.N}</span><span class="cg">${p.c.map(c => catL(d, c)).join(' · ')}</span><span class="dt${p.img ? ' y' : ''}" title="${p.img ? 'Photographs' : 'No photographs yet'}"></span></a></li>`).join(''); }).join('')}</ul>`;
+      return `<li class="g"><b>${catL(d, gc)}</b><span>${ps.length}</span></li>` + ps.map(p => `<li><a href="${href(d, p.s)}" data-img="${p.img || ''}"><span class="no">${pad(++n)}</span><span class="nm">${p.N}</span><span class="cg">${p.c.map(c => catL(d, c)).join(' · ')}</span><span class="dt${p.img ? ' y' : ''}" title="${p.img ? T(d, 'Photographs', 'Photographs') : T(d, 'No photographs yet', 'No photographs yet')}"></span></a></li>`).join(''); }).join('')}</ul>`;
   }
   return { title, count, out };
 };

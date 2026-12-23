@@ -19,9 +19,11 @@ let w: Work; let l: Locale;
 const csFc = c => { const [l, r] = String(c || '').split('|'); return (l || r) ? `<figcaption>${l ? `<span>${l}</span>` : '<span></span>'}${r ? `<span class="sr">${r}</span>` : ''}</figcaption>` : ''; };
 const csAr = s => { const m = /width="(\d+)" height="(\d+)"/.exec(CS_SZ(s)); return m ? `--ar:${(m[1] / m[2]).toFixed(4)}` : ''; };
 const csIm = (s, cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="${s}" alt=""${CS_SZ(s)} loading="lazy">`;
-function caseBlock(b) {
+/* a block still being written shows what it has */
+function caseBlock(b) { return blockHTML({ items: [], ...b }).replace(/>undefined</g, '><').replace(/“undefined”/g, ''); }
+function blockHTML(b) {
   switch (b.t) {
-    case 'act': return `<header class="cs-act" data-cs><small>Act ${b.n}:</small><h2>${b.name}</h2></header>`;
+    case 'act': return `<header class="cs-act" data-cs><small>${tx('Act', 'Act', l)} ${b.n}:</small><h2>${b.name}</h2></header>`;
     case 'sec': return `<header class="cs-sec" data-cs><div>${b.pre ? `<p class="pre">${b.pre}</p>` : ''}<div class="hd">${b.no ? `<span class="no">${b.no}.</span>` : ''}<h3>${b.h}</h3></div>${b.k ? `<p class="k">${b.k}</p>` : ''}${b.k2 ? `<p class="kk">${b.k2}</p>` : ''}</div>${b.tag ? `<span class="tag">${b.tag}</span>` : ''}</header>`;
     case 'p': return `<div class="cs-p${b.it ? ' it' : ''}" data-cs><p>${b.x}</p>${b.src ? `<small>${b.src}</small>` : ''}</div>`;
     case 'lbl': return `<h4 class="cs-lbl" data-cs>${b.x}</h4>`;
@@ -29,7 +31,7 @@ function caseBlock(b) {
     case 'imgs': return `<div class="cs-imgs n${b.items.length}${b.mid ? ' mid' : ''}${b.pair ? ' pair' : ''}${b.tight ? ' tight' : ''}" data-cs>${b.items.map(([s, c]) => `<figure><button data-lb>${csIm(s)}</button>${csFc(c)}</figure>`).join('')}${b.cap ? `<div class="all">${csFc(b.cap)}</div>` : ''}</div>`;
     case 'draw': return `<figure class="cs-draw" data-cs><div style="${csAr(b.src)}${b.mw ? `;width:${b.mw}px` : ''}"><button data-lb>${csIm(b.src)}</button>${csFc(b.cap)}</div></figure>`;
     case 'split': return `<div class="cs-split" data-cs><div>${b.h ? `<h4>${b.h}</h4>` : ''}<p>${b.x}</p>${b.src ? `<small>${b.src}</small>` : ''}</div><figure style="${csAr(b.img)}"><button data-lb>${csIm(b.img)}</button>${csFc(b.cap)}</figure></div>`;
-    case 'quote': return `<blockquote class="cs-quote" data-cs><div class="qt"><p>“${b.x}”</p><cite><b>${b.by}</b>${b.note ? `<span>${b.note}</span>` : ''}</cite></div>${b.portrait ? `<figure class="pt">${csIm(b.portrait)}<figcaption>Rasem Badran</figcaption></figure>` : ''}${b.side ? `<figure class="sd"><button data-lb>${csIm(b.side[0])}</button><figcaption><span>${b.side[1]}</span></figcaption></figure>` : ''}</blockquote>`;
+    case 'quote': return `<blockquote class="cs-quote" data-cs><div class="qt"><p>“${b.x}”</p><cite><b>${b.by}</b>${b.note ? `<span>${b.note}</span>` : ''}</cite></div>${b.portrait ? `<figure class="pt">${csIm(b.portrait)}<figcaption>${tx('Rasem Badran', 'Rasem Badran', l)}</figcaption></figure>` : ''}${b.side ? `<figure class="sd"><button data-lb>${csIm(b.side[0])}</button><figcaption><span>${b.side[1]}</span></figcaption></figure>` : ''}</blockquote>`;
     case 'iq': return `<blockquote class="cs-iq" data-cs><figure><button data-lb>${csIm(b.img)}</button></figure><div><p>“${b.x}”</p><cite><b>${b.by}</b><span>${b.note}</span></cite></div></blockquote>`;
     case 'q': return `<div class="cs-q" data-cs><p>${b.x}</p><i></i></div>`;
     case 'end': return `<div class="cs-end" data-cs>${b.pre ? `<small>${b.pre}</small>` : ''}<p>${b.x}</p>${b.by ? `<cite>${b.by}</cite>` : ''}<i></i></div>`;
@@ -39,7 +41,7 @@ function caseBlock(b) {
     case 'cards': return `<div class="cs-cards n${b.items.length}" data-cs>${b.items.map(([h, s, x, im]) => `<div>${im ? csIm(im, 'pg') : ''}<h5>${h}</h5>${s ? `<b>${s}</b>` : ''}<p>${x}</p></div>`).join('')}</div>`;
     case 'feat': return `<div class="cs-feat${b.g ? ' g' : ''}${b.img || b.big ? '' : ' solo'}" data-cs><div class="tx">${b.items.map(it => `<div>${it.k ? `<span class="k">${it.k}</span>` : ''}${it.yr ? `<span class="yr">${it.yr}</span>` : ''}${it.h ? `<h5>${it.h}</h5>` : ''}<p>${it.x}</p>${it.note ? `<p class="nt">${it.note}</p>` : ''}</div>`).join('')}</div>${b.img ? `<figure class="${b.logo ? 'lg' : ''}" style="${csAr(b.img)}">${b.logo ? csIm(b.img) : `<button data-lb>${csIm(b.img)}</button>`}${csFc(b.cap)}</figure>` : ''}${b.big ? `<span class="big">${b.big}</span>` : ''}</div>`;
     case 'seq': return `<div class="cs-seq" data-cs><ol>${b.items.map(x => `<li>${x}</li>`).join('')}</ol><small>${b.cap}</small></div>`;
-    case 'tl': return `<div class="cs-tl" data-cs><div class="lbl">${b.h}</div><div class="ax" style="grid-template-columns:repeat(${b.items.length},1fr)">${b.items.map(it => `<div class="${(b.hi || []).includes(it[0]) ? 'hi' : (b.ol || []).includes(it[0]) ? 'ol' : ''}"><em>${it[4] || ''}</em><i></i><span>${it[0]}</span></div>`).join('')}</div><ol>${b.items.map(it => `<li class="${(b.hi || []).includes(it[0]) ? 'hi' : (b.ol || []).includes(it[0]) ? 'ol' : ''}"><b>${it[0]}</b><div><h5>${it[1]}</h5><p>${it[2]}</p><small>Source: ${it[3]}</small></div></li>`).join('')}</ol></div>`;
+    case 'tl': return `<div class="cs-tl" data-cs><div class="lbl">${b.h}</div><div class="ax" style="grid-template-columns:repeat(${b.items.length},1fr)">${b.items.map(it => `<div class="${(b.hi || []).includes(it[0]) ? 'hi' : (b.ol || []).includes(it[0]) ? 'ol' : ''}"><em>${it[4] || ''}</em><i></i><span>${it[0]}</span></div>`).join('')}</div><ol>${b.items.map(it => `<li class="${(b.hi || []).includes(it[0]) ? 'hi' : (b.ol || []).includes(it[0]) ? 'ol' : ''}"><b>${it[0]}</b><div><h5>${it[1]}</h5><p>${it[2]}</p><small>${tx('Source:', 'Source:', l)} ${it[3]}</small></div></li>`).join('')}</ol></div>`;
   } return '';
 }
 /* back to the explorer: a plain link at the top of the opening photo, level with the counter (client, 16 Dec: no floating pill) */
@@ -102,7 +104,7 @@ export function projectHTML(W: Work, L: Locale, slug: string): { html: string; i
     <div class="t"><div class="k">${p.c.map(c => `<a href="/${l}/work?cat=${c}" data-cat="${c}">${catL(w, c)}</a>`).join('')}</div><h1 dir="auto">${pN(w, p).split(' ').map(w => `<span class="ln"><span>${w}</span></span>`).join(' ')}</h1></div></section>
   <section class="pj-fb"${LT}>${kf.length ? `<div class="pj-kf">${kf.map(x => `<div class="kf"><span class="l">${esc(x.k)}</span><span class="v">${x.pre ? `<small>${esc(x.pre)}</small>` : ''}<b${x.n != null ? ` data-n="${x.n}" data-d="${x.dec}"` : ''}>${esc(x.show)}</b>${x.post ? `<small>${esc(x.post)}</small>` : ''}</span></div>`).join('')}</div>` : ''}
     <dl class="pj-meta">${meta.map(([k, v]) => `<div${/servic|الخدمات/i.test(k) ? ' class="w"' : ''}><dt>${esc(k)}</dt><dd>${fv(k, esc(v))}</dd></div>`).join('')}</dl></section>
-  ${acts.length > 1 ? `<nav class="pj-cn"${LT} aria-label="Chapters"><a class="bk" href="/${l}/work" dir="${w.ar ? 'rtl' : 'ltr'}"><i></i>${T(w, 'All projects', 'جميع المشاريع')}</a>${acts.map(([h], i) => `<a href="#" data-a="${i}"><b>${pad(i + 1)}</b>${esc(h)}</a>`).join('')}<i class="pg"></i></nav>` : ''}
+  ${acts.length > 1 ? `<nav class="pj-cn"${LT} aria-label="${T(w, 'Chapters', 'Chapters')}"><a class="bk" href="/${l}/work" dir="${w.ar ? 'rtl' : 'ltr'}"><i></i>${T(w, 'All projects', 'جميع المشاريع')}</a>${acts.map(([h], i) => `<a href="#" data-a="${i}"><b>${pad(i + 1)}</b>${esc(h)}</a>`).join('')}<i class="pg"></i></nav>` : ''}
   <article class="pj-st"${LT}>${actsHTML}
     ${left.length ? `<div class="pj-strip"><div class="hd"><span>${T(w, 'Gallery', 'المعرض')}</span><span class="pjc">${pad(left.length)} ${T(w, 'images', 'صور')}</span><button class="pv" aria-label="Previous"><i class="chv l"></i></button><button class="nx" aria-label="Next"><i class="chv"></i></button></div><div class="tr">${left.map(x => fig(x)).join('')}</div></div>` : ''}
     

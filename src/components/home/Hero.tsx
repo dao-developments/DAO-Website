@@ -2,7 +2,7 @@
    Server-rendered markup; all motion lives in HeroMotion (one useGSAP scope, one pin).
    The statement used to be a separate section; it is part of the hero's pin, as in the prototype. */
 import { pic, tx } from '@/lib/cms';
-import { isCdn, sized } from '@/lib/cms/photo';
+import { isCdn, sized, soft } from '@/lib/cms/photo';
 import Image from 'next/image';
 import { preload } from 'react-dom';
 import { t, type Locale } from '@/lib/i18n';
@@ -78,8 +78,8 @@ export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
           <div className={s.nextIn} data-next-in>
             <Image src={c.interior.src} alt="" fill sizes={COVER} unoptimized fetchPriority="low" className={s.nextImg} />
             {/* pre-blurred copies, faded in with opacity instead of animating a CSS blur (scripts/make-blurs.mjs) */}
-            <Image src={c.interior.blur10} alt="" fill unoptimized className={`${s.nextImg} ${s.veilBlur}`} data-veil-blur />
-            <Image src={c.interior.blur6} alt="" fill unoptimized className={`${s.nextImg} ${s.outBlur}`} data-out-blur />
+            <Image src={soft(c.interior.src, 10) ?? c.interior.blur10} alt="" fill unoptimized className={`${s.nextImg} ${s.veilBlur}`} data-veil-blur />
+            <Image src={soft(c.interior.src, 6) ?? c.interior.blur6} alt="" fill unoptimized className={`${s.nextImg} ${s.outBlur}`} data-out-blur />
           </div>
         </div>
         <div className={s.veil} data-veil aria-hidden />

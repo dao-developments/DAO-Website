@@ -34,11 +34,12 @@ const OFFICES = [
   { id: 'baghdad', name: 'Dar Al Omran Planning, Architecture, Engineering', street: '(18) 42 St., Karrada', city: 'Baghdad', zip: '10001', co: 'IQ',
     tel: '+962 6 560 4200', fax: '+962 6 560 6606', email: 'dao-amman@dao-badran.com', geo: [33.3029021, 44.4312577], days: [...WEEK, 'Friday', 'Saturday'], hours: ['09:00', '17:00'] },
 ];
+const same = (s: string) => tx(s, s, 'en');
 const office = (o: (typeof OFFICES)[number]) => ({
   '@type': 'ProfessionalService', '@id': `${SITE}/#office-${o.id}`, name: `Dar Al Omran - Rasem Badran, ${o.city}`, legalName: o.name,
   parentOrganization: { '@id': ORG }, url: `${SITE}/en/contact`, image: `${SITE}/img/logo-g-en.png`, priceRange: '$$$',
   address: { '@type': 'PostalAddress', streetAddress: o.street, addressLocality: o.city, ...(o.region ? { addressRegion: o.region } : {}), postalCode: o.zip, addressCountry: o.co },
-  geo: { '@type': 'GeoCoordinates', latitude: o.geo[0], longitude: o.geo[1] }, telephone: o.tel, ...(o.fax ? { faxNumber: o.fax } : {}), email: o.email,
+  geo: { '@type': 'GeoCoordinates', latitude: o.geo[0], longitude: o.geo[1] }, telephone: same(o.tel), ...(o.fax ? { faxNumber: same(o.fax) } : {}), email: same(o.email),
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: o.days, opens: o.hours[0], closes: o.hours[1] }],
 });
 
@@ -53,7 +54,7 @@ export const orgLD = (l: Locale) => ({
       knowsAbout: ['Architecture', 'Urban Design', 'Urban Planning', 'Islamic Architecture', 'Landscape Architecture', 'Civil Engineering', 'Construction Supervision', 'Cultural Architecture', 'Office Design', 'Interior Design'],
       areaServed: [...['Saudi Arabia', 'Jordan', 'Iraq', 'United Arab Emirates'].map(name => ({ '@type': 'Country', name })), { '@type': 'Place', name: 'MENA Region' }],
       address: office(OFFICES[0]).address, telephone: OFFICES[0].tel, email: OFFICES[0].email, priceRange: '$$$',
-      sameAs: SAME, subOrganization: OFFICES.map(o => ({ '@id': `${SITE}/#office-${o.id}` })) },
+      sameAs: SAME.map(same), subOrganization: OFFICES.map(o => ({ '@id': `${SITE}/#office-${o.id}` })) },
     { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Dar Al Omran - Rasem Badran', alternateName: 'DAO-Badran', publisher: { '@id': ORG }, inLanguage: ['en', 'ar'] },
     ...OFFICES.map(office),
   ],

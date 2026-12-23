@@ -2,7 +2,7 @@
 import fs from 'fs'; import crypto from 'crypto'; import { isDeepStrictEqual as eq } from 'util'; import * as C from '../../src/lib/cms/convert.mjs'; import { same } from './lib/richtext.mjs';
 const q = async s => (await (await fetch('https://46ozft7i.api.sanity.io/v2025-02-19/data/query/production?query=' + encodeURIComponent(s))).json()).result;
 const r = f => JSON.parse(fs.readFileSync(`../content/${f}.json`, 'utf8')); const strip = v => { if (Array.isArray(v)) v.forEach(strip); else if (v && typeof v == 'object') { delete v._createdAt; delete v._updatedAt; delete v._rev; delete v._system; Object.values(v).forEach(strip); } return v; };
-const docs = strip(await q('*[_type in ["project","award","person","post","job","book","pageCopy"]]')), assets = await q('*[_type=="sanity.imageAsset"]{_id,sha1hash,size}'); const A = Object.fromEntries(assets.map(a => [a._id, a]));
+const docs = strip(await q('*[_type in ["project","award","person","post","job","book","client","pageCopy"]]')), assets = await q('*[_type=="sanity.imageAsset"]{_id,sha1hash,size}'); const A = Object.fromEntries(assets.map(a => [a._id, a]));
 const T = t => docs.filter(d => d._type === t), D = r('prototype-data'), b = C.projectsFrom(T('project'), r('work').cats); const say = (n, ok) => { console.log(ok ? 'same' : 'DIFF', n); if (!ok) process.exitCode = 1; };
 const sl = new Set(r('work').p.map(p => p.s)), pick = o => Object.fromEntries(Object.entries(o).filter(([k]) => sl.has(k)));
 say('projects', eq(b.work.p, r('work').p)); say('stories', eq(b.tx, r('work-tx')) && eq(b.ar, r('work-ar'))); say('case studies', eq(b.cases, r('cases').cases)); say('facts', eq(b.FACTS, pick(D.FACTS)));

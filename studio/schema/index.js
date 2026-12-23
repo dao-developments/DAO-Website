@@ -83,6 +83,8 @@ const person = defineType({ name: 'person', title: 'Person', type: 'document', f
   f({ name: 'order', title: 'Position in the list', type: 'number' })],
   preview: { select: { title: 'nameEn', subtitle: 'roleEn', media: 'photo' } } });
 
+const client = defineType({ name: 'client', title: 'Client', type: 'document', fields: [str('nameEn', 'Name in English', { validation: r => r.required() }), str('nameAr', 'Name in Arabic'), str('url', 'Website'), ph('logo', 'Logo (white or light, with a transparent background)'), ph('logoAr', 'Logo for the Arabic page, if it has its own'), f({ name: 'order', title: 'Position in the row', type: 'number' })], preview: { select: { title: 'nameEn', media: 'logo' } } });
+
 /* ---- rich text for articles and jobs ---- */
 const link = { name: 'link', title: 'Link', type: 'object', fields: [str('href', 'Address'), bool('newTab', 'Open in a new tab')] };
 const words = (styles, lists) => m({ type: 'block', styles, lists, marks: { decorators: [{ title: 'Bold', value: 'strong' }, { title: 'Italic', value: 'em' }], annotations: [link] } });
@@ -106,8 +108,9 @@ const book = defineType({ name: 'book', title: 'Publication', type: 'document', 
 /* fixed copy: the list itself is locked (a text has a fixed place on the page), its words and photos are not */
 const locked = { options: { disableActions: ['add', 'addBefore', 'addAfter', 'duplicate', 'remove', 'copy'], sortable: false } };
 const pageCopy = defineType({ name: 'pageCopy', title: 'Page texts and photos', type: 'document', groups: [{ name: 't', title: 'Texts', default: true }, { name: 'p', title: 'Photos' }], fields: [
-  str('title', 'Page', { readOnly: true }),
-  list('texts', 'Texts', [m({ type: 'object', name: 'copy', fields: [f({ name: 'key', type: 'string', hidden: true }), str('label', 'Where it is', { readOnly: true }), txt('en', 'English', { hidden: ({ parent }) => parent?.single !== undefined }), txt('ar', 'Arabic', { hidden: ({ parent }) => parent?.single !== undefined }), txt('single', 'Text', { hidden: ({ parent }) => parent?.single === undefined })], preview: { select: { en: 'en', s: 'single', subtitle: 'label' }, prepare: ({ en, s, subtitle }) => ({ title: en || s, subtitle }) } })], { group: 't', ...locked }),
-  list('photos', 'Photos', [m({ type: 'object', name: 'slot', fields: [f({ name: 'key', type: 'string', hidden: true }), str('label', 'Where it is', { readOnly: true }), ph()], preview: { select: { title: 'label', media: 'photo' } } })], { group: 'p', ...locked }),
+  str('title', 'Page', { readOnly: true }), f({ name: 'fixed', type: 'boolean', hidden: true }),
+  list('texts', 'Texts', [m({ type: 'object', name: 'copy', fields: [f({ name: 'key', type: 'string', hidden: true }), f({ name: 'keyAr', type: 'string', hidden: true }), str('label', 'Where it is', { readOnly: true }), txt('en', 'English', { hidden: ({ parent }) => parent?.single !== undefined }), txt('ar', 'Arabic', { hidden: ({ parent }) => parent?.single !== undefined }), txt('single', 'Text', { hidden: ({ parent }) => parent?.single === undefined })], preview: { select: { en: 'en', s: 'single', subtitle: 'label' }, prepare: ({ en, s, subtitle }) => ({ title: en || s, subtitle }) } })], { group: 't', description: 'Put *stars* around words to make them orange, and press Enter for a new line. A wording changes everywhere the same words appear.', ...locked }),
+  list('photos', 'Photos', [m({ type: 'object', name: 'slot', fields: [f({ name: 'key', type: 'string', hidden: true }), str('label', 'Where it is', { readOnly: true }), ph()], preview: { select: { title: 'label', media: 'photo' } } })], { group: 'p', description: 'Drop in any photo. Then press the crop button to choose the point that must stay in view.', ...locked }),
 ], preview: { select: { title: 'title' } } });
-export const schemaTypes = [photo, fact, para, bullets, section, ...blocks, caseStudy, project, award, person, figure, code, gallery, rule, richText, post, job, book, pageCopy];
+const previewKey = defineType({ name: 'previewKey', type: 'document', fields: [str('note', 'Note')] });
+export const schemaTypes = [photo, fact, para, bullets, section, ...blocks, caseStudy, project, award, person, client, figure, code, gallery, rule, richText, post, job, book, pageCopy, previewKey];
