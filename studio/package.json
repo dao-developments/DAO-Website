@@ -1,0 +1,7 @@
+{
+  "name": "dao-editor",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "sanity build -y", "deploy": "sanity deploy -y" },
+  "dependencies": { "@sanity/cli": "^6.7.2", "react": "19.2.3", "react-dom": "19.2.3", "sanity": "^5.31.2", "styled-components": "^6.1" }
+}

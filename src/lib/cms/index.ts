@@ -41,7 +41,7 @@ export const cms = () => store().c;
 export const once = <T,>(key: string, make: () => T): T => { const m = store().memo; if (!m.has(key)) m.set(key, make()); return m.get(key) as T; };
 
 const FIELDS = '_id,_type,...';
-const QUERIES = [`*[_type == "project" && order < 100]{${FIELDS}}`, `*[_type == "project" && !(order < 100)]{${FIELDS}}`, `*[_type in ["post","job"]]{${FIELDS}}`, `*[_type in ["award","person","book","client","pageCopy"]]{${FIELDS}}`];
+const QUERIES = [`*[_type == "project" && order < 100]{${FIELDS}}`, `*[_type == "project" && (!defined(order) || order >= 100)]{${FIELDS}}`, `*[_type in ["post","job"]]{${FIELDS}}`, `*[_type in ["award","person","book","client","pageCopy"]]{${FIELDS}}`];
 async function ask(query: string, draft: boolean): Promise<Doc[]> {
   const url = `https://${PROJECT}.api.sanity.io/v2025-02-19/data/query/${DATASET}?perspective=${draft ? 'drafts' : 'published'}&query=${encodeURIComponent(query)}`;
   let err: unknown;

@@ -47,6 +47,7 @@ A working prototype already exists and is approved for look and motion. It lives
 - **Arabic:** never split words into letters.
 
 ## Content
+- **The content lives in the editor** (Sanity, https://dao-badran.sanity.studio; see `studio/README.md`). The files below are the starting copy; edit content there, not here.
 - `content/home.json`: home page, every string as `{ en, ar }`.
 - `content/work.json` (+ `work-ar.json`, `work-tx.json`): 203 projects, 14 sectors.
   - Shape: `{ cats: [[key,label]], p: [{ n, s, c, img, hq?, new?, f?, d? }] }`.

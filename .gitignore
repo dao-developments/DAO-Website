@@ -46,3 +46,4 @@ studio/node_modules
 studio/dist
 studio/.sanity
 studio/*.ndjson
+studio/missing-photos.json
