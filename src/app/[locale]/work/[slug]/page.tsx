@@ -1,5 +1,6 @@
 /* One page per project, at a real URL (/en/work/al-rajhi-mosque): the prototype's project view (reference/app.js
    V.project), case studies included (content/cases.json). Every project has a page, as in the prototype. */
+import { loadCms, published, tx } from '@/lib/cms';
 import { alt, workDesc } from '@/lib/seo';
 import JsonLd, { crumbs } from '@/components/ui/JsonLd';
 import { projectLD } from '@/lib/seo';
@@ -16,11 +17,11 @@ import ProjectMotion from '@/components/pages/work/ProjectMotion';
 import base from '@/components/pages/Base.module.css';
 import s from '@/components/pages/work/Project.module.css';
 
-export const dynamicParams = false;
-export const generateStaticParams = () => locales.flatMap(locale => getWork(locale).p.map(p => ({ locale, slug: p.s })));
+export const generateStaticParams = async () => { const c = await published(); return locales.flatMap(locale => c.work.p.map(p => ({ locale, slug: p.s }))); };
 
 type P = { params: Promise<{ locale: string; slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
+  await loadCms();
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
   const w = getWork(locale), p = w.by[slug];
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 
 export default async function ProjectPage({ params }: P) {
+  await loadCms();
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   const l = locale as Locale, w = getWork(l);
@@ -39,7 +41,7 @@ export default async function ProjectPage({ params }: P) {
   return (
     <>
       <JsonLd data={projectLD(l, w.by[slug], pN(w, w.by[slug]))} />
-      <JsonLd data={crumbs(l, [[l === 'ar' ? 'المشاريع' : 'Projects', '/work'], [pN(w, w.by[slug]), `/work/${slug}`]])} />
+      <JsonLd data={crumbs(l, [[tx('Projects', 'المشاريع', l), '/work'], [pN(w, w.by[slug]), `/work/${slug}`]])} />
       <ProjectMotion className={`${base.v} ${s.v}`} imgs={r.imgs} isCase={r.isCase} ar={l === 'ar'}>
         <div id="prW" dangerouslySetInnerHTML={{ __html: r.html }} />
         <div dangerouslySetInnerHTML={{ __html: LB }} />

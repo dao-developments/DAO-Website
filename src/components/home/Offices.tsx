@@ -2,6 +2,7 @@
    and "8. studios map"). The map draws itself as the section rises; a short pin then dives into Riyadh and a circle opens
    from Riyadh onto the footer, which is a layer of this section (the photo is never copied, so the two can never misalign).
    Server-rendered markup; the map and all motion live in OfficesMotion (one useGSAP scope). */
+import { tx } from '@/lib/cms';
 import type { ReactNode } from 'react';
 import { t, type Locale } from '@/lib/i18n';
 import type { Home } from '@/lib/content';
@@ -21,8 +22,7 @@ const LBL: Record<string, [string, string]> = { Palestine: ['Palestine', 'فلس
 const CNAR: Record<string, string> = { 'Saudi Arabia': 'المملكة العربية السعودية', Jordan: 'الأردن', Iraq: 'العراق', Lebanon: 'لبنان' };
 
 export default function Offices({ c, l, footer }: { c: Home['offices']; l: Locale; footer: ReactNode }) {
-  const ar = l === 'ar';
-  const T = (en: string, a?: string) => (ar && a ? a : en);
+  const T = (en: string, a?: string) => tx(en, a || en, l), one = (s: string) => tx(s, s, l);
   const words = {
     countries: Object.fromEntries(Object.entries(LBL).map(([k, v]) => [k, T(v[0], v[1])])),
     countryOf: Object.fromEntries(Object.keys(CNAR).map(k => [k, T(k, CNAR[k])])),
@@ -46,9 +46,9 @@ export default function Offices({ c, l, footer }: { c: Home['offices']; l: Local
                   <div className={s.dt}><dl>
                     <dt>{T('Services', 'الخدمات')}</dt><dd>{T(o[3], OFAR[o[3]])}</dd>
                     {d.a[0] && <><dt>{T('Address', 'العنوان')}</dt><dd>{T(d.a[0], d.a[1])}</dd></>}
-                    {d.tel && <><dt>{T('Phone', 'الهاتف')}</dt><dd dir="ltr">{d.tel}</dd></>}
-                    {d.fax && <><dt>{T('Fax', 'الفاكس')}</dt><dd dir="ltr">{d.fax}</dd></>}
-                    <dt>{T('Email', 'البريد')}</dt><dd><a href={`mailto:${d.e || o[4]}`}>{d.e || o[4]}</a></dd>
+                    {d.tel && <><dt>{T('Phone', 'الهاتف')}</dt><dd dir="ltr">{one(d.tel)}</dd></>}
+                    {d.fax && <><dt>{T('Fax', 'الفاكس')}</dt><dd dir="ltr">{one(d.fax)}</dd></>}
+                    <dt>{T('Email', 'البريد')}</dt><dd><a href={`mailto:${one(d.e || o[4])}`}>{one(d.e || o[4])}</a></dd>
                   </dl></div>
                 </li>
               );

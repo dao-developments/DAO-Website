@@ -2,6 +2,7 @@
 /* Full-screen menu (phones), a copy of the prototype's #menu: it wipes down with clip-path,
    the links rise in one after another, and a photo previews the hovered entry on wide screens.
    While it is open the page does not scroll (Lenis stopped). */
+import { useCms } from '@/lib/cms/client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -17,6 +18,7 @@ export default function Menu({ locale, open, onClose, activeKey, current }: { lo
   const root = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const lenis = useLenis();
+  const { cw, cpic } = useCms(locale);
   const [armed, setArmed] = useState(false);
   const [pv, setPv] = useState(0);
   const was = useRef(false);
@@ -67,11 +69,11 @@ export default function Menu({ locale, open, onClose, activeKey, current }: { lo
   const go = (p: string) => () => { if (p !== current) return; onClose(); if (lenis) lenis.scrollTo(0, { duration: 1.4, force: true }); /* force: Lenis is still stopped until the close runs */ else window.scrollTo({ top: 0 }); };
 
   return (
-    <div ref={root} id="site-menu" className={s.menu} role="dialog" aria-modal="true" aria-hidden={!open} aria-label={locale === 'ar' ? 'القائمة' : 'Menu'} inert={!open}>
+    <div ref={root} id="site-menu" className={s.menu} role="dialog" aria-modal="true" aria-hidden={!open} aria-label={cw('Menu', 'القائمة')} inert={!open}>
       <div className={s.top} data-fade>
-        <Image src={`/img/logo-w-${locale}.png`} alt={locale === 'ar' ? 'دار العمران' : 'Dar Al Omran'} width={locale === 'ar' ? 535 : 547} height={220} />
+        <Image src={cpic(`/img/logo-w-${locale}.png`)} alt={cw('Dar Al Omran', 'دار العمران')} width={locale === 'ar' ? 535 : 547} height={220} />
         <button ref={closeBtn} type="button" className={s.close} onClick={onClose}>
-          <span>{locale === 'ar' ? 'إغلاق' : 'Close'}</span><span className={s.x}><i /><i /></span>
+          <span>{cw('Close', 'إغلاق')}</span><span className={s.x}><i /><i /></span>
         </button>
       </div>
       <nav className={s.nav}>
@@ -82,20 +84,20 @@ export default function Menu({ locale, open, onClose, activeKey, current }: { lo
             <span key={m.key} className={s.mn}>
               <Link data-mn href={href(m.path)} prefetch={false} className={activeKey === m.key ? s.on : ''}
                 onPointerEnter={() => setPv(i)} onClick={go(m.path)}>
-                <small>{pad(i + 1)}</small>{m.label[locale]}
+                <small>{pad(i + 1)}</small>{cw(m.label.en, m.label.ar)}
               </Link>
-              {tabs && <span className={s.sub}>{tabs.map(t => <Link key={t.path} href={href(t.path)} prefetch={false} onClick={go(t.path)}>{t.label[locale]}</Link>)}</span>}
+              {tabs && <span className={s.sub}>{tabs.map(t => <Link key={t.path} href={href(t.path)} prefetch={false} onClick={go(t.path)}>{cw(t.label.en, t.label.ar)}</Link>)}</span>}
             </span>
           );
         })}
       </nav>
       <div className={s.pv} aria-hidden>
-        {armed && MENU.map((m, i) => <Image key={m.key} src={m.img} alt="" fill sizes="40vw" quality={70} className={i === pv ? s.pvOn : ''} />)}
+        {armed && MENU.map((m, i) => <Image key={m.key} src={cpic(m.img)} alt="" fill sizes="40vw" quality={70} className={i === pv ? s.pvOn : ''} />)}
       </div>
       <div className={s.ft} data-fade>
         <span className={s.arName}>دار العمران</span>
-        <span>{MENU_FOOT.cities[locale]}</span>
-        <span>{MENU_FOOT.line[locale]}</span>
+        <span>{cw(MENU_FOOT.cities.en, MENU_FOOT.cities.ar)}</span>
+        <span>{cw(MENU_FOOT.line.en, MENU_FOOT.line.ar)}</span>
       </div>
     </div>
   );

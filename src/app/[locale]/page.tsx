@@ -1,3 +1,4 @@
+import { loadCms } from '@/lib/cms';
 import JsonLd from '@/components/ui/JsonLd';
 import { orgLD, alt, pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
@@ -15,12 +16,14 @@ import Footer from '@/components/site/Footer';
 import WalkthroughHost from '@/components/walkthrough/WalkthroughHost';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  await loadCms();
   const { locale } = await params;
   const l = (isLocale(locale) ? locale : 'en') as Locale;
   return { alternates: alt(l, ''), ...pageMeta(l, '') };
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  await loadCms();
   const { locale } = await params;
   const l = (isLocale(locale) ? locale : 'en') as Locale;
   const c = getHome();

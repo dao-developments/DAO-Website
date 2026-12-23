@@ -2,9 +2,8 @@
    wLoc, wCard), once on the server per language. Content: content/work.json (+ work-tx.json for English stories,
    work-ar.json for Arabic ones), FACTS, PAR and CATAR from content/prototype-data.json. */
 import type { WorkData } from './workList';
-import RAW from '../../content/work.json';
-import TX from '../../content/work-tx.json';
-import XA from '../../content/work-ar.json';
+import { cms, once, pic, tx, type Content } from './cms';
+import { abs } from './cms/photo';
 import DATA from '../../content/prototype-data.json';
 import COVERS from '../../content/sector-covers.json';
 import FILM from '../../content/work-film.json';
@@ -15,18 +14,15 @@ export type Story = { t?: string; f: [string, string][]; a: [string, (string | s
 export type Proj = { n: string; s: string; c: string[]; img?: string[]; hq?: number; new?: number; f?: Record<string, string>; d?: string[]; an?: string; x?: Story; xa?: Story };
 export type Work = { cats: [string, string][]; p: Proj[]; by: Record<string, Proj>; ar: boolean };
 
-const FACTS = DATA.FACTS as unknown as Record<string, Record<string, string>>;
-const PAR = DATA.PAR as unknown as Record<string, string[]>;
 const CATAR = DATA.CATAR as unknown as Record<string, string>;
 
-const cache: Partial<Record<Locale, Work>> = {};
-export function getWork(l: Locale): Work {
-  if (cache[l]) return cache[l]!;
+export const getWork = (l: Locale): Work => once('work-' + l, () => makeWork(l, cms()));
+export function makeWork(l: Locale, { work: RAW, workTx: TX, workAr: XA, PAR }: Pick<Content, 'work' | 'workTx' | 'workAr' | 'PAR'>): Work {
   const ar = l === 'ar';
   const raw = RAW as unknown as { cats: [string, string][]; p: Proj[] };
   const cats = raw.cats.map(([k, v]) => [k, ar && CATAR[k] ? CATAR[k] : v] as [string, string]);
   const p = raw.p.map(o => {
-    const q: Proj = { ...o, img: o.img?.map(i => '/' + i) };
+    const q: Proj = { ...o, img: o.img?.map(abs) };
     const tx = (TX as unknown as Record<string, Story>)[q.s], xa = (XA as unknown as Record<string, Story>)[q.s];
     if (tx) q.x = tx;
     if (ar && PAR[q.s] && !q.an) q.an = PAR[q.s][0];
@@ -35,20 +31,20 @@ export function getWork(l: Locale): Work {
   });
   const by: Record<string, Proj> = {};
   p.forEach(x => { by[x.s] = x; });
-  return (cache[l] = { cats, p, by, ar });
+  return { cats, p, by, ar };
 }
 
-export const facts = (p: Proj) => FACTS[p.s] as Record<string, string> | undefined;
+export const facts = (p: Proj) => cms().FACTS[p.s] as Record<string, string> | undefined;
 export const pad = (n: number) => String(n).padStart(2, '0');
 export const pN = (w: Work, p: Proj) => (w.ar && p.an ? p.an : p.n);
 export const catL = (w: Work, c: string) => w.cats.find(x => x[0] === c)?.[1] || '';
 export const wImg = (p: Proj) => p.img?.[0];
 export const wLoc = (w: Work, p: Proj) => {
   if (w.ar) { const v = p.xa && (p.xa.f.find(([k]) => /الموقع/.test(k)) || [])[1]; return v ? v.split(/[،,]/)[0].trim() : ''; }
-  const f = FACTS[p.s] || p.f || {};
+  const f = facts(p) || p.f || {};
   return f.Location ? f.Location.split(',')[0].replace(/^(Diplomatic Quarter|DQ)$/, 'Riyadh') : '';
 };
-export const T = (w: Work, en: string, ar: string) => (w.ar ? ar : en);
+export const T = (w: Work, en: string, ar: string) => tx(en, ar, w.ar ? 'ar' : 'en');
 export const href = (l: Locale, s: string) => `/${l}/work/${s}`;
 export const esc = (t: unknown) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 export const attr = (t: unknown) => esc(t).replace(/"/g, '&quot;');
@@ -60,6 +56,6 @@ export const wCard = (w: Work, l: Locale, p: Proj) =>
 /* the slim list the projects explorer filters in the browser (src/lib/workList.ts) */
 export const workData = (l: Locale): WorkData => {
   const w = getWork(l);
-  const film = (FILM as { img: string; s?: string; n?: Record<Locale, string>; sky?: [number, number] }[]).map(f => ({ img: '/' + f.img, f: getFocus(f.img), sky: f.sky, N: f.n?.[l] || (f.s && w.by[f.s] ? pN(w, w.by[f.s]) : '') }));
-  return { ar: w.ar, l, cats: w.cats, covers: Object.fromEntries(Object.entries(COVERS as Record<string, string>).map(([k, v]) => [k, '/' + v])), film, p: w.p.map(p => ({ s: p.s, n: p.n, N: pN(w, p), c: p.c, img: wImg(p), hq: p.hq ? 1 : undefined, nw: p.new ? true : undefined, loc: wLoc(w, p) })) };
+  const film = (FILM as { img: string; s?: string; n?: Record<Locale, string>; sky?: [number, number] }[]).map(f => ({ img: pic('/' + f.img), f: getFocus(pic('/' + f.img)), sky: f.sky, N: (f.n && tx(f.n.en, f.n.ar, l)) || (f.s && w.by[f.s] ? pN(w, w.by[f.s]) : '') }));
+  return { ar: w.ar, l, cats: w.cats, covers: Object.fromEntries(Object.entries(COVERS as Record<string, string>).map(([k, v]) => [k, pic('/' + v)])), film, p: w.p.map(p => ({ s: p.s, n: p.n, N: pN(w, p), c: p.c, img: wImg(p), hq: p.hq ? 1 : undefined, nw: p.new ? true : undefined, loc: wLoc(w, p) })) };
 };

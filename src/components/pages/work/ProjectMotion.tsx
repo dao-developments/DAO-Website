@@ -5,6 +5,7 @@
    - long chapters open as an excerpt with Read more; the gallery strip scrolls with its arrows
    - the chapter bar follows the reading; photos open full-screen (arrow keys, Escape)
    - the page ends on related work and the footer (the next-project screen was removed at the client's request, 16 Dec) */
+import { cw } from '@/lib/cms/client';
 import { useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
@@ -19,7 +20,7 @@ export default function ProjectMotion({ className, imgs, isCase, ar, children }:
     const el = root.current!;
     const q = gsap.utils.selector(el);
     const one = <E extends Element = HTMLElement>(s: string) => el.querySelector<E>(s);
-    const T = (en: string, a: string) => (ar ? a : en);
+    const T = (en: string, a: string) => cw(en, a, ar ? 'ar' : 'en');
     const pad = (n: number) => String(n).padStart(2, '0');
     const offs: (() => void)[] = [];
 

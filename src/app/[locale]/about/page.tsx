@@ -1,4 +1,5 @@
 /* Who we are (prototype view "studio"). */
+import { loadCms, tx } from '@/lib/cms';
 import { alt, pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { isLocale, type Locale } from '@/lib/i18n';
@@ -10,11 +11,13 @@ import s from '@/components/pages/about/Studio.module.css';
 import base from '@/components/pages/Base.module.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  await loadCms();
   const { locale } = await params;
-  return { title: locale === 'ar' ? 'من نحن' : 'Who we are', alternates: alt(locale as Locale, '/about'), ...pageMeta(locale as Locale, '/about') };
+  return { title: tx('Who we are', 'من نحن', locale as Locale), alternates: alt(locale as Locale, '/about'), ...pageMeta(locale as Locale, '/about') };
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
+  await loadCms();
   const { locale } = await params;
   const l = (isLocale(locale) ? locale : 'en') as Locale;
   return (

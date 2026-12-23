@@ -2,22 +2,22 @@
    (reference/app.js "INSIGHTS"), once on the server per language. Wording, dates, images and links come from
    dao-badran.com / ar.dao-badran.com (content/insights.json). Pictures: content/insight-images.json maps each
    original path to its list size (th) and large size (xl), written by scripts/extract-insight-images.mjs. */
-import RAW from '../../content/insights.json';
+import { cms, once, tx } from './cms';
+import { abs, isCdn } from './cms/photo';
 import IMGS from '../../content/insight-images.json';
 import type { Locale } from './i18n';
 
 type Item = { s: string; d: string; t: string; x: string; h: string; i?: string; w: number; u: string; k: 'news' | 'blog'; bf?: string; pdf?: string };
 type Pub = { t: string; by: string; p: string[]; u: string; btn: string };
-const R = RAW as unknown as { en: Item[]; ar: Item[]; pub: { en: Pub[]; ar: Pub[]; cov: string[] } };
+type Raw = { en: Item[]; ar: Item[]; pub: { en: Pub[]; ar: Pub[]; cov: string[] } };
 const IM_ = IMGS as unknown as Record<string, [string | null, string | null]>;
 
 export type Ins = { l: Locale; ar: boolean; all: Item[]; n: Item[]; b: Item[]; pub: Pub[]; cov: string[]; by: Record<string, Item> };
-const cache: Partial<Record<Locale, Ins>> = {};
-export const getIns = (l: Locale): Ins => {
-  if (cache[l]) return cache[l]!;
+export const getIns = (l: Locale): Ins => once('ins-' + l, () => makeIns(l, cms().insights as unknown as Raw));
+export const makeIns = (l: Locale, R: Raw): Ins => {
   const L = l === 'ar' ? R.ar : R.en, by: Record<string, Item> = {};
   L.forEach(x => { by[x.s] = x; });
-  return (cache[l] = { l, ar: l === 'ar', all: L, n: L.filter(x => x.k === 'news'), b: L.filter(x => x.k === 'blog'), pub: l === 'ar' ? R.pub.ar : R.pub.en, cov: R.pub.cov, by });
+  return { l, ar: l === 'ar', all: L, n: L.filter(x => x.k === 'news'), b: L.filter(x => x.k === 'blog'), pub: l === 'ar' ? R.pub.ar : R.pub.en, cov: R.pub.cov, by };
 };
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -26,13 +26,13 @@ export const fdt = (I: { l: Locale }, d: string, noY?: boolean) => { const [y, m
 const rmin = (I: Ins, w: number) => { const m = Math.max(1, Math.round(w / 200)); return I.ar ? `${m} ${m > 2 && m < 11 ? 'دقائق' : 'دقيقة'} قراءة` : `${m} min read`; };
 const isAr = (s: string) => /[؀-ۿ]/.test((s || '').slice(0, 200));
 export const dirA = (I: { ar: boolean }, s: string) => (!I.ar && isAr(s) ? ' dir="rtl" lang="ar"' : I.ar && !isAr(s) ? ' dir="ltr" lang="en"' : '');
-const T = (I: { ar: boolean }, en: string, ar: string) => (I.ar ? ar : en);
+const T = (I: { ar: boolean }, en: string, ar: string) => tx(en, ar, I.ar ? 'ar' : 'en');
 const post = (I: Ins, s: string) => `/${I.l}/post/${s}`;
 const docOnly = (x: Item) => !!x.pdf && !x.h.replace(/<[^>]+>/g, '').trim().replace(/Financial Statement 2023\.pdf|Download PDF/g, '').trim();
 const iHref = (I: Ins, x: Item) => (docOnly(x) ? x.pdf! : post(I, x.s));
 const iExt = (I: Ins, x: Item) => (/^http|\.pdf$/.test(iHref(I, x)) ? ' target="_blank" rel="noopener"' : '');
-const IM = (p: string) => '/' + (IM_[p]?.[0] || p);
-const BIG = (p: string) => '/' + (IM_[p]?.[1] || IM_[p]?.[0] || p);
+const IM = (p: string) => (isCdn(p) ? p.replace('w=3200', 'w=900') : abs(IM_[p]?.[0] || p));
+const BIG = (p: string) => abs(IM_[p]?.[1] || IM_[p]?.[0] || p);
 const thumb = (x: Item) => (x.i ? `<img src="${IM(x.i)}" alt="" loading="lazy">` : `<span class="nim">DAO</span>`);
 /* blog cards fill a 5:4 box from the large file; a square cover carries its title at the top, so it is cut at the bottom only */
 const TOP = new Set(['img/ins/dsc-2913-01-jpg-medium-2390.webp']);

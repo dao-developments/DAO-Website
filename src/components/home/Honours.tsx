@@ -2,6 +2,7 @@
    The building behind each honour on the left with a feathered edge and its credit; on the right the year rolls in whole
    digits from honour to honour, and the honour's words rise in line by line. Scroll-driven only, no auto-play.
    Server-rendered markup; all motion lives in HonoursMotion (one useGSAP scope). */
+import { tx } from '@/lib/cms';
 import { t, type Locale } from '@/lib/i18n';
 import type { Home } from '@/lib/content';
 import Html from '@/components/ui/Html';
@@ -11,9 +12,10 @@ import Chevron from '@/components/ui/Chevron';
 import HonoursMotion from './HonoursMotion';
 import CreditLink from '@/components/ui/CreditLink';
 import s from './Honours.module.css';
+import { cdnSize } from '@/lib/cms/photo';
 import SZ from '../../../content/hon-sizes.json';
 
-const hs = (src: string) => (SZ as Record<string, number[]>)[src.replace(/^\//, '')];
+const hs = (src: string) => cdnSize(src) ?? (SZ as Record<string, number[]>)[src.replace(/^\//, '')];
 
 const pad = (n: number) => String(n).padStart(2, '0');
 /* the honour's name in lines of about 15 letters, whole words only (as the prototype) */
@@ -80,7 +82,7 @@ export default function Honours({ c, l }: { c: Home['honours']; l: Locale }) {
           <div className={s.pr}><i data-pr /></div>
         </div>
         {/* the full list (the old site's Awards & Recognition page), 16 Dec 2026 */}
-        <Link href={`/${l}/awards`} prefetch={false} className={s.all}>{l === 'ar' ? 'جميع الجوائز' : 'View all awards'}<Chevron /></Link>
+        <Link href={`/${l}/awards`} prefetch={false} className={s.all}>{tx('View all awards', 'جميع الجوائز', l)}<Chevron /></Link>
       </div>
     </HonoursMotion>
   );

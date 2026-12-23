@@ -1,6 +1,8 @@
 /* 2. Rasem Badran: a copy of the prototype's #rb (reference/index.html, app.js "2. Rasem Badran").
    The Grand Mosque used to rise in his place; since 20 Dec (client) it is its own section before Honours (GrandMosque.tsx).
    Server-rendered markup; all motion lives in RasemMotion (one useGSAP scope). */
+import { tx } from '@/lib/cms';
+import { sized } from '@/lib/cms/photo';
 import { t, type Locale } from '@/lib/i18n';
 import type { Home } from '@/lib/content';
 import Link from 'next/link';
@@ -11,7 +13,7 @@ import s from './Rasem.module.css';
 export default function Rasem({ r, l }: { r: Home['rasem']; l: Locale }) {
   const lines = t(r.name, l).split(/<br\s*\/?>/i);
   return (
-    <RasemMotion className={s.rb} id="rasem" label={l === 'ar' ? 'د. راسم بدران' : 'Dr. Rasem Badran'}>
+    <RasemMotion className={s.rb} id="rasem" label={tx('Dr. Rasem Badran', 'د. راسم بدران', l)}>
       <div className={s.dk} data-rb-dk aria-hidden />
       {/* the Grand Mosque drawn as a sketch behind him; RasemMotion loads /img/gm-hq.svg into it */}
       <div className={s.sk} data-sk aria-hidden />
@@ -22,9 +24,9 @@ export default function Rasem({ r, l }: { r: Home['rasem']; l: Locale }) {
         <div className={s.fr}>
           <div className={s.clip} data-ph-clip>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${r.portrait}-900.webp`} srcSet={[600, 900, 1125].map(w => `${r.portrait}-${w}.webp ${w}w`).join(', ')}
+            <img src={sized(r.portrait, 900)} srcSet={[600, 900, 1125].map(w => `${sized(r.portrait, w)} ${w}w`).join(', ')}
               sizes="(max-width: 900px) 56vh, 88vh" width={1125} height={1130} loading="lazy" decoding="async"
-              alt={l === 'ar' ? 'د. راسم بدران' : 'Dr. Rasem Badran'} className={s.phImg} data-ph-img />
+              alt={tx('Dr. Rasem Badran', 'د. راسم بدران', l)} className={s.phImg} data-ph-img />
           </div>
         </div>
       </div>

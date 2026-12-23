@@ -1,6 +1,6 @@
 /* Search engine helpers: the site's address, each page's canonical and language links, and structured data. */
 import type { Locale } from './i18n';
-import SEO from '../../content/seo.json';
+import { cms, tx } from './cms';
 
 export const SITE = 'https://www.dao-badran.com';
 
@@ -11,15 +11,14 @@ export const alt = (l: Locale, path: string, only?: Locale) => ({
 });
 
 type Meta = { title?: string; description?: string };
-const PAGES = SEO.pages as Record<string, Partial<Record<Locale, Meta>>>;
 /** the old site's search title and description for a page (content/seo.json), where it had one in this language */
 export const pageMeta = (l: Locale, path: string) => {
-  const e = PAGES[path]?.[l];
+  const e = (cms().seo.pages as Record<string, Partial<Record<Locale, Meta>>>)[path]?.[l];
   return e ? { ...(e.title ? { title: { absolute: e.title } } : {}), ...(e.description ? { description: e.description } : {}) } : {};
 };
 /** the old site's description for a post or (English) project */
-export const postDesc = (slug: string) => (SEO.posts as Record<string, string>)[slug];
-export const workDesc = (l: Locale, slug: string) => (l === 'en' ? (SEO.work as Record<string, string>)[slug] : undefined);
+export const postDesc = (slug: string) => (cms().seo.posts as Record<string, string>)[slug];
+export const workDesc = (l: Locale, slug: string) => (l === 'en' ? (cms().seo.work as Record<string, string>)[slug] : undefined);
 
 /* ---- structured data (schema.org), carried over from the old site's Yoast markup (Rich Results test, 16 Dec 2026)
    with the address, phone and opening hours Google flagged as missing ---- */
@@ -49,7 +48,7 @@ export const orgLD = (l: Locale) => ({
   '@graph': [
     { '@type': ['Organization', 'ProfessionalService'], '@id': ORG, name: 'Dar Al Omran - Rasem Badran', alternateName: ['DAO-Badran', 'دار العمران - راسم بدران'],
       legalName: 'Dar Al Omran - Rasem Badran', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/img/logo-g-en.png`, width: 547, height: 220 },
-      image: `${SITE}/img/logo-g-en.png`, description: l === 'ar' ? 'دار العمران: عمارة وهندسة وتخطيط منذ 1979.' : 'Dar Al Omran - Rasem Badran (DAO-Badran) is a group of multidisciplinary cities, buildings and infrastructure consultants.',
+      image: `${SITE}/img/logo-g-en.png`, description: tx('Dar Al Omran - Rasem Badran (DAO-Badran) is a group of multidisciplinary cities, buildings and infrastructure consultants.', 'دار العمران: عمارة وهندسة وتخطيط منذ 1979.', l),
       foundingDate: '1979', founder: { '@type': 'Person', name: 'Rasem Badran', url: `${SITE}/en/rasem-badran`, sameAs: ['https://en.wikipedia.org/wiki/Rasem_Badran', 'https://www.archnet.org/authorities/80'] },
       knowsAbout: ['Architecture', 'Urban Design', 'Urban Planning', 'Islamic Architecture', 'Landscape Architecture', 'Civil Engineering', 'Construction Supervision', 'Cultural Architecture', 'Office Design', 'Interior Design'],
       areaServed: [...['Saudi Arabia', 'Jordan', 'Iraq', 'United Arab Emirates'].map(name => ({ '@type': 'Country', name })), { '@type': 'Place', name: 'MENA Region' }],

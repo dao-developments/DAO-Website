@@ -8,6 +8,7 @@ import { gsap } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
 import { useLenis } from '@/components/motion/SmoothScroll';
 import { whenShown } from '@/components/motion/pageShown';
+import { abs } from '@/lib/cms/photo';
 import type { Person } from './PeopleMarkup';
 
 export default function PeopleMotion({ className, people, children }: { className: string; people: Person[]; children: ReactNode }) {
@@ -24,11 +25,11 @@ export default function PeopleMotion({ className, people, children }: { classNam
 
     /* the header wall: twelve faces, shuffled, one changing every few seconds */
     const pool = people.filter(p => p.g !== 'F' && !p.ph).sort(() => Math.random() - .5), N = 12, M = one('#peMos');
-    M.innerHTML = pool.slice(0, N).map(p => `<span class="t"><img src="/${p.img}" alt=""></span>`).join('');
+    M.innerHTML = pool.slice(0, N).map(p => `<span class="t"><img src="${abs(p.img)}" alt=""></span>`).join('');
     const ts = Array.from(M.querySelectorAll<HTMLElement>('.t'));
     let nx = N;
     const swap = () => { if (pool.length <= N) return; const t = ts[Math.floor(Math.random() * N)], old = t.querySelector('img')!, p = pool[nx++ % pool.length];
-      const im = new Image(); im.src = '/' + p.img; im.alt = ''; im.style.clipPath = 'inset(0 0 100% 0)'; t.appendChild(im);
+      const im = new Image(); im.src = abs(p.img); im.alt = ''; im.style.clipPath = 'inset(0 0 100% 0)'; t.appendChild(im);
       gsap.to(im, { clipPath: 'inset(0 0 0% 0)', duration: 1.1, ease: 'expo.inOut', onComplete: () => old.remove() }); };
 
     const mm = gsap.matchMedia();
@@ -48,7 +49,7 @@ export default function PeopleMotion({ className, people, children }: { classNam
     const OV = one('#pvOv'), img = one<HTMLImageElement>('#pvImg'), GRP = JSON.parse(one('#pvGrp').dataset.grp!);
     const vis = q('#ppWall .pk').map(b => +(b as HTMLElement).dataset.i!);
     let at = 0, on = false;
-    const fill = (i: number) => { const p = people[i]; at = vis.indexOf(i); img.src = '/' + p.img; img.alt = p.n; one('#pvNm').textContent = p.n; one('#pvTt').textContent = p.t;
+    const fill = (i: number) => { const p = people[i]; at = vis.indexOf(i); img.src = abs(p.img); img.alt = p.n; one('#pvNm').textContent = p.n; one('#pvTt').textContent = p.t;
       one('#pvSt').textContent = p.sl; one('#pvGrp').textContent = GRP[p.g]; one('#pvIdx').textContent = `${pad(at + 1)} / ${pad(vis.length)}`; };
     const open = (i: number) => { fill(i); lenisRef.current?.stop(); on = true; OV.setAttribute('aria-hidden', 'false');
       if (reduce) { gsap.set(OV, { visibility: 'visible', clipPath: 'inset(0% 0% 0% 0%)' }); return; }

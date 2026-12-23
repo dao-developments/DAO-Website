@@ -1,4 +1,5 @@
 /* Our work: the projects explorer (prototype view "projects"). */
+import { loadCms, tx } from '@/lib/cms';
 import { alt, pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { isLocale, type Locale } from '@/lib/i18n';
@@ -11,11 +12,13 @@ import base from '@/components/pages/Base.module.css';
 import s from '@/components/pages/work/Work.module.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  await loadCms();
   const { locale } = await params;
-  return { title: locale === 'ar' ? 'المشاريع' : 'Projects', alternates: alt(locale as Locale, '/work'), ...pageMeta(locale as Locale, '/work') };
+  return { title: tx('Projects', 'المشاريع', locale as Locale), alternates: alt(locale as Locale, '/work'), ...pageMeta(locale as Locale, '/work') };
 }
 
 export default async function WorkPage({ params }: { params: Promise<{ locale: string }> }) {
+  await loadCms();
   const { locale } = await params;
   const l = (isLocale(locale) ? locale : 'en') as Locale, d = workData(l);
   return (

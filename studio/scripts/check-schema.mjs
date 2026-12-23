@@ -1,0 +1,7 @@
+/* every field in the import must exist in the forms, with a matching type */
+import fs from 'fs'; import { createSchema } from 'sanity'; import { schemaTypes } from '../schema/index.js';
+const S = createSchema({ name: 'default', types: schemaTypes }); let bad = new Map(); const no = (p, w) => bad.set(p + ' ' + w, 1);
+const probs = (S._validation || []).flatMap(g => g.problems.map(p => `${p.severity} ${g.path.map(x => x.name || x.kind || x).join('/')}: ${p.message}`)); console.log('schema problems', probs.length, probs.slice(0, 8));
+const walk = (v, t, p) => { if (t.jsonType === 'array') { if (!Array.isArray(v)) return no(p, 'not a list'); for (const x of v) { const q = t.of.find(o => o.name === (x?._type ?? null)) || (typeof x === 'object' ? null : t.of.find(o => o.jsonType === typeof x)); q ? walk(x, q, p + '[]') : no(p + '[]', 'no form for ' + (x?._type ?? typeof x)); } }
+  else if (t.jsonType === 'object') { for (const k in v) { if (k[0] === '_') continue; const d = t.fields.find(o => o.name === k); d ? walk(v[k], d.type, p + '.' + k) : no(p + '.' + k, 'no field'); } } else if (t.jsonType !== typeof v) no(p, `${typeof v} in a ${t.jsonType} field`); };
+const docs = fs.readFileSync('import-preview.ndjson', 'utf8').split('\n').map(JSON.parse); docs.forEach(d => walk(d, S.get(d._type), d._type)); console.log(docs.length, 'documents checked; mismatches', bad.size, [...bad.keys()].slice(0, 20)); process.exit(bad.size || probs.some(p => p.startsWith('error')) ? 1 : 0);

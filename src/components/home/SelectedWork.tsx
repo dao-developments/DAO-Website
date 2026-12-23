@@ -1,6 +1,7 @@
 /* 6. Selected work, "Drawn -> Built": a copy of the prototype's #sel (reference/index.html, app.js "5. places that endure").
    For each project the pen sketch draws itself on the warm ground, then the photograph comes up through the drawing.
    Server-rendered markup; all motion lives in SelectedWorkMotion (one useGSAP scope), which also loads the sketches. */
+import { tx } from '@/lib/cms';
 import { t, type Locale } from '@/lib/i18n';
 import type { Home } from '@/lib/content';
 import Html from '@/components/ui/Html';
@@ -38,16 +39,16 @@ export default function SelectedWork({ c, l }: { c: Home['selectedWork']; l: Loc
               <span className={s.pl}>{t(p.place, l)} · {p.years}</span>
               <h3>{t(p.name, l)}</h3>
               <p>{t(p.body, l)}</p>
-              <span className={s.v}>{l === 'ar' ? 'عرض المشروع' : 'View project'}</span>
+              <span className={s.v}>{tx('View project', 'عرض المشروع', l)}</span>
             </a>
           ))}
         </div>
       </div>
       <div className={s.wk} data-in>
         {/* phones: the previous and next project (with a swipe); hidden on larger screens, where the scroll moves through them */}
-        <button type="button" className={s.pv} data-prev aria-label={l === 'ar' ? 'المشروع السابق' : 'Previous project'}><Chevron dir="back" /></button>
+        <button type="button" className={s.pv} data-prev aria-label={tx('Previous project', 'المشروع السابق', l)}><Chevron dir="back" /></button>
         <b data-n aria-hidden>01</b><i aria-hidden><s data-bar /></i><span aria-hidden>{pad(n)}</span>
-        <button type="button" className={s.pv} data-next aria-label={l === 'ar' ? 'المشروع التالي' : 'Next project'}><Chevron /></button>
+        <button type="button" className={s.pv} data-next aria-label={tx('Next project', 'المشروع التالي', l)}><Chevron /></button>
       </div>
       <div className={s.pp} data-pp aria-hidden />
     </SelectedWorkMotion>

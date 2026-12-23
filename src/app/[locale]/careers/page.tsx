@@ -1,4 +1,5 @@
 /* Careers (prototype view "careers"). */
+import { loadCms, tx } from '@/lib/cms';
 import { alt, pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { isLocale, type Locale } from '@/lib/i18n';
@@ -11,11 +12,13 @@ import base from '@/components/pages/Base.module.css';
 import s from '@/components/pages/insights/Insights.module.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  await loadCms();
   const { locale } = await params;
-  return { title: locale === 'ar' ? 'الوظائف' : 'Careers', alternates: alt(locale as Locale, '/careers'), ...pageMeta(locale as Locale, '/careers') };
+  return { title: tx('Careers', 'الوظائف', locale as Locale), alternates: alt(locale as Locale, '/careers'), ...pageMeta(locale as Locale, '/careers') };
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  await loadCms();
   const { locale } = await params;
   const l = (isLocale(locale) ? locale : 'en') as Locale, I = { l, ar: l === 'ar' };
   const r = careersHTML(I);

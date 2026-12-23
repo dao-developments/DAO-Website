@@ -2,6 +2,7 @@
 /* Client half of FocusImage: sets object-position from the focal point, and again whenever the box changes size. */
 import Image, { type ImageProps } from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { isCdn, sized } from '@/lib/cms/photo';
 import { coverPosition, type Focus } from '@/lib/cover';
 
 /* widths: the photo was made once, at these widths, as <src without .webp>-<width>.webp (WebP q90 straight from the
@@ -20,6 +21,6 @@ export default function FocusFit({ src, style, alt, sizes = '100vw', focus: f, w
     return () => ro.disconnect();
   }, [src]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const loader = widths ? ({ width }: { width: number }) => `${src.replace(/\.webp$/, '')}-${widths.find(w => w >= width) ?? widths[widths.length - 1]}.webp` : undefined;
-  return <Image ref={ref} src={src} alt={alt} fill sizes={sizes} loader={loader} style={{ objectFit: 'cover', objectPosition: pos, ...style }} {...rest} />;
+  const loader = isCdn(src) ? ({ width }: { width: number }) => sized(src, width) : widths ? ({ width }: { width: number }) => `${src.replace(/\.webp$/, '')}-${widths.find(w => w >= width) ?? widths[widths.length - 1]}.webp` : undefined;
+  return <Image ref={ref} src={src} alt={alt} fill sizes={sizes} loader={loader} style={{ objectFit: 'cover', objectPosition: pos, ...style }} {...rest} {...(isCdn(src) ? { unoptimized: false } : {})} />;
 }

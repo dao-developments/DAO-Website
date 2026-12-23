@@ -5,6 +5,7 @@
    - one pin of .9 screens: the drawing finishes, then the page rests
    - his page dims into the ground and lifts 40 px as Our Expertise arrives
    Until 20 Dec the Grand Mosque rose in his place inside this pin; it is now its own section (GrandMosqueMotion). */
+import { now } from '@/lib/cms/client';
 import { useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
@@ -23,7 +24,7 @@ export default function RasemMotion({ className, id, label, children }: { classN
     const io = new IntersectionObserver(es => {
       if (!es.some(e => e.isIntersecting) || matchMedia(PHONE).matches) return; /* phones do not show the sketch */
       io.disconnect();
-      fetch('/img/gm-hq.svg').then(r => r.text()).then(svg => { if (!el.isConnected) return; sk.innerHTML = svg; drawn?.(); }).catch(() => {});
+      fetch(now().pics['/img/gm-hq.svg'] ?? '/img/gm-hq.svg').then(r => r.text()).then(svg => { if (!el.isConnected) return; sk.innerHTML = svg; drawn?.(); }).catch(() => {});
     }, { rootMargin: '200% 0px' });
     io.observe(el);
 

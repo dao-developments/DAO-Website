@@ -1,16 +1,17 @@
 /* Careers, job pages and contact, built as the prototype built them in the browser (reference/app.js
    "CONTACT + CAREERS"). Offices, wording and links from dao-badran.com/contact; jobs, wording and forms from
    dao-badran.com/careers and its job pages (content/careers.json). Forms open the visitor's email app, as the prototype did. */
-import RAW from '../../content/careers.json';
+import { cms, tx } from './cms';
 import type { Locale } from './i18n';
 import { fdt, DOC } from './insights';
 
 export type Job = { s: string; d: string; t: string; c?: string; city: string; co: string; h: string };
-export const JOBS = (RAW as unknown as { jobs: Job[] }).jobs;
-export const jobBy = (s: string) => JOBS.find(j => j.s === s);
+export const jobs = () => (cms().careers as unknown as { jobs: Job[] }).jobs;
+export const jobBy = (s: string) => jobs().find(j => j.s === s);
 
 type C = { l: Locale; ar: boolean };
-const T = (I: C, en: string, ar: string) => (I.ar ? ar : en);
+const T = (I: C, en: string, ar: string) => tx(en, ar, I.l);
+const one = (I: C, s: string) => tx(s, s, I.l);
 const jCity = (I: C, c: string) => T(I, c, ({ Amman: 'عمّان', Riyadh: 'الرياض', Jeddah: 'جدة' } as Record<string, string>)[c] || c);
 const jCo = (I: C, c: string) => T(I, c, ({ Jordan: 'الأردن', 'Saudi Arabia': 'المملكة العربية السعودية' } as Record<string, string>)[c] || c);
 export const jMail = (j: Job) => (j.city === 'Amman' ? 'dao-amman@dao-badran.com' : 'dao-saudia@daralomran.com.sa');
@@ -33,15 +34,15 @@ const genForm = (I: C) => `<form class="fm" novalidate>${fld('name', T(I, 'Full 
 export const genHTML = (I: C) => `<div class="jd-ap"><button class="x" type="button" aria-label="Close">×</button><h2>${T(I, 'Join the Family!', 'انضم إلى العائلة!')}</h2><p class="sub">${T(I, 'Submit your application for future opportunities', 'قدّم طلبك للفرص المستقبلية')}</p>${genForm(I)}</div>`;
 
 export const careersHTML = (I: C) => {
-  const L = JOBS, cities = [...new Set(L.map(j => j.city))];
+  const L = jobs(), cities = [...new Set(L.map(j => j.city))];
   const meta = `<b>${L.length}</b> ${T(I, 'open roles', 'وظيفة شاغرة')} · ${cities.map(c => jCity(I, c)).join(' · ')}`;
   const dl = I.ar ? ' dir="ltr"' : '';
   const body = `<div class="jb-bar"><nav class="in-yrs" id="jbF"><button class="on" data-c="">${T(I, 'All Location', 'جميع المواقع')}</button>${cities.map(c => `<button data-c="${c}">${jCity(I, c)} · ${L.filter(j => j.city === c).length}</button>`).join('')}</nav></div>
   <ul class="jb-l">${L.map(j => `<li data-c="${j.city}"><a href="/${I.l}/careers/${j.s}" dir="ltr"><div><h3>${j.t}</h3>${j.c ? `<span class="cd">${j.c}</span>` : ''}</div><span class="jlc">${jCity(I, j.city)}<small>${jCo(I, j.co)}</small></span><span class="dt">${fdt(I, j.d)}</span><span class="ar"></span></a></li>`).join('')}</ul>
-  <section class="jb-x"><div${dl}><div class="wb-lbl" style="color:rgba(245,240,233,.55);margin-bottom:28px">${T(I, 'Careers', 'الوظائف')}</div><h2>Can’t find a suitable <em>vacancy?</em></h2></div><div${dl}>
-    <p>DAO BADRAN operates across the Middle East with offices in Riyadh, Madinah, Jeddah, Amman, Beirut, and Baghdad. If you don’t see a current role that matches your profile, we still encourage you to share your details with us for future consideration. Our team will be in touch should a suitable opportunity arise.</p>
-    <button class="btn" type="button" id="jbGen">Submit your application for future opportunities<i></i></button></div></section>
-  <aside class="jb-fr">${DOC.replace('M6 2h8l4 4v16H6z', 'M12 2l9 4v6c0 5-3.8 9.4-9 10-5.2-.6-9-5-9-10V6z').replace('M14 2v4h4M9 12h6M9 15h6M9 18h4', 'M12 8v5M12 16v.5')}<div${dl}><h4>Stay alert to recruitment fraud:</h4><p>Please be aware that fraudulent job advertisements may circulate online, falsely claiming association with DAO BADRAN. Official communications from DAO BADRAN will always come from our official domain [@dao-badran.com or daralomran.com.sa]. We will never request sensitive financial information during the recruitment process.</p></div></aside>`;
+  <section class="jb-x"><div${dl}><div class="wb-lbl" style="color:rgba(245,240,233,.55);margin-bottom:28px">${T(I, 'Careers', 'الوظائف')}</div><h2>${one(I, 'Can’t find a suitable <em>vacancy?</em>')}</h2></div><div${dl}>
+    <p>${one(I, "DAO BADRAN operates across the Middle East with offices in Riyadh, Madinah, Jeddah, Amman, Beirut, and Baghdad. If you don’t see a current role that matches your profile, we still encourage you to share your details with us for future consideration. Our team will be in touch should a suitable opportunity arise.")}</p>
+    <button class="btn" type="button" id="jbGen">${one(I, 'Submit your application for future opportunities')}<i></i></button></div></section>
+  <aside class="jb-fr">${DOC.replace('M6 2h8l4 4v16H6z', 'M12 2l9 4v6c0 5-3.8 9.4-9 10-5.2-.6-9-5-9-10V6z').replace('M14 2v4h4M9 12h6M9 15h6M9 18h4', 'M12 8v5M12 16v.5')}<div${dl}><h4>${one(I, 'Stay alert to recruitment fraud:')}</h4><p>${one(I, "Please be aware that fraudulent job advertisements may circulate online, falsely claiming association with DAO BADRAN. Official communications from DAO BADRAN will always come from our official domain [@dao-badran.com or daralomran.com.sa]. We will never request sensitive financial information during the recruitment process.")}</p></div></aside>`;
   return { meta, body };
 };
 
@@ -79,6 +80,6 @@ const SOC = [['YouTube', 'https://www.youtube.com/channel/UCfv9l3B1-o6wQOL8q9nKN
 const telH = (n: string) => 'tel:+' + n.replace(/\D/g, '');
 export const socHTML = () => SOC.map(s => `<a href="${s[1]}" target="_blank" rel="noopener" aria-label="${s[0]}" title="${s[0]}"><svg viewBox="0 0 24 24"><path d="${s[2]}"/></svg></a>`).join('');
 export const officesHTML = (I: C) => OFFC.map(o => `<div class="ct-o"><h2>${T(I, o.c[0], o.c[1])}</h2><div class="co">${T(I, o.co[0], o.co[1])}</div><p class="ad">${T(I, o.a[0], o.a[1])}</p>
-    <dl>${o.t.map(t => `<dt>${T(I, t[0], t[1])}</dt><dd><a href="${telH(t[2])}" dir="ltr">${t[2]}</a></dd>`).join('')}</dl>
-    <a class="mail" href="mailto:${o.e}">${o.e}</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.q)}${o.pid ? '&query_place_id=' + o.pid : ''}" target="_blank" rel="noopener">${T(I, 'View on map', 'عرض على الخريطة')} <i class="chv"></i></a></div>`).join('');
+    <dl>${o.t.map(t => `<dt>${T(I, t[0], t[1])}</dt><dd><a href="${telH(one(I, t[2]))}" dir="ltr">${one(I, t[2])}</a></dd>`).join('')}</dl>
+    <a class="mail" href="mailto:${one(I, o.e)}">${one(I, o.e)}</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.q)}${o.pid ? '&query_place_id=' + o.pid : ''}" target="_blank" rel="noopener">${T(I, 'View on map', 'عرض على الخريطة')} <i class="chv"></i></a></div>`).join('');
 export const officeOptions = (I: C) => ([[T(I, 'Amman', 'عمان'), 1], [T(I, 'Riyadh', 'الرياض'), 0], [T(I, 'Baghdad', 'بغداد'), 2]] as [string, number][]);

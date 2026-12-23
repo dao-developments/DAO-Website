@@ -7,6 +7,7 @@
    - Careers: locations filter the roles; the general application opens over the page
    - Contact: the Riyadh office sketch draws itself
    - forms check the required fields, then open the visitor's email app with the message ready, as the prototype did */
+import { cw } from '@/lib/cms/client';
 import { useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
@@ -41,7 +42,7 @@ export default function InsightsMotion({ className, kind, ar, jobMail, children 
     const el = root.current!;
     const all = <E extends Element = HTMLElement>(s: string) => Array.from(el.querySelectorAll<E>(s));
     const one = <E extends Element = HTMLElement>(s: string) => el.querySelector<E>(s);
-    const T = (en: string, a: string) => (ar ? a : en);
+    const T = (en: string, a: string) => cw(en, a, ar ? 'ar' : 'en');
     const offs: (() => void)[] = [];
     const on = (t: EventTarget, ev: string, f: EventListener) => { t.addEventListener(ev, f); offs.push(() => t.removeEventListener(ev, f)); };
     const sent = (f: HTMLFormElement) => { f.querySelector('.fn')!.textContent = T('Your email app will open with your application ready. Please attach your CV and cover letter before sending.', 'سيفتح تطبيق البريد لديك وطلبك جاهز. يرجى إرفاق السيرة الذاتية ورسالة التقديم قبل الإرسال.'); };

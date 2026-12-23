@@ -7,6 +7,7 @@
      0.2 s after the pointer leaves. Keyboard: focus opens it, Esc closes it. Touch: the first tap opens it.
    - phones: a Menu button opens the full-screen menu (Menu.tsx)
    Scroll state is written straight to the element's classes: no React render per scroll frame. */
+import { useCms } from '@/lib/cms/client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -33,6 +34,7 @@ export default function Header({ locale }: { locale: Locale }) {
   const pathname = usePathname() || `/${locale}`;
   const rest = pathname.replace(/^\/(en|ar)(\/|$)/, '');
   const isHome = rest === '';
+  const { cw, cpic } = useCms(locale);
   const act = activeOf(rest);
   const lenis = useLenis();
   const ref = useRef<HTMLElement>(null);
@@ -96,15 +98,15 @@ export default function Header({ locale }: { locale: Locale }) {
   return (
     <>
       <header ref={ref} id="nav" className={`${s.nav} ${isHome ? s.w : ''}`}>
-        <Link href={href('')} prefetch={false} className={s.logo} aria-label={locale === 'ar' ? 'دار العمران · راسم بدران' : 'Dar Al Omran · Rasem Badran'}>
-          <Image className={s.l1} src={`/img/logo-g-${locale}.png`} alt="" width={locale === 'ar' ? 535 : 547} height={220} sizes="140px" priority={!isHome} />
-          <Image className={s.l2} src={`/img/logo-w-${locale}.png`} alt="" width={locale === 'ar' ? 535 : 547} height={220} sizes="140px" priority={isHome} />
+        <Link href={href('')} prefetch={false} className={s.logo} aria-label={cw('Dar Al Omran · Rasem Badran', 'دار العمران · راسم بدران')}>
+          <Image className={s.l1} src={cpic(`/img/logo-g-${locale}.png`)} alt="" width={locale === 'ar' ? 535 : 547} height={220} sizes="140px" priority={!isHome} />
+          <Image className={s.l2} src={cpic(`/img/logo-w-${locale}.png`)} alt="" width={locale === 'ar' ? 535 : 547} height={220} sizes="140px" priority={isHome} />
         </Link>
-        <nav className={s.r} aria-label={locale === 'ar' ? 'الرئيسية' : 'Main'}>
+        <nav className={s.r} aria-label={cw('Main', 'الرئيسية')}>
           {NAV.map(n => {
             const on = act.key === n.key ? s.on : '';
-            if (!isGroup(n)) return <Link key={n.key} href={href(n.path)} className={`${s.top} ${on}`} prefetch={false}>{n.label[locale]}</Link>;
-            if (n.tabs.length < 2) return <div key={n.key} className={`${s.nd} ${s.solo}`}><Link href={href(n.path)} className={on} prefetch={false}>{n.label[locale]}</Link></div>;
+            if (!isGroup(n)) return <Link key={n.key} href={href(n.path)} className={`${s.top} ${on}`} prefetch={false}>{cw(n.label.en, n.label.ar)}</Link>;
+            if (n.tabs.length < 2) return <div key={n.key} className={`${s.nd} ${s.solo}`}><Link href={href(n.path)} className={on} prefetch={false}>{cw(n.label.en, n.label.ar)}</Link></div>;
             const isOpen = open === n.key;
             return (
               <div key={n.key} data-dd={n.key} className={`${s.nd} ${isOpen ? s.open : ''}`}
@@ -117,22 +119,22 @@ export default function Header({ locale }: { locale: Locale }) {
                   onClick={e => {
                     /* on a touch screen the first tap opens the list, the second follows the link */
                     if ((e.currentTarget as HTMLElement).dataset.pt === 'touch' && !isOpen) { e.preventDefault(); show(n.key); }
-                  }}>{n.label[locale]}</Link>
+                  }}>{cw(n.label.en, n.label.ar)}</Link>
                 <div className={s.dd}>
                   <div className={s.ddIn}>
                     {n.tabs.map(t => (
                       <Link key={t.path} href={href(t.path)} prefetch={false} className={act.tab === t.path ? s.on : ''}
                         tabIndex={isOpen ? 0 : -1}
-                        onClick={e => { close(); (e.currentTarget as HTMLElement).blur(); }}>{t.label[locale]}</Link>
+                        onClick={e => { close(); (e.currentTarget as HTMLElement).blur(); }}>{cw(t.label.en, t.label.ar)}</Link>
                     ))}
                   </div>
                 </div>
               </div>
             );
           })}
-          <Link href={langHref} prefetch={false} className={s.ar} hrefLang={other(locale)} title={locale === 'ar' ? 'English' : 'العربية'}>{locale === 'ar' ? 'EN' : 'ع'}</Link>
+          <Link href={langHref} prefetch={false} className={s.ar} hrefLang={other(locale)} title={cw('العربية', 'English')}>{cw('ع', 'EN')}</Link>
           <button type="button" className={s.mbtn} onClick={() => setMenu(true)} aria-expanded={menu} aria-controls="site-menu">
-            <span>{locale === 'ar' ? 'القائمة' : 'Menu'}</span><span className={s.bars}><i /><i /></span>
+            <span>{cw('Menu', 'القائمة')}</span><span className={s.bars}><i /><i /></span>
           </button>
         </nav>
       </header>

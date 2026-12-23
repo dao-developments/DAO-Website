@@ -1,3 +1,8 @@
+import { draftMode } from 'next/headers';
+import PreviewBar from '@/components/site/PreviewBar';
+import CmsWords from '@/components/site/CmsWords';
+import { browserWords } from '@/lib/cms/browser';
+import { loadCms } from '@/lib/cms';
 import { alt } from '@/lib/seo';
 import type { Locale } from '@/lib/i18n';
 import type { Metadata, Viewport } from 'next';
@@ -12,9 +17,10 @@ import OpticalEdge from '@/components/ui/OpticalEdge';
 import '@/styles/globals.css';
 
 export const generateStaticParams = () => locales.map(locale => ({ locale }));
-export const dynamicParams = false;
+/* a project, article or job added in the editor gets its page on the first visit, without a new build */
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  await loadCms();
   const { locale } = await params;
   const ar = locale === 'ar';
   return {
@@ -27,18 +33,22 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export const viewport: Viewport = { themeColor: '#231d14' };
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+  await loadCms();
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const changed = browserWords(locale), any = Object.keys(changed.words).length + Object.keys(changed.pics).length > 0;
   return (
     <html suppressHydrationWarning lang={locale} dir={dir(locale)} className={`${heading.variable} ${body.variable} ${arabic.variable}`}>
       <body>
+        {any && <script id="cms-words" type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify(changed).replace(/</g, '\\u003c') }} />}
         <Preloader />
         <SmoothScroll>
-          <Header locale={locale} />
+          <CmsWords value={changed}><Header locale={locale} /></CmsWords>
           {children}
           <Curtain />
           <OpticalEdge />
         </SmoothScroll>
+        {(await draftMode()).isEnabled && <PreviewBar />}
       </body>
     </html>
   );
