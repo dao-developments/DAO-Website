@@ -4,6 +4,7 @@
    ([data-open] on the layer, set by OfficesMotion). Wording as the prototype (content/strings.json, "#ft"). */
 import Image from 'next/image';
 import { t, type Locale } from '@/lib/i18n';
+import { faqLocales } from '@/lib/faq';
 import type { Home } from '@/lib/content';
 import Html from '@/components/ui/Html';
 import { Credit } from '@/components/ui/CreditLink';
@@ -43,7 +44,9 @@ export default function Footer({ c, l, compact }: { c: Home['footer']; l: Locale
             <a href={href('about')}>{T('Studio', 'من نحن')}</a> · <a href={href('work')}>{T('Projects', 'المشاريع')}</a><br />
             <a href={href('journal')}>{T('Journal', 'الأخبار')}</a> · <a href={href('careers')}>{T('Careers', 'الوظائف')}</a><br />
             {/* client, 17 Dec */}
-            <a href={href('publications')}>{T('Publications', 'المنشورات')}</a></div>
+            <a href={href('publications')}>{T('Publications', 'المنشورات')}</a> ·{' '}
+            {/* client, 24 Dec; the English page until the Arabic translation is approved (content/faq.json) */}
+            <a href={faqLocales.includes(l) ? href('faq') : '/en/faq'}>{T('FAQ', 'الأسئلة الشائعة')}</a></div>
         </div>
         <div className={s.bot}><span>{t(c.copyright, l)}</span><span>ISO 9001 · 14001 · 27001 · 45001 · ENR Top 225</span></div>
       </div>

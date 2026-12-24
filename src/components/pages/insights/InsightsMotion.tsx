@@ -14,7 +14,7 @@ import { useLenis } from '@/components/motion/SmoothScroll';
 import { whenShown } from '@/components/motion/pageShown';
 import { loadSketch } from '@/components/motion/sketch';
 
-export type Kind = 'journal' | 'awards' | 'blogs' | 'publications' | 'post' | 'careers' | 'job' | 'contact';
+export type Kind = 'journal' | 'awards' | 'blogs' | 'publications' | 'post' | 'careers' | 'job' | 'contact' | 'faq';
 type Mail = { to: string; subject: string; lines: string[] };
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -99,6 +99,17 @@ export default function InsightsMotion({ className, kind, ar, jobMail, children 
       /* a drag is not a click on the story */
       on(tr, 'click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } });
       on(window, 'resize', () => { tr.scrollLeft = sgn * idx() * w(); });
+    }
+
+    /* FAQ: opening an answer that names a project brings that project's photo beside it ("toggle" does not bubble, so
+       it is caught on the way down); the page's length changed, so the scroll triggers are measured again */
+    if (kind === 'faq') {
+      const onToggle = (e: Event) => {
+        const d = e.target as HTMLDetailsElement, p = d.open && d.dataset.p;
+        if (p) all('.fq-p figure').forEach(f => f.classList.toggle('on', f.dataset.k === p));
+        ScrollTrigger.refresh();
+      };
+      el.addEventListener('toggle', onToggle, true); offs.push(() => el.removeEventListener('toggle', onToggle, true));
     }
 
     /* the back button steps aside when the footer arrives */
