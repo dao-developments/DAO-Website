@@ -458,3 +458,42 @@
 .v :global(.ap-l .fn){color:#6b655d}
 .v :global(.ap-l .btn:hover){background:#2b2b2b;color:#fff}
 
+/* phones (24 Dec): labels were 8.6 to 10.5 px high; nothing on a phone is set below about 10 to 11 px, with tighter letter-spacing so the lines keep their length */
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  .v :global(.lb button),
+  .v :global(.lb-c),
+  .v :global(.wb-lbl),
+  .v :global(.ex-k),
+  .v :global(.pj-back),
+  .v :global(.in-meta),
+  .v :global(.d),
+  .v :global(.in-yrs button),
+  .v :global(.pdf),
+  .v :global(.in-bk .by),
+  .v :global(.rel small),
+  .v :global(.po-m),
+  .v :global(.po-doc small),
+  .v :global(.po-doc em),
+  .v :global(.po-src),
+  .v :global(.po-nx small),
+  .v :global(.po-bk),
+  .v :global(.in-sk figcaption),
+  .v :global(.ct-soc),
+  .v :global(.ct-o .co),
+  .v :global(.ct-o dt),
+  .v :global(.ct-o .map),
+  .v :global(.fl>span),
+  .v :global(.fa .btn),
+  .v :global(.jb-l .cd),
+  .v :global(.jb-l .jlc small),
+  .v :global(.jb-l .dt),
+  .v :global(.jd-tags span),
+  .v :global(.ct-sk figcaption),
+  .v :global(.aw-l small),
+  .v :global(.in-car-nav .hint),
+  .v :global(.jd-more) { font-size: .7rem; letter-spacing: .12em; }
+}
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) { /* phone numbers, email and map: finger-sized */
+  .v :global(.ct-o dd a) { display: inline-block; padding: 7px 0; margin: -7px 0; }
+  .v :global(.ct-o .map) { padding: 12px 0; }
+}

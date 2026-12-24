@@ -62,3 +62,15 @@
 .v :global(.btn i::after),
 .v :global(.btn i::before){display:none!important}
 .v :global(.lnk::after){right:22px}
+
+/* phones (24 Dec): the last block's margin fell through the end of the page and showed as a dark strip above the footer's
+   orange line (Expertise, Careers, posts); the page now holds its own margins. Fields are 16 px: below that an iPhone zooms
+   the whole page in when a field is tapped. */
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  .v { display: flow-root; }
+  .v :global(input), .v :global(select), .v :global(textarea) { font-size: 16px !important; }
+}
+/* a phone held sideways: the page's top space is measured in screen heights, so the logo sat on the page's label */
+@media (max-width: 1000px) and (max-height: 500px) {
+  .v :global(.wb-hero), .v :global(.ex-hero), .v :global(.in-hero), .v :global(.lp-hero), .v :global(.so-hero), .v :global(.pe-hero), .v :global(.pj-h.noimg) { padding-top: 104px !important; }
+}

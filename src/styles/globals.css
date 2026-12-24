@@ -25,3 +25,5 @@ html.lenis, html.lenis body { height: auto; }
 /* a project name in a photo credit links to its page, with no underline (client, 17 Dec; src/lib/projectLink.ts) */
 a.pjl { transition: color .3s; }
 a.pjl:hover, a.pjl:focus-visible { color: var(--c-orange); }
+/* phones: the small credit links answer to a finger-sized area around the words (nothing moves) */
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) { a.pjl { position: relative; } a.pjl::after { content: ''; position: absolute; inset: -14px -8px; } }

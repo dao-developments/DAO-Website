@@ -166,3 +166,18 @@
 :global(html[lang=ar]) .v :global(.sv-tx p){line-height:1.95}
 @media(max-width:900px){.v :global(.sv-p){width:100%;padding-inline:var(--pad)}.v :global(.sv-st){height:min(26vh,50vw)}.v :global(.ex-t .exb){min-height:7.4rem}.v :global(.ex-t .exic){height:44vw;max-height:190px}}
 .v :global(.sv-nav i){width:9px;height:9px}
+
+/* phones (24 Dec): labels were 8.6 to 10.5 px high; nothing on a phone is set below about 10 to 11 px, with tighter letter-spacing so the lines keep their length */
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  .v :global(.ex-list li span),
+  .v :global(.ex-det small),
+  .v :global(.ex-img .cap),
+  .v :global(.ex-media .cnt),
+  .v :global(.ex-img .cap small),
+  .v :global(.wb-lbl),
+  .v :global(.ex-k),
+  .v :global(.ex-hint),
+  .v :global(.ex-cta small),
+  .v :global(.exm),
+  .v :global(.sv-next small) { font-size: .7rem; letter-spacing: .12em; }
+}

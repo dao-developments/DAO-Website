@@ -55,7 +55,7 @@
 :global(html[lang='ar']) .lbl { text-transform: none; }
 
 /* --- phones and narrow tablets --- */
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-width: 1000px) and (max-height: 500px) {
   /* phones (client, 17 Dec: "text over his face"): his portrait takes the space above the words and fades into the
      ground; the words sit below his chin, never on him. One column: portrait, then the words, both in the flow. */
   .rb { display: flex; flex-direction: column; padding-top: 72px; }
@@ -73,9 +73,25 @@
 }
 
 /* --- phones (client, 17 Dec: simpler, no pinned scrolling): his page, then the Grand Mosque below it, as plain blocks --- */
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
   .rb { height: auto; padding-top: 72px; }
   .ph { flex: none; height: 46vh; height: 46svh; min-height: 0; }
   .in { padding-bottom: 8vh; }
   .sk { display: none; }
+}
+
+/* --- phones, second pass (client, 24 Dec: one section at a time): at least the full screen, his portrait taking what the words leave --- */
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  .rb { min-height: 100vh; min-height: 100svh; padding-top: 6svh; }
+  .ph { flex: 1 0 40svh; height: auto; max-height: 56svh; }
+  .in { padding-bottom: 7svh; }
+  .lbl { letter-spacing: .14em; }
+  .a { padding: 14px 0; }
+}
+/* a phone held sideways: his portrait beside the words */
+@media (min-width: 561px) and (max-width: 1000px) and (max-height: 500px) {
+  .rb { flex-direction: row-reverse; align-items: center; padding: 0; }
+  .ph, :global(html[dir='rtl']) .ph { flex: 0 0 40%; align-self: flex-end; height: 88svh; max-height: none; }
+  .in, :global(html[dir='rtl']) .in { flex: 1; padding: 6svh var(--pad); }
+  .name { font-size: 2.6rem; }
 }

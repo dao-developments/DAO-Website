@@ -6,3 +6,15 @@
 .v :global(.lp.rev .lp-pic){position:relative;top:0;padding:0 8vw}.v :global(.lp-fr),
 .v :global(.lp.rev .lp-fr){margin:0 auto}.v :global(.lp-cap),
 .v :global(.lp.rev .lp-cap){margin:22px auto 0}.v :global(.lp-f){grid-template-columns:1fr 1fr;row-gap:24px}.v :global(.lp-f div:nth-child(3)){padding-left:0;border-left:0}.v :global(.lp-ini){font-size:34vw}}.v :global(.ex-k){margin-top:22px;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#8a8278}.v :global(.gmi-t .wb-lbl){color:rgba(245,240,233,.55)}.v :global(.lp-idx i){width:6px!important;height:6px!important;background:none!important;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(-45deg)!important;flex:none;margin:0 2px;opacity:.85;transition:transform .5s var(--ease)!important}.v :global(.lp-idx:hover i){transform:translateX(4px) rotate(-45deg)!important}:global(html[dir=rtl]) .v :global(.lp-idx i){transform:rotate(135deg)!important}:global(html[dir=rtl]) .v :global(.lp-idx:hover i){transform:translateX(-4px) rotate(135deg)!important}.v :global(.lp-idx i::after){display:none!important}
+
+/* phones (24 Dec): labels were 8.6 to 10.5 px high; nothing on a phone is set below about 10 to 11 px, with tighter letter-spacing so the lines keep their length */
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  .v :global(.wb-lbl),
+  .v :global(.lp-sk figcaption),
+  .v :global(.lp-idx .n),
+  .v :global(.lp-idx .t small),
+  .v :global(.lp-cap),
+  .v :global(.lp-role),
+  .v :global(.lp-f dt),
+  .v :global(.ex-k) { font-size: .7rem; letter-spacing: .12em; }
+}

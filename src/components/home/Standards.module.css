@@ -25,11 +25,11 @@
 :global(html[lang='ar']) .lbl { font-size: .8rem; }
 :global(html[lang='ar']) .h h2 { line-height: 1.04; }
 
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-width: 1000px) and (max-height: 500px) {
   .wrap { width: auto; }
   .g { flex-wrap: wrap; justify-content: flex-start; row-gap: 30px; }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
   /* phones (client, 17 Dec: no text over the photos): the photo is a band at the top that fades into the ground;
      the words and badges sit below it on the ground, the credit at the foot of the photo */
   .iso { align-items: flex-start; }
@@ -43,4 +43,25 @@
 @media (prefers-reduced-motion: reduce) {
   .bgi { transform: none; }
   .b { transition: none; }
+}
+
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  /* phones, second pass (client, 24 Dec: one section at a time): the photo is taller, so words and badges fill the screen */
+  .iso { flex-direction: column; }
+  .bg { height: 40svh; }
+  .sh { background: linear-gradient(180deg, #231d14 0, rgba(35, 29, 20, .3) 9svh, rgba(35, 29, 20, .1) 24svh, #231d14 40svh, #231d14 100%); }
+  .in { padding-top: calc(40svh + 12px); }
+  .cr, :global(html[dir='rtl']) .cr { top: calc(40svh - 34px); }
+  .cr :global(.cr) { letter-spacing: .1em; }
+}
+@media (min-width: 561px) and (max-width: 1000px) and (max-height: 500px) {
+  .iso { align-items: center; justify-content: center; }
+  .bg, :global(html[dir='rtl']) .bg { height: auto; bottom: 0; right: 58%; }
+  :global(html[dir='rtl']) .bg { left: 58%; right: 0; }
+  .sh { background: linear-gradient(180deg, #231d14 0, rgba(35, 29, 20, 0) 12%, rgba(35, 29, 20, 0) 88%, #231d14 100%), linear-gradient(90deg, rgba(35, 29, 20, 0) 24%, #231d14 42%); }
+  :global(html[dir='rtl']) .sh { background: linear-gradient(180deg, #231d14 0, rgba(35, 29, 20, 0) 12%, rgba(35, 29, 20, 0) 88%, #231d14 100%), linear-gradient(270deg, rgba(35, 29, 20, 0) 24%, #231d14 42%); }
+  .in { padding: 8svh var(--pad); padding-inline-start: calc(42% + 28px); }
+  .g { row-gap: 16px; } .b img { height: 44px; }
+  .cr, :global(html[dir='rtl']) .cr { top: auto; bottom: 12px; left: var(--pad); right: auto; text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
+  :global(html[dir='rtl']) .cr { left: auto; right: var(--pad); }
 }

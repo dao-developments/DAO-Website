@@ -49,7 +49,7 @@
 :global(html[dir='rtl']) .gph figcaption { right: auto; left: var(--pad); }
 :global(html[dir='rtl']) .gf dd { text-align: right; }
 
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-width: 1000px) and (max-height: 500px) {
   /* no 3D walkthrough on phones (client, 17 Dec): the button is not offered, so its code never loads */
   .go { display: none; }
   .gmi { align-items: flex-start; }
@@ -69,9 +69,32 @@
   .ga { margin-top: 3vh; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
   .gm { height: auto; }
   .gmi { position: relative; inset: auto; min-height: 0; }
   .gw { padding-bottom: 8vh; }
   .skip { display: none; }
+}
+
+/* phones, second pass (client, 24 Dec: one section at a time): at least the full screen; the photo is taller and its top
+   comes out of the ground, so it never cuts hard against the section before; the facts at a readable size */
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  .gm, .gmi { min-height: 100vh; min-height: 100svh; }
+  .gph { height: 50svh; }
+  .gw { padding: calc(50svh + 14px) var(--pad) 6svh; }
+  .m { --gy: linear-gradient(180deg, transparent 0%, #000 14%, #000 74%, transparent 100%); }
+  .glbl { font-size: .7rem; letter-spacing: .16em; }
+  .gf dt { font-size: .68rem; letter-spacing: .1em; color: rgba(245, 240, 233, .62); }
+  .gf dd { font-size: 1.3rem; }
+  .gh { text-wrap: balance; }
+  .gph figcaption { font-size: .66rem; letter-spacing: .12em; }
+}
+@media (min-width: 561px) and (max-width: 1000px) and (max-height: 500px) {
+  .gmi { align-items: center; }
+  .gph, :global(html[dir='rtl']) .gph { height: auto; top: 0; bottom: 0; left: 0; right: 58%; }
+  :global(html[dir='rtl']) .gph { left: 58%; right: 0; }
+  .gw, :global(html[dir='rtl']) .gw { padding: 8svh var(--pad); padding-inline-start: calc(42% + 28px); }
+  .m, :global(html[dir='rtl']) .m { --gy: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); --gx: linear-gradient(90deg, #000 60%, transparent 100%); }
+  :global(html[dir='rtl']) .m { --gx: linear-gradient(270deg, #000 60%, transparent 100%); }
+  .gph figcaption, :global(html[dir='rtl']) .gph figcaption { left: var(--pad); right: var(--pad); text-align: start; }
 }
