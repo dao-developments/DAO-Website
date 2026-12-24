@@ -9,6 +9,7 @@ import Header from '@/components/site/Header';
 import Preloader from '@/components/site/Preloader';
 import Curtain from '@/components/site/Curtain';
 import OpticalEdge from '@/components/ui/OpticalEdge';
+import Analytics from '@/components/site/Analytics';
 import '@/styles/globals.css';
 
 export const generateStaticParams = () => locales.map(locale => ({ locale }));
@@ -39,6 +40,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <Curtain />
           <OpticalEdge />
         </SmoothScroll>
+        <Analytics locale={locale} />
       </body>
     </html>
   );
