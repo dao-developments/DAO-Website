@@ -1,7 +1,7 @@
 /* studio: copied from the prototype (reference/index.html) by scripts/proto-css.mjs; selectors matching /\.wb-/, scoped to .v.
    Values are the prototype's; edit by re-running the script or with care. */
 
-.v{background:var(--c-ivory);color:#2b2b2b}
+.v{background:var(--c-ivory)}
 .v :global(.wb-hero){min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:14vh var(--pad) 12vh;position:relative}
 .v :global(.wb-lbl){font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#8a8278;display:block}
 

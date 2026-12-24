@@ -46,7 +46,7 @@
 :global(html[dir=rtl]) .v :global(.pj-back i){transform:scaleX(-1)}
 .v :global(.pj-back){transition:opacity .45s,transform .45s var(--ease),background .4s,color .4s}
 .v :global(.pj-back.away){opacity:0;transform:translateY(12px);pointer-events:none}
-.v{background:var(--c-ivory);color:#2b2b2b}
+.v{background:var(--c-ivory);--page-ink:#2b2b2b}
 .v :global(.in-hero){padding:14vh var(--pad) 8vh}
 .v :global(.in-hero .so-h1){margin-top:4vh}
 .v :global(.in-meta){margin-top:5vh;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:#8a8278}

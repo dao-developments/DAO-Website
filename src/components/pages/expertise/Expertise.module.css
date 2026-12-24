@@ -55,7 +55,7 @@
 .v :global(.wb-lbl){font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#8a8278;display:block}
 
 :global(html[dir=rtl]) .v :global(.wb-lbl){transform-origin:100% 50%}
-.v{background:var(--c-ivory);color:#2b2b2b}
+.v{background:var(--c-ivory)}
 .v :global(.ex-hero){padding:14vh var(--pad) 8vh}
 .v :global(.ex-top){display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:end}
 .v :global(.ex-h1){font-size:clamp(3rem,8vw,8.6rem);line-height:.92;letter-spacing:-.02em;margin:4vh 0 0;color:#2b2b2b}
@@ -180,4 +180,9 @@
   .v :global(.ex-cta small),
   .v :global(.exm),
   .v :global(.sv-next small) { font-size: .7rem; letter-spacing: .12em; }
+}
+/* a phone held sideways: the drawing is sized by the screen's height, so it stays above its words */
+@media (max-width: 1000px) and (max-height: 500px) {
+  .v :global(.ex-t) { flex: 0 0 46vw !important; }
+  .v :global(.ex-t .exic) { height: 44svh !important; aspect-ratio: auto !important; flex: none; }
 }
