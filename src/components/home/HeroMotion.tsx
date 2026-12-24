@@ -56,7 +56,8 @@ export default function HeroMotion({ className, label, children }: { className: 
         .to(q('[data-next-in]'), { scale: 1.06, duration: HK - .98, ease: IO }, .98)
         .fromTo(q('[data-out-blur]'), { opacity: 0 }, { opacity: 1, duration: HK - .98, ease: IO }, .98)
         .fromTo(q('[data-out]'), { opacity: 0 }, { opacity: 1, duration: HK - .98, ease: IO }, .98);
-
+      /* narrowed to a phone: the timeline leaves its first frame's "hidden" on the statement, which there is a plain block */
+      return () => { q('[data-in]').forEach(e => { (e as HTMLElement).style.visibility = ''; }); };
     });
   }, { scope: root });
 

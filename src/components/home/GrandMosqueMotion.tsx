@@ -46,8 +46,8 @@ export default function GrandMosqueMotion({ className, id, label, children }: { 
     const mm = gsap.matchMedia();
     /* phones: no pin; a plain block that fades up once as it arrives */
     mm.add(PHONE_MOTION, () => {
-      [q('[data-gt]')[0], photo].forEach(t => t && gsap.fromTo(t, { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 1, ease: 'power2.out', scrollTrigger: { trigger: t, start: 'top 88%', once: true } }));
+      [q('[data-gt]')[0], photo].forEach(t => t && gsap.fromTo(t, { y: 24 },
+        { y: 0, duration: .8, ease: 'power2.out', scrollTrigger: { trigger: t, start: 'top 88%', once: true } }));
     });
     mm.add(FULL, () => {
       const pin = ScrollTrigger.create({ trigger: el, start: 'top top', end: '+=80%', pin: true });

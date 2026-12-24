@@ -422,3 +422,7 @@
   .v :global(.pc2 .im .k),
   .v :global(.pc2 .im .nw) { font-size: .64rem; letter-spacing: .08em; }
 }
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  /* Arabic sentences inside the English project block: the full stop at the sentence's own end */
+  :global(html[dir=rtl]) .v :global(.pj-ab p) { unicode-bidi: plaintext; text-align: left; }
+}

@@ -196,7 +196,7 @@
   .v :global(.in-lead){grid-template-columns:1fr}
   .v :global(.in-yr){grid-template-columns:1fr}
   .v :global(.in-yr .yr){position:static;padding:24px 0 6px}
-  .v :global(.in-l a){grid-template-columns:1fr 96px;gap:6px 18px}
+  .v :global(.in-l a){grid-template-columns:minmax(0,1fr) 96px;gap:6px 18px}
   .v :global(.in-l .d){grid-column:1/-1;padding:0}
   .v :global(.in-l .tx){grid-column:1;grid-row:2}
   .v :global(.in-l .th){grid-column:2;grid-row:2;align-self:start}
@@ -347,6 +347,7 @@
 .v :global(.jb-ov .x){position:absolute;top:16px;inset-inline-end:18px;color:var(--c-ivory);font-size:1.6rem;background:none;border:0;cursor:pointer}
 @media (max-width:900px){
   .v :global(.ct-of){grid-template-columns:1fr}
+  .v :global(.ct-o){padding-inline:0}
   .v :global(.ct-o+.ct-o){border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--c-ink-line)}
   .v :global(.ct-f),
 .v :global(.jb-x),
@@ -496,4 +497,9 @@
 @media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) { /* phone numbers, email and map: finger-sized */
   .v :global(.ct-o dd a) { display: inline-block; padding: 7px 0; margin: -7px 0; }
   .v :global(.ct-o .map) { padding: 12px 0; }
+}
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  /* Arabic: "Read more" opens the text below it, so its chevron points down as in English */
+  :global(html[dir=rtl]) .v :global(.jd-more .chv) { transform: rotate(45deg) !important; }
+  :global(html[dir=rtl]) .v :global(.jd-more[aria-expanded=true] .chv) { transform: rotate(-135deg) !important; }
 }
