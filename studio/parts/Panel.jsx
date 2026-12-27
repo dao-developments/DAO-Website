@@ -1,7 +1,7 @@
 /* The list beside the website: go to a page, add something new, open this page's settings, publish. */
-import { AddIcon, CheckmarkIcon, CogIcon, DocumentsIcon, EarthGlobeIcon, LaunchIcon, SearchIcon, SortIcon } from '@sanity/icons';
+import { AddIcon, CheckmarkIcon, CogIcon, DocumentsIcon, EarthGlobeIcon, ImagesIcon, LaunchIcon, SearchIcon, SortIcon } from '@sanity/icons';
 import { Badge, Box, Button, Card, Dialog, Flex, Grid, Menu, MenuButton, MenuItem, Radio, Checkbox, Spinner, Stack, Text, TextInput, useToast } from '@sanity/ui';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useClient, useSchema, useWorkspace, validateDocument, useCurrentUser } from 'sanity';
 import { usePresentationNavigate, usePresentationParams } from 'sanity/presentation';
 import { API, SITE, TYPES, leftBehind, openPreview, pageOf, plainId } from '../preview.js';
@@ -11,7 +11,7 @@ const PAGES = [['', 'Home', 'home'], ['about', 'Who we are', 'about'], ['school-
 const ORDER = { work: 'project', awards: 'award', people: 'person', about: 'client', publications: 'book' };
 const NAMES = { project: 'Project', award: 'Award', person: 'Person', post: 'Article', job: 'Job', book: 'Publication', client: 'Client', pageCopy: 'Page texts', page: 'Page settings', ordering: 'Order', faq: 'FAQ', company: 'Company details' };
 export const slugOf = t => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90);
-const titleOf = d => d.nameEn || d.titleEn || d.title || (d._type === 'ordering' ? 'Order of the list' : NAMES[d._type]);
+const titleOf = d => d.nameEn || d.titleEn || { home: 'Home page', services: 'Expertise page: services' }[d.title] || d.title || (d._type === 'ordering' ? 'Order of the list' : NAMES[d._type]);
 const path = p => { try { const u = new URL(p || '/en', SITE); return u.pathname.replace(/\/$/, ''); } catch { return '/en'; } };
 
 /** the unpublished changes, kept up to date */
@@ -56,9 +56,17 @@ export function Panel() {
   const at = path(params.preview), [, l = 'en', ...rest] = at.split('/'), here = rest.join('/'), ar = l === 'ar', [dir, slug] = rest;
   const [q, setQ] = useState(''), [all, setAll] = useState([]), [adding, setAdding] = useState(false), [ask, setAsk] = useState(false), [busy, setBusy] = useState(false), [drafts, loading] = useDrafts(client);
   const canEdit = !me?.roles?.length || me.roles.some(r => r.name !== 'viewer');
-  useEffect(() => { client.fetch('*[_type == "project" && defined(slug.current)]{_id, nameEn, nameAr, "s": slug.current}', {}, { perspective: 'drafts' }).then(setAll, () => {}); }, [client, drafts.length]);
+  useEffect(() => { client.fetch('*[_type == "project" && defined(slug.current)]{_id, nameEn, nameAr, layout, "s": slug.current}', {}, { perspective: 'drafts' }).then(setAll, () => {}); }, [client, drafts.length]);
   const open = useCallback((p, doc) => go(`/${l}${p ? '/' + p : ''}`, doc), [go, l]);
   const found = useMemo(() => { const t = q.trim().toLowerCase(); return t ? all.filter(p => `${p.nameEn} ${p.nameAr ?? ''}`.toLowerCase().includes(t)).slice(0, 12) : []; }, [q, all]);
+
+  /* the address of the open project, article or job was changed: the page beside follows it */
+  const was = useRef(null), mine = drafts.find(d => plainId(d._id) === params.id && d.slug?.current), now = mine && pageOf(mine._type, mine._id, mine);
+  useEffect(() => {
+    if (!now) return; const old = was.current; if (!old || old.id !== params.id) { was.current = { id: params.id, at: here }; if (here === now || !slug) return; }
+    if (here === now || was.current.at !== here) { was.current = { id: params.id, at: here }; return; }
+    const t = setTimeout(() => { was.current = { id: params.id, at: now }; go(`/${l}/${now}`); }, 1500); return () => clearTimeout(t);
+  }, [now, here, params.id, l, go, slug]);
 
   const settings = async () => {
     if (!slug) return open(here, here === 'faq' ? { type: 'faq', id: 'faq' } : { type: 'page', id: 'page-' + (here || 'home') });
@@ -86,6 +94,7 @@ export function Panel() {
     if (done) toast.push({ status: 'success', title: `${done} published. The website shows them within a minute.` });
     bad.forEach(b => toast.push({ status: 'warning', title: 'Not published yet', description: b, duration: 12000 }));
   };
+  const project = dir === 'work' && slug ? all.find(p => p.s === slug) : null, box = path => () => go(at, { type: 'project', id: plainId(project._id), path });
   const row = (on, text, click, k, extra) => <Button key={k ?? text} mode={on ? 'default' : 'bleed'} tone={on ? 'primary' : 'default'} justify="flex-start" padding={3} fontSize={1} text={text} onClick={click} {...extra} />;
   const head = t => <Box paddingTop={3} paddingX={2}><Text size={0} weight="semibold" muted style={{ textTransform: 'uppercase', letterSpacing: '.08em' }}>{t}</Text></Box>;
 
@@ -106,10 +115,14 @@ export function Panel() {
           {canEdit ? <Button tone="positive" icon={CheckmarkIcon} text="Publish all" padding={3} fontSize={1} onClick={() => setAsk(true)} data-testid="publish-all" /> : null}
         </Stack></Card> : loading ? <Flex justify="center"><Spinner muted /></Flex> : null}
 
+        {drafts.length === 0 && !loading && canEdit ? <Box padding={2}><Text size={1} muted>Click any text or photo on the website to change it. To follow the website’s own links instead, switch off Edit above the page.</Text></Box> : null}
+
         {head('This page')}
         <Stack space={1}>
           {here || !slug ? row(false, slug ? 'Address, Google and sharing' : 'Google and sharing', settings, 'set', { icon: CogIcon, 'data-testid': 'page-settings' }) : null}
-          {!here ? row(false, 'Move or hide sections', () => open('', { type: 'page', id: 'page-home', path: 'sections' }), 'sec', { icon: SortIcon }) : null}
+          {project ? row(false, 'Add, move or remove sections', box(project.layout === 'case' ? 'caseStudy.blocks' : ar ? 'sectionsAr' : 'sectionsEn'), 'secs', { icon: SortIcon, 'data-testid': 'page-sections' }) : null}
+          {project && project.layout !== 'case' ? row(false, 'Add, move or remove photos', box('photos'), 'phs', { icon: ImagesIcon, 'data-testid': 'page-photos' }) : null}
+          {!here ? row(false, 'Move or hide sections', () => open('', { type: 'page', id: 'page-home', path: 'sections' }), 'sec', { icon: SortIcon, 'data-testid': 'page-sections' }) : null}
           {ORDER[here] ? row(false, here === 'about' ? 'Change the order of clients' : 'Change the order', () => open(here, { type: 'ordering', id: 'order-' + ORDER[here] }), 'ord', { icon: SortIcon }) : null}
           {row(false, 'Open with motion in a new tab', () => openPreview(client, at), 'prev', { icon: LaunchIcon })}
         </Stack>

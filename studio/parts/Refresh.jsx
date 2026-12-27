@@ -4,6 +4,9 @@ import { useEffect } from 'react';
 import { useClient } from 'sanity';
 import { API, SITE, TYPES } from '../preview.js';
 
+/* Sanity's own buttons that an editor of this website does not need (the list beside the page does the same in plain words) */
+const HIDE = '[data-testid="new-document-button"],[data-testid="button-resources-menu"],[data-ui="ReleasesNav"],[data-testid="document-perspective-list"]{display:none!important}';
+
 export function Refresh(props) {
   const client = useClient(API);
   useEffect(() => {
@@ -11,5 +14,5 @@ export function Refresh(props) {
     const sub = client.listen('*[_type in $t && !(_id in path("drafts.**"))]', { t: TYPES }, { includeResult: false, visibility: 'query' }).subscribe({ next: e => { if (e.type === 'mutation') { clearTimeout(t); t = setTimeout(tell, 1200); } }, error: () => {} });
     return () => { clearTimeout(t); sub.unsubscribe(); };
   }, [client]);
-  return props.renderDefault(props);
+  return <><style>{HIDE}</style>{props.renderDefault(props)}</>;
 }

@@ -7,6 +7,9 @@ import type { EditMap } from '@/lib/cms/editmap';
 import { NUMBERED } from '@/lib/cms/marks';
 import { tagPage } from './tag';
 
+/* Sanity draws its outlines in blue; here they are DAO's orange */
+const LOOK = 'sanity-visual-editing [data-ui="Card"]{--card-focus-ring-color:#e98700!important}';
+
 export default function EditMode({ projectId, dataset }: { projectId: string; dataset: string }) {
   const path = usePathname(), router = useRouter();
   const nav = useRef<HistoryAdapterNavigate | null>(null), map = useRef<EditMap | null>(null), numbered = useRef<Document | null>(null), tag = useRef<() => void>(() => {}), load = useRef<() => Promise<void>>(async () => {});
@@ -40,5 +43,5 @@ export default function EditMode({ projectId, dataset }: { projectId: string; da
       refresh: () => new Promise<void>(done => { clearTimeout(t); t = window.setTimeout(() => { go.current.refresh(); load.current(); done(); }, 250); }),
     });
   }, []);
-  return null;
+  return <style>{LOOK}</style>;
 }
