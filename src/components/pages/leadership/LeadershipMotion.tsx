@@ -5,6 +5,7 @@
      the text scrolls past it (client, 15 Dec: no drift); the name rises word by word; the key dates count up */
 import { useRef, type ReactNode } from 'react';
 import { gsap } from '@/components/motion/gsap';
+import { PHONE } from '@/components/motion/media';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
 import { whenShown } from '@/components/motion/pageShown';
 import { loadSketch } from '@/components/motion/sketch';
@@ -15,6 +16,8 @@ export default function LeadershipMotion({ className, children }: { className: s
     const el = root.current!;
     const q = gsap.utils.selector(el);
     const sketch = loadSketch(el.querySelector<HTMLElement>('.lp-sk .sk')!);
+    // a phone's side margin is 20 px: a longer slide went past the edge in Arabic and let the page slip sideways
+    const shift = window.matchMedia(PHONE).matches ? -14 : -24;
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const intro = gsap.timeline({ paused: true, delay: .25 })
@@ -34,7 +37,7 @@ export default function LeadershipMotion({ className, children }: { className: s
         cm.setAttribute('pathLength', '1');
         gsap.fromTo(cm, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, delay: .7, ease: 'power2.inOut', scrollTrigger: st });
         gsap.from(s('.lp-cap'), { opacity: 0, y: 16, duration: 1, delay: 1, ease: 'expo.out', scrollTrigger: st });
-        gsap.from(s('.lp-role'), { opacity: 0, x: -24, duration: 1.1, ease: 'expo.out', scrollTrigger: st });
+        gsap.from(s('.lp-role'), { opacity: 0, x: shift, duration: 1.1, ease: 'expo.out', scrollTrigger: st });
         gsap.from(s('.lp-nm small, .lp-nm .w'), { yPercent: 70, opacity: 0, duration: 1.4, stagger: .12, ease: 'expo.out', scrollTrigger: st });
         const f = sec.querySelector('.lp-f')!, fst = { trigger: f, start: 'top 88%' };
         gsap.from(f.querySelectorAll('div'), { opacity: 0, y: 26, duration: 1.1, stagger: .1, ease: 'expo.out', scrollTrigger: fst });

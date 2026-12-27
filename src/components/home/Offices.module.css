@@ -85,7 +85,7 @@
 :global(html[dir='rtl']) .lnk i { transform: rotate(135deg); }
 :global(html[dir='rtl']) .lnk:hover i { transform: translateX(-4px) rotate(135deg); }
 
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-width: 1000px) and (max-height: 500px) {
   .stage { height: auto; min-height: 0; }
   .map, :global(html[dir='rtl']) .map { position: relative; inset: auto; height: 82vw; margin-top: 60px; --lx: linear-gradient(90deg, transparent 0%, #000 30%, #000 100%); }
   .in, :global(html[dir='rtl']) .in { position: relative; width: auto; padding: 40px var(--pad) 60px; left: 0; right: auto; }
@@ -97,7 +97,33 @@
   .gate { position: relative; clip-path: none; }
   .cl li, .dt { transition: none; }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
   .gate { position: relative; clip-path: none; }
   .ring { display: none; }
+}
+
+/* phones, second pass (client, 24 Dec): the map's names were 3 to 7 px high. Only the three offices are named, at a readable
+   size; the smaller places keep their dots, and the country names return on wider screens */
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  .stage { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  .map, :global(html[dir='rtl']) .map { height: 76vw; margin-top: 3svh; }
+  .in, :global(html[dir='rtl']) .in { padding: 3svh var(--pad) 6svh; }
+  .pn, .cnm { display: none; }
+  .stn text, :global(html[lang='ar']) .stn text { font-size: 32px; }
+  .stn .c { r: 10px; }
+  .city .cw, :global(html[lang='ar']) .city .cw { font-size: 40px; }
+  .city .cs, :global(html[lang='ar']) .city .cs { font-size: 28px; letter-spacing: .06em; }
+  .h { margin-bottom: 22px; }
+  .lbl { margin-bottom: 14px; }
+  .cl li { padding: 13px 0; }
+  .pjx { font-size: .68rem; letter-spacing: .1em; }
+  .t { font-size: .72rem; letter-spacing: .04em; }
+  .dt dt { font-size: .68rem; letter-spacing: .1em; }
+  .st small { font-size: .68rem; letter-spacing: .12em; }
+  .lnk { padding: 14px 0; }
+}
+@media (min-width: 561px) and (max-width: 1000px) and (max-height: 500px) {
+  .stage { flex-direction: row; align-items: center; }
+  .map, :global(html[dir='rtl']) .map { flex: 0 0 46%; height: 84svh; margin: 0; }
+  .in, :global(html[dir='rtl']) .in { flex: 1; padding: 7svh var(--pad); }
 }

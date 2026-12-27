@@ -399,3 +399,30 @@
 .v :global(.pj-h.noimg .pj-bk){top:20vh;color:#2b2b2b;text-shadow:none}
 .v :global(.pj-h.noimg .pj-bk:hover){color:var(--c-orange)}
 .v :global(.cs-hero .pj-bk){z-index:3}
+
+/* phones (24 Dec): labels were 8.6 to 10.5 px high; nothing on a phone is set below about 10 to 11 px, with tighter letter-spacing so the lines keep their length */
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  .v :global(.pc2 small),
+  .v :global(.pj-h .k a),
+  .v :global(.pj-f dt),
+  .v :global(.pj-m dt),
+  .v :global(.lb button),
+  .v :global(.lb-c),
+  .v :global(.cs-hero .hc),
+  .v :global(.cs figcaption .sr),
+  .v :global(.cs figcaption small),
+  .v :global(.cs figcaption .lg),
+  .v :global(.cs-tl .ax em),
+  .v :global(.pj-cn a),
+  .v :global(.pj-full .cap),
+  .v :global(.pj-strip .hd),
+  .v :global(.pj-ab .more),
+  .v :global(.more),
+  .v :global(.pj-bk) { font-size: .7rem; letter-spacing: .12em; }
+  .v :global(.pc2 .im .k),
+  .v :global(.pc2 .im .nw) { font-size: .64rem; letter-spacing: .08em; }
+}
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  /* Arabic sentences inside the English project block: the full stop at the sentence's own end */
+  :global(html[dir=rtl]) .v :global(.pj-ab p) { unicode-bidi: plaintext; text-align: left; }
+}

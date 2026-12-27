@@ -10,7 +10,7 @@
 import { useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
-import { FULL } from '@/components/motion/media';
+import { FULL, PHONE } from '@/components/motion/media';
 
 export default function StandardsMotion({ className, id, label, children }: { className: string; id: string; label: string; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
@@ -25,7 +25,7 @@ export default function StandardsMotion({ className, id, label, children }: { cl
        row with the minimum gap; the gaps take up the rest). The row is as wide as the title, or 56% of the screen when
        the title is shorter (client, 15 Dec). */
     const fit = () => {
-      if (innerWidth <= 900) { wrap.style.width = ''; if (para) para.style.minWidth = ''; ims.forEach(m => { m.style.height = ''; }); return; }
+      if (innerWidth <= 900 || matchMedia(PHONE).matches) { wrap.style.width = ''; if (para) para.style.minWidth = ''; ims.forEach(m => { m.style.height = ''; }); return; }
       const r = document.createRange(); r.selectNodeContents(h2); const tw = Math.max(Math.ceil(r.getBoundingClientRect().width), Math.round(innerWidth * .56));
       const gap = Math.max(18, Math.min(40, innerWidth * .024)), ar = ims.reduce((s, m) => s + (+m.getAttribute('width')! / +m.getAttribute('height')!), 0);
       const bh = Math.max(44, Math.min(100, .72 * (tw - gap * (ims.length - 1)) / ar));

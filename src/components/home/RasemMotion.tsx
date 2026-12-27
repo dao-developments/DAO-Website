@@ -32,10 +32,10 @@ export default function RasemMotion({ className, id, label, children }: { classN
     io.observe(el);
 
     const mm = gsap.matchMedia();
-    /* phones (client, 17 Dec): no pin; he and his words fade up once as they arrive */
+    /* phones (client, 17 Dec): no pin; he and his words rise a little as they arrive; never faded out, so a fast scroll does not meet an empty screen (24 Dec) */
     mm.add(PHONE_MOTION, () => {
-      [q('[data-ph]')[0], q('[data-in]')[0]].forEach(t => t && gsap.fromTo(t, { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 1, ease: 'power2.out', scrollTrigger: { trigger: t, start: 'top 88%', once: true } }));
+      [q('[data-ph]')[0], q('[data-in]')[0]].forEach(t => t && gsap.fromTo(t, { y: 24 },
+        { y: 0, duration: .8, ease: 'power2.out', scrollTrigger: { trigger: t, start: 'top 88%', once: true } }));
     });
     mm.add(FULL, () => {
       /* ---- arrival, played once ---- */

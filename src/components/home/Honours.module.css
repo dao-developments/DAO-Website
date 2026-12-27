@@ -74,7 +74,7 @@
 :global(html[lang='ar']) .hon .h { line-height: 1.04; }
 :global(html[lang='ar']) .aw h3 { line-height: 1.4; }
 
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-width: 1000px) and (max-height: 500px) {
   .ph { width: auto; right: 0; bottom: auto; height: 33vh; --hx: linear-gradient(90deg, #000, #000); --hy: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%); } /* phones: the words follow below */
   :global(html[dir='rtl']) .ph { left: 0; --hx: linear-gradient(90deg, #000, #000); }
   .pn, :global(html[dir='rtl']) .pn { left: 0; right: 0; top: 33vh; padding: 3.5vh var(--pad) 4vh; }
@@ -91,7 +91,7 @@
 
 /* phones (client, 17 Dec: simpler, no pinned scrolling; the award picture ran under the header): one plain block that
    starts below the header: the picture, then the panel. A swipe or a dot changes the honour. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
   .hon { height: auto; padding: 72px 0 6vh; touch-action: pan-y; }
   .dk { display: none; }
   .ph, :global(html[dir='rtl']) .ph { position: relative; inset: auto; width: auto; height: auto; aspect-ratio: 4 / 3; }
@@ -103,4 +103,29 @@
   /* each dot gets a finger-sized tap area (the dot itself stays 5 px) */
   .tk { margin-bottom: 4px; }
   .tk button { flex: 1 1 0; height: 32px; display: flex; align-items: center; justify-content: center; padding: 0; }
+}
+
+/* phones, second pass (client, 24 Dec: one section at a time): at least the full screen, the picture out of the ground at its
+   top, and its credit under it instead of over it */
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  .hon { min-height: 100vh; min-height: 100svh; padding: 0 0 4svh; display: flex; flex-direction: column; }
+  .ph, :global(html[dir='rtl']) .ph { flex: 1 0 auto; max-height: 48svh; overflow: visible; -webkit-mask-image: none; mask-image: none; margin-bottom: 26px; }
+  .bg { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 80%, transparent 100%); }
+  .ph::after { display: none; }
+  .crw { bottom: -20px; }
+  .cr { letter-spacing: .1em; }
+  .pn, :global(html[dir='rtl']) .pn { padding-top: 1svh; }
+  .k { font-size: .68rem; letter-spacing: .14em; margin-bottom: 10px; }
+  .aw p { font-size: .92rem; }
+  .all { font-size: .7rem; letter-spacing: .2em; margin-top: .5svh; padding: 14px 0; }
+}
+@media (min-width: 561px) and (max-width: 1000px) and (max-height: 500px) {
+  .hon { flex-direction: row; padding: 0; }
+  .ph, :global(html[dir='rtl']) .ph { flex: 0 0 42%; aspect-ratio: auto; max-height: none; margin: 0; }
+  .bg { -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, #000 72%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-composite: intersect; bottom: 40px; }
+  :global(html[dir='rtl']) .bg { -webkit-mask-image: linear-gradient(270deg, #000 72%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(270deg, #000 72%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-composite: intersect; }
+  .crw { bottom: 8px; }
+  .pn, :global(html[dir='rtl']) .pn { flex: 1; min-width: 0; padding: 7svh var(--pad) 3svh 28px; }
+  :global(html[dir='rtl']) .pn { padding: 7svh 28px 3svh var(--pad); }
+  .yr { font-size: 4rem; }
 }

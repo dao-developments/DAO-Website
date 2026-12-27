@@ -164,3 +164,19 @@
 @media(max-width:760px){.v :global(.wk-bt .wk-tx){bottom:16vh;max-width:none}}
 :global(html[dir=rtl]) .v :global(.wk-bt .wk-tx){left:auto;right:var(--pad) !important}
 @media(max-width:760px){:global(html[dir=rtl]) .v :global(.wk-bt .wk-tx){left:var(--pad)}}
+
+/* phones (24 Dec): labels were 8.6 to 10.5 px high; nothing on a phone is set below about 10 to 11 px, with tighter letter-spacing so the lines keep their length */
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+  .v :global(.wk-cap>div small),
+  .v :global(.wk-load),
+  .v :global(.seg button),
+  .v :global(.wk-dn),
+  .v :global(.sc .t span),
+  .v :global(.wk-chips button),
+  .v :global(.pc2 small),
+  .v :global(.wi .no),
+  .v :global(.wi .cg) { font-size: .7rem; letter-spacing: .12em; }
+  .v :global(.wk-chips button sup),
+  .v :global(.pc2 .im .k),
+  .v :global(.pc2 .im .nw) { font-size: .64rem; letter-spacing: .08em; }
+}

@@ -69,7 +69,7 @@ export default function Menu({ locale, open, onClose, activeKey, current }: { lo
   const go = (p: string) => () => { if (p !== current) return; onClose(); if (lenis) lenis.scrollTo(0, { duration: 1.4, force: true }); /* force: Lenis is still stopped until the close runs */ else window.scrollTo({ top: 0 }); };
 
   return (
-    <div ref={root} id="site-menu" className={s.menu} role="dialog" aria-modal="true" aria-hidden={!open} aria-label={cw('Menu', 'القائمة')} inert={!open}>
+    <div ref={root} id="site-menu" className={s.menu} data-lenis-prevent role="dialog" aria-modal="true" aria-hidden={!open} aria-label={cw('Menu', 'القائمة')} inert={!open}>
       <div className={s.top} data-fade>
         <Image src={cpic(`/img/logo-w-${locale}.png`)} alt={cw('Dar Al Omran', 'دار العمران')} width={locale === 'ar' ? 535 : 547} height={220} />
         <button ref={closeBtn} type="button" className={s.close} onClick={onClose}>
