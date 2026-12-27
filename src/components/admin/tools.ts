@@ -70,6 +70,8 @@ export function pageOf(e: { id: string; type: string; slug?: string; language?: 
   if (e.type === 'page') return u(e.id === 'page-home' ? '' : e.id.slice(5));
   return u(({ award: 'awards', person: 'people', book: 'publications', client: 'about' } as Record<string, string>)[e.type] ?? PAGE[e.id] ?? '');
 }
+/** which way a text runs, and with it the letters it is set in */
+export const way = (t?: string) => (/[\u0600-\u06ff]/.test(t ?? '') ? 'rtl' : 'ltr');
 export const when = (d: string) => new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 /** a small copy of a photo for the screens here */
 export const small = (p?: string, w = 384) => { if (!p) return ''; const u = p.startsWith('/') ? p : '/' + p; return /\.(svg|mp4)$/.test(u) ? u : u.startsWith('/media/') ? u.replace(/\.webp$/, `-${w}.webp`) : `/_next/image?url=${encodeURIComponent(/\.\w+$/.test(u) ? u : u + '-900.webp')}&w=${w}&q=75`; };

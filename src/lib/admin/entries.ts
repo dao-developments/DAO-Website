@@ -71,5 +71,5 @@ export const restore = (id: string, n: number, who: string) => together(async c 
   const r = await c.query<{ published: string | null }>('select published from entries where id = $1 for update', [id]); if (!r.rowCount) throw new Refuse('This is no longer here.', 404);
   await c.query('update entries set draft = $2, rev = rev + 1, draft_by = $3, draft_at = now() where id = $1', [id, h.body === r.rows[0].published ? null : h.body, who]); await bump(c, 'draft');
 });
-export const bin = () => q(`select distinct on (h.entry) h.entry as id, h.type, h.n, h.body, h.who, h.at from history h join entries e on e.id = h.entry where e.draft is null and e.published is null order by h.entry, h.n desc`);
+export const bin = () => q(`select * from (select distinct on (h.entry) h.entry as id, h.type, h.n, h.body, h.who, h.at from history h join entries e on e.id = h.entry where e.draft is null and e.published is null order by h.entry, h.n desc) b order by b.n desc limit 300`);
 export const changes = () => q<{ id: string; type: string; draft: string; draft_by: string; draft_at: Date; live: boolean }>('select id, type, draft, draft_by, draft_at, published is not null as live from entries where draft is not null order by draft_at desc');

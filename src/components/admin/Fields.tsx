@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import * as S from '@/lib/admin/schema.mjs';
 import { One, Rich } from './Rich';
 import s from './admin.module.css';
-import { blank, look, newKey, send, slugOf, small, type Any } from './tools';
+import { blank, look, newKey, send, slugOf, small, way, type Any } from './tools';
 
 export type Ctx = { doc: Any; admin: boolean; find: (id: string) => { name: string; photo?: string } | undefined; projects: { id: string; name: string }[]; open: (path: string) => void; focus: string; focusKey?: string; say: (t: string, bad?: boolean) => void };
 type F = { t: Any; value: any; onChange: (v: any) => void; path: string; parent: Any; c: Ctx };
@@ -67,7 +67,7 @@ function Items({ t, value, onChange, path, c }: F) {
       <div ref={box} className={s.items}>{L.map((x, i) => { const v = view(x); if (q && !`${v.title} ${v.sub}`.toLowerCase().includes(q)) return null; const drop = d && d.to !== d.from && d.to !== d.from + 1;
         return <div key={x._key} data-row data-key={x._key} className={s.item} data-lift={d?.from === i ? '' : undefined} data-drop={drop && d.to === i ? 'a' : drop && d.to === L.length && i === L.length - 1 ? 'z' : undefined} data-hot={c.focusKey === x._key ? '' : undefined}>
           {still || q ? null : <span className={s.grip} {...grip(i)} title="Drag to move" />}
-          <button type="button" className={s.itemMain} disabled={refs} onClick={() => c.open(`${path}[_key=="${x._key}"]`)}>{v.photo ? <img src={small(v.photo, 128)} alt="" loading="lazy" /> : null}<span><b dir="auto">{v.title}</b>{v.sub ? <small dir="auto">{v.sub}</small> : null}</span></button>
+          <button type="button" className={s.itemMain} disabled={refs} onClick={() => c.open(`${path}[_key=="${x._key}"]`)}>{v.photo ? <img src={small(v.photo, 128)} alt="" loading="lazy" /> : null}<span><b dir={way(v.title)}>{v.title}</b>{v.sub ? <small dir={way(v.sub)}>{v.sub}</small> : null}</span></button>
           {still ? <i className={s.chev} /> : <span className={s.sideBtns}>{order && i ? <button type="button" onClick={() => { move(i, 0); setFind(''); }} title="Move to the top">Top</button> : null}<button type="button" aria-label="Move up" disabled={!i} onClick={() => move(i, i - 1)}><i className={s.up} /></button><button type="button" aria-label="Move down" disabled={i === L.length - 1} onClick={() => move(i, i + 1)}><i className={s.dn} /></button>{set ? null : <button type="button" aria-label={`Take out ${v.title}`} onClick={() => { setGone([i, x]); onChange(L.filter(y => y !== x)); }}>×</button>}</span>}
         </div>; })}</div>
       {gone ? <p className={s.hint}>Taken out. <button type="button" className={s.link} onClick={() => { const x = [...L]; x.splice(gone[0], 0, gone[1]); onChange(x); setGone(null); }}>Put it back</button></p> : null}

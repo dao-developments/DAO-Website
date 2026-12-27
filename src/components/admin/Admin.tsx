@@ -7,7 +7,7 @@ import * as S from '@/lib/admin/schema.mjs';
 import { hear, say as post, type Down, type Up } from '@/components/edit/talk';
 import { Boxes, shown, type Ctx } from './Fields';
 import s from './admin.module.css';
-import { NAMES, ORDER, PAGES, Problem, ask, at, itemTitle, nameOf, newKey, onSignedOut, pageOf, put, screenOf, slugOf, small, steps, tell, typeAt, when, written, type Any } from './tools';
+import { NAMES, ORDER, PAGES, Problem, ask, at, itemTitle, nameOf, newKey, onSignedOut, pageOf, put, screenOf, slugOf, small, steps, tell, typeAt, way, when, written, type Any } from './tools';
 
 type Me = { id: string; email: string; name: string; role: 'admin' | 'editor' };
 type Change = { id: string; type: string; name: string; slug?: string; language?: string; kind?: string; by: string; at: string; live: boolean };
@@ -86,13 +86,13 @@ function Desk({ me, leave }: { me: Me; leave: () => void }) {
   const frame = useRef<HTMLIFrameElement>(null), [path, setPath] = useState('/en'), here = useRef(path); here.current = path;
   const [first] = useState(() => { const p = new URLSearchParams(location.search).get('at') ?? ''; return /^\/(en|ar)(\/[\w\-/]*)?$/.test(p) ? p : '/en'; });
   const [changes, setChanges] = useState<Change[]>([]), [list, setList] = useState<Thing[]>([]), [ready, setReady] = useState(false), [side, setSide] = useState<Side>(null), [spot, setSpot] = useState<Spot | null>(null);
-  const [edit, setEdit] = useState(true), [phone, setPhone] = useState(false), [adding, setAdding] = useState(false), [asking, setAsking] = useState(false), [note, setNote] = useState<{ t: string; bad?: boolean } | null>(null), [menu, setMenu] = useState(false), [panel, setPanel] = useState(true);
+  const [edit, setEdit] = useState(true), [phone, setPhone] = useState(false), [adding, setAdding] = useState(false), [asking, setAsking] = useState(false), [note, setNote] = useState<{ t: string; bad?: boolean } | null>(null), [menu, setMenu] = useState(false), [panel, setPanel] = useState(() => !matchMedia('(max-width: 960px)').matches);
   const say = useCallback((t: string, bad?: boolean) => setNote({ t, bad }), []);
   useEffect(() => { if (!note) return; const x = setTimeout(() => setNote(null), note.bad ? 9000 : 4500); return () => clearTimeout(x); }, [note]);
   const down = useCallback((m: Down) => { const w = frame.current?.contentWindow; if (w) post(w, m); }, []);
   const state = useCallback(async () => { try { const r = await ask('state'); setChanges(r.changes); setList(r.list); setReady(true); } catch (e) { if ((e as Problem).status !== 401) say((e as Error).message, true); } }, [say]);
   const [, l = 'en', ...rest] = path.split('/'), page = rest.join('/'), ar = l === 'ar', [dir, slug] = rest;
-  const go = useCallback((p: string) => { if (p !== here.current) down({ dao: 'go', path: p }); }, [down]);
+  const go = useCallback((p: string) => { if (matchMedia('(max-width: 960px)').matches) setPanel(false); if (p !== here.current) down({ dao: 'go', path: p }); }, [down]);
 
   const saved = useCallback((e: Entry, was: Any) => {
     state(); const a = pageOf({ id: e.id, type: e.type, slug: was.slug?.current, language: was.language }, here.current.split('/')[1]), b = pageOf({ id: e.id, type: e.type, slug: e.body.slug?.current, language: e.body.language }, here.current.split('/')[1]);
@@ -100,7 +100,7 @@ function Desk({ me, leave }: { me: Me; leave: () => void }) {
     if (a !== b && here.current === a) down({ dao: 'go', path: b }); else down({ dao: 'again' });
   }, [state, down]);
   const E = useEntry(saved, say), { open: openEntry, change, flush, again } = E;
-  const open = useCallback(async (id: string, p = '', show = false) => { try { const r = await openEntry(id); if (!r) return; setSpot({ id, path: p }); setSide('entry'); if (show && p) down({ dao: 'show', spot: [id, r.type, p] }); } catch (e) { say((e as Error).message, true); } }, [openEntry, down, say]);
+  const open = useCallback(async (id: string, p = '', show = false) => { try { const r = await openEntry(id); if (!r) return; setSpot({ id, path: p }); setSide('entry'); if (matchMedia('(max-width: 960px)').matches) setPanel(false); if (show && p) down({ dao: 'show', spot: [id, r.type, p] }); } catch (e) { say((e as Error).message, true); } }, [openEntry, down, say]);
   const shut = useCallback(async () => { try { await flush(); } catch { return; } setSide(null); setSpot(null); await openEntry(null); }, [flush, openEntry]);
 
   /* a card was dragged on the page */
@@ -194,13 +194,16 @@ function Form({ e, spot, me, list, setSpot, change, shut, say, down, thing, publ
   useEffect(() => { const g = tabOf(sc.box); if (g) setTab(g); }, [spot, sc.box, tabOf]);
   const inner = steps(spot.path).slice(sc.base.length), key = inner.find(x => typeof x === 'object') as { k: string } | undefined, single = S.SINGLE.includes(e.type), name = nameOf(e.body);
   const c: Ctx = { doc: e.body, admin: me.role === 'admin', focus: sc.box, focusKey: key?.k, say, find: id => { const x = thing(id); return x && { name: x.name, photo: x.photo }; }, projects: list.filter(x => x.type === 'project'), open: p => { setSpot(p); down({ dao: 'show', spot: [e.id, e.type, p] }); } };
+  const title = sc.trail.length ? itemTitle(t, value) : name, head = useRef<HTMLDivElement>(null);
+  /* the tools of the article stay just under the title, however long it is */
+  useEffect(() => { const h = head.current!, o = new ResizeObserver(() => h.parentElement?.style.setProperty('--head', h.offsetHeight + 'px')); o.observe(h); return () => o.disconnect(); }, []);
   const act = async (f: () => Promise<unknown>, gone: boolean, done: string) => { try { await flush().catch(() => {}); await f(); setSure(''); setOld(null); await after(gone); say(done); } catch (x) { say((x as Error).message, true); } };
   return (
     <>
-      <div className={s.head}>
+      <div className={s.head} ref={head}>
         <div className={s.crumbs}>{sc.trail.length ? <button className={s.link} onClick={() => setSpot(String(sc.base.find(x => typeof x === 'string') ?? ''))} data-testid="crumb">{name}</button> : <small>{T.title}</small>}{sc.trail.slice(0, -1).map(x => <button key={written(x.base)} className={s.link} onClick={() => setSpot(written(x.base))}>{x.title.slice(0, 28)}</button>)}</div>
         <button className={s.icon} onClick={shut} aria-label="Close" data-testid="shut">×</button>
-        <h1 dir="auto">{sc.trail.length ? itemTitle(t, value) : name}</h1>
+        <h1 dir={way(title)}>{title}</h1>
       </div>
       {groups ? <div className={s.tabs}>{groups.filter(g => T.fields.some((x: Any) => [x.group].flat().includes(g.name) && shown(x, e.body, e.body))).map(g => <button key={g.name} aria-pressed={tab === g.name} onClick={() => { setTab(g.name); }}>{g.title}</button>)}</div> : null}
       <div className={s.boxes} ref={pane}><Boxes key={e.id + written(sc.base)} t={t} value={value ?? {}} path={written(sc.base)} group={groups ? tab : undefined} c={c} onChange={v => change(b => put(b, sc.base, v))} /></div>
