@@ -1,5 +1,9 @@
 # The editor (Sanity)
-- Address: https://dao-badran.sanity.studio (the site sends /admin there). Project `46ozft7i`, dataset `production`.
+- Address: `/admin` on the website itself. After signing in, the website opens: click a text or photo to change it, use the panel on the left for projects, sections, order, Google settings and publishing. Visitors see a change only after Publish.
+- `npm run build` builds this folder into `public/admin` (`scripts/build-admin.mjs`; `SKIP_ADMIN=1` leaves it out). The copy at https://dao-badran.sanity.studio has the same forms, but clicking on the page works only at `/admin`.
+- How a click finds its box: `src/components/edit/` asks `/api/edit-map` and a numbered copy of the page, both only with a valid editor's pass (`src/lib/cms/access.ts`).
+- To set up a site: `SANITY_READ_TOKEN` in its environment, and the site's address in Sanity's allowed origins (CORS) with credentials.
+- Project `46ozft7i`, dataset `production`.
 - The site reads everything from it (`src/lib/cms`). `content/*.json` is the starting copy: it is used when a page's text has not been changed, and by `CMS_OFF=1`. **A content change must be made in the editor, not in `content/`.**
 - Publishing calls `/api/revalidate` on the site: the pages are remade on their next visit, with no new build.
 - Preview needs `SANITY_READ_TOKEN` (a Viewer token) in the site's environment. Never commit it.

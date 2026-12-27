@@ -42,7 +42,7 @@ export default async function PostPage({ params }: P) {
       <JsonLd data={articleLD(l, x)} />
       <JsonLd data={crumbs(l, [x.k === 'news' ? [tx('News', 'الأخبار', I.l), '/journal'] : [tx('Blogs', 'المدونة', I.l), '/blogs'], [x.t, `/post/${slug}`]])} />
       <InsightsMotion className={`${base.v} ${s.v}`} kind="post" ar={I.ar}>
-        <div id="poW" dangerouslySetInnerHTML={{ __html: r.html }} />
+        <div id="poW" style={x.al ? { textAlign: x.al as 'start' } : undefined} dangerouslySetInnerHTML={{ __html: r.html }} />
         <div dangerouslySetInnerHTML={{ __html: LB }} />
       </InsightsMotion>
       <Footer c={getHome().footer} l={l} compact />

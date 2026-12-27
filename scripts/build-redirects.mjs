@@ -121,6 +121,8 @@ lines.push('', '# Fallbacks for old pages not in the sitemaps',
   '/post/country/*  /en/work  301', '/post/service/*  /en/expertise  301', '/post/portfolio-category/*  /en/work  301',
   '/post/locations/*  /en/contact  301', '/post/job-type/*  /en/careers  301', '/jobs-2/*  /en/careers  301', '/jobs/*  /en/careers  301', '/post/category/*  /en/journal  301', '/post/*  /en/journal  301', '/feed/*  /en/journal  301');
 
+lines.push('', '# The editor: every address under /admin that is not one of its files opens it (also next.config.ts).', '/admin  /admin/index.html  200', '/admin/*  /admin/index.html  200');
+
 if (missing.length) { console.error('No new page for:\n' + missing.join('\n')); process.exit(1); }
 writeFileSync(new URL('../public/_redirects', import.meta.url), lines.join('\n') + '\n');
 writeFileSync(new URL('../docs/seo/redirect-map.md', import.meta.url),
