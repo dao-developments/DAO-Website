@@ -10,9 +10,11 @@ const old = readFileSync(path.join(process.cwd(), 'content/old-addresses.txt'), 
 });
 
 const nextConfig: NextConfig = {
-  /* local production builds go to their own folder, so a build never breaks a running dev server (both used .next).
-     Netlify (NETLIFY=true) has no dev server and its Next.js adapter expects .next. */
-  distDir: process.env.NODE_ENV === 'production' && !process.env.NETLIFY ? '.next-prod' : '.next',
+  /* on our Windows computers a production build goes to its own folder, so that it never breaks a running dev server (both used
+     .next); a server has no dev server and expects .next */
+  distDir: process.env.NODE_ENV === 'production' && process.platform === 'win32' ? '.next-prod' : '.next',
+  /* a shared server allows only a certain number of processes: BUILD_CPUS=1 keeps the build small */
+  ...(process.env.BUILD_CPUS ? { experimental: { cpus: +process.env.BUILD_CPUS } } : {}),
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 828, 1080, 1440, 1920, 2560, 3200],
@@ -27,6 +29,7 @@ const nextConfig: NextConfig = {
       /* the old home page is the site's strongest URL: a permanent move to /en */
       { source: '/', destination: '/en', permanent: true },
       { source: '/:path+/', destination: '/:path+', permanent: true },
+      { source: '/:path*', has: [{ type: 'host', value: 'dao-badran.com' }], destination: 'https://www.dao-badran.com/:path*', permanent: true },
     ];
   },
   /* never listed by Google, never shown inside another website */

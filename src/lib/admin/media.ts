@@ -19,6 +19,7 @@ const open = (b: Buffer | string) => sharp(b, { limitInputPixels: 120_000_000, f
 const BAD_SVG = /<\s*(script|foreignobject|iframe|embed|object|use|image|animate|set|a)\b|\son\w+\s*=|javascript:|<!entity|<!doctype[^>]*\[|(href|src)\s*=\s*["']?\s*(?!#)|url\(\s*["']?\s*(?!#)|@import|<\?xml-stylesheet/i;
 
 export async function upload(data: Buffer, name: string, who: string): Promise<{ path: string; w: number; h: number }> {
+  if (!process.env.MEDIA_DIR && process.env.NODE_ENV === 'production') throw new Refuse('Photos cannot be kept yet: MEDIA_DIR is missing in the server settings.', 503);
   if (!data.length || data.length > MAX) throw new Refuse('The photo is larger than 40 MB.');
   let m: Awaited<ReturnType<ReturnType<typeof open>['metadata']>>; try { m = await open(data).metadata(); } catch { throw new Refuse('This file is not a photo the website can read. Use JPG, PNG, WebP, AVIF, TIFF or SVG.'); }
   const ext = KINDS[m.format ?? '']; if (!ext || !m.width || !m.height) throw new Refuse('This file is not a photo the website can read. Use JPG, PNG, WebP, AVIF, TIFF or SVG.');

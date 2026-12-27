@@ -11,7 +11,7 @@ import * as S from './schema.mjs';
 type T = Record<string, any>;
 const TYPES = S.TYPES as Record<string, T>;
 /* the few harmless tags some old texts hold */
-const code = (s: string) => { const t = s.replace(/<\/?(em|b|i|strong|br|small|sup|sub)\s*\/?>/gi, ''); return /<\s*[a-z!\/?]|\bon\w{3,}\s*=\s*["'\w(]|javascript\s*:|vbscript\s*:|data\s*:\s*text/i.test(t) || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ue000-\uf8ff]/.test(t); };
+const code = (s: string) => { const t = s.replace(/<\/?(em|b|i|strong|br|small|sup|sub|p|h3|span)\s*\/?>|<b class="yr">|<span class="lg">/gi, ''); return /<\s*[a-z!\/?]|\bon\w{3,}\s*=\s*["'\w(]|javascript\s*:|vbscript\s*:|data\s*:\s*text/i.test(t) || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ue000-\uf8ff]/.test(t); };
 const LINKS = /^(href|url|linkEn|linkAr|pdf|founderLinks|oldUrl)$/, goodLink = (s: string) => s === '' || /^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)[^\s<>"'`]*$/i.test(s);
 const KEY = /^[\w.\- ]{1,120}$/, SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const same = (a: any, b: any) => a === b || JSON.stringify(a) === JSON.stringify(b);

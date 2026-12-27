@@ -19,6 +19,8 @@ import OpticalEdge from '@/components/ui/OpticalEdge';
 import Analytics from '@/components/site/Analytics';
 import '@/styles/globals.css';
 
+/* a publish renews every page at once; this is only for a second copy of the site that did not hear of it */
+export const revalidate = 600;
 export const generateStaticParams = () => ahead(() => locales.map(locale => ({ locale })));
 /* a project, article or job added in the editor gets its page on the first visit, without a new build */
 

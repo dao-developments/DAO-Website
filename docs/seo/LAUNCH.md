@@ -3,9 +3,9 @@
 Plan approved 16 Dec 2026. Same domain, so no Change of Address in Search Console.
 
 ## Built (branch seo-launch)
-- `public/_redirects`: one permanent 301 for each of the 568 URLs in the old sitemaps of www.dao-badran.com and
-  ar.dao-badran.com, plus fallbacks. Made by `node scripts/build-redirects.mjs` from `docs/seo/old-urls-*.txt`;
-  the old-to-new list for the client is `docs/seo/redirect-map.md`. Rerun after adding projects, posts or jobs.
+- `content/old-addresses.txt`: one permanent 301 for each of the 568 URLs in the old sitemaps of www.dao-badran.com and
+  ar.dao-badran.com, plus fallbacks. The website forwards them itself (next.config.ts), in one step.
+  The old-to-new list for the client is `docs/seo/redirect-map.md`. An address changed in /admin forwards by itself.
 - `/` to `/en` is permanent (next.config.ts).
 - Every page: canonical, hreflang en / ar / x-default (`src/lib/seo.ts`, `alt()`); the sitemap lists both languages.
 - Structured data (`src/lib/seo.ts`): company, website and three offices on the home page; the offices on Contact;
@@ -19,8 +19,8 @@ Plan approved 16 Dec 2026. Same domain, so no Change of Address in Search Consol
   - `public/llms.txt`, the old site's file for AI search, with the new links.
 
 ## Before launch
-1. Netlify: add `ar.dao-badran.com` to the site as a domain alias (and its DNS record), or the Arabic redirects never run.
-   Primary domain `www.dao-badran.com`; Netlify sends dao-badran.com to it.
+1. SiteGround: `www.dao-badran.com`, `dao-badran.com` and `ar.dao-badran.com` must all reach this website (domain and DNS record),
+   or the Arabic redirects never run. The website sends dao-badran.com to www itself.
 2. Search Console (old site): export Pages > Top pages and Links > Top linked pages. Any URL there that is not in
    `docs/seo/old-urls-*.txt` (PDFs under /wp-content, images) needs a rule or can be left to 404.
 3. Close any job that is no longer open: its JobPosting must not stay live.
@@ -28,11 +28,11 @@ Plan approved 16 Dec 2026. Same domain, so no Change of Address in Search Consol
    Baghdad hours (7 days, 09:00 to 17:00) and the Beirut line in llms.txt kept as on the old site, at the client's request.
 
 ## Launch day
-1. After DNS switches, test redirects on the live domain: every line of `public/_redirects` should answer 301 to a 200 page.
+1. After DNS switches, test redirects on the live domain: every line of `content/old-addresses.txt` should answer 301 to a 200 page.
 2. Search Console: Sitemaps > submit `https://www.dao-badran.com/sitemap.xml` (remove the old `sitemap_index.xml`).
 3. URL Inspection > Request indexing for /en, /ar, /en/work, /en/about, /en/contact, /en/awards.
 4. Rich Results test on https://www.dao-badran.com/en and /en/contact.
 
 ## After
 - Watch Pages (Not found 404) and Enhancements weekly for 4 weeks; add a redirect for any old URL that shows up.
-- Keep `_redirects` for good.
+- Keep `content/old-addresses.txt` for good.

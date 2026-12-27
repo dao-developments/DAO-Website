@@ -60,7 +60,7 @@ export function tagPage(map: EditMap, numbered: Document | null) {
   for (const [el, t] of elementsFor(document.body, x => texts.has(x))) settle(el, texts.get(t)!, exact(el, t));
 
   /* a text shown in parts (a lead line and the rest, a number lifted out of a sentence), or inside a longer line */
-  const ownTexts = map.texts.filter(([, d]) => own.has(d)), any = map.texts.filter(([t]) => t.length > 7);
+  const ownTexts = map.texts.filter(([, d]) => own.has(d)), any = map.texts.filter(([t, , path]) => t.length > 7 && !path.startsWith('office'));
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = w.nextNode(); n; n = w.nextNode()) {
     const el = n.parentElement; if (!el || el.closest(`[${MARK}],script,style,noscript,option,[data-no-edit]`)) continue;

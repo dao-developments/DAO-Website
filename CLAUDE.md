@@ -18,7 +18,7 @@ A working prototype already exists and is approved for look and motion. It lives
 - GSAP 3 + ScrollTrigger via `@gsap/react` (`useGSAP`), Lenis smooth scroll.
 - `next/image` for every photo.
 - CSS Modules per component; tokens in `src/styles/tokens.css`.
-- **Later:** Payload CMS 3 + Postgres in the same app (BUILD-PLAN phase 3). Content is already shaped for import.
+- Content: own `/admin` with PostgreSQL (`pg`) in the same app, photos through `sharp`. No outside content service (client, 27 Dec 2026).
 
 ## Brand rules (from the client: follow strictly)
 - **Colours:** orange `#E98700`, grey `#565656`, ground brown `#231d14` (every home section), ivory `#f5f0e9` for text on dark. **No blue anywhere.**
@@ -47,7 +47,8 @@ A working prototype already exists and is approved for look and motion. It lives
 - **Arabic:** never split words into letters.
 
 ## Content
-- **The content lives in the editor** (Sanity, opened at `/admin` on the site; see `studio/README.md`). The files below are the starting copy; edit content there, not here.
+- **The content lives in the website's own database** (PostgreSQL) and is edited at `/admin`; see `docs/ADMIN.md`. An empty database is filled from `content/seed.ndjson`. The other files below are the starting copy: edit content in `/admin`, not here.
+- `content/old-addresses.txt`: every address of the old websites and where it leads (read by `next.config.ts`).
 - `content/home.json`: home page, every string as `{ en, ar }`.
 - `content/work.json` (+ `work-ar.json`, `work-tx.json`): 203 projects, 14 sectors.
   - Shape: `{ cats: [[key,label]], p: [{ n, s, c, img, hq?, new?, f?, d? }] }`.
@@ -68,6 +69,10 @@ src/components/home/*            one component per home section (+ .module.css)
 src/components/motion/*          SmoothScroll, shared motion helpers
 src/components/site/*            Header, Footer
 src/components/ui/*              FocusImage, Chevron, Html (safe rich text)
+src/app/admin/, src/components/admin/   the editor's screens; src/app/admin/api is its only door to the server
+src/components/edit/*            click to edit and dragging on the page inside /admin
+src/lib/admin/*                  database, sign-in, photos, forms (schema.mjs) and their checks
+src/lib/cms/*                    turns the entries into what the pages read
 src/lib/*                        i18n, content loaders, focus
 reference/                       the prototype (read-only)
 docs/                            audit, motion spec, build plan

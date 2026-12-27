@@ -1,5 +1,5 @@
 /* Awards & Recognition: the old site's awards page (dao-badran.com/awards-recognition) and its 23 award pages,
-   which redirect here (public/_redirects). Reached from "View all awards" under the home honours. */
+   which redirect here (content/old-addresses.txt). Reached from "View all awards" under the home honours. */
 import { loadCms, tx } from '@/lib/cms';
 import { alt } from '@/lib/seo';
 import { oldMeta } from '@/lib/meta';
