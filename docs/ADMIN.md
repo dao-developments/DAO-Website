@@ -4,8 +4,8 @@ Everything runs in one place: the website, its database (PostgreSQL) and its pho
 
 ## Using it
 1. Open `/admin` and sign in. The website opens inside it.
-2. Click a text or a photo to change it. Drag photos, sections, facts, awards, people and publications to move them (on a computer), or use the
-   arrows in the list beside the page. Every change is kept as a draft at once.
+2. Click a text or a photo to change it. On a computer, drag photos, project sections, facts, questions, awards and people
+   on the page to move them. Everything, the home page's sections too, can also be moved in the list beside the page. Every change is kept as a draft at once.
 3. Visitors see nothing until you press **Publish**. "Take back changes" and "Earlier versions" undo things. What was removed waits
    in "Removed things".
 4. "Address, Google and sharing" holds the page's address, its search texts and its sharing picture. A changed address of a project, article or
@@ -14,6 +14,11 @@ Everything runs in one place: the website, its database (PostgreSQL) and its pho
 
 Two roles: **Can edit** changes and publishes everything. **Administrator** also invites and removes people, downloads backups
 and may put embedded code (such as a video) into an article.
+
+A photo is kept exactly as it was uploaded. Visitors get a WebP copy of it (quality 90, at most 3840 pixels wide).
+
+**A lost password:** an administrator makes a new sign-in link in "People who can edit". If the only administrator lost it, run
+`node scripts/new-sign-in-link.mjs <email>` on the server (SSH).
 
 ## Settings of the server
 | Name | What it is |
@@ -35,8 +40,13 @@ Never write these into the repository: it is public.
 5. Try a change and a photo, publish, deploy once more, and check that both are still there.
 6. Only then point the domain (`www`, no `www`, and `ar`) to it. See `docs/seo/LAUNCH.md`.
 
-Not tried on SiteGround yet: the build under its process limit, the largest upload it lets through, and more than one copy of the site
-running at once (a copy that did not get the publish shows it within 10 minutes).
+Not tried on SiteGround yet:
+- the build there under its limit of processes (it is built on SiteGround, not here: photos are handled by a part that differs
+  between Windows and SiteGround's Linux);
+- the largest upload it lets through;
+- whether it passes on each visitor's own address (`X-Forwarded-For`). If not, everyone shares one count of wrong sign-ins from one place
+  (60 in 15 minutes);
+- more than one copy of the site running at once (a copy that did not get the publish shows it within 10 minutes).
 
 ## Backups
 "Download a backup" holds all entries, drafts, earlier versions and photos, but no passwords. `scripts/restore-backup.mjs` puts it back.
