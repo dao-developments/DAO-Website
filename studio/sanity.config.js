@@ -41,7 +41,7 @@ const website = presentationTool({
 });
 const theme = buildLegacyTheme({ '--black': '#231d14', '--white': '#fff', '--gray': '#565656', '--gray-base': '#565656', '--component-bg': '#fff', '--component-text-color': '#231d14', '--brand-primary': '#c96f00', '--default-button-color': '#565656', '--default-button-primary-color': '#c96f00', '--default-button-success-color': '#3d7a3d', '--default-button-warning-color': '#c96f00', '--default-button-danger-color': '#b3261e', '--state-info-color': '#c96f00', '--state-success-color': '#3d7a3d', '--state-warning-color': '#c96f00', '--state-danger-color': '#b3261e', '--main-navigation-color': '#231d14', '--main-navigation-color--inverted': '#f5f0e9', '--focus-color': '#e98700' });
 export default defineConfig({
-  name: 'default', title: 'DAO website', icon: Logo, theme, ...(process.env.SANITY_STUDIO_BASEPATH ? { basePath: process.env.SANITY_STUDIO_BASEPATH } : {}), projectId: process.env.SANITY_STUDIO_PROJECT_ID || '46ozft7i', dataset: 'production',
+  name: 'default', title: 'DAO website', icon: Logo, theme, projectId: process.env.SANITY_STUDIO_PROJECT_ID || '46ozft7i', dataset: 'production',
   plugins: [website, structureTool({ title: 'All content', icon: DocumentsIcon, structure })],
   /* only what an editor of this website needs */
   scheduledPublishing: { enabled: false }, scheduledDrafts: { enabled: false }, releases: { enabled: false }, tasks: { enabled: false }, announcements: { enabled: false },

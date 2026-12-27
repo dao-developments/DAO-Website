@@ -4,6 +4,7 @@
    Answers are kept by Next under the tag "cms" until /api/revalidate sees a new publish: a visit never calls Sanity.
    If Sanity cannot be reached the page fails to rebuild and the last good page stays online.
    CMS_OFF=1 builds from content/ alone, CMS_DOCS=<file> from a file of documents (both only for checks). */
+import { headers } from 'next/headers';
 import { cache } from 'react';
 import home from '../../../content/home.json';
 import work from '../../../content/work.json';
@@ -26,13 +27,14 @@ import * as C from './convert.mjs';
 import { lookup, type Words } from './words';
 import { CDN } from './photo';
 import { editing } from './access';
+import { NUMBERED, pagePath } from './marks';
 
 export const PROJECT = '46ozft7i', DATASET = 'production', TAG = 'cms';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** a page's search and sharing text: title, description, sharing title, text and picture */
 export type Seo = { t?: string; d?: string; ot?: string; od?: string; oi?: string; type?: string };
 type Doc = Record<string, any>;
-type Photo = { path?: string; asset?: { _ref: string }; hotspot?: { x: number; y: number }; crop?: { top: number; bottom: number; left: number; right: number }; roofTop?: number };
+type Photo = { path?: string; asset?: { _ref: string }; hotspot?: { x: number; y: number }; crop?: { top: number; bottom: number; left: number; right: number }; roofTop?: number; mark?: string };
 const base = {
   home, work, workTx, workAr, cases: cases.cases as Record<string, any>, FACTS: data.FACTS as Record<string, any>, PAR: data.PAR as Record<string, any>,
   people: data.PEOPLE as any, awards, insights, careers, services, clients, faq, company,
@@ -75,8 +77,7 @@ const LAST = 1e9;
 /** a photo's address; its focus point is noted in F */
 export const photoSrc = (F: Record<string, number[]>) => {
   const orig = ASSETS as Record<string, string>;
-  return (ph?: Photo): string => {
-    const p = ph ?? {};
+  const address = (p: Photo): string => {
     const path = p?.path || '', key = path.replace(/^\//, ''), ref = p?.asset?._ref;
     const c = p.crop && (p.crop.top || p.crop.bottom || p.crop.left || p.crop.right) ? p.crop : undefined;
     const spot = (k: string, x: number, y: number, top?: number) => { F[k] = top === undefined ? [x, y] : [x, y, top]; };
@@ -90,6 +91,7 @@ export const photoSrc = (F: Record<string, number[]>) => {
     if (p.hotspot) { const X = (x: number) => (c ? (x - c.left) / (1 - c.left - c.right) : x), Y = (y: number) => (c ? (y - c.top) / (1 - c.top - c.bottom) : y); spot(u, X(p.hotspot.x), Y(p.hotspot.y), p.roofTop === undefined ? undefined : Math.max(0, Y(p.roofTop))); }
     return u;
   };
+  return (ph?: Photo): string => { const p = ph ?? {}, u = address(p); return u && p.mark ? u + p.mark : u; };
 };
 export function shape(docs: Doc[]): Content {
   const F: Record<string, number[]> = { ...base.focus }, src = photoSrc(F);
@@ -140,7 +142,10 @@ export const published = async (): Promise<Content> => (process.env.CMS_OFF ? ba
 export const draftDocs = async (): Promise<Doc[]> => (await Promise.all(QUERIES.map(q => ask(q, true)))).flat();
 const load = cache(async () => {
   if (process.env.CMS_OFF) return;
-  store().c = (await editing()) ? shape(await draftDocs()) : await published();
+  if (!(await editing())) { store().c = await published(); return; }
+  const docs = await draftDocs(), page = (await headers()).get(NUMBERED);
+  if (page) (await import('./editmap')).editMap(docs, pagePath(page), true);
+  store().c = shape(docs);
 });
 export const loadCms = () => load();
 

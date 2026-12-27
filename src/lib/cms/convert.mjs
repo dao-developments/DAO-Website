@@ -22,7 +22,8 @@ export function flatten(json, focus) {
   /* a text with markup of its own (a list, a link) is offered phrase by phrase: the key ends in #<place> */
   const split = (v, p, label) => pieces(v).forEach((s, i) => { if (i % 2 === 0 && s.trim()) add(JSON.stringify(p) + '#' + i, label + ' · part ' + (i / 2 + 1), { single: plain(s.trim()) ?? s.trim() }); });
   const walk = (v, p) => {
-    if (SKIP.test(String(p.at(-1) ?? ''))) return;
+    if (SKIP.test(String(p.at(-1) ?? '')) || p.join() === 'hero,image,src') return; /* the opening photo is a fixed photo of the whole site (Hero.tsx) */
+    if (typeof v === 'number') return add(JSON.stringify(p), words(p), { single: String(v) });
     if (isText(v)) { const a = Object.fromEntries(Object.entries(v).map(([l, x]) => [l, plain(x)])); if (Object.values(a).every(x => x !== null)) add(JSON.stringify(p), words(p), a); else for (const l of Object.keys(v)) split(v[l], [...p, l], words(p) + (l === 'ar' ? ' (Arabic)' : ' (English)')); }
     else if (isImg(v)) photos.push(K({ _type: 'slot', key: JSON.stringify(p), label: words(p), photo: photo(v, focus) }));
     else if (typeof v === 'string') { const s = plain(v); if (s === null) split(v, p, words(p)); else add(JSON.stringify(p), words(p), { single: s }); }
@@ -38,7 +39,7 @@ export function overlay(base, doc, src = p => p?.path ?? '') {
   for (const x of doc?.texts ?? []) {
     const [, key, n] = /^(.*?)(?:#(\d+))?$/s.exec(x.key);
     if (n !== undefined) at(key, old => { const a = pieces(old); if (a[+n] !== undefined && x.single !== undefined) { const t = a[+n].trim(), now = put(t, x.single); a[+n] = a[+n].replace(t, () => now); } return a.join(''); });
-    else at(key, old => (typeof old === 'string' ? put(old, x.single) : clean({ ...old, en: old.en === undefined ? undefined : put(old.en, x.en), ar: old.ar === undefined ? undefined : put(old.ar, x.ar) })));
+    else at(key, old => (typeof old === 'number' ? (/\uE000/.test(x.single ?? '') ? x.single : Number(String(x.single ?? '').replace(/\D/g, '')) || old) : typeof old === 'string' ? put(old, x.single) : clean({ ...old, en: old.en === undefined ? undefined : put(old.en, x.en), ar: old.ar === undefined ? undefined : put(old.ar, x.ar) })));
   }
   for (const x of doc?.photos ?? []) if (x.photo) at(x.key, () => src(x.photo));
   return out;
