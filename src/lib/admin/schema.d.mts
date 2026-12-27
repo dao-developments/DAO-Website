@@ -9,3 +9,4 @@ export const kindOf: (t: FieldType) => string;
 export const membersOf: (t: FieldType) => FieldType[];
 export const memberOf: (t: FieldType, v: unknown) => FieldType | undefined;
 export const titleOfType: (t: FieldType) => string;
+export const nameOf: (d: FieldType) => string;

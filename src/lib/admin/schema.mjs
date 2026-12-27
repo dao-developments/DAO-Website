@@ -152,3 +152,6 @@ export const membersOf = t => t.of ?? TYPES[t.type]?.of ?? [];
 /** the kind of list item a value is */
 export const memberOf = (t, v) => { const M = membersOf(t); return typeof v === 'object' && v ? M.find(x => (x.name ?? x.type) === v._type) : M.find(x => ['string', 'text', 'number'].includes(x.type)); };
 export const titleOfType = t => t.title ?? TYPES[t.type]?.title ?? t.name ?? t.type;
+const ORDERS = { project: 'Order of projects', award: 'Order of awards', person: 'Order of people', client: 'Order of clients', book: 'Order of publications' };
+/** what an entry is called in /admin */
+export const nameOf = d => d.nameEn || d.titleEn || d.nameAr || d.titleAr || (d._type === 'ordering' ? ORDERS[d._id.slice(6)] ?? 'Order' : { home: 'Home page', services: 'Expertise page: services' }[d.title] || d.title || TYPES[d._type]?.title || d._type);

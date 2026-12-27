@@ -7,7 +7,7 @@ import * as S from '@/lib/admin/schema.mjs';
 import { hear, say as post, type Down, type Up } from '@/components/edit/talk';
 import { Boxes, shown, type Ctx } from './Fields';
 import s from './admin.module.css';
-import { NAMES, ORDER, PAGES, Problem, ask, at, itemTitle, newKey, onSignedOut, pageOf, put, screenOf, slugOf, small, steps, tell, typeAt, when, written, type Any } from './tools';
+import { NAMES, ORDER, PAGES, Problem, ask, at, itemTitle, nameOf, newKey, onSignedOut, pageOf, put, screenOf, slugOf, small, steps, tell, typeAt, when, written, type Any } from './tools';
 
 type Me = { id: string; email: string; name: string; role: 'admin' | 'editor' };
 type Change = { id: string; type: string; name: string; slug?: string; language?: string; kind?: string; by: string; at: string; live: boolean };
@@ -104,10 +104,10 @@ function Desk({ me, leave }: { me: Me; leave: () => void }) {
   const shut = useCallback(async () => { try { await flush(); } catch { return; } setSide(null); setSpot(null); await openEntry(null); }, [flush, openEntry]);
 
   /* a card was dragged on the page */
-  const moved = useCallback(async (item: [string, string, string, string], before: string | null) => {
+  const moved = useCallback(async (item: [string, string, string, string], near: string, after: boolean) => {
     try {
       if (E.cur.current?.id !== item[0]) { await openEntry(item[0]); setSpot({ id: item[0], path: '' }); setSide('entry'); }
-      change(b => { const L = steps(item[2]), a = [...((at(b, L) as Any[]) ?? [])], i = a.findIndex(x => x._key === item[3]); if (i === -1) return b; const [x] = a.splice(i, 1), j = before === null ? a.length : a.findIndex(y => y._key === before); a.splice(j === -1 ? a.length : j, 0, x); return put(b, L, a); });
+      change(b => { const L = steps(item[2]), a = [...((at(b, L) as Any[]) ?? [])], i = a.findIndex(x => x._key === item[3]); if (i === -1) return b; const [x] = a.splice(i, 1), j = a.findIndex(y => y._key === near); if (j === -1) return b; a.splice(j + (after ? 1 : 0), 0, x); return put(b, L, a); });
       await flush(); say('Moved. Visitors see it after you publish.');
     } catch { /* already said */ }
   }, [E.cur, openEntry, change, flush, say]);
@@ -116,7 +116,7 @@ function Desk({ me, leave }: { me: Me; leave: () => void }) {
   useEffect(() => hear<Up>(() => frame.current?.contentWindow, m => {
     if (m.dao === 'here') { setPath(m.path); history.replaceState(null, '', m.path === '/en' ? '/admin' : `/admin?at=${m.path}`); }
     if (m.dao === 'open') open(m.spot[0], m.spot[2]);
-    if (m.dao === 'move') moved(m.item, m.before);
+    if (m.dao === 'move') moved(m.item, m.near, m.after);
   }), [open, moved]);
   useEffect(() => { down({ dao: 'edit', on: edit }); }, [edit, path, down]);
 
@@ -192,17 +192,15 @@ function Form({ e, spot, me, list, setSpot, change, shut, say, down, thing, publ
   const tabOf = useCallback((box: string) => { const g = T.fields.find((x: Any) => x.name === box)?.group; return Array.isArray(g) ? g[g.length - 1] : g; }, [T]);
   const [tab, setTab] = useState<string | undefined>(() => tabOf(sc.box) ?? groups?.[0]?.name), [old, setOld] = useState<Any[] | null>(null), [sure, setSure] = useState<'' | 'discard' | 'remove'>(''), pane = useRef<HTMLDivElement>(null);
   useEffect(() => { const g = tabOf(sc.box); if (g) setTab(g); }, [spot, sc.box, tabOf]);
-  const inner = steps(spot.path).slice(sc.base.length), key = inner.find(x => typeof x === 'object') as { k: string } | undefined, single = S.SINGLE.includes(e.type), name = e.body.nameEn || e.body.titleEn || e.body.title || NAMES[e.type];
+  const inner = steps(spot.path).slice(sc.base.length), key = inner.find(x => typeof x === 'object') as { k: string } | undefined, single = S.SINGLE.includes(e.type), name = nameOf(e.body);
   const c: Ctx = { doc: e.body, admin: me.role === 'admin', focus: sc.box, focusKey: key?.k, say, find: id => { const x = thing(id); return x && { name: x.name, photo: x.photo }; }, projects: list.filter(x => x.type === 'project'), open: p => { setSpot(p); down({ dao: 'show', spot: [e.id, e.type, p] }); } };
   const act = async (f: () => Promise<unknown>, gone: boolean, done: string) => { try { await flush().catch(() => {}); await f(); setSure(''); setOld(null); await after(gone); say(done); } catch (x) { say((x as Error).message, true); } };
-  const up = sc.trail.length > 1 ? written(sc.trail[sc.trail.length - 2].base) : '', back = () => { const b = sc.base; if (!b.length) return; const field = b.slice(up ? sc.trail[sc.trail.length - 2].base.length : 0).find(x => typeof x === 'string') as string; setSpot(written([...(up ? steps(up) : []), field, b[b.length - 1]].filter(x => x !== undefined)) + (S.kindOf(t) === 'block' ? '' : '.')); };
-  void back;
   return (
     <>
       <div className={s.head}>
         <div className={s.crumbs}>{sc.trail.length ? <button className={s.link} onClick={() => setSpot(String(sc.base.find(x => typeof x === 'string') ?? ''))} data-testid="crumb">{name}</button> : <small>{T.title}</small>}{sc.trail.slice(0, -1).map(x => <button key={written(x.base)} className={s.link} onClick={() => setSpot(written(x.base))}>{x.title.slice(0, 28)}</button>)}</div>
         <button className={s.icon} onClick={shut} aria-label="Close" data-testid="shut">×</button>
-        <h1 dir="auto">{sc.trail.length ? itemTitle(t, value) : e.type === 'pageCopy' && T.preview?.prepare ? T.preview.prepare({ title: e.body.title }).title : name}</h1>
+        <h1 dir="auto">{sc.trail.length ? itemTitle(t, value) : name}</h1>
       </div>
       {groups ? <div className={s.tabs}>{groups.filter(g => T.fields.some((x: Any) => [x.group].flat().includes(g.name) && shown(x, e.body, e.body))).map(g => <button key={g.name} aria-pressed={tab === g.name} onClick={() => { setTab(g.name); }}>{g.title}</button>)}</div> : null}
       <div className={s.boxes} ref={pane}><Boxes key={e.id + written(sc.base)} t={t} value={value ?? {}} path={written(sc.base)} group={groups ? tab : undefined} c={c} onChange={v => change(b => put(b, sc.base, v))} /></div>

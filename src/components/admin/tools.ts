@@ -53,6 +53,7 @@ export function look(t: Any, v: any): { title: string; sub: string; photo?: stri
   const cut = (x: any) => word(x).replace(/\s+/g, ' ').slice(0, 110), title = cut(r.title), sub = cut(r.subtitle);
   return { title: title || sub || S.titleOfType(t), sub: title ? sub : '', photo: m?.path };
 }
+export const nameOf: (d: Any) => string = S.nameOf;
 export const itemTitle = (t: Any, v: any) => look(t, v).title;
 /** a fresh item for a list */
 export const blank = (t: Any): Any => ({ _key: newKey(), _type: t.name ?? t.type });

@@ -23,7 +23,7 @@ export const hashPassword = async (pw: string) => { const salt = randomBytes(16)
 const NOBODY = `scrypt$${COST.N}$${COST.r}$${COST.p}$${Buffer.alloc(16).toString('base64')}$${Buffer.alloc(32).toString('base64')}`;
 const matches = async (pw: string, hash: string) => { const [, , , , s, k] = hash.split('$'), want = Buffer.from(k, 'base64'); return timingSafeEqual(await derive(pw, Buffer.from(s, 'base64'), want.length), want); };
 const COMMON = /^(.)\1+$|password|12345|qwerty|abcdef|daralomran|badran/i;
-export const weak = (pw: unknown, email = ''): string | null => (typeof pw !== 'string' || pw.length < 12 ? 'Use at least 12 characters. A few words together are easy to remember.' : pw.length > 200 ? 'That password is too long.' : COMMON.test(pw) || (email && pw.toLowerCase().includes(email.split('@')[0].toLowerCase())) ? 'That password is too easy to guess.' : null);
+export const weak = (pw: unknown, email = ''): string | null => (typeof pw !== 'string' || pw.length < 12 ? 'Use at least 12 characters. A few words together are easy to remember.' : pw.length > 200 ? 'That password is too long.' : COMMON.test(pw) || (email.split('@')[0].length > 3 && pw.toLowerCase().includes(email.split('@')[0].toLowerCase())) ? 'That password is too easy to guess.' : null);
 
 /* counted before the password is looked at, and in the database, so neither a restart nor many requests at once gets round it */
 async function attempt(key: string, max: number) {

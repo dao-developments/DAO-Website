@@ -190,3 +190,4 @@ form.old { max-height: none; }
   .panel { left: 0; } .side { right: 0; width: min(440px, 100%); }
   .top .seg, .top > a, .top .saved { display: none; } .top { gap: 8px; padding: 0 8px; }
 }
+.desk [dir="rtl"], .dialog [dir="rtl"], .desk [lang="ar"] { font-family: var(--font-arabic), system-ui, sans-serif; }

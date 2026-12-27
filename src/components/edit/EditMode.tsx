@@ -35,7 +35,7 @@ export default function EditMode() {
     const root = document.documentElement, ui = document.createElement('dao-edit'), make = (n: string, c = '') => { const e = document.createElement(n); e.className = c; ui.append(e); return e; };
     const frame = make('i'), pick = make('i', 'pick'), lift = make('i', 'lift'), drop = make('i', 'drop'), tip = make('b'); document.body.append(ui);
     let on = true, hot: Element | null = null, chosen: Element | null = null, raf = 0, again = 0; root.setAttribute('data-edit-on', '');
-    let drag: { el: HTMLElement; item: Item; x: number; y: number; id: number; moving: boolean; before: string | null | undefined } | null = null, px = 0, py = 0;
+    let drag: { el: HTMLElement; item: Item; x: number; y: number; id: number; moving: boolean; to: { near: string; after: boolean } | null } | null = null, px = 0, py = 0;
     const at = (e: HTMLElement, r: { left: number; top: number; width: number; height: number } | null, pad = 0) => { if (!r) return e.removeAttribute('data-on'); e.setAttribute('data-on', ''); e.style.cssText = `left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`; };
     const seen = (el: Element | null) => (el?.isConnected ? el.getBoundingClientRect() : null);
     const draw = () => {
@@ -53,10 +53,9 @@ export default function EditMode() {
       const near = L.reduce((a, b) => { const d = (r: DOMRect) => Math.hypot(Math.max(r.left - px, 0, px - r.right), Math.max(r.top - py, 0, py - r.bottom)); return d(b.r) < d(a.r) ? b : a; }), i = L.indexOf(near), r = near.r;
       const next = L[i + 1]?.r ?? L[i - 1]?.r, across = !!next && Math.abs(next.top - r.top) < r.height * .5, rtl = getComputedStyle(near.el.parentElement!).direction === 'rtl';
       const after = across ? (px > r.left + r.width / 2) !== rtl : py > r.top + r.height / 2;
-      const to = after ? L[i + 1] : near; drag.before = to ? to.k[3] : null;
-      if (to?.el === drag.el || (after && near.el === drag.el)) drag.before = undefined;
+      const stays = near.el === drag.el || (after ? L[i + 1] : L[i - 1])?.el === drag.el; drag.to = stays ? null : { near: near.k[3], after };
       const right = across && after !== rtl; at(drop, across ? { left: (right ? r.right : r.left) - 3, top: r.top, width: 6, height: r.height } : { left: r.left, top: (after ? r.bottom : r.top) - 3, width: r.width, height: 6 });
-      tip.textContent = drag.before === undefined ? 'It stays here' : 'Let go to put it here'; tip.setAttribute('data-on', ''); tip.style.left = Math.min(px + 14, innerWidth - 170) + 'px'; tip.style.top = Math.min(py + 16, innerHeight - 30) + 'px';
+      tip.textContent = !drag.to ? 'It stays here' : 'Let go to put it here'; tip.setAttribute('data-on', ''); tip.style.left = Math.min(px + 14, innerWidth - 170) + 'px'; tip.style.top = Math.min(py + 16, innerHeight - 30) + 'px';
     };
     const edge = () => { if (!drag?.moving) return; const v = py < 70 ? -14 : py > innerHeight - 70 ? 14 : 0; if (v) { scrollBy(0, v); aim(); } requestAnimationFrame(edge); };
     const end = () => { if (!drag) return; const d = drag; drag = null; root.removeAttribute('data-dragging'); at(drop, null); at(lift, null); tip.removeAttribute('data-on'); wake(); return d; };
@@ -68,9 +67,9 @@ export default function EditMode() {
       if (drag?.moving) { e.preventDefault(); aim(); return; }
       const h = on ? under(e) : null; if (h !== hot) { hot = h; wake(); }
     };
-    const down = (e: PointerEvent) => { if (!on || e.button || e.pointerType === 'touch' || !(e.target instanceof Element)) return; const el = e.target.closest<HTMLElement>(`[${DRAG}]`); if (el) drag = { el, item: JSON.parse(el.getAttribute(DRAG)!), x: e.clientX, y: e.clientY, id: e.pointerId, moving: false, before: undefined }; };
+    const down = (e: PointerEvent) => { if (!on || e.button || e.pointerType === 'touch' || !(e.target instanceof Element)) return; const el = e.target.closest<HTMLElement>(`[${DRAG}]`); if (el) drag = { el, item: JSON.parse(el.getAttribute(DRAG)!), x: e.clientX, y: e.clientY, id: e.pointerId, moving: false, to: null }; };
     let quiet = 0;
-    const up = () => { const d = end(); if (!d?.moving) return; quiet = Date.now(); if (d.before !== undefined) say(window.parent, { dao: 'move', item: d.item, before: d.before }); };
+    const up = () => { const d = end(); if (!d?.moving) return; quiet = Date.now(); if (d.to) say(window.parent, { dao: 'move', item: d.item, ...d.to }); };
     const click = (e: MouseEvent) => { if (!on) return; if (Date.now() - quiet < 300) { e.preventDefault(); e.stopImmediatePropagation(); return; } const el = under(e); if (!el) return; e.preventDefault(); e.stopImmediatePropagation(); chosen = el; wake(); say(window.parent, { dao: 'open', spot: JSON.parse(el.getAttribute(MARK)!) }); };
     const still = (e: Event) => { if (on && e.target instanceof Element && e.target.closest(`[${DRAG}],[${MARK}]`)) e.preventDefault(); };
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') end(); };

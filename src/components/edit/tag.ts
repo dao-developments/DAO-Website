@@ -108,6 +108,8 @@ export function tagPage(map: EditMap, numbered: Document | null) {
     const rows = new Map<Element, (readonly [string, Element])[]>(); tops.forEach(x => { const p = x[1].parentElement!; rows.set(p, [...(rows.get(p) ?? []), x]); });
     rows.forEach(list => {
       if (list.length < 2) return;
+      /* a group shown in another order than the list's own, such as the mixed faces above People, cannot be moved by hand */
+      if (g.startsWith('order:')) { const by = Object.keys(map.order[g.slice(6)]), at = [...list].sort((a, b) => (a[1].compareDocumentPosition(b[1]) & 4 ? -1 : 1)).map(x => by.indexOf(x[0])); if (at.some((n, i) => i && n < at[i - 1])) return; }
       list.forEach(([k, el]) => {
         if (g.startsWith('order:')) { const t = g.slice(6); el.setAttribute(DRAG, JSON.stringify(['order-' + t, 'ordering', 'items', map.order[t][k]] satisfies Item)); return; }
         const [doc, path] = JSON.parse(g) as [number, string]; if (!el.hasAttribute(DRAG)) el.setAttribute(DRAG, JSON.stringify([map.docs[doc][0], map.docs[doc][1], path, k] satisfies Item));

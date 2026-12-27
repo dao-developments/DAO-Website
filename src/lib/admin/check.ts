@@ -90,7 +90,7 @@ export function check(d: any, before: Doc | null, role: Role): Doc {
   return d as Doc;
 }
 
-export const nameOf = (d: T): string => d.nameEn || d.titleEn || d.nameAr || d.titleAr || ({ home: 'Home page', services: 'Expertise page: services' } as Record<string, string>)[d.title] || d.title || (d._type === 'ordering' ? 'Order of the list' : String(TYPES[d._type]?.title ?? d._type));
+export const nameOf: (d: T) => string = S.nameOf;
 /** what is still missing before visitors may see it, or null */
 export function missing(d: Doc, all: Doc[]): string | null {
   const F = TYPES[d._type].fields as T[], n = nameOf(d);
