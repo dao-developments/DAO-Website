@@ -1,6 +1,7 @@
 import { loadCms } from '@/lib/cms';
 import JsonLd from '@/components/ui/JsonLd';
 import { orgLD, alt, pageMeta } from '@/lib/seo';
+import { oldMeta } from '@/lib/meta';
 import type { Metadata } from 'next';
 /* Home: the sections in page order. Each section owns its layout and (later) its motion; see docs/MOTION-SPEC.md. */
 import { isLocale, type Locale } from '@/lib/i18n';
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   await loadCms();
   const { locale } = await params;
   const l = (isLocale(locale) ? locale : 'en') as Locale;
-  return { alternates: alt(l, ''), ...pageMeta(l, '') };
+  return { alternates: alt(l, ''), ...pageMeta(l, ''), ...oldMeta(l, '') };
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {

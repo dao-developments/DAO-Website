@@ -1,6 +1,7 @@
 /* One open role (prototype view "job"). */
 import { loadCms, published, tx } from '@/lib/cms';
 import { alt } from '@/lib/seo';
+import { oldMeta } from '@/lib/meta';
 import JsonLd, { crumbs } from '@/components/ui/JsonLd';
 import { jobLD } from '@/lib/seo';
 import type { Metadata } from 'next';
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   await loadCms();
   const { slug } = await params;
   const j = jobBy(slug);
-  return j ? { title: `${j.t} · ${(await params).locale === 'ar' ? 'الوظائف' : 'Careers'}`, alternates: alt((await params).locale as Locale, `/careers/${slug}`) } : {};
+  return j ? { title: `${j.t} · ${(await params).locale === 'ar' ? 'الوظائف' : 'Careers'}`, alternates: alt((await params).locale as Locale, `/careers/${slug}`), ...oldMeta((await params).locale as Locale, `/careers/${slug}`) } : {};
 }
 
 export default async function JobPage({ params }: P) {

@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const ar = locale === 'ar';
   return {
     metadataBase: new URL('https://www.dao-badran.com'),
-    title: { default: ar ? 'دار العمران · راسم بدران' : 'Dar Al Omran · Rasem Badran', template: ar ? '%s · دار العمران' : '%s · Dar Al Omran' },
-    description: ar ? 'دار العمران: عمارة وهندسة وتخطيط منذ 1979.' : 'Dar Al Omran: architecture, engineering and planning since 1979.',
+    /* as the old site wrote its titles ("<page> - Dar Al Omran - Rasem Badran"); no site-wide description, as the old site had none */
+    title: { default: ar ? 'دار العمران - راسم بدران' : 'Dar Al Omran - Rasem Badran', template: ar ? '%s - دار العمران - راسم بدران' : '%s - Dar Al Omran - Rasem Badran' },
     alternates: alt(locale as Locale, ''),
   };
 }
