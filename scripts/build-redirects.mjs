@@ -40,7 +40,7 @@ const CAT = { 'city-district-planning': 'urban-planning' };
 const PAGES = {
   '': '', blogs: 'blogs', expertise: 'expertise', 'school-of-thought': 'school-of-thought', work: 'work', 'projects-2': 'work',
   projects: 'work', 'projects/jordan': 'work', 'projects/ksa': 'work', 'projects/iraq': 'work', publications: 'publications',
-  apply: 'careers', faq: 'contact', news: 'journal', 'who-we-are': 'about', 'awards-recognition': 'awards', careers: 'careers',
+  apply: 'careers', faq: 'faq', news: 'journal', 'who-we-are': 'about', 'awards-recognition': 'awards', careers: 'careers',
   leadership: 'rasem-badran', 'people-of-dao-badran': 'people', contact: 'contact', portfolio: 'work', locations: 'contact',
   'locations.kml': 'contact', 'post/locations': 'contact', about: 'about', jobs: 'careers',
   /* old post pages that were moved to projects (visits in the old site's statistics) */

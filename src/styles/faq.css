@@ -1,0 +1,39 @@
+/* FAQ page (client, 24 Dec 2026): the questions as an open list; beside them, on wide screens, a photo of the project
+   the opened answer names stays in view. Native <details>, so every answer is in the page for search engines and it
+   works without JavaScript. */
+.fq { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 34vw, 640px); gap: clamp(36px, 6vw, 120px); align-items: start; padding: 2vh var(--pad) clamp(90px, 14vh, 160px); }
+.fq-l { border-top: 1px solid rgba(43, 43, 43, .16); }
+.fq-i { border-bottom: 1px solid rgba(43, 43, 43, .12); }
+.fq-i summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: clamp(34px, 3.6vw, 62px) minmax(0, 1fr) 22px; align-items: baseline; padding: clamp(20px, 2.9vh, 30px) 0; }
+.fq-i summary::-webkit-details-marker { display: none; }
+.fq-i .n { font-family: var(--f-heading); font-size: .74rem; font-weight: 500; letter-spacing: .08em; color: #8a8278; transition: color .4s; }
+.fq .fq-i h2 { margin: 0; font-size: clamp(1.05rem, 1.38vw, 1.5rem); font-weight: 500; line-height: 1.4; letter-spacing: 0; text-transform: none; text-wrap: pretty; color: #2b2b2b; transition: color .4s; }
+.fq-i summary i { justify-self: end; align-self: center; width: 9px; height: 9px; border-right: 1.4px solid currentColor; border-bottom: 1.4px solid currentColor; color: #8a8278; transform: translateY(-2px) rotate(45deg); transition: transform .5s var(--ease), color .4s; }
+.fq-i summary:hover h2, .fq-i summary:hover i, .fq-i[open] summary i { color: var(--c-orange-deep); }
+.fq-i[open] .n { color: var(--c-orange-deep); }
+.fq-i[open] summary i { transform: translateY(2px) rotate(225deg); }
+.fq-i summary:focus-visible { outline: 1px solid var(--c-orange); outline-offset: -1px; }
+.fq-a { margin: 0; padding-inline: clamp(34px, 3.6vw, 62px) 40px; padding-bottom: clamp(26px, 4vh, 42px); max-width: 50em; font-size: clamp(1rem, 1.08vw, 1.14rem); line-height: 1.8; color: #4a4640; }
+.fq-i[open] .fq-a { animation: fq-in .7s var(--ease) both; }
+@keyframes fq-in { from { opacity: 0; transform: translateY(12px); } }
+
+.fq-p { position: sticky; top: 16vh; }
+.fq-p figure { margin: 0; }
+.fq-p figure:not(:first-child) { position: absolute; inset: 0; }
+.fq-p figure { opacity: 0; visibility: hidden; transition: opacity .9s var(--ease), visibility 0s .9s; }
+.fq-p figure.on { opacity: 1; visibility: visible; transition: opacity .9s var(--ease), visibility 0s; }
+.fq-p .im { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 3px; background: #e9e2d6; }
+.fq-p figcaption { margin-top: 12px; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: #756e64; }
+html[lang='ar'] .fq-p figcaption { font-size: .82rem; letter-spacing: 0; }
+html[lang='ar'] .fq .fq-i h2 { line-height: 1.6; }
+html[lang='ar'] .fq-a { line-height: 2; }
+
+/* phones and small tablets: one photo above the questions, its name under it */
+@media (max-width: 900px) {
+  .fq { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 0; }
+  .fq-p { position: relative; top: auto; order: -1; }
+  .fq-p figure:not(:first-child) { display: none; }
+  .fq-p figure:first-child { opacity: 1; visibility: visible; }
+  .fq-a { padding-inline-end: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .fq-i[open] .fq-a { animation: none; } .fq-p figure, .fq-p figure.on, .fq-i summary i { transition: none; } }
