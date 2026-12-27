@@ -20,7 +20,9 @@ const csFc = c => { const [l, r] = String(c || '').split('|'); return (l || r) ?
 const csAr = s => { const m = /width="(\d+)" height="(\d+)"/.exec(CS_SZ(s)); return m ? `--ar:${(m[1] / m[2]).toFixed(4)}` : ''; };
 const csIm = (s, cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="${s}" alt=""${CS_SZ(s)} loading="lazy">`;
 /* a block still being written shows what it has */
-function caseBlock(b) { return blockHTML({ items: [], ...b }).replace(/>undefined</g, '><').replace(/“undefined”/g, ''); }
+const AL = a => (/^(start|center|end)$/.test(a || '') ? a : '');
+const turn = (h, a) => (AL(a) ? h.replace(/^<(\w+)([^>]*?)( style="([^"]*)")?>/, (m, t, x, y, z) => `<${t}${x} style="text-align:${a}${z ? ';' + z : ''}">`) : h);
+function caseBlock(b) { return turn(blockHTML({ items: [], ...b }), b.align).replace(/>undefined</g, '><').replace(/“undefined”/g, ''); }
 function blockHTML(b) {
   switch (b.t) {
     case 'act': return `<header class="cs-act" data-cs><small>${tx('Act', 'Act', l)} ${b.n}:</small><h2>${b.name}</h2></header>`;
@@ -96,7 +98,7 @@ export function projectHTML(W: Work, L: Locale, slug: string): { html: string; i
     const mk = t => esc(t).replace(/(\d[\d,.]*(?:[\s-]?(?:by|x|×)[\s-]?\d[\d,.]*)?(?:[\s-]?(?:-?meters?|-?metres?|m²|m2|sqm|km|hectares|ha|%|SAR|USD|JOD|worshippers|visitors|people|rooms|beds|units|floors|storeys|stories|متر مربع|م²|كم|مصلٍّ|مصل|سرير|غرفة|طابق|هكتار))?)/g, '<mark>$1</mark>');
     return (lead ? `<p class="lead">${esc(lead)}</p>` : '') + (body.length ? `<div class="bd${fold ? ' fold' : ''}"><div class="bi">${body.map(t => Array.isArray(t) ? `<ul>${t.map(li => `<li>${mk(li)}</li>`).join('')}</ul>` : `<p>${mk(t)}</p>`).join('')}</div>${fold ? `<button class="more" type="button"><span>${T(w, 'Read more', 'اقرأ المزيد')}</span><i></i></button>` : ''}</div>` : ''); };
   const big = h => /impact|result|outcome|legacy|الأثر|التأثير/i.test(h);
-  const actsHTML = acts.map(([h, ps], i) => `<section class="pj-a${big(h) ? ' big' : ''}" id="pa${i}"><div class="pj-ah"><span class="no" data-optical>${pad(i + 1)}</span><h2>${esc(h)}</h2></div>
+  const actsHTML = acts.map(([h, ps, al], i) => `<section class="pj-a${big(h) ? ' big' : ''}" id="pa${i}"${AL(al) ? ` style="text-align:${al}"` : ''}><div class="pj-ah"><span class="no" data-optical>${pad(i + 1)}</span><h2>${esc(h)}</h2></div>
       <div class="pj-ab">${paras(ps)}</div></section>${i < acts.length - 1 ? media(i) : acts.length === 1 ? media(0) + media(1) : ''}`).join('');
   const left = rest.slice(ri);
   return `

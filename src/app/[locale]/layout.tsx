@@ -1,8 +1,10 @@
-import { draftMode } from 'next/headers';
-import PreviewBar from '@/components/site/PreviewBar';
+import EditHost from '@/components/edit/EditHost';
+import { CALM } from '@/components/edit/calm';
+import { editing } from '@/lib/cms/access';
+import AlignText from '@/components/site/AlignText';
 import CmsWords from '@/components/site/CmsWords';
 import { browserWords } from '@/lib/cms/browser';
-import { loadCms } from '@/lib/cms';
+import { DATASET, PROJECT, cms, loadCms } from '@/lib/cms';
 import { alt } from '@/lib/seo';
 import type { Locale } from '@/lib/i18n';
 import type { Metadata, Viewport } from 'next';
@@ -38,9 +40,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const changed = browserWords(locale), any = Object.keys(changed.words).length + Object.keys(changed.pics).length > 0;
+  const edit = await editing();
   return (
     <html suppressHydrationWarning lang={locale} dir={dir(locale)} className={`${heading.variable} ${body.variable} ${arabic.variable}`}>
       <body>
+        {edit && <script dangerouslySetInnerHTML={{ __html: CALM }} />}
         {any && <script id="cms-words" type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify(changed).replace(/</g, '\\u003c') }} />}
         <Preloader />
         <SmoothScroll>
@@ -49,8 +53,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <Curtain />
           <OpticalEdge />
         </SmoothScroll>
+        {Object.keys(cms().align[locale]).length > 0 && <AlignText value={cms().align[locale]} />}
         {/* no visitor counting while someone is editing */}
-        {(await draftMode()).isEnabled ? <PreviewBar /> : <Analytics locale={locale} />}
+        {edit ? <EditHost projectId={PROJECT} dataset={DATASET} /> : <Analytics locale={locale} />}
       </body>
     </html>
   );

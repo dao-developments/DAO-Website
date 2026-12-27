@@ -1,6 +1,7 @@
-import { loadCms } from '@/lib/cms';
+import { Fragment, type ReactNode } from 'react';
+import { cms, loadCms } from '@/lib/cms';
 import JsonLd from '@/components/ui/JsonLd';
-import { orgLD, alt, pageMeta } from '@/lib/seo';
+import { orgLD, alt } from '@/lib/seo';
 import { oldMeta } from '@/lib/meta';
 import type { Metadata } from 'next';
 /* Home: the sections in page order. Each section owns its layout and (later) its motion; see docs/MOTION-SPEC.md. */
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   await loadCms();
   const { locale } = await params;
   const l = (isLocale(locale) ? locale : 'en') as Locale;
-  return { alternates: alt(l, ''), ...pageMeta(l, ''), ...oldMeta(l, '') };
+  return { alternates: alt(l, ''), ...oldMeta(l, '') };
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -29,19 +30,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const l = (isLocale(locale) ? locale : 'en') as Locale;
   const c = getHome();
+  /* the order is the editor's (Home page: move sections); the offices always end the page */
+  const S: Record<string, ReactNode> = {
+    rasem: <Rasem r={c.rasem} l={l} />,
+    disciplines: <Disciplines c={c.disciplines} l={l} />,
+    grandMosque: <GrandMosque g={c.grandMosque} l={l} />,
+    honours: <Honours c={c.honours} l={l} />,
+    standards: <Standards c={c.standards} l={l} />,
+    /* the footer is the last layer of Offices: the circle from Riyadh opens onto it */
+    offices: <Offices c={c.offices} l={l} footer={<Footer c={c.footer} l={l} />} />,
+  };
   return (
     <>
       <JsonLd data={orgLD(l)} />
       <main>
         <Hero c={c.hero} l={l} />
         <LayoutSwitch>
-        <Rasem r={c.rasem} l={l} />
-        <Disciplines c={c.disciplines} l={l} />
-        <GrandMosque g={c.grandMosque} l={l} />
-        <Honours c={c.honours} l={l} />
-        <Standards c={c.standards} l={l} />
-        {/* the footer is the last layer of Offices: the circle from Riyadh opens onto it */}
-        <Offices c={c.offices} l={l} footer={<Footer c={c.footer} l={l} />} />
+        {cms().sections.map(k => <Fragment key={k}>{S[k]}</Fragment>)}
         </LayoutSwitch>
       </main>
       {/* the walkthrough: a layer opened by the Grand Mosque button (and Honours), its code loaded only then */}

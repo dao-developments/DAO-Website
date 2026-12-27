@@ -5,6 +5,7 @@ import { oldMeta } from '@/lib/meta';
 import JsonLd, { crumbs } from '@/components/ui/JsonLd';
 import { jobLD } from '@/lib/seo';
 import type { Metadata } from 'next';
+import { movedOr404 } from '@/lib/moved';
 import { notFound } from 'next/navigation';
 import { isLocale, locales, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
@@ -27,8 +28,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 export default async function JobPage({ params }: P) {
   await loadCms();
   const { locale, slug } = await params;
-  const j = jobBy(slug);
-  if (!isLocale(locale) || !j) notFound();
+  if (!isLocale(locale)) notFound();
+  const j = jobBy(slug) ?? movedOr404(locale, 'careers', slug);
   const l = locale as Locale, I = { l, ar: l === 'ar' };
   return (
     <>

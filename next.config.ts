@@ -16,9 +16,16 @@ const nextConfig: NextConfig = {
       /* the old home page is the site's strongest URL: a permanent move to /en. The other old WordPress URLs
          (both sites) are redirected by Netlify from public/_redirects (scripts/build-redirects.mjs), in one hop. */
       { source: '/', destination: '/en', permanent: true },
-      /* the editor (Sanity): its own sign-in, hosted by Sanity, so it costs this site nothing */
-      { source: '/admin/:path*', destination: 'https://dao-badran.sanity.studio/:path*', permanent: false },
     ];
+  },
+  /* the editor (studio/, built into public/admin by scripts/build-admin.mjs) is one page that finds its own way: every address
+     under /admin that is not one of its files opens it. Netlify does the same from public/_redirects. */
+  async rewrites() {
+    return ['/admin', '/admin/:path*'].map(source => ({ source, destination: '/admin/index.html' }));
+  },
+  /* never listed by Google, never shown inside another website (Netlify: public/_headers) */
+  async headers() {
+    return [{ source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" }] }];
   },
 };
 export default nextConfig;

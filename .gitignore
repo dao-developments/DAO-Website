@@ -47,3 +47,7 @@ studio/dist
 studio/.sanity
 studio/*.ndjson
 studio/missing-photos.json
+
+# the editor, built into the site by scripts/build-admin.mjs
+/public/admin
+studio/scripts/.check.mjs

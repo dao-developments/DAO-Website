@@ -645,3 +645,7 @@ https://ar.dao-badran.com/*  https://www.dao-badran.com/ar  301
 /post/category/*  /en/journal  301
 /post/*  /en/journal  301
 /feed/*  /en/journal  301
+
+# The editor: every address under /admin that is not one of its files opens it (also next.config.ts).
+/admin  /admin/index.html  200
+/admin/*  /admin/index.html  200

@@ -7,7 +7,7 @@ import { abs, isCdn } from './cms/photo';
 import IMGS from '../../content/insight-images.json';
 import type { Locale } from './i18n';
 
-type Item = { s: string; d: string; t: string; x: string; h: string; i?: string; w: number; u: string; k: 'news' | 'blog'; bf?: string; pdf?: string };
+type Item = { s: string; d: string; t: string; x: string; h: string; i?: string; w: number; u: string; k: 'news' | 'blog'; bf?: string; pdf?: string; al?: string };
 type Pub = { t: string; by: string; p: string[]; u: string; btn: string };
 type Raw = { en: Item[]; ar: Item[]; pub: { en: Pub[]; ar: Pub[]; cov: string[] } };
 const IM_ = IMGS as unknown as Record<string, [string | null, string | null]>;

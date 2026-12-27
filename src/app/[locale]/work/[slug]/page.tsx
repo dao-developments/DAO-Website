@@ -1,12 +1,13 @@
 /* One page per project, at a real URL (/en/work/al-rajhi-mosque): the prototype's project view (reference/app.js
    V.project), case studies included (content/cases.json). Every project has a page, as in the prototype. */
 import { loadCms, published, tx } from '@/lib/cms';
-import { alt, workDesc } from '@/lib/seo';
+import { alt } from '@/lib/seo';
 import { oldMeta } from '@/lib/meta';
 import JsonLd, { crumbs } from '@/components/ui/JsonLd';
 import { projectLD } from '@/lib/seo';
 import type { Metadata } from 'next';
 import '@/styles/awards.css';
+import { movedOr404 } from '@/lib/moved';
 import { notFound } from 'next/navigation';
 import { isLocale, locales, type Locale } from '@/lib/i18n';
 import { getHome } from '@/lib/content';
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const w = getWork(locale), p = w.by[slug];
   if (!p) return {};
   const img = wImg(p);
-  return { title: pN(w, p), ...(workDesc(locale, slug) ? { description: workDesc(locale, slug) } : {}), alternates: alt(locale as Locale, `/work/${slug}`), ...oldMeta(locale as Locale, `/work/${slug}`, { image: img }) };
+  return { title: pN(w, p), alternates: alt(locale as Locale, `/work/${slug}`), ...oldMeta(locale as Locale, `/work/${slug}`, { image: img }) };
 }
 
 
@@ -37,7 +38,7 @@ export default async function ProjectPage({ params }: P) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   const l = locale as Locale, w = getWork(l);
-  if (!w.by[slug]) notFound();
+  if (!w.by[slug]) movedOr404(l, 'work', slug);
   const r = projectHTML(w, l, slug);
   return (
     <>

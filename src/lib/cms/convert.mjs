@@ -1,4 +1,4 @@
-import { like, pieces, plain } from './plain.mjs';
+import { html, like, pieces, plain } from './plain.mjs';
 import { fromHTML, toHTML } from './richtext.mjs';
 /* Site JSON <-> editor documents. toDocs() is used once for the import; fromDocs() is what the site will run on every
    page, giving back exactly the JSON shapes the present code reads. Photos carry the original path in `path`; the import
@@ -44,11 +44,30 @@ export function overlay(base, doc, src = p => p?.path ?? '') {
   return out;
 }
 
+/* ---------- search and sharing: one box on every page, project, article and job ---------- */
+export const seoTo = (e, focus) => e && clean({ _type: 'seo', title: e.t, description: e.d, shareTitle: e.ot, shareText: e.od, sharePicture: e.oi && photo(e.oi, focus), article: e.type === 'article' ? true : undefined });
+export const seoFrom = (d, src = p => p?.path ?? '') => clean({ t: d.title || undefined, d: d.description || undefined, ot: d.shareTitle || undefined, od: d.shareText || undefined, oi: (d.sharePicture && src(d.sharePicture)) || undefined, type: d.article ? 'article' : 'website' });
+const PAGES = [['home', '', 'Home'], ['about', '/about', 'Who we are'], ['school-of-thought', '/school-of-thought', 'School of Thought'], ['rasem-badran', '/rasem-badran', 'Leadership'], ['people', '/people', 'People'], ['expertise', '/expertise', 'Expertise'], ['awards', '/awards', 'Awards'], ['work', '/work', 'Our Work'], ['journal', '/journal', 'News'], ['blogs', '/blogs', 'Blogs'], ['publications', '/publications', 'Publications'], ['careers', '/careers', 'Careers'], ['contact', '/contact', 'Contact']];
+export const HOME_SECTIONS = ['rasem', 'disciplines', 'grandMosque', 'honours', 'standards', 'offices'];
+export const pagesTo = (seo, focus) => PAGES.map(([id, path, title]) => clean({ _id: 'page-' + id, _type: 'page', title, path: path || '/', seoEn: seoTo(seo['/en' + path], focus), seoAr: seoTo(seo['/ar' + path], focus), sections: id === 'home' ? HOME_SECTIONS.map(name => ({ _key: name, _type: 'homeSection', name })) : undefined }));
+/** the home sections in the editor's order; one added to the site later comes before the offices, which end the page */
+export const sectionsFrom = d => { const L = (d?.sections ?? []).filter(s => HOME_SECTIONS.includes(s.name)), known = new Set(L.map(s => s.name)); if (!L.length) return HOME_SECTIONS; const o = L.filter(s => !s.hidden && s.name !== 'offices').map(s => s.name); return [...o, ...HOME_SECTIONS.filter(n => !known.has(n) && n !== 'offices'), 'offices']; };
+
+/* ---------- lists put in order by hand ---------- */
+export const orderTo = (type, docs) => ({ _id: 'order-' + type, _type: 'ordering', of: type, items: docs.map(d => ({ _key: d._id, _type: 'reference', _ref: d._id, _weak: true })) });
+
+/* ---------- FAQ, and what Google and AI tools are told about the company ---------- */
+const two = (n, v) => ({ [n + 'En']: v.en, [n + 'Ar']: v.ar }), both = (d, n) => ({ en: d[n + 'En'] ?? '', ar: d[n + 'Ar'] ?? '' });
+export const faqTo = (F, focus) => clean({ _id: 'faq', _type: 'faq', arReady: F.arReady, ...two('heading', { en: plain(F.heading.en), ar: plain(F.heading.ar) }), ...two('intro', F.intro), items: F.items.map(i => K(clean({ _type: 'question', ...two('q', i.q), ...two('a', i.a), photo: i.photo }))), photos: Object.entries(F.photos).map(([k, p]) => ({ _key: k, _type: 'faqPhoto', name: k, photo: photo(p.src, focus), ...two('credit', p.credit) })), ...two('title', F.title), ...two('description', F.description), share: photo(F.share, focus) });
+export const faqFrom = (d, src = p => p?.path ?? '') => ({ arReady: !!d.arReady, title: both(d, 'title'), description: both(d, 'description'), share: d.share ? src(d.share) : '', heading: { en: html(d.headingEn ?? ''), ar: html(d.headingAr ?? '') }, intro: both(d, 'intro'), photos: Object.fromEntries((d.photos ?? []).filter(p => p.name && p.photo).map(p => [p.name, { src: src(p.photo), credit: both(p, 'credit') }])), items: (d.items ?? []).filter(i => i.qEn || i.qAr).map(i => clean({ q: both(i, 'q'), a: both(i, 'a'), photo: i.photo })) });
+export const companyTo = C => { const { _, description, offices, ...r } = C; return clean({ _id: 'company', _type: 'company', ...r, ...two('description', description), offices: offices.map(({ geo, hours, ...o }) => ({ _key: o.id, _type: 'office', ...o, place: { _type: 'geopoint', lat: geo[0], lng: geo[1] }, opens: hours[0], closes: hours[1] })) }); };
+export const companyFrom = (d, base) => ({ ...base, ...Object.fromEntries(Object.keys(base).filter(k => k in d && !['_', 'description', 'offices'].includes(k)).map(k => [k, d[k]])), region: d.region, description: both(d, 'description'), offices: (d.offices ?? []).filter(o => o.city).map(({ _key, _type, place, opens, closes, ...o }) => clean({ zip: '', street: '', co: '', tel: '', email: '', name: base.legalName, days: [], ...o, id: o.id ?? _key, geo: [place?.lat ?? 0, place?.lng ?? 0], hours: [opens ?? '08:00', closes ?? '17:00'] })) });
+
 /* ---------- projects ---------- */
 const facts = f => f?.map(([label, value]) => K({ _type: 'fact', label, value }));
 const unfacts = f => (f ?? []).map(x => [x.label ?? '', x.value ?? '']);
 const sections = a => a?.map(([title, ps]) => K({ _type: 'section', title, body: ps.map(t => K(Array.isArray(t) ? { _type: 'bullets', items: t } : { _type: 'para', text: t })) }));
-const unsections = a => (a ?? []).map(s => [s.title ?? '', (s.body ?? []).map(b => (b._type === 'bullets' ? b.items ?? [] : b.text ?? ''))]);
+const unsections = a => (a ?? []).map(s => [s.title ?? '', (s.body ?? []).map(b => (b._type === 'bullets' ? b.items ?? [] : b.text ?? '')), ...(s.align ? [s.align] : [])]);
 const obj = o => o && Object.entries(o).map(([label, value]) => K({ _type: 'fact', label, value }));
 const unobj = a => Object.fromEntries((a ?? []).map(x => [x.label, x.value]));
 
@@ -92,13 +111,14 @@ export const caseTo = (c, focus) => clean({ _type: 'caseStudy', ...c, bar: c.bar
 export const caseFrom = (d, src = p => p?.path ?? '') => { const { _type, blocks, hero, emblem, award, ...r } = d;
   return clean({ tag: '', sub: '', statement: '', ar: '', ...r, meta: r.meta ?? [], bar: r.bar ? 1 : undefined, award: award && [award.year ?? '', award.name ?? ''], hero: src(hero), emblem: emblem && src(emblem), blocks: (blocks ?? []).map(b => blockFrom(b, src)) }); };
 
-export function projectsTo({ work, tx, ar, cases, FACTS, PAR, focus }) {
+export function projectsTo({ work, tx, ar, cases, FACTS, PAR, focus, seo = {} }) {
   return work.p.map((p, i) => clean({
     _id: 'project-' + p.s, _type: 'project', order: i, slug: { _type: 'slug', current: p.s }, nameEn: p.n, nameAr: ar[p.s]?.t, cardAr: PAR[p.s], sectors: p.c, oldUrl: p.src,
     photos: p.img?.map(x => K(photo(x, focus))), highlighted: p.hq ? true : undefined, isNew: p.new ? true : undefined,
     basicFacts: obj(p.f), intro: p.d, cardFacts: obj(FACTS[p.s]),
     factsEn: facts(tx[p.s]?.f), sectionsEn: sections(tx[p.s]?.a), factsAr: facts(ar[p.s]?.f), sectionsAr: sections(ar[p.s]?.a),
     layout: cases[p.s] ? 'case' : 'standard', caseStudy: cases[p.s] && caseTo(cases[p.s], focus),
+    seoEn: seoTo(seo['/en/work/' + p.s], focus), seoAr: seoTo(seo['/ar/work/' + p.s], focus),
   }));
 }
 export function projectsFrom(docs, cats, src = p => p?.path ?? '') {
@@ -132,9 +152,9 @@ const newest = (a, b) => (b.date ?? '').localeCompare(a.date ?? '') || a.order -
 const count = body => (body ?? []).flatMap(b => b.children ?? []).map(c => c.text ?? '').join(' ').split(/\s+/).filter(Boolean).length;
 
 /* ---------- news and blogs (one document per language), publications, jobs ---------- */
-export const postsTo = (I, focus) => ['en', 'ar'].flatMap(l => I[l].map((x, i) => clean({ _id: `post-${l}-${String(i + 1).padStart(3, '0')}`, _type: 'post', language: l, order: i, kind: x.k, title: x.t, slug: { _type: 'slug', current: x.s }, date: x.d, excerpt: x.x, cover: x.i ? photo(x.i, focus) : undefined, body: fromHTML(x.h).blocks, words: x.w, oldUrl: x.u, pairWith: x.bf, pdf: x.pdf })));
-export const postsFrom = (docs, src = p => p?.path ?? '') => { const one = l => docs.filter(d => d.language === l).sort(newest).map(d => clean({ s: d.slug.current, d: d.date, t: d.title, x: d.excerpt ?? '', h: toHTML(d.body, src), i: (d.cover && src(d.cover)) || undefined, w: d.words ?? count(d.body), u: d.oldUrl, k: d.kind, pdf: d.pdf, bf: d.pairWith })); return { en: one('en'), ar: one('ar') }; };
-export const jobsTo = C => C.jobs.map((x, i) => ({ _id: 'job-' + String(i + 1).padStart(3, '0'), _type: 'job', order: i, title: x.t, slug: { _type: 'slug', current: x.s }, date: x.d, code: x.c, city: x.city, country: x.co, body: fromHTML(x.h).blocks }));
+export const postsTo = (I, focus, seo = {}) => ['en', 'ar'].flatMap(l => I[l].map((x, i) => clean({ _id: `post-${l}-${String(i + 1).padStart(3, '0')}`, _type: 'post', language: l, order: i, kind: x.k, title: x.t, slug: { _type: 'slug', current: x.s }, date: x.d, excerpt: x.x, cover: x.i ? photo(x.i, focus) : undefined, body: fromHTML(x.h).blocks, words: x.w, oldUrl: x.u, pairWith: x.bf, pdf: x.pdf, seo: seoTo(seo[`/${l}/post/${x.s}`], focus) })));
+export const postsFrom = (docs, src = p => p?.path ?? '') => { const one = l => docs.filter(d => d.language === l).sort(newest).map(d => clean({ s: d.slug.current, d: d.date, t: d.title, x: d.excerpt ?? '', h: toHTML(d.body, src), i: (d.cover && src(d.cover)) || undefined, w: d.words ?? count(d.body), u: d.oldUrl, k: d.kind, pdf: d.pdf, bf: d.pairWith, al: d.align || undefined })); return { en: one('en'), ar: one('ar') }; };
+export const jobsTo = (C, focus, seo = {}) => C.jobs.map((x, i) => clean({ _id: 'job-' + String(i + 1).padStart(3, '0'), _type: 'job', order: i, title: x.t, slug: { _type: 'slug', current: x.s }, date: x.d, code: x.c, city: x.city, country: x.co, body: fromHTML(x.h).blocks, seoEn: seoTo(seo['/en/careers/' + x.s], focus), seoAr: seoTo(seo['/ar/careers/' + x.s], focus) }));
 export const jobsFrom = docs => ({ jobs: [...docs].sort(newest).map(d => ({ s: d.slug.current, d: d.date ?? '', t: d.title, c: d.code ?? '', city: d.city ?? '', co: d.country ?? '', h: toHTML(d.body) })) });
 export const pubsTo = (P, focus) => P.en.map((e, i) => { const a = P.ar[i]; return { _id: 'book-' + (i + 1), _type: 'book', order: i, cover: photo(P.cov[i], focus), titleEn: e.t, titleAr: a.t, byEn: e.by, byAr: a.by, textEn: e.p, textAr: a.p, linkEn: e.u, linkAr: a.u, buttonEn: e.btn, buttonAr: a.btn }; });
 export const pubsFrom = (docs, src = p => p?.path ?? '') => { const s = [...docs].sort((a, b) => a.order - b.order), o = L => s.map(d => ({ t: d['title' + L] ?? d.titleEn, by: d['by' + L] ?? d.byEn ?? '', p: d['text' + L] ?? d.textEn ?? [], u: d['link' + L] ?? d.linkEn ?? '', btn: d['button' + L] ?? d.buttonEn ?? '' })); return { en: o('En'), ar: o('Ar'), cov: s.map(d => src(d.cover)) }; };

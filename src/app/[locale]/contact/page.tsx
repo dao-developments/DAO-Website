@@ -1,6 +1,6 @@
 /* Contact (prototype view "contact"). */
 import { loadCms, tx } from '@/lib/cms';
-import { alt, pageMeta } from '@/lib/seo';
+import { alt } from '@/lib/seo';
 import { oldMeta } from '@/lib/meta';
 import JsonLd, { crumbs } from '@/components/ui/JsonLd';
 import { officesLD } from '@/lib/seo';
@@ -17,7 +17,7 @@ import s from '@/components/pages/insights/Insights.module.css';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   await loadCms();
   const { locale } = await params;
-  return { title: tx('Contact', 'تواصل معنا', locale as Locale), alternates: alt(locale as Locale, '/contact'), ...pageMeta(locale as Locale, '/contact'), ...oldMeta(locale as Locale, '/contact') };
+  return { title: tx('Contact', 'تواصل معنا', locale as Locale), alternates: alt(locale as Locale, '/contact'), ...oldMeta(locale as Locale, '/contact') };
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {

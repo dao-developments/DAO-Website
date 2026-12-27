@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/build-admin.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "reference": "node scripts/serve-reference.mjs",
@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@sanity/client": "7.28.0",
+    "@sanity/visual-editing": "4.0.3",
     "gsap": "^3.15.1",
     "lenis": "^1.3.30",
     "next": "15.5.29",

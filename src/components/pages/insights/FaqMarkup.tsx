@@ -1,11 +1,12 @@
 /* FAQ: the old site's questions in its order, on the ivory list page (hero as News and Awards). The first is open.
    The photos crossfade in InsightsMotion (kind "faq"); styles in src/styles/faq.css. */
 import type { Locale } from '@/lib/i18n';
-import { faq } from '@/lib/faq';
+import { getFaq } from '@/lib/faq';
 import FocusImage from '@/components/ui/FocusImage';
 import { Credit } from '@/components/ui/CreditLink';
 
 export default function FaqMarkup({ l }: { l: Locale }) {
+  const faq = getFaq();
   return (
     <>
       <section className="in-hero"><div>

@@ -47,7 +47,7 @@ export default function Footer({ c, l, compact }: { c: Home['footer']; l: Locale
             {/* client, 17 Dec */}
             <a href={href('publications')}>{T('Publications', 'المنشورات')}</a> ·{' '}
             {/* client, 24 Dec; the English page until the Arabic translation is approved (content/faq.json) */}
-            <a href={faqLocales.includes(l) ? href('faq') : '/en/faq'}>{T('FAQ', 'الأسئلة الشائعة')}</a></div>
+            <a href={faqLocales().includes(l) ? href('faq') : '/en/faq'}>{T('FAQ', 'الأسئلة الشائعة')}</a></div>
         </div>
         <div className={s.bot}><span>{t(c.copyright, l)}</span><span>{one('ISO 9001 · 14001 · 27001 · 45001 · ENR Top 225')}</span></div>
       </div>
