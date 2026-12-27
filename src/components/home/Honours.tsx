@@ -12,10 +12,10 @@ import Chevron from '@/components/ui/Chevron';
 import HonoursMotion from './HonoursMotion';
 import CreditLink from '@/components/ui/CreditLink';
 import s from './Honours.module.css';
-import { cdnSize } from '@/lib/cms/photo';
+import { uploadSize } from '@/lib/cms/photo';
 import SZ from '../../../content/hon-sizes.json';
 
-const hs = (src: string) => cdnSize(src) ?? (SZ as Record<string, number[]>)[src.replace(/^\//, '')];
+const hs = (src: string) => uploadSize(src) ?? (SZ as Record<string, number[]>)[src.replace(/^\//, '')];
 
 const pad = (n: number) => String(n).padStart(2, '0');
 /* the honour's name in lines of about 15 letters, whole words only (as the prototype) */

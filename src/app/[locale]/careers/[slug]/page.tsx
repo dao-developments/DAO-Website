@@ -1,5 +1,5 @@
 /* One open role (prototype view "job"). */
-import { loadCms, published, tx } from '@/lib/cms';
+import { loadCms, ahead, tx } from '@/lib/cms';
 import { alt } from '@/lib/seo';
 import { oldMeta } from '@/lib/meta';
 import JsonLd, { crumbs } from '@/components/ui/JsonLd';
@@ -15,7 +15,7 @@ import InsightsMotion from '@/components/pages/insights/InsightsMotion';
 import base from '@/components/pages/Base.module.css';
 import s from '@/components/pages/insights/Insights.module.css';
 
-export const generateStaticParams = async () => { const c = await published(); return locales.flatMap(locale => c.careers.jobs.map(j => ({ locale, slug: j.s }))); };
+export const generateStaticParams = () => ahead(c => locales.flatMap(locale => c.careers.jobs.map(j => ({ locale, slug: j.s }))));
 
 type P = { params: Promise<{ locale: string; slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {

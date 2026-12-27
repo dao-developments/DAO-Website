@@ -9,7 +9,7 @@ const clean = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== 
 const isImg = s => s === '/img/rasem/rasem-bw' || typeof s === 'string' && /^\/?(img|video)\/.+\.(webp|png|jpe?g|svg|avif|mp4)$/i.test(s);
 export const photo = (path, focus) => {
   const f = focus?.[path.replace(/^\//, '')];
-  return clean({ _type: 'photo', path, hotspot: f && { _type: 'sanity.imageHotspot', x: f[0], y: f[1], width: .3, height: .3 }, roofTop: f?.[2] });
+  return clean({ _type: 'photo', path, hotspot: f && { x: f[0], y: f[1] }, roofTop: f?.[2] });
 };
 
 /* ---------- fixed copy: every text and photo of a file as two keyed lists laid over the original JSON ---------- */
@@ -55,7 +55,7 @@ export const pagesTo = (seo, focus) => PAGES.map(([id, path, title]) => clean({ 
 export const sectionsFrom = d => { const L = (d?.sections ?? []).filter(s => HOME_SECTIONS.includes(s.name)), known = new Set(L.map(s => s.name)); if (!L.length) return HOME_SECTIONS; const o = L.filter(s => !s.hidden && s.name !== 'offices').map(s => s.name); return [...o, ...HOME_SECTIONS.filter(n => !known.has(n) && n !== 'offices'), 'offices']; };
 
 /* ---------- lists put in order by hand ---------- */
-export const orderTo = (type, docs) => ({ _id: 'order-' + type, _type: 'ordering', of: type, items: docs.map(d => ({ _key: d._id, _type: 'reference', _ref: d._id, _weak: true })) });
+export const orderTo = (type, docs) => ({ _id: 'order-' + type, _type: 'ordering', of: type, items: docs.map(d => ({ _key: d._id, _type: 'reference', _ref: d._id })) });
 
 /* ---------- FAQ, and what Google and AI tools are told about the company ---------- */
 const two = (n, v) => ({ [n + 'En']: v.en, [n + 'Ar']: v.ar }), both = (d, n) => ({ en: d[n + 'En'] ?? '', ar: d[n + 'Ar'] ?? '' });
@@ -142,7 +142,7 @@ export const awardsFrom = (docs, src = p => p?.path ?? '', slugOf = id => id.sli
 
 /* ---------- clients: name, link and logo (some have a logo of their own for the Arabic page) ---------- */
 export const clientsTo = (C, focus) => C.clients.map((x, i) => clean({ _id: 'client-' + x.id, _type: 'client', order: i, nameEn: x.en, nameAr: x.ar, url: x.url, logo: photo(`/img/clients/${x.id}.webp`, focus), logoAr: x.arLogo ? photo(`/img/clients/${x.id}-ar.webp`, focus) : undefined }));
-export const clientsFrom = (docs, src = p => p?.path ?? '') => [...docs].sort((a, b) => a.order - b.order).map(d => clean({ id: d._id.replace(/^client-/, ''), en: d.nameEn, ar: d.nameAr ?? d.nameEn, url: d.url ?? '', logo: src(d.logo), logoAr: d.logoAr?.asset || d.logoAr?.path ? src(d.logoAr) : undefined })).filter(c => c.logo);
+export const clientsFrom = (docs, src = p => p?.path ?? '') => [...docs].sort((a, b) => a.order - b.order).map(d => clean({ id: d._id.replace(/^client-/, ''), en: d.nameEn, ar: d.nameAr ?? d.nameEn, url: d.url ?? '', logo: src(d.logo), logoAr: d.logoAr?.path ? src(d.logoAr) : undefined })).filter(c => c.logo);
 
 /* ---------- people: the English and Arabic lists hold the same person at the same place ---------- */
 export const peopleTo = (P, focus) => P.en.map((e, i) => { const a = P.ar[i]; return clean({ _id: 'person-' + String(i + 1).padStart(3, '0'), _type: 'person', order: i, nameEn: e.n, nameAr: a.n, roleEn: e.t, roleAr: a.t, office: e.s, officeEn: e.sl, officeAr: a.sl, group: e.g, photo: e.img && photo(e.img, focus), noPhoto: !!e.ph }); });

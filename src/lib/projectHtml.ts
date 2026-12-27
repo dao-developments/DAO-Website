@@ -7,12 +7,12 @@ import CS from '../../content/cases.json';
 import IS from '../../content/img-sizes.json';
 import { catL, esc, facts, pad, pN, T, wCard, wImg, type Proj, type Work } from './work';
 import { cms, tx } from './cms';
-import { cdnSize } from './cms/photo';
+import { uploadSize } from './cms/photo';
 import type { Locale } from './i18n';
 import { projectAwardsHTML } from './awards';
 
 const CASES = new Proxy({} as Record<string, any>, { get: (_, k: string) => cms().cases[k] });
-const CS_SZ = (n: string) => { const z = cdnSize(String(n)); if (z) return ` width="${z[0]}" height="${z[1]}"`; const k = String(n).replace(/^.*\//, '').replace(/\.webp$/, ''); const s = (CS.sz as any)[k]; return s ? ` width="${s[0]}" height="${s[1]}"` : ''; };
+const CS_SZ = (n: string) => { const z = uploadSize(String(n)); if (z) return ` width="${z[0]}" height="${z[1]}"`; const k = String(n).replace(/^.*\//, '').replace(/\.webp$/, ''); const s = (CS.sz as any)[k]; return s ? ` width="${s[0]}" height="${s[1]}"` : ''; };
 export const hasCase = (w: Work, p: Proj) => !!CASES[p.s] && !(w.ar && p.xa);
 
 let w: Work; let l: Locale;
@@ -86,7 +86,7 @@ export function projectHTML(W: Work, L: Locale, slug: string): { html: string; i
   pick(/completion date|completion year|year of completion|^year$|الانتهاء|الإنجاز|^السنة$/i, w.ar ? 'سنة الإنجاز' : /^year$/i.test((facts.find(([k]) => /^year$/i.test(k)) || [])[0] || '') ? 'Year' : 'Completed');
   const meta = facts.filter(([k]) => !used.has(k));
   /* a pair shares one height: each photo's width follows its own shape (--r, from content/img-sizes.json), so neither is cropped */
-  const ratio = src => { const z = cdnSize(src) ?? IS[String(src).replace(/^\//, '')]; return z ? (z[0] / z[1]).toFixed(4) : '1.5'; };
+  const ratio = src => { const z = uploadSize(src) ?? IS[String(src).replace(/^\//, '')]; return z ? (z[0] / z[1]).toFixed(4) : '1.5'; };
   const fig = (src, pair = false) => `<button class="pj-im"${pair ? ` style="--r:${ratio(src)}"` : ''} data-k="${imgs.indexOf(src)}"><img src="${src}" alt="${pN(w, p)}" loading="lazy"></button>`;
   let ri = 0; const take = n => { const o = rest.slice(ri, ri + n); ri += o.length; return o; };
   const media = i => { if (i % 2 === 0) { const o = take(1); return o.length ? `<div class="pj-full">${fig(o[0])}<span class="cap">${pN(w, p)}</span></div>` : ''; }

@@ -41,13 +41,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# editor
-studio/node_modules
-studio/dist
-studio/.sanity
-studio/*.ndjson
-studio/missing-photos.json
-
-# the editor, built into the site by scripts/build-admin.mjs
-/public/admin
-studio/scripts/.check.mjs
+# photos uploaded in /admin while working on this computer
+/.data/

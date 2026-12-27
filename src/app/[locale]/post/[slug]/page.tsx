@@ -1,5 +1,5 @@
 /* One article (News or Blogs), at the live site's own address (/post/<slug>): the prototype's reader (view "post"). */
-import { loadCms, published, tx } from '@/lib/cms';
+import { loadCms, ahead, tx } from '@/lib/cms';
 import { alt } from '@/lib/seo';
 import { oldMeta } from '@/lib/meta';
 import JsonLd, { crumbs } from '@/components/ui/JsonLd';
@@ -17,7 +17,7 @@ import base from '@/components/pages/Base.module.css';
 import s from '@/components/pages/insights/Insights.module.css';
 
 /* every article in both languages: one written in only one language sends the other to its News page, as the prototype did */
-export const generateStaticParams = async () => { const { insights: I } = await published(), slugs = [...new Set([...I.en, ...I.ar].map(x => x.s))]; return locales.flatMap(locale => slugs.map(slug => ({ locale, slug }))); };
+export const generateStaticParams = () => ahead(({ insights: I }) => { const slugs = [...new Set([...I.en, ...I.ar].map(x => x.s))]; return locales.flatMap(locale => slugs.map(slug => ({ locale, slug }))); });
 
 type P = { params: Promise<{ locale: string; slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {

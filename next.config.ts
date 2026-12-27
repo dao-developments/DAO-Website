@@ -8,7 +8,6 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 828, 1080, 1440, 1920, 2560, 3200],
     qualities: [60, 65, 70, 75, 85, 90],
-    remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io', pathname: '/images/46ozft7i/**' }],
     minimumCacheTTL: 60 * 60 * 24 * 365,
   },
   async redirects() {
@@ -17,11 +16,6 @@ const nextConfig: NextConfig = {
          (both sites) are redirected by Netlify from public/_redirects (scripts/build-redirects.mjs), in one hop. */
       { source: '/', destination: '/en', permanent: true },
     ];
-  },
-  /* the editor (studio/, built into public/admin by scripts/build-admin.mjs) is one page that finds its own way: every address
-     under /admin that is not one of its files opens it. Netlify does the same from public/_redirects. */
-  async rewrites() {
-    return ['/admin', '/admin/:path*'].map(source => ({ source, destination: '/admin/index.html' }));
   },
   /* never listed by Google, never shown inside another website (Netlify: public/_headers) */
   async headers() {

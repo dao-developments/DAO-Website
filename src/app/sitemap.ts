@@ -10,6 +10,7 @@ const BASE = 'https://www.dao-badran.com';
 const PAGES = ['', 'about', 'school-of-thought', 'rasem-badran', 'expertise', 'people', 'work', 'journal', 'blogs', 'publications', 'awards', 'careers', 'contact'];
 /* each page lists its English and Arabic versions (hreflang); a post only where both exist */
 const langs = (p: string, both = true) => (both ? { languages: { en: `${BASE}/en${p}`, ar: `${BASE}/ar${p}`, 'x-default': `${BASE}/en${p}` } } : {});
+export const dynamic = 'force-dynamic';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const c = await published(), ins = { en: makeIns('en', c.insights as never), ar: makeIns('ar', c.insights as never) };
   const faqL = faqLocales(c.faq), both = new Set(ins.en.all.map(x => x.s).filter(s => ins.ar.by[s]));

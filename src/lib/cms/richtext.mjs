@@ -25,7 +25,7 @@ export function toHTML(blocks, src = p => p.path) {
     if (ul && !b.listItem) { o += '</ul>'; ul = false; }
     if (b._type === 'html') o += b.code;
     else if (b._type === 'rule') o += '<hr/>';
-    else if (b._type === 'figure') o += b.photo ? (([w, h]) => `<figure><img src="${at(src(b.photo))}" alt="${at(b.alt ?? '')}"${w ? ` width="${w}" height="${h}"` : ''} loading="lazy"/>${b.cap?.length ? `<figcaption>${inner(b.cap[0])}</figcaption>` : ''}</figure>`)(/^https:.*-(\d+)x(\d+)\.\w+/.exec(src(b.photo))?.slice(1) ?? [b.w, b.h]) : '';
+    else if (b._type === 'figure') o += b.photo ? (([w, h]) => `<figure><img src="${at(src(b.photo))}" alt="${at(b.alt ?? '')}"${w ? ` width="${w}" height="${h}"` : ''} loading="lazy"/>${b.cap?.length ? `<figcaption>${inner(b.cap[0])}</figcaption>` : ''}</figure>`)(/^\/media\/.*-(\d+)x(\d+)\.\w+/.exec(src(b.photo))?.slice(1) ?? [b.w, b.h]) : '';
     else if (b._type === 'gallery') { const f = b.items?.length ?? 0; o += (b.old ? '<figure>' : `<div class="ig n${b.cols || Math.min(f, 4)}">`) + toHTML(b.items, src) + (b.cap?.length ? `<figcaption>${inner(b.cap[0])}</figcaption>` : '') + (b.old ? '</figure>' : '</div>'); }
     else if (b.listItem) { if (!ul) { o += '<ul>'; ul = true; } o += `<li>${inner(b)}</li>`; }
     else { const t = !b.style || b.style === 'normal' ? 'p' : b.style; o += `<${t}>${inner(b)}</${t}>`; }

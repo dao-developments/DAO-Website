@@ -2,7 +2,7 @@
    Server-rendered markup; all motion lives in HeroMotion (one useGSAP scope, one pin).
    The statement used to be a separate section; it is part of the hero's pin, as in the prototype. */
 import { pic, tx } from '@/lib/cms';
-import { isCdn, sized, soft } from '@/lib/cms/photo';
+import { isUpload, sized, soft } from '@/lib/cms/photo';
 import Image from 'next/image';
 import { preload } from 'react-dom';
 import { t, type Locale } from '@/lib/i18n';
@@ -22,7 +22,7 @@ const COVER = '(max-aspect-ratio: 16/9) 178vh, 100vw';
 const HERO = 'ram-sunset';
 const HERO_W = [640, 828, 1080, 1440, 2048];
 const HERO_FILE = `/img/hero/${HERO}-2048.webp`;
-const heroSet = () => { const p = pic(HERO_FILE); return isCdn(p) ? [640, 828, 1080, 1440, 2048, 2880].map(w => `${sized(p, w)} ${w}w`).join(', ') : HERO_W.map(w => `/img/hero/${HERO}-${w}.webp ${w}w`).join(', '); };
+const heroSet = () => { const p = pic(HERO_FILE); return isUpload(p) ? [640, 828, 1080, 1440, 2048, 2880].map(w => `${sized(p, w)} ${w}w`).join(', ') : HERO_W.map(w => `/img/hero/${HERO}-${w}.webp ${w}w`).join(', '); };
 /* Portrait screens only ever show the middle of the photo (the square from 23% to 79% of its width, the window the hero's
    framing rule centres on 55%), so they get that square crop instead of the whole wide photo: a third of
    the bytes for the same pixels on screen. Phones above 2.5x get it at 2x; nobody can see the difference. */
@@ -42,7 +42,7 @@ const INTRO = `(function(){var h=document.currentScript.parentNode,i=h.querySele
    (HeroSwitch.tsx). Visitors never see the switch and never download the second photo. */
 export default function Hero({ c, l }: { c: Home['hero']; l: Locale }) {
   /* a photo put in from the editor has no square copies: phones get the wide photo at the height of the screen */
-  const hero = pic(HERO_FILE), own = isCdn(hero), HERO_SET = heroSet();
+  const hero = pic(HERO_FILE), own = isUpload(hero), HERO_SET = heroSet();
   preload(own ? sized(hero, 2048) : hero, { as: 'image', imageSrcSet: HERO_SET, imageSizes: COVER, fetchPriority: 'high', media: '(min-aspect-ratio: 1001/1000)' });
   preload(own ? sized(hero, 1440) : `/img/hero/${HERO}-sq-1144.webp`, { as: 'image', imageSrcSet: own ? HERO_SET : SQ_SET, imageSizes: own ? COVER : '98vh', fetchPriority: 'high', media: PORTRAIT });
   const lines = t(c.title, l).split(/<br\s*\/?>/i);

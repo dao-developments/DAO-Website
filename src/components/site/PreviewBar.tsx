@@ -9,7 +9,7 @@ export default function PreviewBar() {
     <div className={s.bar} dir="ltr">
       <b>Preview</b><span>Not published yet</span>
       <button type="button" onClick={() => location.reload()}>Refresh</button>
-      <a href={`/api/preview?off=1&to=${path}`}>Leave preview</a>
+      <a href={`/admin/leave?to=${path}`}>Leave preview</a>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { editing } from '@/lib/cms/access';
 import AlignText from '@/components/site/AlignText';
 import CmsWords from '@/components/site/CmsWords';
 import { browserWords } from '@/lib/cms/browser';
-import { DATASET, PROJECT, cms, loadCms } from '@/lib/cms';
+import { ahead, cms, loadCms } from '@/lib/cms';
 import { alt } from '@/lib/seo';
 import type { Locale } from '@/lib/i18n';
 import type { Metadata, Viewport } from 'next';
@@ -19,7 +19,7 @@ import OpticalEdge from '@/components/ui/OpticalEdge';
 import Analytics from '@/components/site/Analytics';
 import '@/styles/globals.css';
 
-export const generateStaticParams = () => locales.map(locale => ({ locale }));
+export const generateStaticParams = () => ahead(() => locales.map(locale => ({ locale })));
 /* a project, article or job added in the editor gets its page on the first visit, without a new build */
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -55,7 +55,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         </SmoothScroll>
         {Object.keys(cms().align[locale]).length > 0 && <AlignText value={cms().align[locale]} />}
         {/* no visitor counting while someone is editing */}
-        {edit ? <EditHost projectId={PROJECT} dataset={DATASET} /> : <Analytics locale={locale} />}
+        {edit ? <EditHost /> : <Analytics locale={locale} />}
       </body>
     </html>
   );

@@ -3,7 +3,7 @@
 import type { Locale } from '@/lib/i18n';
 import data from '../../../../content/prototype-data.json';
 import { cms, pic, tx } from '@/lib/cms';
-import { cdnSize } from '@/lib/cms/photo';
+import { uploadSize } from '@/lib/cms/photo';
 import logoSizes from '../../../../content/client-logo-sizes.json';
 
 type Row = string[];
@@ -18,7 +18,7 @@ const Chars = ({ text }: { text: string }) => <>{text.split(' ').map((w, i) => <
 
 export default function StudioMarkup({ l }: { l: Locale }) {
   const ar = l === 'ar', CL = cms().clients as Clients;
-  const size = (c: Clients['clients'][number]) => cdnSize(logo(c)) ?? LS[c.id];
+  const size = (c: Clients['clients'][number]) => uploadSize(logo(c)) ?? LS[c.id];
   const logo = (c: Clients['clients'][number]) => (ar && c.logoAr) || c.logo || `/img/clients/${c.id}${ar && c.arLogo ? '-ar' : ''}.webp`;
   return (
     <>

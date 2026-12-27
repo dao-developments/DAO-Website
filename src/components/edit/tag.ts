@@ -1,31 +1,32 @@
-/* Click-to-edit, browser half: puts Sanity's mark (data-sanity) on every element whose text or photo is in the page's list
-   (src/lib/cms/editmap.ts), and on each item of a list that can be dragged. */
-import { createDataAttribute } from '@sanity/visual-editing/create-data-attribute';
+/* Click-to-edit, browser half: puts a mark (data-edit = entry, type and place in it) on every element whose text or photo is in the page's list
+   (src/lib/cms/editmap.ts), and data-drag on each item of a list that can be dragged. */
 import { bare, elementsFor } from '@/lib/cms/find';
 import type { EditMap } from '@/lib/cms/editmap';
 import { marksIn, noMarks, photoMarksIn } from '@/lib/cms/marks';
 
 type Hit = { doc: number; path: string };
-const MARK = 'data-sanity', MINE = 'data-edit-of';
+export const MARK = 'data-edit', MINE = 'data-edit-of', DRAG = 'data-drag';
+export type Spot = [id: string, type: string, path: string];
+/** entry, type, list, key of the item */
+export type Item = [id: string, type: string, list: string, key: string];
 /** a photo's name whatever size or address it is shown at */
 const photoKey = (u: string) => { let s = u; try { const x = new URL(u, location.origin); s = x.pathname.endsWith('/_next/image') ? x.searchParams.get('url') || '' : x.pathname; if (s.startsWith('http')) s = new URL(s).pathname; } catch { /* as it is */ } return decodeURIComponent(s).replace(/^\/+/, '').replace(/\.\w+$/, '').replace(/(-\d{3,4})+$/, ''); };
 
 /** an element's place on the page, whatever scripts add beside it */
-const kids = (p: Element) => [...p.children].filter(x => !/^(SCRIPT|STYLE|LINK|TEMPLATE|NEXT-ROUTE-ANNOUNCER|SANITY-.*)$/i.test(x.tagName));
+const kids = (p: Element) => [...p.children].filter(x => !/^(SCRIPT|STYLE|LINK|TEMPLATE|NEXT-ROUTE-ANNOUNCER|DAO-EDIT)$/i.test(x.tagName));
 const placeOf = (el: Element) => { const s: number[] = []; for (let e = el; e.parentElement && e.tagName !== 'BODY'; e = e.parentElement) s.unshift(kids(e.parentElement).indexOf(e)); return s; };
 const alike = (a: number[], b: number[]) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return i - Math.abs(a.length - b.length) / 10; };
 
-export function tagPage(map: EditMap, numbered: Document | null, o: { projectId: string; dataset: string; rtl: boolean }) {
-  document.querySelectorAll(`[${MINE}]`).forEach(el => { el.removeAttribute(MARK); el.removeAttribute(MINE); el.removeAttribute('data-sanity-drag-disable'); });
+export function tagPage(map: EditMap, numbered: Document | null) {
+  document.querySelectorAll(`[${MINE}],[${DRAG}]`).forEach(el => { el.removeAttribute(MARK); el.removeAttribute(MINE); el.removeAttribute(DRAG); });
   const own = new Set(map.own), texts = new Map<string, Hit[]>(), photos = new Map<string, Hit[]>();
   const add = (m: Map<string, Hit[]>, k: string, doc: number, path: string) => { const L = m.get(k); if (L) L.push({ doc, path }); else m.set(k, [{ doc, path }]); };
   map.texts.forEach(([t, d, p]) => add(texts, t, d, p)); map.photos.forEach(([u, d, p]) => add(photos, photoKey(u), d, p));
   const done = new Map<Element, Hit>(), later: [HTMLElement, Hit[]][] = [];
   const byPage = new Map(map.docs.flatMap(([, , page], i) => (page ? [[page, i] as [string, number]] : [])));
-  const put = (el: Element, h: Hit, drag = false) => {
+  const put = (el: Element, h: Hit) => {
     const [id, type] = map.docs[h.doc];
-    el.setAttribute(MARK, createDataAttribute({ baseUrl: `${location.origin}/admin`, projectId: o.projectId, dataset: o.dataset, id, type, path: h.path }).toString());
-    el.setAttribute(MINE, id); if (!drag) el.setAttribute('data-sanity-drag-disable', '1'); done.set(el, h);
+    el.setAttribute(MARK, JSON.stringify([id, type, h.path] satisfies Spot)); el.setAttribute(MINE, id); done.set(el, h);
   };
   /* the same words may be kept in several places: the card's own project, then this page's own text, then the only one there is */
   const choose = (el: Element, L: Hit[]): Hit | undefined => {
@@ -107,18 +108,11 @@ export function tagPage(map: EditMap, numbered: Document | null, o: { projectId:
     const rows = new Map<Element, (readonly [string, Element])[]>(); tops.forEach(x => { const p = x[1].parentElement!; rows.set(p, [...(rows.get(p) ?? []), x]); });
     rows.forEach(list => {
       if (list.length < 2) return;
-      const [a, b] = list.map(x => x[1].getBoundingClientRect()), across = !!a.width && !!b.width && Math.abs(a.top - b.top) < a.height * .5;
       list.forEach(([k, el]) => {
-        const order = g.startsWith('order:') ? g.slice(6) : '', leaf = done.get(el);
-        const path = order ? `items[_key=="${map.order[order][k]}"]` : `${JSON.parse(g)[1]}[_key=="${k}"]`;
-        /* an item that is itself one text or photo keeps its own mark (its box opens on a click) and can be dragged by it */
-        if (leaf && !order && leaf.path !== path) return;
-        if (leaf && order) return;
-        const at: [string, string] = order ? ['order-' + order, 'ordering'] : [map.docs[JSON.parse(g)[0]][0], map.docs[JSON.parse(g)[0]][1]];
-        el.setAttribute(MARK, createDataAttribute({ baseUrl: `${location.origin}/admin`, projectId: o.projectId, dataset: o.dataset, id: at[0], type: at[1], path }).toString());
-        el.setAttribute(MINE, at[0]);
-        /* side by side in Arabic: Sanity's dragging counts from the left, so those are moved in the list beside the page */
-        if (across && o.rtl) el.setAttribute('data-sanity-drag-disable', '1'); else el.removeAttribute('data-sanity-drag-disable');
+        if (g.startsWith('order:')) { const t = g.slice(6); el.setAttribute(DRAG, JSON.stringify(['order-' + t, 'ordering', 'items', map.order[t][k]] satisfies Item)); return; }
+        const [doc, path] = JSON.parse(g) as [number, string]; if (!el.hasAttribute(DRAG)) el.setAttribute(DRAG, JSON.stringify([map.docs[doc][0], map.docs[doc][1], path, k] satisfies Item));
+        /* a click beside the words of an item opens the item */
+        if (!el.hasAttribute(MARK)) { el.setAttribute(MARK, JSON.stringify([map.docs[doc][0], map.docs[doc][1], `${path}[_key=="${k}"]`] satisfies Spot)); el.setAttribute(MINE, map.docs[doc][0]); }
       });
     });
   });

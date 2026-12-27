@@ -1,6 +1,6 @@
 /* One page per project, at a real URL (/en/work/al-rajhi-mosque): the prototype's project view (reference/app.js
    V.project), case studies included (content/cases.json). Every project has a page, as in the prototype. */
-import { loadCms, published, tx } from '@/lib/cms';
+import { loadCms, ahead, tx } from '@/lib/cms';
 import { alt } from '@/lib/seo';
 import { oldMeta } from '@/lib/meta';
 import JsonLd, { crumbs } from '@/components/ui/JsonLd';
@@ -19,7 +19,7 @@ import ProjectMotion from '@/components/pages/work/ProjectMotion';
 import base from '@/components/pages/Base.module.css';
 import s from '@/components/pages/work/Project.module.css';
 
-export const generateStaticParams = async () => { const c = await published(); return locales.flatMap(locale => c.work.p.map(p => ({ locale, slug: p.s }))); };
+export const generateStaticParams = () => ahead(c => locales.flatMap(locale => c.work.p.map(p => ({ locale, slug: p.s }))));
 
 type P = { params: Promise<{ locale: string; slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {

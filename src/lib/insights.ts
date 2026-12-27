@@ -3,7 +3,7 @@
    dao-badran.com / ar.dao-badran.com (content/insights.json). Pictures: content/insight-images.json maps each
    original path to its list size (th) and large size (xl), written by scripts/extract-insight-images.mjs. */
 import { cms, once, tx } from './cms';
-import { abs, isCdn } from './cms/photo';
+import { abs, isUpload, sized } from './cms/photo';
 import IMGS from '../../content/insight-images.json';
 import type { Locale } from './i18n';
 
@@ -31,7 +31,7 @@ const post = (I: Ins, s: string) => `/${I.l}/post/${s}`;
 const docOnly = (x: Item) => !!x.pdf && !x.h.replace(/<[^>]+>/g, '').trim().replace(/Financial Statement 2023\.pdf|Download PDF/g, '').trim();
 const iHref = (I: Ins, x: Item) => (docOnly(x) ? x.pdf! : post(I, x.s));
 const iExt = (I: Ins, x: Item) => (/^http|\.pdf$/.test(iHref(I, x)) ? ' target="_blank" rel="noopener"' : '');
-const IM = (p: string) => (isCdn(p) ? p.replace('w=3200', 'w=900') : abs(IM_[p]?.[0] || p));
+const IM = (p: string) => (isUpload(p) ? sized(p, 900) : abs(IM_[p]?.[0] || p));
 const BIG = (p: string) => abs(IM_[p]?.[1] || IM_[p]?.[0] || p);
 const thumb = (x: Item) => (x.i ? `<img src="${IM(x.i)}" alt="" loading="lazy">` : `<span class="nim">DAO</span>`);
 /* blog cards fill a 5:4 box from the large file; a square cover carries its title at the top, so it is cut at the bottom only */

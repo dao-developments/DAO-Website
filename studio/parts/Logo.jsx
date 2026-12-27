@@ -1,1 +1,0 @@
-export const Logo = () => <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#E98700" /><text x="12" y="16" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="Arial, sans-serif" fill="#fff">DAO</text></svg>;

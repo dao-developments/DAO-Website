@@ -4,7 +4,7 @@
    `fit`: a photo is cut to its frame around its focal point (content/focus.json); a graphic, banner or badge is shown
    whole; a portrait keeps the face in view. Styles: src/styles/awards.css. */
 import { cms, tx } from './cms';
-import { cdnSize, isCdn, sized } from './cms/photo';
+import { uploadSize, isUpload, sized } from './cms/photo';
 import SZ from '../../content/hon-sizes.json';
 import { t, type Locale, type Text } from './i18n';
 import { getFocus } from './focus';
@@ -17,7 +17,7 @@ const W = [828, 1440, 2048];
 /* the picture: sized copies made from the original (never re-compressed), width and height for a steady layout */
 const fig = (a: Award, sizes: string, l: Locale) => {
   if (!a.img) return '';
-  const img = a.img, sz = cdnSize(img) ?? (SZ as Record<string, number[]>)[a.img.replace(/^\//, '')], whole = a.fit && a.fit !== 'portrait';
+  const img = a.img, sz = uploadSize(img) ?? (SZ as Record<string, number[]>)[a.img.replace(/^\//, '')], whole = a.fit && a.fit !== 'portrait';
   const f = getFocus(a.img), pos = f ? ` style="object-position:${Math.round(f[0] * 100)}% ${Math.round(Math.min(f[1], f[2] ?? 1) * 100)}%"` : '';
   const src = a.fit === 'badge' ? `src="${a.img}"` : `src="${esc(sized(img, 1440))}" srcset="${W.map(w => `${esc(sized(img, w))} ${w}w`).join(', ')}" sizes="${sizes}"`;
   return `<figure class="awf${whole ? ' whole' : ''}"><img ${src}${sz ? ` width="${sz[0]}" height="${sz[1]}"` : ''} alt="${esc(t(a.title, l))}" loading="lazy" decoding="async"${whole ? '' : pos}></figure>`;
