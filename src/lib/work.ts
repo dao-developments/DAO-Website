@@ -11,7 +11,7 @@ import { getFocus } from './focus';
 import type { Locale } from './i18n';
 
 export type Story = { t?: string; f: [string, string][]; a: [string, (string | string[])[]][] };
-export type Proj = { n: string; s: string; c: string[]; img?: string[]; hq?: number; new?: number; f?: Record<string, string>; d?: string[]; an?: string; x?: Story; xa?: Story };
+export type Proj = { n: string; s: string; c: string[]; img?: string[]; hq?: number; new?: number; f?: Record<string, string>; d?: string[]; an?: string; x?: Story; xa?: Story; id?: string; fresh?: number };
 export type Work = { cats: [string, string][]; p: Proj[]; by: Record<string, Proj>; ar: boolean };
 
 const CATAR = DATA.CATAR as unknown as Record<string, string>;
@@ -58,5 +58,5 @@ export const workData = (l: Locale): WorkData => {
   const w = getWork(l);
   const film = (FILM as { img: string; s?: string; n?: Record<Locale, string>; sky?: [number, number] }[]).map(f => ({ img: pic('/' + f.img), f: getFocus(pic('/' + f.img)), sky: f.sky, N: (f.n && tx(f.n.en, f.n.ar, l)) || (f.s && w.by[f.s] ? pN(w, w.by[f.s]) : '') }));
   const words = Object.fromEntries(LIST_TEXTS.map(([en, ar]) => [w.ar ? ar : en, tx(en, ar, l)] as const).filter(([a, b]) => a !== b));
-  return { ...(Object.keys(words).length ? { tx: words } : {}), ar: w.ar, l, cats: w.cats, covers: Object.fromEntries(Object.entries(COVERS as Record<string, string>).map(([k, v]) => [k, pic('/' + v)])), film, p: w.p.map(p => ({ s: p.s, n: p.n, N: pN(w, p), c: p.c, img: wImg(p), hq: p.hq ? 1 : undefined, nw: p.new ? true : undefined, loc: wLoc(w, p) })) };
+  return { ...(Object.keys(words).length ? { tx: words } : {}), ar: w.ar, l, cats: w.cats, covers: Object.fromEntries(Object.entries(COVERS as Record<string, string>).map(([k, v]) => [k, pic('/' + v)])), film, p: w.p.map(p => ({ s: p.s, n: p.n, N: pN(w, p), c: p.c, img: wImg(p), hq: p.hq ? 1 : undefined, nw: p.new ? true : undefined, loc: wLoc(w, p), ...(p.fresh && !p.img?.length ? { add: p.id } : {}) })) };
 };

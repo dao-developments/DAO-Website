@@ -42,6 +42,8 @@ const base = {
   /* old address -> new one ('en/work/x' has the same for both languages: 'work/x'); set when an address is changed in the editor */
   align: { en: {}, ar: {} } as Record<Locale, Record<string, string>>,
   moved: {} as Record<string, string>,
+  /* true in the editor's own view: what is still empty is shown as a place to fill in */
+  guide: false,
   focus: focus as unknown as Record<string, number[]>, words: { en: {}, ar: {} } as Record<Locale, Words>, pics: {} as Record<string, string>,
 };
 export type Content = typeof base;
@@ -58,7 +60,7 @@ export const photoSrc = (F: Record<string, number[]>) => (p?: Photo): string => 
   if (h && (!b || b[0] !== h.x || b[1] !== h.y || b[2] !== p.roofTop)) F[key] = p.roofTop === undefined ? [h.x, h.y] : [h.x, h.y, p.roofTop];
   return p.mark ? path + p.mark : path;
 };
-export function shape(docs: Doc[]): Content {
+export function shape(docs: Doc[], guide = false): Content {
   const F: Record<string, number[]> = { ...base.focus }, src = photoSrc(F);
   const byId = new Map(docs.map(d => [d._id.replace(/^drafts\./, ''), d]));
   /* the order set by hand; a project not in the list yet is new and comes first, anything else comes last */
@@ -69,7 +71,7 @@ export function shape(docs: Doc[]): Content {
   const copy = (n: string) => docs.find(d => d._id === 'copy-' + n || d._id === 'drafts.copy-' + n), has = (t: string) => docs.some(d => d._type === t);
   const lay = <T,>(n: string, b: T): T => (copy(n) ? (C.overlay(b, copy(n), src) as T) : b);
   if (!has('project')) throw new Error('The database holds no projects');
-  const w = C.projectsFrom(of('project').filter(d => d.slug?.current && d.nameEn), work.cats as any, src);
+  const w = C.projectsFrom(of('project').filter(d => d.slug?.current && d.nameEn), work.cats as any, src, guide);
   const tags: Record<string, Seo> = {}, moved: Record<string, string> = {}, tag = (url: string, d: Doc | undefined, auto: Seo = {}) => { tags[url] = d ? C.seoFrom(d, src) as Seo : auto; };
   const intro = (t?: unknown) => (typeof t === 'string' && t ? t.replace(/\s+/g, ' ').trim().replace(/^(.{0,155})(\s.*)?$/, '$1') : undefined);
   for (const d of docs) {
@@ -92,7 +94,7 @@ export function shape(docs: Doc[]): Content {
   const align: Record<Locale, Record<string, string>> = { en: {}, ar: {} };
   for (const d of docs) if (d._type === 'pageCopy') for (const x of d.texts ?? []) if (x.align) { const en = x.en ?? x.single, ar = x.ar ?? x.single; if (en) align.en[en] = x.align; if (ar) align.ar[ar] = x.align; }
   return {
-    ...base, home: lay('home', home), services: lay('services', services), clients: has('client') ? { ...clients, clients: C.clientsFrom(of('client').filter(d => d.nameEn), src) as any } : clients, seo: has('page') ? tags : base.seo,
+    ...base, guide, home: lay('home', home), services: lay('services', services), clients: has('client') ? { ...clients, clients: C.clientsFrom(of('client').filter(d => d.nameEn), src) as any } : clients, seo: has('page') ? tags : base.seo,
     faq: byId.has('faq') ? C.faqFrom(byId.get('faq')!, src) as any : faq, company: byId.has('company') ? C.companyFrom(byId.get('company')!, company) as any : company, sections: C.sectionsFrom(byId.get('page-home')), moved, align,
     work: w.work as any, workTx: w.tx as any, workAr: w.ar as any, cases: w.cases, FACTS: w.FACTS, PAR: { ...base.PAR, ...w.PAR },
     people: C.peopleFrom(of('person').filter(d => d.nameEn), src), awards: { ...awards, intro: awards.intro, items: C.awardsFrom(of('award').filter(d => d.titleEn && d.year), src, (id: string) => slugs.get(id) ?? '') as any },
@@ -119,7 +121,7 @@ const load = cache(async () => {
   if (!(await editing())) { store().c = await published(); return; }
   const docs = await draftDocs(), page = (await headers()).get(NUMBERED);
   if (page) (await import('./editmap')).editMap(docs, pagePath(page), true);
-  store().c = shape(docs);
+  store().c = shape(docs, true);
 });
 export const loadCms = () => load();
 

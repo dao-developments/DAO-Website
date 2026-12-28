@@ -58,6 +58,29 @@ export const itemTitle = (t: Any, v: any) => look(t, v).title;
 /** a fresh item for a list */
 export const blank = (t: Any): Any => ({ _key: newKey(), _type: t.name ?? t.type });
 
+/** paragraphs hold web text in a page of one's own design */
+const safe = (t = '') => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** the start of a page of one's own design: what the project already holds, in the order it stands on its page now, else a set of empty parts */
+export function ownDesign(b: Any): Any {
+  const part = (t: string, x: Any = {}) => ({ _key: newKey(), _type: 'cb_' + t, ...x }), bare = (p: Any) => { const { _key: _k, ...r } = p; void _k; return r; }, one = (p?: Any) => part('img', p ? { photo: bare(p) } : {}), row = (L: (Any | undefined)[]) => part('imgs', { items: L.map(p => ({ _key: newKey(), _type: 'item', ...(p ? { photo: bare(p) } : {}) })) });
+  const P: Any[] = (b.photos ?? []).filter((p: Any) => p.path), [hero, ...rest] = P, S0: Any[] = (b.sectionsEn ?? []).filter((s: Any) => (s.body ?? []).length), blocks: Any[] = [];
+  if (!S0.length && !P.length) for (const [i, h] of ['Challenge', 'Approach', 'Impact'].entries()) blocks.push(part('sec', { h }), part('p'), ...(i === 0 ? [one()] : i === 1 ? [row([undefined, undefined])] : []));
+  S0.forEach((s, i) => {
+    blocks.push(part('sec', { h: safe(s.title) }));
+    for (const x of s.body) blocks.push(part('p', { x: x._type === 'bullets' ? (x.items ?? []).map((t: string) => '• ' + safe(t)).join('<br>') : safe(x.text) }));
+    const n = s.photos === 'none' ? 0 : s.photos === 'one' ? 1 : s.photos === 'two' ? 2 : i === S0.length - 1 && S0.length > 1 ? 0 : i % 2 ? 2 : 1, L = rest.splice(0, n); if (L.length === 1) blocks.push(one(L[0])); if (L.length === 2) blocks.push(row(L));
+  });
+  while (rest.length) { const L = rest.splice(0, rest.length === 4 ? 2 : 3); blocks.push(L.length === 1 ? one(L[0]) : row(L)); }
+  const meta = (b.factsEn ?? []).filter((x: Any) => x.value).map((x: Any) => safe(`${x.label}: ${x.value}`));
+  return { _type: 'caseStudy', title: b.nameEn, ...(b.nameAr ? { ar: b.nameAr } : {}), ...(hero ? { hero: bare(hero) } : {}), ...(meta.length ? { meta } : {}), blocks };
+}
+/** the parts nearly every project page of the firm has, still empty */
+export function likeTheOthers(): Any {
+  const fact = (label: string) => ({ _key: newKey(), _type: 'fact', label, value: '' }), sec = (title: string) => ({ _key: newKey(), _type: 'section', title, body: [] });
+  return { factsEn: ['Client', 'Location', 'Services Provided', 'Total Built-up Area', 'Construction Cost', 'Starting Date', 'Completion Date'].map(fact), sectionsEn: ['Challenge', 'Approach', 'Impact'].map(sec),
+    factsAr: ['العميل', 'الموقع', 'الخدمات المقدمة', 'المساحة المبنية', 'تكلفة البناء', 'تاريخ البدء', 'تاريخ الانتهاء'].map(fact), sectionsAr: ['التحدي', 'النهج', 'التأثير'].map(sec) };
+}
+
 /* ---- the pages ---- */
 export const PAGES: [string, string][] = [['', 'Home'], ['about', 'Who we are'], ['school-of-thought', 'School of Thought'], ['rasem-badran', 'Leadership'], ['people', 'People'], ['expertise', 'Expertise'], ['awards', 'Awards'], ['work', 'Our Work'], ['journal', 'News'], ['blogs', 'Blogs'], ['publications', 'Publications'], ['careers', 'Careers'], ['contact', 'Contact'], ['faq', 'FAQ']];
 export const ORDER: Record<string, string> = { work: 'project', awards: 'award', people: 'person', about: 'client', publications: 'book' };

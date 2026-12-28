@@ -5,9 +5,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as S from '@/lib/admin/schema.mjs';
 import { hear, say as post, type Down, type Up } from '@/components/edit/talk';
+import type { Item } from '@/components/edit/tag';
 import { Boxes, shown, type Ctx } from './Fields';
 import s from './admin.module.css';
-import { NAMES, ORDER, PAGES, Problem, ask, at, itemTitle, nameOf, newKey, onSignedOut, pageOf, put, screenOf, slugOf, small, steps, tell, typeAt, way, when, written, type Any } from './tools';
+import { NAMES, ORDER, PAGES, Problem, ask, at, blank, itemTitle, likeTheOthers, nameOf, newKey, onSignedOut, ownDesign, pageOf, put, screenOf, send, slugOf, small, steps, tell, typeAt, way, when, written, type Any } from './tools';
 
 type Me = { id: string; email: string; name: string; role: 'admin' | 'editor' };
 type Change = { id: string; type: string; name: string; slug?: string; language?: string; kind?: string; by: string; at: string; live: boolean };
@@ -86,9 +87,9 @@ function Desk({ me, leave }: { me: Me; leave: () => void }) {
   const frame = useRef<HTMLIFrameElement>(null), [path, setPath] = useState('/en'), here = useRef(path); here.current = path;
   const [first] = useState(() => { const p = new URLSearchParams(location.search).get('at') ?? ''; return /^\/(en|ar)(\/[\w\-/]*)?$/.test(p) ? p : '/en'; });
   const [changes, setChanges] = useState<Change[]>([]), [list, setList] = useState<Thing[]>([]), [ready, setReady] = useState(false), [side, setSide] = useState<Side>(null), [spot, setSpot] = useState<Spot | null>(null);
-  const [edit, setEdit] = useState(true), [phone, setPhone] = useState(false), [adding, setAdding] = useState(false), [asking, setAsking] = useState(false), [note, setNote] = useState<{ t: string; bad?: boolean } | null>(null), [menu, setMenu] = useState(false), [panel, setPanel] = useState(() => !matchMedia('(max-width: 960px)').matches);
-  const say = useCallback((t: string, bad?: boolean) => setNote({ t, bad }), []);
-  useEffect(() => { if (!note) return; const x = setTimeout(() => setNote(null), note.bad ? 9000 : 4500); return () => clearTimeout(x); }, [note]);
+  const [edit, setEdit] = useState(true), [phone, setPhone] = useState(false), [adding, setAdding] = useState<{ sector: string } | null>(null), [looks, setLooks] = useState(false), [asking, setAsking] = useState(false), [note, setNote] = useState<{ t: string; bad?: boolean; undo?: () => void } | null>(null), [menu, setMenu] = useState(false), [panel, setPanel] = useState(() => !matchMedia('(max-width: 960px)').matches);
+  const say = useCallback((t: string, bad?: boolean, undo?: () => void) => setNote({ t, bad, undo }), []);
+  useEffect(() => { if (!note) return; const x = setTimeout(() => setNote(null), note.bad || note.undo ? 9000 : 4500); return () => clearTimeout(x); }, [note]);
   const down = useCallback((m: Down) => { const w = frame.current?.contentWindow; if (w) post(w, m); }, []);
   const state = useCallback(async () => { try { const r = await ask('state'); setChanges(r.changes); setList(r.list); setReady(true); } catch (e) { if ((e as Problem).status !== 401) say((e as Error).message, true); } }, [say]);
   const [, l = 'en', ...rest] = path.split('/'), page = rest.join('/'), ar = l === 'ar', [dir, slug] = rest;
@@ -103,21 +104,64 @@ function Desk({ me, leave }: { me: Me; leave: () => void }) {
   const open = useCallback(async (id: string, p = '', show = false) => { try { const r = await openEntry(id); if (!r) return; setSpot({ id, path: p }); setSide('entry'); if (matchMedia('(max-width: 960px)').matches) setPanel(false); if (show && p) down({ dao: 'show', spot: [id, r.type, p] }); } catch (e) { say((e as Error).message, true); } }, [openEntry, down, say]);
   const shut = useCallback(async () => { try { await flush(); } catch { return; } setSide(null); setSpot(null); await openEntry(null); }, [flush, openEntry]);
 
-  /* a card was dragged on the page */
-  const moved = useCallback(async (item: [string, string, string, string], near: string, after: boolean) => {
+  /** changes one entry, open beside the page or not */
+  const alter = useCallback(async (id: string, f: (b: Any) => Any) => {
+    await flush(); if (E.cur.current?.id === id) { change(f); await flush(); return; }
+    const r: Entry = await ask('entry', { id }), e: Entry = await tell('save', { id, rev: r.rev, body: f(r.body) }); saved(e, r.body);
+  }, [E.cur, change, flush, saved]);
+  /** changes a list in an entry; what it was can be put back */
+  const lines = useCallback(async (id: string, list: string, f: (L: Any[], b: Any) => Any[], said: string, also?: () => Promise<(() => Promise<void>) | undefined>) => {
+    const L = steps(list); let was: Any[] | undefined, made: Any[] = []; await alter(id, b => { was = at(b, L); made = f([...(was ?? [])], b); return put(b, L, made); });
+    const back = await also?.();
+    say(said, false, () => { alter(id, b => (JSON.stringify(at(b, L)) === JSON.stringify(made) ? put(b, L, was) : b)).then(() => back?.()).then(() => say('Put back.'), e => say((e as Error).message, true)); });
+  }, [alter, say]);
+
+  /* an item was moved on the page */
+  const moved = useCallback(async (item: Item, near: string, after: boolean) => {
     try {
-      if (E.cur.current?.id !== item[0]) { await openEntry(item[0]); setSpot({ id: item[0], path: '' }); setSide('entry'); }
-      change(b => { const L = steps(item[2]), a = [...((at(b, L) as Any[]) ?? [])], i = a.findIndex(x => x._key === item[3]); if (i === -1) return b; const [x] = a.splice(i, 1), j = a.findIndex(y => y._key === near); if (j === -1) return b; a.splice(j + (after ? 1 : 0), 0, x); return put(b, L, a); });
-      await flush(); say('Moved. Visitors see it after you publish.');
-    } catch { /* already said */ }
-  }, [E.cur, openEntry, change, flush, say]);
+      const order = item[0].startsWith('order-'), id = (k: string, L: Any[]) => (k.startsWith('new:') ? k.slice(4) : L.find(x => x._key === k)?._ref as string | undefined); let from: string | undefined, to: string | undefined;
+      await lines(item[0], item[2], L => {
+        /* something new has no place in the order yet: new projects stand before all others, new entries of other kinds after them */
+        from = order ? id(item[3], L) : undefined; to = order ? id(near, L) : undefined;
+        for (const k of [item[3], near]) if (k.startsWith('new:') && !L.some(x => x._ref === k.slice(4))) { const x = { _key: newKey(), _type: 'reference', _ref: k.slice(4) }; if (item[0] === 'order-project') L.unshift(x); else L.push(x); }
+        const is = (k: string) => (x: Any) => (k.startsWith('new:') ? x._ref === k.slice(4) : x._key === k), i = L.findIndex(is(item[3])); if (i === -1) return L; const [x] = L.splice(i, 1), j = L.findIndex(is(near)); L.splice(j === -1 ? i : j + (after ? 1 : 0), 0, x); return L;
+      }, 'Moved. Visitors see it after you publish.', async () => {
+        /* the gallery of Our Work shows the highlighted projects first: one put among them becomes one of them, and the other way round */
+        if (item[0] !== 'order-project' || !from || !to) return; const me = from, [a, b]: Entry[] = await Promise.all([ask('entry', { id: me }), ask('entry', { id: to })]), was = a.body.highlighted; if (!!was === !!b.body.highlighted) return;
+        await alter(me, x => put(x, ['highlighted'], b.body.highlighted ? true : undefined)); return () => alter(me, x => put(x, ['highlighted'], was));
+      });
+    } catch (e) { say((e as Error).message, true); }
+  }, [lines, alter, say]);
+  /* a new part after an item, or at the end of a list */
+  const [part, setPart] = useState<{ item: Item; kinds: Any[] } | null>(null);
+  const insert = useCallback(async (item: Item, m: Any, more: Any = {}) => {
+    setPart(null); const x = { ...blank(m), ...more };
+    try { await openEntry(item[0]); await lines(item[0], item[2], L => { const i = L.findIndex(y => y._key === item[3]); L.splice(i === -1 ? L.length : i + 1, 0, x); return L; }, 'Added. Fill it in beside the page.'); await open(item[0], `${item[2]}[_key=="${x._key}"]`, true); setTimeout(() => document.querySelector<HTMLElement>('aside [data-field] textarea, aside [data-field] input[type=text]')?.focus(), 150); } catch (e) { say((e as Error).message, true); }
+  }, [openEntry, lines, open, say]);
+  const more = useCallback(async (item: Item) => {
+    try { const r: Entry = await ask('entry', { id: item[0] }), t = typeAt(r.type, r.body, steps(item[2])), M = t ? S.membersOf(t) : []; if (!M.length) return;
+      if (item[2] === 'caseStudy.blocks') setPart({ item, kinds: M }); else await insert(item, M[0], /^sections/.test(item[2]) && !item[2].includes('[') ? { title: /Ar$/.test(item[2]) ? 'قسم جديد' : 'New section', body: [] } : {});
+    } catch (e) { say((e as Error).message, true); }
+  }, [insert, say]);
+  const taken = useCallback(async (item: Item) => { try { if (E.cur.current?.id === item[0]) setSpot({ id: item[0], path: item[2] }); await lines(item[0], item[2], L => L.filter(x => x._key !== item[3]), 'Taken out.'); } catch (e) { say((e as Error).message, true); } }, [E.cur, lines, say]);
+  /* photos chosen on this computer, put at the end of a project's photos */
+  const picker = useRef<HTMLInputElement>(null), whose = useRef('');
+  const photos = async (files: File[]) => {
+    const id = whose.current, L: Any[] = []; if (!id || !files.length) return;
+    try { for (const [i, f] of files.entries()) { say(files.length > 1 ? `Uploading photo ${i + 1} of ${files.length} …` : 'Uploading the photo …'); L.push({ _key: newKey(), _type: 'photo', path: (await send(f)).path }); } } catch (e) { say((e as Error).message, true); if (!L.length) return; }
+    try { await lines(id, 'photos', x => [...x.filter(p => p.path), ...L], L.length > 1 ? `${L.length} photos added. Drag them on the page to change their places.` : 'Photo added.'); } catch (e) { say((e as Error).message, true); }
+  };
 
   useEffect(() => { state(); const f = () => { if (document.visibilityState === 'visible') { state(); again(); } }; document.addEventListener('visibilitychange', f); const t = setInterval(() => { if (document.visibilityState === 'visible') state(); }, 30_000); return () => { document.removeEventListener('visibilitychange', f); clearInterval(t); }; }, [state, again]);
   useEffect(() => hear<Up>(() => frame.current?.contentWindow, m => {
     if (m.dao === 'here') { setPath(m.path); history.replaceState(null, '', m.path === '/en' ? '/admin' : `/admin?at=${m.path}`); }
     if (m.dao === 'open') open(m.spot[0], m.spot[2]);
     if (m.dao === 'move') moved(m.item, m.near, m.after);
-  }), [open, moved]);
+    if (m.dao === 'add') more(m.item);
+    if (m.dao === 'drop') taken(m.item);
+    if (m.dao === 'photos') { whose.current = m.id; picker.current?.click(); }
+    if (m.dao === 'new') setAdding({ sector: S.SECTORS.some(x => x.value === m.sector) ? m.sector : '' });
+  }), [open, moved, more, taken]);
   useEffect(() => { down({ dao: 'edit', on: edit }); }, [edit, path, down]);
 
   const mine = useMemo(() => (slug ? list.find(x => ({ work: 'project', post: 'post', careers: 'job' } as Any)[dir] === x.type && x.slug === slug && (x.type !== 'post' || x.language === l)) : undefined), [list, dir, slug, l]);
@@ -145,12 +189,13 @@ function Desk({ me, leave }: { me: Me; leave: () => void }) {
       </header>
       <nav className={s.panel} data-pane aria-label="Website">
         <div className={s.seg}><button aria-pressed={!ar} onClick={() => go('/en' + (page ? '/' + page : ''))}>English</button><button aria-pressed={ar} onClick={() => go('/ar' + (page ? '/' + page : ''))} lang="ar">العربية</button></div>
-        <button className={s.big} onClick={() => setAdding(true)} data-testid="add-project">+ Add a project</button>
+        <button className={s.big} onClick={() => setAdding({ sector: '' })} data-testid="add-project">+ Add a project</button>
         <div className={s.menuBox}><button className={s.btn} onClick={() => setMenu(!menu)} aria-expanded={menu} data-testid="add-other">+ Add something else</button>
           {menu ? <div className={s.kinds} onClick={() => setMenu(false)}><button onClick={() => add('post', { kind: 'news' })}>News</button><button onClick={() => add('post', { kind: 'blog' })}>Blog</button><button onClick={() => add('award')}>Award</button><button onClick={() => add('person')}>Person</button><button onClick={() => add('client')}>Client</button><button onClick={() => add('job')}>Job</button><button onClick={() => add('book')}>Publication</button></div> : null}</div>
         {changes.length ? <div className={s.pending}><b>{changes.length === 1 ? '1 change is not published yet' : `${changes.length} changes are not published yet`}</b>{changes.slice(0, 5).map(c => <button key={c.id} onClick={() => { go(pageOf(c, l)); open(c.id); }}>{c.name}</button>)}{changes.length > 5 ? <small>and {changes.length - 5} more</small> : null}</div> : <p className={s.hint}>Click any text or photo on the website to change it. To use the website’s own links and menus, switch off “Click to edit” above.</p>}
         <h2>This page</h2>
         {!slug || mine ? <Row on={false} go={settings} id="page-settings">{slug ? 'Address, Google and sharing' : page === 'faq' ? 'Questions, Google and sharing' : 'Google and sharing'}</Row> : null}
+        {mine?.type === 'project' ? <Row go={() => setLooks(true)} id="page-looks">Change how this page looks</Row> : null}
         {mine?.type === 'project' ? <Row go={() => open(mine.id, mine.layout === 'case' ? 'caseStudy.blocks' : ar ? 'sectionsAr' : 'sectionsEn')} id="page-sections">Add, move or remove sections</Row> : null}
         {mine?.type === 'project' && mine.layout !== 'case' ? <Row go={() => open(mine.id, 'photos')} id="page-photos">Add, move or remove photos</Row> : null}
         {mine && mine.type !== 'project' ? <Row go={() => open(mine.id, 'body')} id="page-text">Text and photos</Row> : null}
@@ -174,9 +219,12 @@ function Desk({ me, leave }: { me: Me; leave: () => void }) {
         {side === 'entry' && E.e && spot ? <Form e={E.e} spot={spot} me={me} list={list} setSpot={p => setSpot({ id: spot.id, path: p })} change={change} shut={shut} say={say} down={down} thing={thing} publish={() => publish([spot.id])} after={async gone => { if (gone) { E.drop(); setSide(null); setSpot(null); if (mine?.id === spot.id) go(pageOf({ id: '', type: mine.type }, l)); } await refreshAll(); }} flush={flush} /> : null}
         {side === 'people' ? <People me={me} shut={shut} say={say} /> : null}{side === 'bin' ? <Bin shut={shut} say={say} back={async id => { await refreshAll(); await open(id); }} /> : null}{side === 'me' ? <Password shut={shut} say={say} /> : null}
       </aside> : null}
-      {adding ? <AddProject shut={() => setAdding(false)} list={list} made={async (id, sl) => { setAdding(false); await state(); go(`/${l}/work/${sl}`); await open(id); }} /> : null}
+      {adding ? <AddProject shut={() => setAdding(null)} sector={adding.sector} list={list} made={async (id, sl) => { setAdding(null); await shut(); await state(); go(`/${l}/work/${sl}`); say('Your project is here. Click each orange box to fill it in.'); }} /> : null}
+      {looks && mine ? <Looks now={mine.layout === 'case' ? 'case' : 'standard'} shut={() => setLooks(false)} choose={async k => { setLooks(false); try { await alter(mine.id, b => ({ ...b, layout: k, ...(k === 'case' && !b.caseStudy?.blocks?.length ? { caseStudy: ownDesign(b) } : {}) })); say(k === 'case' ? 'This page is now yours to design. Point at a part to move it, add after it or take it out.' : 'This page looks like the other projects again.'); } catch (e) { say((e as Error).message, true); } }} /> : null}
+      {part ? <Dialog title="What would you like to add?" shut={() => setPart(null)}><div className={s.parts}>{part.kinds.map(m => <button type="button" key={m.type} onClick={() => insert(part.item, m)}><b>{S.titleOfType(m)}</b><small>{PARTS[m.type]}</small></button>)}</div></Dialog> : null}
+      <input ref={picker} type="file" multiple hidden accept="image/jpeg,image/png,image/webp,image/avif,image/tiff,image/svg+xml" onChange={e => { const f = [...(e.target.files ?? [])]; e.target.value = ''; photos(f); }} data-testid="picker" />
       {asking ? <Dialog title="Publish these changes?" shut={() => setAsking(false)}><p>Visitors will see:</p><ul className={s.what}>{changes.map(c => <li key={c.id}><small>{NAMES[c.type]}</small> {c.name}{c.live ? '' : ' (new)'}<small> {c.by}, {when(c.at)}</small></li>)}</ul><div className={s.row}><button className={s.btn} onClick={() => setAsking(false)}>Not yet</button><button className={s.big} onClick={() => publish(changes.map(c => c.id))} data-testid="publish-yes">Publish</button></div></Dialog> : null}
-      {note ? <div className={s.note} data-bad={note.bad ? '' : undefined} role="status">{note.t}<button aria-label="Close" onClick={() => setNote(null)}>×</button></div> : null}
+      {note ? <div className={s.note} data-bad={note.bad ? '' : undefined} role="status">{note.t}{note.undo ? <button className={s.undo} onClick={() => { const f = note.undo!; setNote(null); f(); }} data-testid="undo">Undo</button> : null}<button aria-label="Close" onClick={() => setNote(null)}>×</button></div> : null}
     </div>
   );
 }
@@ -220,17 +268,24 @@ function Dialog({ title, shut, children }: { title: string; shut: () => void; ch
   const r = useRef<HTMLDialogElement>(null); useEffect(() => { const d = r.current!; if (!d.open) d.showModal(); }, []);
   return <dialog ref={r} className={s.dialog} onCancel={e => { e.preventDefault(); shut(); }}><div className={s.head}><h1>{title}</h1><button className={s.icon} onClick={shut} aria-label="Close">×</button></div>{children}</dialog>;
 }
-function AddProject({ shut, list, made }: { shut: () => void; list: Thing[]; made: (id: string, slug: string) => void }) {
-  const [v, set] = useState({ en: '', ar: '', layout: 'standard', sectors: [] as string[] }), [err, setErr] = useState(''), [busy, setBusy] = useState(false), up = (o: Partial<typeof v>) => set(x => ({ ...x, ...o }));
+const PARTS: Record<string, string> = { cb_act: 'Opens a new chapter', cb_sec: 'The title of a part', cb_lbl: 'A small title', cb_p: 'Running text', cb_stmt: 'One strong sentence', cb_q: 'A question in large type', cb_img: 'One photo, large', cb_imgs: 'Two or three photos side by side', cb_draw: 'A plan, section or sketch', cb_split: 'Text on one side, a photo on the other', cb_quote: 'Words of a person, with a portrait', cb_iq: 'Words over a photo', cb_rows: 'Several texts, each with a picture', cb_cards: 'Boxes side by side', cb_feat: 'Texts beside one picture', cb_tl: 'Years and what happened', cb_seq: 'Words in a row', cb_legend: 'Numbers and what they mean', cb_end: 'The last words of the page' };
+const LAYOUTS: [string, string, string][] = [['standard', 'Like the other projects', 'Opening photo, facts, Challenge, Approach, Impact and photos, all laid out. You only fill it in.'], ['case', 'My own design', 'Choose every part and its place: texts, photo rows, quotes, timelines and more. The texts are in one language.']];
+const Choices = ({ v, set }: { v: string; set: (k: string) => void }) => <div className={s.choose}>{LAYOUTS.map(([k, t, x]) => <label key={k} data-on={v === k ? '' : undefined}><input type="radio" name="layout" checked={v === k} onChange={() => set(k)} data-testid={'layout-' + k} /><span><b>{t}</b><small>{x}</small></span></label>)}</div>;
+function Looks({ now, shut, choose }: { now: string; shut: () => void; choose: (k: string) => void }) {
+  const [v, set] = useState(now);
+  return <Dialog title="How should this page look?" shut={shut}><Choices v={v} set={set} /><p className={s.hint}>{now === 'standard' ? '“My own design” starts with the texts and photos this page has now. ' : ''}You can switch back at any time: nothing you wrote is lost.</p><p className={s.hint}>In both, point at a part of the page to move it, to add something after it or to take it out. In “Like the other projects”, each section also has a choice of no photo, one wide photo or two side by side.</p><button className={s.big} disabled={v === now} onClick={() => choose(v)} data-testid="looks-yes">Use this look</button></Dialog>;
+}
+function AddProject({ shut, list, made, sector }: { sector: string; shut: () => void; list: Thing[]; made: (id: string, slug: string) => void }) {
+  const [v, set] = useState({ en: '', ar: '', layout: 'standard', sectors: (sector ? [sector] : []) as string[] }), [err, setErr] = useState(''), [busy, setBusy] = useState(false), up = (o: Partial<typeof v>) => set(x => ({ ...x, ...o }));
   const make = async (e: React.FormEvent) => {
     e.preventDefault(); if (!v.sectors.length) return setErr('Choose at least one sector.'); setBusy(true); const taken = new Set(list.filter(x => x.type === 'project').map(x => x.slug)), b = slugOf(v.en) || 'project'; let sl = b; for (let i = 2; taken.has(sl); i++) sl = `${b}-${i}`;
-    try { const r = await tell('create', { body: { _type: 'project', nameEn: v.en.trim(), ...(v.ar.trim() ? { nameAr: v.ar.trim(), cardAr: [v.ar.trim()] } : {}), slug: { _type: 'slug', current: sl }, sectors: v.sectors, layout: v.layout, ...(v.layout === 'case' ? { caseStudy: { _type: 'caseStudy', title: v.en.trim(), blocks: [] } } : { sectionsEn: [{ _key: newKey(), _type: 'section', title: 'The project', body: [] }] }) } }); made(r.id, sl); } catch (x) { setErr((x as Error).message); setBusy(false); }
+    try { const r = await tell('create', { body: { _type: 'project', nameEn: v.en.trim(), ...(v.ar.trim() ? { nameAr: v.ar.trim() } : {}), highlighted: true, slug: { _type: 'slug', current: sl }, sectors: v.sectors, layout: v.layout, ...(v.layout === 'case' ? { caseStudy: ownDesign({ nameEn: v.en.trim(), nameAr: v.ar.trim() }) } : likeTheOthers()) } }); made(r.id, sl); } catch (x) { setErr((x as Error).message); setBusy(false); }
   };
   return <Dialog title="Add a project" shut={shut}><form onSubmit={make}>
     <label className={s.name}>Name in English<input type="text" required autoFocus value={v.en} onChange={e => up({ en: e.target.value })} data-testid="name-en" /></label><label className={s.name}>Name in Arabic<input type="text" dir="rtl" value={v.ar} onChange={e => up({ ar: e.target.value })} /></label>
-    <b className={s.name}>Layout</b><div className={s.choose}>{[['standard', 'Standard page', 'Opening photo, key facts, text sections and photos.'], ['case', 'Case study', 'Built from blocks you choose and move. English page only.']].map(([k, t, x]) => <label key={k} data-on={v.layout === k ? '' : undefined}><input type="radio" name="layout" checked={v.layout === k} onChange={() => up({ layout: k })} /><span><b>{t}</b><small>{x}</small></span></label>)}</div>
+    <b className={s.name}>How should its page look?</b><Choices v={v.layout} set={k => up({ layout: k })} />
     <b className={s.name}>Sectors (at least one)</b><div className={s.checks}>{S.SECTORS.map(o => <label key={o.value}><input type="checkbox" checked={v.sectors.includes(o.value)} onChange={() => up({ sectors: v.sectors.includes(o.value) ? v.sectors.filter(x => x !== o.value) : [...v.sectors, o.value] })} />{o.title}</label>)}</div>
-    {err ? <p className={s.err} role="alert">{err}</p> : null}<button className={s.big} disabled={busy || !v.en.trim()} data-testid="make-project">{busy ? 'Adding…' : 'Add the project'}</button><p className={s.hint}>Its page opens next, for you to add the photos and texts. Visitors see it only after you publish.</p>
+    {err ? <p className={s.err} role="alert">{err}</p> : null}<button className={s.big} disabled={busy || !v.en.trim()} data-testid="make-project">{busy ? 'Adding…' : 'Add the project'}</button><p className={s.hint}>Its page opens next, ready to fill in. It comes first in Our Work, and you can drag it to another place there. Visitors see it only after you publish.</p>
   </form></Dialog>;
 }
 

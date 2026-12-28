@@ -6,7 +6,7 @@
    - Index: a small picture follows the pointer over a row
    - the bar sits under the header while the header shows
    - back from a project, the explorer opens as it was left (sector, view, place) */
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger } from '@/components/motion/gsap';
 import { useSectionMotion } from '@/components/motion/useSectionMotion';
 import { useLenis } from '@/components/motion/SmoothScroll';
@@ -22,6 +22,9 @@ export default function WorkMotion({ className, d, children }: { className: stri
   const root = useRef<HTMLElement>(null);
   const lenis = useLenis();
   const lenisRef = useRef(lenis); lenisRef.current = lenis;
+  /* the list changes under an open page only in the editor: draw it again as it is filtered now */
+  const list = useRef(d), again = useRef<(() => void) | null>(null);
+  useEffect(() => { if (list.current === d) return; list.current = d; again.current?.(); }, [d]);
   useSectionMotion(() => {
     const el = root.current!;
     const one = <E extends Element = HTMLElement>(s: string) => el.querySelector<E>(s)!;
@@ -81,7 +84,7 @@ export default function WorkMotion({ className, d, children }: { className: stri
     let cat = 'all', view = 'g', q = '', trigs: ScrollTrigger[] = [];
     function render(anim: boolean) {
       trigs.forEach(t => t.kill()); trigs = [];
-      const r = listHTML(d, cat, view, q);
+      const r = listHTML(list.current, cat, view, q);
       one('#wkT').innerHTML = r.title; one('#wkC').textContent = r.count; out.innerHTML = r.out;
       if (!reduce) {
         const ims = Array.from(out.querySelectorAll<HTMLElement>('.pc2 .im')).filter(im => im.getBoundingClientRect().top > innerHeight * .95);
@@ -91,6 +94,7 @@ export default function WorkMotion({ className, d, children }: { className: stri
       }
     }
     offs.push(() => trigs.forEach(t => t.kill()));
+    again.current = () => { all<HTMLElement>('#wkChips button').forEach(b => b.classList.toggle('on', b.dataset.c === cat)); render(false); };
     /* moves to the explorer only after a press on a chip, a sector or a view. The target ignores the explorer's own
        drift (a transform while it is being covered), which had made the page land up to a tenth of a screen off. */
     const toTop = (done: () => void) => {

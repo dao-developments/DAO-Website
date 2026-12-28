@@ -5,6 +5,8 @@ import type { EditMap } from '@/lib/cms/editmap';
 import { marksIn, noMarks, photoMarksIn } from '@/lib/cms/marks';
 
 type Hit = { doc: number; path: string };
+/** photos of a project stand in several rows; they are one list all the same */
+export const loosely = (k: Item) => k[1] === 'project' && k[2] === 'photos';
 export const MARK = 'data-edit', MINE = 'data-edit-of', DRAG = 'data-drag';
 export type Spot = [id: string, type: string, path: string];
 /** entry, type, list, key of the item */
@@ -13,7 +15,7 @@ export type Item = [id: string, type: string, list: string, key: string];
 const photoKey = (u: string) => { let s = u; try { const x = new URL(u, location.origin); s = x.pathname.endsWith('/_next/image') ? x.searchParams.get('url') || '' : x.pathname; if (s.startsWith('http')) s = new URL(s).pathname; } catch { /* as it is */ } return decodeURIComponent(s).replace(/^\/+/, '').replace(/\.\w+$/, '').replace(/(-\d{3,4})+$/, ''); };
 
 /** an element's place on the page, whatever scripts add beside it */
-const kids = (p: Element) => [...p.children].filter(x => !/^(SCRIPT|STYLE|LINK|TEMPLATE|NEXT-ROUTE-ANNOUNCER|DAO-EDIT)$/i.test(x.tagName));
+const kids = (p: Element) => [...p.children].filter(x => !/^(SCRIPT|STYLE|LINK|TEMPLATE|NEXT-ROUTE-ANNOUNCER|DAO-EDIT|DAO-ADD)$/i.test(x.tagName));
 const placeOf = (el: Element) => { const s: number[] = []; for (let e = el; e.parentElement && e.tagName !== 'BODY'; e = e.parentElement) s.unshift(kids(e.parentElement).indexOf(e)); return s; };
 const alike = (a: number[], b: number[]) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return i - Math.abs(a.length - b.length) / 10; };
 
@@ -101,15 +103,16 @@ export function tagPage(map: EditMap, numbered: Document | null) {
     if (!own.has(h.doc) && map.order[type]?.[id]) note('order:' + type, id, el);
   });
   groups.forEach((items, g) => {
+    const free = !g.startsWith('order:') && (([d, p]) => p === 'photos' && map.docs[d][1] === 'project')(JSON.parse(g) as [number, string]);
     if (items.size < 2) return;
     const all = new Map<Element, string>(); items.forEach((els, k) => els.forEach(el => all.set(el, k)));
     const holds = (p: Element, k: string) => { for (const [el, q] of all) if (q !== k && p.contains(el)) return false; return true; };
     const tops = [...items].flatMap(([k, els]) => { const t = new Set<Element>(); els.forEach(el => { let e = el; while (e.parentElement && e.parentElement !== document.body && holds(e.parentElement, k)) e = e.parentElement; t.add(e); }); return [...t].map(e => [k, e] as const); });
     const rows = new Map<Element, (readonly [string, Element])[]>(); tops.forEach(x => { const p = x[1].parentElement!; rows.set(p, [...(rows.get(p) ?? []), x]); });
     rows.forEach(list => {
-      if (list.length < 2) return;
+      if (list.length < 2 && !free) return;
       /* a group shown in another order than the list's own, such as the mixed faces above People, cannot be moved by hand */
-      if (g.startsWith('order:')) { const by = Object.keys(map.order[g.slice(6)]), at = [...list].sort((a, b) => (a[1].compareDocumentPosition(b[1]) & 4 ? -1 : 1)).map(x => by.indexOf(x[0])); if (at.some((n, i) => i && n < at[i - 1])) return; }
+      if (g.startsWith('order:') && !list[0][1].closest('#wkOut .wg')) { const by = Object.keys(map.order[g.slice(6)]), at = [...list].sort((a, b) => (a[1].compareDocumentPosition(b[1]) & 4 ? -1 : 1)).map(x => by.indexOf(x[0])); if (at.some((n, i) => i && n < at[i - 1])) return; }
       list.forEach(([k, el]) => {
         if (g.startsWith('order:')) { const t = g.slice(6); el.setAttribute(DRAG, JSON.stringify(['order-' + t, 'ordering', 'items', map.order[t][k]] satisfies Item)); return; }
         const [doc, path] = JSON.parse(g) as [number, string]; if (!el.hasAttribute(DRAG)) el.setAttribute(DRAG, JSON.stringify([map.docs[doc][0], map.docs[doc][1], path, k] satisfies Item));
@@ -117,6 +120,11 @@ export function tagPage(map: EditMap, numbered: Document | null) {
         if (!el.hasAttribute(MARK)) { el.setAttribute(MARK, JSON.stringify([map.docs[doc][0], map.docs[doc][1], `${path}[_key=="${k}"]`] satisfies Spot)); el.setAttribute(MINE, map.docs[doc][0]); }
       });
     });
+  });
+  /* parts of a project page say themselves where they are kept: one that is still empty has no words to find it by */
+  document.querySelectorAll<HTMLElement>('[data-at]').forEach(el => {
+    const at = el.getAttribute('data-at')!, [id, type, list, key] = JSON.parse(at) as Item; if (!el.hasAttribute(DRAG)) el.setAttribute(DRAG, at);
+    if (!el.hasAttribute(MARK)) { el.setAttribute(MARK, JSON.stringify([id, type, `${list}[_key=="${key}"]`] satisfies Spot)); el.setAttribute(MINE, id); }
   });
   return done;
 }

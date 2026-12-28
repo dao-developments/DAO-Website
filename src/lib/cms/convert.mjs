@@ -66,9 +66,12 @@ export const companyFrom = (d, base) => ({ ...base, ...Object.fromEntries(Object
 
 /* ---------- projects ---------- */
 const facts = f => f?.map(([label, value]) => K({ _type: 'fact', label, value }));
-const unfacts = f => (f ?? []).map(x => [x.label ?? '', x.value ?? '']);
+/* what is still empty is not shown to visitors; `keep` (the editor's own view) keeps it, with its key, so that it can be filled in */
+const said = v => (typeof v === 'string' ? v.trim() : v) ? true : false;
+const unfacts = (f, keep) => (f ?? []).filter(x => keep || said(x.value)).map(x => [x.label ?? '', x.value ?? '', ...(keep ? [x._key] : [])]);
 const sections = a => a?.map(([title, ps]) => K({ _type: 'section', title, body: ps.map(t => K(Array.isArray(t) ? { _type: 'bullets', items: t } : { _type: 'para', text: t })) }));
-const unsections = a => (a ?? []).map(s => [s.title ?? '', (s.body ?? []).map(b => (b._type === 'bullets' ? b.items ?? [] : b.text ?? '')), ...(s.align ? [s.align] : [])]);
+const wrote = s => (s.body ?? []).some(b => (b._type === 'bullets' ? (b.items ?? []).some(said) : said(b.text)));
+const unsections = (a, keep) => (a ?? []).filter(s => keep || wrote(s)).map(s => [s.title ?? '', wrote(s) ? s.body.map(b => (b._type === 'bullets' ? b.items ?? [] : b.text ?? '')) : [], ...(keep || s.photos ? [s.align ?? '', s.photos ?? ''] : s.align ? [s.align] : []), ...(keep ? [s._key] : [])]);
 const obj = o => o && Object.entries(o).map(([label, value]) => K({ _type: 'fact', label, value }));
 const unobj = a => Object.fromEntries((a ?? []).map(x => [x.label, x.value]));
 
@@ -109,8 +112,14 @@ const blockFrom = (d, src) => {
   return o;
 };
 export const caseTo = (c, focus) => clean({ _type: 'caseStudy', ...c, bar: c.bar ? true : undefined, award: c.award && { _type: 'caseAward', year: c.award[0], name: c.award[1] }, hero: photo(c.hero, focus), emblem: c.emblem && photo(c.emblem, focus), blocks: c.blocks.map(b => blockTo(b, focus)) });
-export const caseFrom = (d, src = p => p?.path ?? '') => { const { _type, blocks, hero, emblem, award, ...r } = d;
-  return clean({ tag: '', sub: '', statement: '', ar: '', ...r, meta: r.meta ?? [], bar: r.bar ? 1 : undefined, award: award && [award.year ?? '', award.name ?? ''], hero: src(hero), emblem: emblem && src(emblem), blocks: (blocks ?? []).map(b => blockFrom(b, src)) }); };
+/* a part of a case study with nothing in it yet */
+const hollow = b => {
+  if (b.t === 'img' || b.t === 'draw') return !b.src; if (b.t === 'split' || b.t === 'iq') return !b.x && !b.img; if (b.t === 'sec') return !b.h; if (b.t === 'act') return !b.name;
+  if (['imgs', 'cards', 'rows', 'feat', 'tl', 'seq', 'legend'].includes(b.t)) return !b.img && !b.big && !(b.items ?? []).some(it => (typeof it === 'string' ? it : Object.values(it).some(said)));
+  return !b.x;
+};
+export const caseFrom = (d, src = p => p?.path ?? '', keep = false) => { const { _type, blocks, hero, emblem, award, ...r } = d;
+  return clean({ tag: '', sub: '', statement: '', ar: '', ...r, meta: r.meta ?? [], bar: r.bar ? 1 : undefined, award: award && [award.year ?? '', award.name ?? ''], hero: src(hero), emblem: emblem && src(emblem), blocks: (blocks ?? []).map(b => ({ ...blockFrom(b, src), ...(keep ? { _k: b._key } : {}) })).filter(b => keep || !hollow(b)).map(b => (keep || b.t !== 'imgs' ? b : { ...b, items: b.items.filter(it => it[0]) })) }); };
 
 export function projectsTo({ work, tx, ar, cases, FACTS, PAR, focus, seo = {} }) {
   return work.p.map((p, i) => clean({
@@ -122,16 +131,17 @@ export function projectsTo({ work, tx, ar, cases, FACTS, PAR, focus, seo = {} })
     seoEn: seoTo(seo['/en/work/' + p.s], focus), seoAr: seoTo(seo['/ar/work/' + p.s], focus),
   }));
 }
-export function projectsFrom(docs, cats, src = p => p?.path ?? '') {
+export function projectsFrom(docs, cats, src = p => p?.path ?? '', keep = false) {
   const out = { work: { cats, p: [] }, tx: {}, ar: {}, cases: {}, FACTS: {}, PAR: {} };
   for (const d of [...docs].sort((a, b) => a.order - b.order)) {
     const s = d.slug.current;
-    out.work.p.push(clean({ n: d.nameEn, s, c: d.sectors ?? [], src: d.oldUrl, img: d.photos?.map(p => src(p)).filter(Boolean), hq: d.highlighted ? 1 : undefined, new: d.isNew ? 1 : undefined, f: d.basicFacts && unobj(d.basicFacts), d: d.intro }));
-    if (d.factsEn || d.sectionsEn) out.tx[s] = { f: unfacts(d.factsEn), a: unsections(d.sectionsEn) };
-    if (d.factsAr || d.sectionsAr) out.ar[s] = clean({ t: d.nameAr, f: unfacts(d.factsAr), a: unsections(d.sectionsAr) });
+    out.work.p.push(clean({ n: d.nameEn, s, c: d.sectors ?? [], src: d.oldUrl, img: d.photos?.map(p => src(p)).filter(Boolean), hq: d.highlighted ? 1 : undefined, new: d.isNew ? 1 : undefined, f: d.basicFacts && unobj(d.basicFacts), d: d.intro, ...(keep ? { id: d._id.replace(/^drafts\./, ''), fresh: /^project-/.test(d._id.replace(/^drafts\./, '')) ? undefined : 1 } : {}) }));
+    if (d.factsEn || d.sectionsEn) out.tx[s] = { f: unfacts(d.factsEn, keep), a: unsections(d.sectionsEn, keep) };
+    const f = unfacts(d.factsAr, keep), a = unsections(d.sectionsAr, keep);
+    if (f.length || a.length) out.ar[s] = clean({ t: d.nameAr, f, a }); else if (d.nameAr && !d.cardAr) out.PAR[s] = [d.nameAr];
     if (d.cardFacts) out.FACTS[s] = unobj(d.cardFacts);
     if (d.cardAr) out.PAR[s] = d.cardAr;
-    if (d.layout === 'case' && d.caseStudy?.hero) out.cases[s] = caseFrom({ ...d.caseStudy, title: d.caseStudy.title ?? d.nameEn }, src);
+    if (d.layout === 'case' && (keep || d.caseStudy?.hero)) out.cases[s] = caseFrom({ ...d.caseStudy, title: d.caseStudy?.title || d.nameEn }, src, keep);
   }
   return out;
 }

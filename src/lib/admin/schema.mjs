@@ -27,7 +27,8 @@ const photo = defineType({ name: 'photo', title: 'Photo', type: 'photo',
 const fact = defineType({ name: 'fact', title: 'Fact', type: 'object', fields: [str('label', 'Label'), str('value', 'Value')], preview: { select: { title: 'label', subtitle: 'value' } } });
 const para = defineType({ name: 'para', title: 'Paragraph', type: 'object', fields: [txt('text', 'Text', { rows: 5 })], preview: { select: { title: 'text' } } });
 const bullets = defineType({ name: 'bullets', title: 'Bullet list', type: 'object', fields: [list('items', 'Points', [m({ type: 'string' })])], preview: { select: { a: 'items.0' }, prepare: ({ a }) => ({ title: a || 'Bullet list', subtitle: 'Bullet list' }) } });
-const section = defineType({ name: 'section', title: 'Section', type: 'object', fields: [str('title', 'Title'), list('body', 'Text', [m({ type: 'para' }), m({ type: 'bullets' })]), align], preview: { select: { title: 'title', subtitle: 'body.0.text' } } });
+const section = defineType({ name: 'section', title: 'Section', type: 'object', fields: [str('title', 'Title'), list('body', 'Text', [m({ type: 'para' }), m({ type: 'bullets' })]), align,
+  str('photos', 'Photos after this section', { options: { layout: 'radio', list: [{ title: 'Automatic', value: '' }, { title: 'No photo', value: 'none' }, { title: 'One wide photo', value: 'one' }, { title: 'Two side by side', value: 'two' }] }, description: 'They come from the list of photos, in its order. What is left goes into the gallery at the end.' })], preview: { select: { title: 'title', subtitle: 'body.0.text' } } });
 
 /* ---- case study blocks ---- */
 const ph = (name = 'photo', title = 'Photo') => f({ name, title, type: 'photo' });
@@ -69,7 +70,7 @@ const project = defineType({ name: 'project', title: 'Project', type: 'document'
     str('nameEn', 'Name in English', { group: 'main', required: true }), str('nameAr', 'Name in Arabic', { group: 'main' }),
     f({ name: 'slug', title: 'Page address', type: 'slug', group: ['main', 'seo'], description: ADDRESS, from: 'nameEn', required: true }), { ...oldAddresses, group: 'seo' }, seoBox('seoEn', 'English page', { group: 'seo' }), seoBox('seoAr', 'Arabic page', { group: 'seo' }),
     list('sectors', 'Sectors', [m({ type: 'string' })], { group: 'main', options: { list: SECTORS }, required: true }),
-    str('layout', 'Page layout', { group: 'main', initialValue: 'standard', options: { layout: 'radio', list: [{ title: 'Standard project page', value: 'standard' }, { title: 'Case study, built from blocks (English page)', value: 'case' }] } }),
+    str('layout', 'Page layout', { group: 'main', initialValue: 'standard', options: { layout: 'radio', list: [{ title: 'Like the other projects', value: 'standard' }, { title: 'My own design, built from parts', value: 'case' }] } }),
     list('photos', 'Photos', [m({ type: 'photo' })], { group: 'main', description: 'The first photo opens the page. Drag to reorder.', options: { layout: 'grid' } }),
     bool('highlighted', 'Show near the top of Our Work'), bool('isNew', 'Mark as new'), pos,
     list('factsEn', 'Project facts', [m({ type: 'fact' })], { group: 'en' }), list('sectionsEn', 'Sections', [m({ type: 'section' })], { group: 'en' }),

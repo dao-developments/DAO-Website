@@ -2,7 +2,8 @@
    Pure functions over a slim list, so the server sends the first view as HTML and the browser
    rebuilds the same markup when a visitor filters, searches or switches view. */
 import type { Focus } from './cover';
-export type Item = { s: string; n: string; N: string; c: string[]; img?: string; hq?: number; nw?: boolean; loc: string };
+import { ghost } from './ghost';
+export type Item = { s: string; n: string; N: string; c: string[]; img?: string; hq?: number; nw?: boolean; loc: string; /* a new project without photos, shown only in the editor */ add?: string };
 /* film: the header photo(s), in order (content/work-film.json): a photo and the name shown under Now showing.
    sky: [right, bottom] of the open sky in the photo (0-1); the title and intro are kept inside it */
 export type WorkData = { tx?: Record<string, string>; ar: boolean; l: string; cats: [string, string][]; covers?: Record<string, string>; film: { img: string; N: string; f?: Focus; sky?: [number, number] }[]; p: Item[] };
@@ -36,7 +37,7 @@ export const chipsHTML = (d: WorkData, cat = 'all') => {
   return `<button${cat === 'all' ? ' class="on"' : ''} data-c="all">${T(d, 'All work', 'جميع الأعمال')}<sup>${d.p.length}</sup></button>` + d.cats.map(([k, l]) => `<button${cat === k ? ' class="on"' : ''} data-c="${k}">${l}<sup>${n[k] || 0}</sup></button>`).join('');
 };
 
-const card = (d: WorkData, p: Item) => `<a class="pc2" href="${href(d, p.s)}"><span class="im"><img src="${p.img}" alt="${attr(p.N)}" loading="lazy"><span class="k">${catL(d, p.c[0])}</span>${p.nw ? `<span class="nw">${T(d, 'New', 'جديد')}</span>` : ''}</span><b>${p.N}</b><small>${[p.loc, catL(d, p.c[0])].filter(Boolean).join(' · ')}</small></a>`;
+const card = (d: WorkData, p: Item) => `<a class="pc2${p.add ? ' dao-e' : ''}" href="${href(d, p.s)}"><span class="im">${p.add ? ghost('Add its photos', p.add, 'photos', 'photos') : `<img src="${p.img}" alt="${attr(p.N)}" loading="lazy">`}<span class="k">${catL(d, p.c[0])}</span>${p.nw ? `<span class="nw">${T(d, 'New', 'جديد')}</span>` : ''}</span><b>${p.N}</b><small>${[p.loc, catL(d, p.c[0])].filter(Boolean).join(' · ')}</small></a>`;
 
 /* the explorer's title, count and list for a sector, view (g gallery, i index) and search */
 export const listHTML = (d: WorkData, cat: string, view: string, q: string) => {
@@ -46,7 +47,7 @@ export const listHTML = (d: WorkData, cat: string, view: string, q: string) => {
   const count = `${list.length} ${list.length === 1 ? T(d, 'project', 'مشروع') : T(d, 'projects', 'مشروع')}`;
   let out: string;
   if (view === 'g') {
-    const g = list.filter(p => p.img).sort((a, b) => (b.hq || 0) - (a.hq || 0)), rest = list.length - g.length;
+    const g = list.filter(p => p.img || p.add).sort((a, b) => (b.hq || 0) - (a.hq || 0)), rest = list.length - g.length;
     out = `<div class="wg">${g.map(p => card(d, p)).join('')}${rest ? `<p class="wg-more">${rest} ${rest > 1 ? T(d, 'more projects without photographs yet, see them all in the', 'مشروعًا آخر بلا صور حتى الآن، تجدها جميعًا في') : T(d, 'more project without photographs yet, see them all in the', 'مشروعًا آخر بلا صور حتى الآن، تجدها جميعًا في')} <button class="lnk" data-go="i" style="display:inline-flex">${T(d, 'Index', 'الفهرس')} <i></i></button></p>` : ''}${!list.length ? `<p class="wg-more">${T(d, 'No projects match.', 'No projects match.')}</p>` : ''}</div>`;
   } else {
     const groups = cat === 'all' ? d.cats.map(c => c[0]) : [cat]; let n = 0; const seen = new Set<string>();

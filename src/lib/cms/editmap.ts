@@ -50,5 +50,7 @@ export function editMap(docs: Doc[], url: string, number = false): EditMap {
     };
     for (const q of Object.keys(d)) if ((!CODE.test(q) || ['photo', 'cardFacts'].includes(q)) && (own || d._type === 'pageCopy' || d._type === 'faq' || LIST.has(q)) && !/^seo/.test(q)) walk(own || q !== 'photos' || d._type === 'pageCopy' ? d[q] : d[q]?.slice(0, 1), q, d, q);
   }
+  /* something new has no place in the hand-made order yet; a drag gives it one */
+  for (const d of docs) if (out.order[d._type] && !out.order[d._type][id(d)]) out.order[d._type][id(d)] = 'new:' + id(d);
   return out;
 }

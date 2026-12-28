@@ -10,19 +10,29 @@ import { cms, tx } from './cms';
 import { uploadSize } from './cms/photo';
 import type { Locale } from './i18n';
 import { projectAwardsHTML } from './awards';
+import { ghost, placed } from './ghost';
 
 const CASES = new Proxy({} as Record<string, any>, { get: (_, k: string) => cms().cases[k] });
 const CS_SZ = (n: string) => { const z = uploadSize(String(n)); if (z) return ` width="${z[0]}" height="${z[1]}"`; const k = String(n).replace(/^.*\//, '').replace(/\.webp$/, ''); const s = (CS.sz as any)[k]; return s ? ` width="${s[0]}" height="${s[1]}"` : ''; };
 export const hasCase = (w: Work, p: Proj) => !!CASES[p.s] && !(w.ar && p.xa);
 
 let w: Work; let l: Locale;
+/* the project's id while it is shown in the editor, else ''. Then every part says where it is kept, and what is empty can be filled in */
+let G = '', B = '';
+const gap = (words, path, act = '', look = '') => (G ? ghost(words, G, path, act, look) : '');
 const csFc = c => { const [l, r] = String(c || '').split('|'); return (l || r) ? `<figcaption>${l ? `<span>${l}</span>` : '<span></span>'}${r ? `<span class="sr">${r}</span>` : ''}</figcaption>` : ''; };
 const csAr = s => { const m = /width="(\d+)" height="(\d+)"/.exec(CS_SZ(s)); return m ? `--ar:${(m[1] / m[2]).toFixed(4)}` : ''; };
-const csIm = (s, cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="${s}" alt=""${CS_SZ(s)} loading="lazy">`;
+const csIm = (s, cls = '') => !s ? gap('Add a photo', B, '', 'dao-gc') : `<img${cls ? ` class="${cls}"` : ''} src="${s}" alt=""${CS_SZ(s)} loading="lazy">`;
 /* a block still being written shows what it has */
 const AL = a => (/^(start|center|end)$/.test(a || '') ? a : '');
 const turn = (h, a) => (AL(a) ? h.replace(/^<(\w+)([^>]*?)( style="([^"]*)")?>/, (m, t, x, y, z) => `<${t}${x} style="text-align:${a}${z ? ';' + z : ''}">`) : h);
-function caseBlock(b) { return turn(blockHTML({ items: [], ...b }), b.align).replace(/>undefined</g, '><').replace(/“undefined”/g, ''); }
+const WORDS = { p: { x: 'Write the text here' }, stmt: { x: 'Write a short statement here' }, q: { x: 'Write the question here' }, lbl: { x: 'Small heading' }, sec: { h: 'Heading' }, act: { name: 'Title of this chapter', n: '' }, end: { x: 'Closing words' }, quote: { x: 'Write the quote here', by: 'Name' }, iq: { x: 'Write the quote here', by: 'Name', note: '' }, split: { x: 'Write the text here' }, seq: { cap: '' }, tl: { h: '' } };
+function caseBlock(b) {
+  if (!G) return drawn(b); const n = Object.entries(WORDS[b.t] ?? {}).filter(([k]) => !b[k]), list = ['imgs', 'cards', 'rows', 'feat', 'tl', 'seq', 'legend'].includes(b.t) && !b.items?.length;
+  B = `caseStudy.blocks[_key=="${b._k}"]`; const h = list && !b.img && !b.big ? `<div>${gap('Fill in this part', B, '', 'dao-gc')}</div>` : drawn({ ...b, ...Object.fromEntries(n) });
+  return h.replace(/^\s*<(\w+)/, `<$1${placed(G, 'caseStudy.blocks', b._k)}${n.some(([, v]) => v) || list ? ' data-unfilled' : ''}`);
+}
+function drawn(b) { return turn(blockHTML({ items: [], ...b }), b.align).replace(/>undefined</g, '><').replace(/“undefined”/g, ''); }
 function blockHTML(b) {
   switch (b.t) {
     case 'act': return `<header class="cs-act" data-cs><small>${tx('Act', 'Act', l)} ${b.n}:</small><h2>${b.name}</h2></header>`;
@@ -49,12 +59,13 @@ function blockHTML(b) {
 /* back to the explorer: a plain link at the top of the opening photo, level with the counter (client, 16 Dec: no floating pill) */
 const backA = (l, ar) => `<a class="pj-bk" href="/${l}/work"><i></i>${tx('All projects', 'جميع المشاريع', l)}</a>`;
 function caseHTML(c, p, l) {
-  return `<section class="cs-hero" data-navw><img src="${c.hero}" alt="${c.title}"><div class="sh"></div>${backA(l, false)}
-    <div class="t"><div class="tg">${c.tag}</div><h1>${c.title.split(' ').map(w => `<span class="ln"><span>${w}</span></span>`).join(' ')}</h1><div class="ar">${c.ar}</div><p class="sb">${c.sub}</p></div>
+  const at = k => 'caseStudy.' + k;
+  return `<section class="cs-hero" data-navw>${c.hero || !G ? `<img src="${c.hero}" alt="${c.title}">` : gap('Add the opening photo', at('hero'), '', 'dao-gh')}<div class="sh"></div>${backA(l, false)}
+    <div class="t"><div class="tg">${c.tag || gap('Line above the title', at('tag'))}</div><h1>${c.title.split(' ').map(w => `<span class="ln"><span>${w}</span></span>`).join(' ')}</h1><div class="ar">${c.ar || gap('Arabic title', at('ar'))}</div><p class="sb">${c.sub || gap('Line under the title', at('sub'))}</p></div>
     ${c.award ? `<div class="aw"><b>${c.award[0]}</b><span>${c.award[1]}</span></div>` : ''}<div class="hc">${c.heroCap || ''}</div></section>
   <section class="cs"><div class="cs-in">
-    <div class="cs-open${c.emblem ? ' em' : ''}"><div><p class="st${c.bar ? ' bar' : ''}">${c.statement}</p><ul class="mt">${c.meta.map(m => `<li>${m}</li>`).join('')}</ul></div>${c.emblem ? `<img class="emb" src="${c.emblem}" alt="1995 Aga Khan Award"${CS_SZ(c.emblem)}>` : ''}</div>
-    ${c.blocks.map(caseBlock).join('')}
+    <div class="cs-open${c.emblem ? ' em' : ''}"><div><p class="st${c.bar ? ' bar' : ''}">${c.statement || gap('Opening statement', at('statement'))}</p><ul class="mt">${c.meta.map(m => `<li>${m}</li>`).join('')}${c.meta.length ? '' : gap('Key facts', at('meta'))}</ul></div>${c.emblem ? `<img class="emb" src="${c.emblem}" alt="1995 Aga Khan Award"${CS_SZ(c.emblem)}>` : ''}</div>
+    ${c.blocks.map(caseBlock).join('')}${gap('Add a part to this page', at('blocks'), 'add', 'dao-gb')}
     ${projectAwardsHTML(p.s, l)}
   </div></section>`;
 }
@@ -63,6 +74,7 @@ export function projectHTML(W: Work, L: Locale, slug: string): { html: string; i
   w = W; l = L;
   const r = { slug };
   const p = w.by[r.slug], f = facts(p) || Object.assign({}, p.f || {}, p.d ? { d: p.d[0], d2: p.d[1] } : {}), sib = w.p.filter(x => x.c.includes(p.c[0])), i = sib.indexOf(p);
+  G = cms().guide ? p.id ?? '' : ''; const LN = w.ar && p.xa ? 'Ar' : 'En';
   const imgs = p.img || [], lay = ['w', 'w2', 'f', 'h', 'h'];
   const CS = hasCase(w, p);
   if (CS) return { html: caseHTML(CASES[p.s], p, l), imgs, isCase: true };
@@ -89,8 +101,10 @@ export function projectHTML(W: Work, L: Locale, slug: string): { html: string; i
   const ratio = src => { const z = uploadSize(src) ?? IS[String(src).replace(/^\//, '')]; return z ? (z[0] / z[1]).toFixed(4) : '1.5'; };
   const fig = (src, pair = false) => `<button class="pj-im"${pair ? ` style="--r:${ratio(src)}"` : ''} data-k="${imgs.indexOf(src)}"><img src="${src}" alt="${pN(w, p)}" loading="lazy"></button>`;
   let ri = 0; const take = n => { const o = rest.slice(ri, ri + n); ri += o.length; return o; };
-  const media = i => { if (i % 2 === 0) { const o = take(1); return o.length ? `<div class="pj-full">${fig(o[0])}<span class="cap">${pN(w, p)}</span></div>` : ''; }
-    const o = take(2); return o.length === 2 ? `<div class="pj-pair">${fig(o[0], true)}${fig(o[1], true)}</div>` : o.length ? `<div class="pj-full">${fig(o[0])}</div>` : ''; };
+  /* photos between the sections: one, then two, then one … unless the section says otherwise (none, one, two) */
+  const media = (i, want = '') => { if (want === 'none') return ''; const slot = t => (G ? gap(t, 'photos', 'photos', 'dao-gc') : '');
+    if (want ? want === 'one' : i % 2 === 0) { const o = take(1); return o.length ? `<div class="pj-full">${fig(o[0])}<span class="cap">${pN(w, p)}</span></div>` : G ? `<div class="pj-full dao-e">${slot(imgs.length ? 'Add a wide photo here' : 'Add photos')}</div>` : ''; }
+    const o = take(2); return o.length === 2 ? `<div class="pj-pair">${fig(o[0], true)}${fig(o[1], true)}</div>` : o.length ? `<div class="pj-full">${fig(o[0])}</div>` : G ? `<div class="pj-pair dao-e">${slot('Add a photo')}${slot('Add a photo')}</div>` : ''; };
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const paras = ps => { let lead = '', body = ps.slice();
     if (typeof body[0] === 'string') { const m = w.ar ? body[0].match(/^(.{40,260}?[.!?؟])\s+(?=\S)/) : body[0].match(/^(.{40,260}?[.!?])\s+(?=[A-Z“"(])/); if (m) { lead = m[1]; body[0] = body[0].slice(m[0].length); } else { lead = body.shift(); } }
@@ -98,17 +112,17 @@ export function projectHTML(W: Work, L: Locale, slug: string): { html: string; i
     const mk = t => esc(t).replace(/(\d[\d,.]*(?:[\s-]?(?:by|x|×)[\s-]?\d[\d,.]*)?(?:[\s-]?(?:-?meters?|-?metres?|m²|m2|sqm|km|hectares|ha|%|SAR|USD|JOD|worshippers|visitors|people|rooms|beds|units|floors|storeys|stories|متر مربع|م²|كم|مصلٍّ|مصل|سرير|غرفة|طابق|هكتار))?)/g, '<mark>$1</mark>');
     return (lead ? `<p class="lead">${esc(lead)}</p>` : '') + (body.length ? `<div class="bd${fold ? ' fold' : ''}"><div class="bi">${body.map(t => Array.isArray(t) ? `<ul>${t.map(li => `<li>${mk(li)}</li>`).join('')}</ul>` : `<p>${mk(t)}</p>`).join('')}</div>${fold ? `<button class="more" type="button"><span>${T(w, 'Read more', 'اقرأ المزيد')}</span><i></i></button>` : ''}</div>` : ''); };
   const big = h => /impact|result|outcome|legacy|الأثر|التأثير/i.test(h);
-  const actsHTML = acts.map(([h, ps, al], i) => `<section class="pj-a${big(h) ? ' big' : ''}" id="pa${i}"${AL(al) ? ` style="text-align:${al}"` : ''}><div class="pj-ah"><span class="no" data-optical>${pad(i + 1)}</span><h2>${esc(h)}</h2></div>
-      <div class="pj-ab">${paras(ps)}</div></section>${i < acts.length - 1 ? media(i) : acts.length === 1 ? media(0) + media(1) : ''}`).join('');
+  const actsHTML = acts.map(([h, ps, al, ph, key], i) => `<section class="pj-a${big(h) ? ' big' : ''}${G && key && !ps.length ? ' dao-e' : ''}" id="pa${i}"${G ? placed(G, 'sections' + LN, key) : ''}${AL(al) ? ` style="text-align:${al}"` : ''}><div class="pj-ah"><span class="no" data-optical>${pad(i + 1)}</span><h2>${esc(h)}</h2></div>
+      <div class="pj-ab">${ps.length ? paras(ps) : gap(`Write the text of “${esc(h)}” here`, `sections${LN}[_key=="${key}"].body`, 'add', 'dao-gt')}</div></section>${i < acts.length - 1 || ph ? media(i, ph) : acts.length === 1 ? media(0) + media(1) : ''}`).join('') + gap('Add a section', 'sections' + LN, 'add', 'dao-gb');
   const left = rest.slice(ri);
   return `
-  <section class="pj-h${imgs[0] ? '' : ' noimg'}"${imgs[0] ? ' data-navw' : ''}>${imgs[0] ? `<img src="${imgs[0]}" alt="${pN(w, p)}">` : ''}${backA(l, w.ar)}<span class="ix">${pad(i + 1)} / ${pad(sib.length)}</span>
+  <section class="pj-h${imgs[0] ? '' : ' noimg'}"${imgs[0] ? ' data-navw' : ''}>${imgs[0] ? `<img src="${imgs[0]}" alt="${pN(w, p)}">` : gap('Add the opening photo', 'photos', 'photos', 'dao-gh')}${backA(l, w.ar)}<span class="ix">${pad(i + 1)} / ${pad(sib.length)}</span>
     <div class="t"><div class="k">${p.c.map(c => `<a href="/${l}/work?cat=${c}" data-cat="${c}">${catL(w, c)}</a>`).join('')}</div><h1 dir="auto">${pN(w, p).split(' ').map(w => `<span class="ln"><span>${w}</span></span>`).join(' ')}</h1></div></section>
   <section class="pj-fb"${LT}>${kf.length ? `<div class="pj-kf">${kf.map(x => `<div class="kf"><span class="l">${esc(x.k)}</span><span class="v">${x.pre ? `<small>${esc(x.pre)}</small>` : ''}<b${x.n != null ? ` data-n="${x.n}" data-d="${x.dec}"` : ''}>${esc(x.show)}</b>${x.post ? `<small>${esc(x.post)}</small>` : ''}</span></div>`).join('')}</div>` : ''}
-    <dl class="pj-meta">${meta.map(([k, v]) => `<div${/servic|الخدمات/i.test(k) ? ' class="w"' : ''}><dt>${esc(k)}</dt><dd>${fv(k, esc(v))}</dd></div>`).join('')}</dl></section>
+    <dl class="pj-meta">${meta.map(([k, v, key]) => `<div${/servic|الخدمات/i.test(k) ? ` class="w${G && !v ? ' dao-e' : ''}"` : G && !v ? ' class="dao-e"' : ''}${G ? placed(G, 'facts' + LN, key) : ''}><dt>${esc(k)}</dt><dd>${G && !v ? gap('Fill in', `facts${LN}[_key=="${key}"].value`) : fv(k, esc(v))}</dd></div>`).join('')}${G ? `<div class="dao-e">${gap('Add a fact', 'facts' + LN, 'add')}</div>` : ''}</dl></section>
   ${acts.length > 1 ? `<nav class="pj-cn"${LT} aria-label="${T(w, 'Chapters', 'Chapters')}"><a class="bk" href="/${l}/work" dir="${w.ar ? 'rtl' : 'ltr'}"><i></i>${T(w, 'All projects', 'جميع المشاريع')}</a>${acts.map(([h], i) => `<a href="#" data-a="${i}"><b>${pad(i + 1)}</b>${esc(h)}</a>`).join('')}<i class="pg"></i></nav>` : ''}
   <article class="pj-st"${LT}>${actsHTML}
-    ${left.length ? `<div class="pj-strip"><div class="hd"><span>${T(w, 'Gallery', 'المعرض')}</span><span class="pjc">${pad(left.length)} ${T(w, 'images', 'صور')}</span><button class="pv" aria-label="Previous"><i class="chv l"></i></button><button class="nx" aria-label="Next"><i class="chv"></i></button></div><div class="tr">${left.map(x => fig(x)).join('')}</div></div>` : ''}
+    ${left.length ? `<div class="pj-strip"><div class="hd"><span>${T(w, 'Gallery', 'المعرض')}</span><span class="pjc">${pad(left.length)} ${T(w, 'images', 'صور')}</span><button class="pv" aria-label="Previous"><i class="chv l"></i></button><button class="nx" aria-label="Next"><i class="chv"></i></button></div><div class="tr">${left.map(x => fig(x)).join('')}</div></div>` : ''}${imgs.length ? gap('Add more photos', 'photos', 'photos', 'dao-gb') : ''}
     
   </article>
   ${projectAwardsHTML(p.s, l)}

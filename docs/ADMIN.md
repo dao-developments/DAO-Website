@@ -6,6 +6,10 @@ Everything runs in one place: the website, its database (PostgreSQL) and its pho
 1. Open `/admin` and sign in. The website opens inside it.
 2. Click a text or a photo to change it. On a computer, drag photos, project sections, facts, questions, awards and people
    on the page to move them. Everything, the home page's sections too, can also be moved in the list beside the page. Every change is kept as a draft at once.
+   Pointing at an item shows a small bar: earlier, later, add below, take out. "Undo" puts a move or a removal back.
+   **A new project:** "+ Add a project" on Our Work. "Like the other projects" lays out the usual page with orange boxes to fill in; empty
+   boxes are never shown to visitors. "My own design" is built from parts. "Change how this page looks" switches between the two later.
+   In Our Work, drag a project to its place. A project put among the highlighted ones becomes highlighted, and the other way round.
 3. Visitors see nothing until you press **Publish**. "Take back changes" and "Earlier versions" undo things. What was removed waits
    in "Removed things".
 4. "Address, Google and sharing" holds the page's address, its search texts and its sharing picture. A changed address of a project, article or
@@ -53,6 +57,7 @@ Not tried on SiteGround yet:
 SiteGround's own daily backup covers the database and the folders.
 
 ## For the developer
+- The orange boxes: `src/lib/ghost.ts`, used in `projectHtml.ts` only while `cms().guide` is on (the editor's own view).
 - Forms: `src/lib/admin/schema.mjs`. Every save is checked against them in `check.ts`.
 - On this computer: set `DATABASE_URL` in `.env.local`; without it the site shows `content/seed.ndjson` and `/admin` says so.
 - Pages are made on their first visit and kept until the next publish. `PRERENDER=1` makes them all during the build (for checks).
