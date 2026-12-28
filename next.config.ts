@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   distDir: process.env.NODE_ENV === 'production' && process.platform === 'win32' ? '.next-prod' : '.next',
   /* a shared server allows only a certain number of processes: BUILD_CPUS=1 keeps the build small */
   ...(process.env.BUILD_CPUS ? { experimental: { cpus: +process.env.BUILD_CPUS } } : {}),
+  /* where each page runs as a function of its own (Netlify): it brings the content along */
+  outputFileTracingIncludes: { '/**': ['./content/seed.ndjson'] },
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 828, 1080, 1440, 1920, 2560, 3200],

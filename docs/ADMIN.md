@@ -35,14 +35,24 @@ A photo is kept exactly as it was uploaded. Visitors get a WebP copy of it (qual
 
 Never write these into the repository: it is public.
 
+## Where it runs
+`main` is built by Netlify and by SiteGround. On Netlify there is no database: the website shows `content/seed.ndjson` and `/admin` says
+that the editor is not switched on. What is published in `/admin` lives in the database of the server only, never in this repository.
+
 ## SiteGround, step by step
-1. Site Tools: make a PostgreSQL database and its user. Make a folder for the photos outside the website's folder.
-2. Make a Node.js project (Node 20 or newer) from the GitHub branch. Build: `npm ci && npm run build`. Start: `npm start`
-   (it listens on the `PORT` the server gives). Add the settings above.
-3. Open `/admin` on the temporary address, enter the setup key, your email and a password. The database fills itself with today's content.
-4. "People who can edit": invite the others. Each link works once, for 3 days; send it to that person only.
-5. Try a change and a photo, publish, deploy once more, and check that both are still there.
-6. Only then point the domain (`www`, no `www`, and `ar`) to it. See `docs/seo/LAUNCH.md`.
+Read on SiteGround's own pages on 28 Dec 2026: every plan runs Node.js Projects (StartUp 1, GrowBig 5, GoGeek 10), PostgreSQL is made in
+Site Tools, a new project starts on a free temporary address, and each push to the chosen branch is built and put online by itself.
+1. Client Area > Websites > Node.js Projects > New Project. Choose GitHub, this repository, branch `main`, Node.js 22.
+   Build: `npm run build`. Start: `npm start` (it listens on the `PORT` the server gives).
+2. Site Tools of the new project: make a PostgreSQL database and a user with all rights to it. In the File Manager make a folder for the
+   photos outside the folder of the website.
+3. Deployment Options, environment variables: `DATABASE_URL`, `MEDIA_DIR`, `ADMIN_SETUP_KEY`, `BUILD_CPUS` = `1` (builds there may use about
+   80 processes) and `SITE_ORIGIN` = the temporary address and `https://www.dao-badran.com`, with a comma between. Deploy again.
+4. Open `/admin` on the temporary address, enter the setup key, your email and a password. The database fills itself with today's content.
+   Then delete `ADMIN_SETUP_KEY`.
+5. "People who can edit": invite the others. Each link works once, for 3 days; send it to that person only.
+6. Try a change and a photo, publish, deploy once more, and check that both are still there.
+7. Only then point the domain (`www`, no `www`, and `ar`) to it. See `docs/seo/LAUNCH.md`.
 
 Not tried on SiteGround yet:
 - the build there under its limit of processes (it is built on SiteGround, not here: photos are handled by a part that differs

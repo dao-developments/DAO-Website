@@ -114,8 +114,8 @@ export const published = async (): Promise<Content> => {
 /** everything as it stands in /admin, unpublished changes included; only after editing() said yes */
 export const draftDocs = (): Promise<Doc[]> => entries.draftDocs();
 /** the pages made while the site is built. None by default: the server makes each on its first visit, from its own database.
-    PRERENDER=1 makes them all (checks). */
-export const ahead = async <T,>(f: (c: Content) => T[]): Promise<T[]> => (process.env.PRERENDER ? f(await published()) : []);
+    PRERENDER=1 makes them all (checks), and so does Netlify, where there is no database and the content is a file of the build. */
+export const ahead = async <T,>(f: (c: Content) => T[]): Promise<T[]> => (process.env.PRERENDER || process.env.NETLIFY ? f(await published()) : []);
 const load = cache(async () => {
   if (process.env.CMS_OFF) return;
   if (!(await editing())) { store().c = await published(); return; }

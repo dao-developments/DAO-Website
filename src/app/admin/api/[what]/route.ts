@@ -64,7 +64,7 @@ const H = { 'Cache-Control': 'no-store' };
 async function answer(req: NextRequest, job: Job | undefined, body: () => Promise<any>) {
   try {
     if (!job) throw new E.Refuse('Not found', 404);
-    if (!hasDb()) throw new E.Refuse('The database is not connected yet (DATABASE_URL is missing on the server).', 503);
+    if (!hasDb()) throw new E.Refuse('The editor is not switched on here yet: it needs its own server and database (DATABASE_URL). The website itself works as usual.', 503);
     const u = await auth.whoIs();
     if (job.who !== 'anyone' && !u) throw new E.Refuse('Please sign in again.', 401);
     if (job.who === 'admin' && u!.role !== 'admin') throw new E.Refuse('Only an administrator can do this.', 403);

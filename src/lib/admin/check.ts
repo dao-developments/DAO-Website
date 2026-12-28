@@ -18,6 +18,8 @@ const same = (a: any, b: any) => a === b || JSON.stringify(a) === JSON.stringify
 const plain = (v: any) => !!v && typeof v === 'object' && !Array.isArray(v);
 const values = (o: T) => (o.options?.list as any[] | undefined)?.map(x => (typeof x === 'object' ? x.value : x));
 
+/* found while running, on purpose: otherwise the build packs every photo into this function */
+const here = () => globalThis.process.cwd();
 export function check(d: any, before: Doc | null, role: Role): Doc {
   if (!plain(d) || !TYPES[d._type] || TYPES[d._type].type !== 'document' || typeof d._id !== 'string' || !/^[\w-]{1,120}$/.test(d._id)) throw new Refuse('This does not belong here.');
   if (JSON.stringify(d).length > 1_500_000) throw new Refuse('This page holds too much text.');
@@ -34,7 +36,7 @@ export function check(d: any, before: Doc | null, role: Role): Doc {
   const photo = (v: any, old: any, at: string) => {
     if (!plain(v) || v._type !== 'photo') return bad(at, 'should be a photo.');
     for (const k of Object.keys(v)) if (!['_type', '_key', 'path', 'hotspot', 'roofTop'].includes(k)) bad(at, 'should be a photo.');
-    const p = v.path; if (p !== undefined && p !== old?.path && (typeof p !== 'string' || !/^\/?(media\/[0-9a-f]{24}-\d+x\d+\.(webp|svg)|(img|video)\/[\w\-./]+)$/.test(p) || p.includes('..') || (!/^\/?media\//.test(p) && !fs.existsSync(path.join(process.cwd(), 'public', p))))) bad(at, 'this photo is not in the website.');
+    const p = v.path; if (p !== undefined && p !== old?.path && (typeof p !== 'string' || !/^\/?(media\/[0-9a-f]{24}-\d+x\d+\.(webp|svg)|(img|video)\/[\w\-./]+)$/.test(p) || p.includes('..') || (!/^\/?media\//.test(p) && !fs.existsSync(path.join(here(), 'public', p))))) bad(at, 'this photo is not in the website.');
     const n = (x: any) => typeof x === 'number' && x >= 0 && x <= 1; if (v.hotspot !== undefined && !same(v.hotspot, old?.hotspot) && !(plain(v.hotspot) && n(v.hotspot.x) && n(v.hotspot.y) && Object.keys(v.hotspot).length === 2)) bad(at, 'the point to keep in view is not right.');
     if (v.roofTop !== undefined && v.roofTop !== old?.roofTop && !n(v.roofTop)) bad(at, 'the top edge is not right.');
   };
