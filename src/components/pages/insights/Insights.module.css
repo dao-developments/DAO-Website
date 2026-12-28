@@ -399,45 +399,48 @@
 
 .v :global(.in-l .th .nim){aspect-ratio:3/2}.v :global(.in-bg .nim){aspect-ratio:auto}
 
-/* News: the latest four in a row that slides sideways, by the arrows, a drag or a swipe (client, 20 Dec) */
-.v :global(.in-car){margin:0 var(--pad);border-top:1px solid var(--c-ink-line)}
+/* News: the latest story large, the next three under it, as before the sliding row (client, 28 Dec). Every picture whole: the
+   covers are square and carry lettering */
 /* each picture keeps its own width, the words follow it */
 .v :global(.in-lead){grid-template-columns:auto minmax(320px,1fr)}
 .v :global(.in-lead figure){max-width:58vw}
-.v :global(.in-car-tr){display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
-.v :global(.in-car-tr::-webkit-scrollbar){display:none}
-.v :global(.in-car-tr.drag),.v :global(.in-car-tr.glide){scroll-snap-type:none}.v :global(.in-car-tr.drag){cursor:grabbing}
-.v :global(.in-car-tr.drag a){pointer-events:none}
-.v :global(.in-car .in-sl){flex:0 0 calc(100% - var(--pk));margin:0;border-top:0;scroll-snap-align:start;scroll-snap-stop:always;-webkit-user-drag:none;user-select:none}
-.v :global(.in-car .in-sl img){-webkit-user-drag:none;pointer-events:none}
-.v :global(.in-car-nav){display:flex;align-items:center;gap:18px;padding:0 0 clamp(70px,11vh,130px)}
-.v :global(.in-car-nav button){display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(43,43,43,.22);border-radius:50%;color:#2b2b2b;transition:background .4s,color .4s,border-color .4s,opacity .4s}
-.v :global(.in-car-nav button:hover){background:var(--c-orange);border-color:var(--c-orange);color:#fff}
-.v :global(.in-car-nav button:disabled){opacity:.3;pointer-events:none}
-.v :global(.in-car-nav .ct){font-family:var(--f-heading);font-size:.72rem;letter-spacing:.2em;color:#8a8278;font-variant-numeric:tabular-nums}
-.v :global(.in-car-nav .ct b){color:var(--c-orange-deep);font-weight:600}
-.v :global(.in-car-nav .hint){margin-inline-start:auto;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:#a39a8c}
-:global(html[lang=ar]) .v :global(.in-car-nav .hint){letter-spacing:0;font-size:.8rem}
-@media(max-width:900px){.v :global(.in-lead){grid-template-columns:1fr}.v :global(.in-lead figure){height:auto;max-width:none}.v :global(.in-lead figure img){width:100%;height:auto}.v :global(.in-car-nav .hint){display:none}}
+@media(max-width:900px){.v :global(.in-lead){grid-template-columns:1fr}.v :global(.in-lead figure){height:auto;max-width:none}.v :global(.in-lead figure img){width:100%;height:auto}}
 
-/* a peek of the next story at the screen's edge, behind a soft blur, so it is clear there are more (client, 21 Dec).
-   The row runs to the edge of the screen; each story is narrower than the row by the peek, and a spacer after the last
-   lets it settle at the start like the others. The blur is a fixed pane over the peek, never animated; it fades away on
-   the last story */
-.v :global(.in-car){--pk:clamp(90px,13vw,240px);--gp:clamp(28px,3.4vw,60px);margin-inline-end:0}
-.v :global(.in-car){border-top:0}
-.v :global(.in-car-w){position:relative}
-.v :global(.in-car-w::before){content:'';position:absolute;top:0;inset-inline-start:0;inset-inline-end:var(--pad);border-top:1px solid var(--c-ink-line)} /* the rule above stops at the margin, as before */
-.v :global(.in-car-tr){gap:var(--gp)}
-.v :global(.in-car-tr::after){content:'';flex:0 0 calc(var(--pk) - var(--gp))}
-.v :global(.in-car .in-lead figure){max-width:min(50vw,62%)}
-.v :global(.in-car-pk){position:absolute;top:0;bottom:0;inset-inline-end:0;width:var(--pk);pointer-events:none;
-  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);background:linear-gradient(90deg,rgba(245,240,233,0),rgba(245,240,233,.3));
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%);transition:opacity .5s}
-:global(html[dir=rtl]) .v :global(.in-car-pk){background:linear-gradient(270deg,rgba(245,240,233,0),rgba(245,240,233,.3));-webkit-mask-image:linear-gradient(270deg,transparent,#000 38%);mask-image:linear-gradient(270deg,transparent,#000 38%)}
-.v :global(.in-car-w.end .in-car-pk){opacity:0}
-.v :global(.in-car-nav){padding-inline-end:var(--pad)}
-@media(max-width:900px){.v :global(.in-car){--pk:16vw;--gp:18px}}
+.v :global(.in-rc){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,44px);padding:clamp(40px,7vh,80px) var(--pad) clamp(70px,11vh,130px)}
+.v :global(.in-rc a){display:flex;flex-direction:column;align-items:flex-start}
+.v :global(.in-rc figure){width:100%;aspect-ratio:1;overflow:hidden;margin-bottom:20px}
+.v :global(.in-rc img){display:block;width:100%;height:100%;object-fit:contain;transition:transform 1.4s var(--ease)}
+.v :global(.in-rc a:hover img){transform:scale(1.04)}
+.v :global(.in-rc h3){font-size:clamp(1.02rem,1.3vw,1.32rem);line-height:1.3;margin:12px 0 26px;color:#2b2b2b;transition:color .4s;text-transform:none}
+.v :global(.in-rc a:hover h3){color:var(--c-orange-deep)}
+.v :global(.in-rc .more){margin-top:auto}
+.v :global(.in-bg .more){margin-top:26px}
+@media(max-width:900px){.v :global(.in-rc){grid-template-columns:1fr;gap:52px}}
+
+/* an article fills the page between the side margins (client, 28 Dec). On a wide screen its pictures stand beside the words, which
+   run round them, whole and no larger than they are; galleries take the full width. Narrow screens keep one column */
+.v :global(.po-h),
+.v :global(.po-f),
+.v :global(.po-b){max-width:none}
+.v :global(.po-b){font-size:clamp(1.05rem,1.3vw,1.4rem)}
+@media(min-width:901px){
+  .v :global(.po-f){float:inline-start;width:calc(var(--pad) + min(44vw,760px) + clamp(32px,4vw,72px));margin:clamp(44px,7vh,72px) 0 28px;padding:0;padding-inline:var(--pad) clamp(32px,4vw,72px)}
+  .v :global(.po-b)::after{content:'';display:block;clear:both}
+  .v :global(.po-b>figure){float:inline-end;clear:both;width:min-content;margin:.5em 0 1.8em;padding-inline-start:clamp(32px,4vw,72px)}
+  .v :global(.po-b>figure img){width:auto;max-width:min(42vw,720px);max-height:62vh}
+  .v :global(.po-b .ig){clear:both}
+  /* a group of pictures (figures inside a figure): side by side across the page */
+  .v :global(.po-b>figure:has(>figure)){float:none;width:auto;padding:0;margin:2.8em 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,44px);align-items:start}
+  .v :global(.po-b>figure:has(>figure:nth-child(2):last-of-type)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v :global(.po-b>figure>figure){margin:0}
+  .v :global(.po-b>figure>figure img){width:100%;max-width:none;max-height:none}
+  .v :global(.po-b>figure>figcaption){grid-column:1/-1}
+  /* the words now reach the side margin, so the fixed way back stands in the margin itself, as its chevron alone */
+  .v:has(:global(.po)) :global(.pj-back){width:38px;height:38px;padding:0;gap:0;justify-content:center;left:calc((var(--pad) - 38px) / 2)}
+  .v:has(:global(.po)) :global(.pj-back span){display:none}
+  :global(html[dir=rtl]) .v:has(:global(.po)) :global(.pj-back){left:auto;right:calc((var(--pad) - 38px) / 2)}
+  .v :global(.po-nx){clear:both}
+}
 
 /* a job (client, 20 Dec): the description opens with "Read more" instead of running on, and the application sits
    beside it in a light card, not a long dark block */
@@ -491,7 +494,6 @@
   .v :global(.jd-tags span),
   .v :global(.ct-sk figcaption),
   .v :global(.aw-l small),
-  .v :global(.in-car-nav .hint),
   .v :global(.jd-more) { font-size: .7rem; letter-spacing: .12em; }
 }
 @media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) { /* phone numbers, email and map: finger-sized */

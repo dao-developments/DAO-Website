@@ -31,7 +31,11 @@
 :global(html[dir=rtl]) .v :global(.lnk i::after){right:auto;left:0;border-right:0;border-left:1px solid;transform:rotate(-45deg)}
 :global(html[dir=rtl]) .v :global(.lnk){letter-spacing:0;font-size:.82rem}
 :global(html[dir=rtl]) .v :global(.lbl){font-size:.8rem}
-.v :global(.more){display:inline-flex;align-items:center;gap:14px;margin-top:34px;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:#2b2b2b}
+/* Read story, Read essay: a chip like the site's buttons, easy to press on a phone (client, 28 Dec) */
+.v :global(.more){display:inline-flex;align-items:center;gap:14px;min-height:46px;margin-top:34px;padding:0 24px;border-radius:40px;background:#2b2b2b;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--c-ivory);transition:background .4s}
+.v :global(a:hover .more){background:var(--c-orange)}
+:global(html[dir=rtl]) .v :global(.more),
+:global(html[dir=rtl]) .v :global(.in-bk .btn){font-size:.85rem;letter-spacing:0}
 .v :global(.more i){width:30px;height:1px;background:var(--c-orange);transition:width .6s var(--ease)}
 :global(html[dir=rtl]) .v :global(.more i){transform:scaleX(-1)}
 .v :global(.btn){display:inline-flex;align-items:center;gap:14px;padding:15px 26px;border-radius:40px;background:#2b2b2b;color:var(--c-ivory);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;transition:background .4s}

@@ -56,52 +56,6 @@ export default function InsightsMotion({ className, kind, ar, jobMail, children 
       const a = one('.in-ar'); if (a) lenisRef.current ? lenisRef.current.scrollTo(a, { offset: -90, duration: 1 }) : a.scrollIntoView();
     });
 
-    /* News: the latest four slide sideways (client, 20 Dec). The row is a native scroller that snaps to each story:
-       a finger swipes it, the arrows step it, and a mouse can drag it. Only this row moves, never the page */
-    const tr = kind === 'journal' ? one('#inCar') : null;
-    if (tr) {
-      const slides = Array.from(tr.children) as HTMLElement[], n = one('#inCarN'), pv = one<HTMLButtonElement>('.in-car-nav .pv'), nx = one<HTMLButtonElement>('.in-car-nav .nx');
-      const wrap = tr.parentElement!, sgn = ar ? -1 : 1; /* in Arabic the row runs right to left, so scrollLeft counts down */
-      /* one step is a story plus the gap after it (each story is narrower than the row, so the next one peeks in) */
-      const w = () => (slides[1] ? Math.abs(slides[1].offsetLeft - slides[0].offsetLeft) : tr.clientWidth) || 1;
-      const idx = () => Math.max(0, Math.min(slides.length - 1, Math.round(Math.abs(tr.scrollLeft) / w())));
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      /* the step is a short tween of the row's own scroll (snapping is held off while it runs, so the two never fight) */
-      const go = (i: number) => {
-        const left = sgn * Math.max(0, Math.min(slides.length - 1, i)) * w();
-        gsap.killTweensOf(tr);
-        if (reduce) { tr.scrollLeft = left; return; }
-        tr.classList.add('glide');
-        gsap.to(tr, { scrollLeft: left, duration: .9, ease: 'expo.out', onComplete: () => tr.classList.remove('glide') });
-      };
-      const show = () => { const i = idx(); if (n) n.textContent = pad(i + 1); if (pv) pv.disabled = i === 0; if (nx) nx.disabled = i === slides.length - 1; wrap.classList.toggle('end', i === slides.length - 1); };
-      show();
-      on(tr, 'scroll', show);
-      if (pv) on(pv, 'click', () => go(idx() - 1));
-      if (nx) on(nx, 'click', () => go(idx() + 1));
-      on(tr, 'keydown', e => { const k = (e as KeyboardEvent).key; if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); go(idx() + ((k === 'ArrowRight') === !ar ? 1 : -1)); } });
-      /* a mouse drag: the row follows the pointer, then settles on the nearest story (or the next one after a flick) */
-      let x0 = 0, s0 = 0, t0 = 0, moved = false, down = false;
-      let pid = -1, x1 = 0;
-      on(tr, 'pointerdown', e => { const p = e as PointerEvent; if (p.pointerType !== 'mouse' || p.button) return; p.preventDefault(); gsap.killTweensOf(tr); tr.classList.remove('glide'); down = true; moved = false; pid = p.pointerId; x0 = x1 = p.clientX; s0 = tr.scrollLeft; t0 = performance.now(); });
-      on(window, 'pointermove', e => {
-        if (!down) return; x1 = (e as PointerEvent).clientX; const dx = x1 - x0;
-        if (!moved && Math.abs(dx) > 6) { moved = true; tr.classList.add('drag'); try { tr.setPointerCapture(pid); } catch {} } /* held, so the drag ends cleanly even outside the window */
-        if (moved) tr.scrollLeft = s0 - dx;
-      });
-      const end = () => {
-        if (!down) return; down = false; if (!moved) return;
-        const dx = x1 - x0, fast = Math.abs(dx) / Math.max(1, performance.now() - t0) > .5;
-        const from = Math.round(Math.abs(s0) / w()), step = Math.abs(dx) > w() * .18 || fast ? (dx < 0) === !ar ? 1 : -1 : 0;
-        tr.classList.remove('drag'); go(Math.max(0, Math.min(slides.length - 1, from + step)));
-      };
-      /* a cancelled drag (the browser took the pointer) settles too, so the row is never left between two stories */
-      on(window, 'pointerup', end); on(window, 'pointercancel', end); on(tr, 'lostpointercapture', end);
-      /* a drag is not a click on the story */
-      on(tr, 'click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } });
-      on(window, 'resize', () => { tr.scrollLeft = sgn * idx() * w(); });
-    }
-
     /* FAQ: opening an answer that names a project brings that project's photo beside it ("toggle" does not bubble, so
        it is caught on the way down); the page's length changed, so the scroll triggers are measured again */
     if (kind === 'faq') {
