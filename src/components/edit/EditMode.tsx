@@ -58,7 +58,7 @@ export default function EditMode() {
     const seen = (el: Element | null) => (el?.isConnected ? el.getBoundingClientRect() : null);
     const draw = () => {
       raf = 0; const h = on && !drag?.moving && hot?.hasAttribute(MARK) ? seen(hot) : null; at(frame, h, 3); at(pick, on && chosen !== hot ? seen(chosen) : null, 3); at(lift, drag?.moving ? seen(drag.el) : null);
-      const it = hot?.closest(`[${DRAG}]`); if (h && !drag?.moving) { tip.textContent = it ? 'Click to change, drag to move' : 'Click to change'; tip.setAttribute('data-on', ''); tip.style.left = Math.max(4, Math.min(h.left - 3, innerWidth - 200)) + 'px'; tip.style.top = (h.top > 32 ? h.top - 29 : Math.min(innerHeight - 30, Math.max(4, h.top + 4))) + 'px'; } else if (!drag?.moving && !hint) tip.removeAttribute('data-on');
+      const it = hot?.closest(`[${DRAG}]`); if (h && !drag?.moving) { tip.textContent = picks(hot!) ? 'Click to show these, click again to change the words' : it ? 'Click to change, drag to move' : 'Click to change'; tip.setAttribute('data-on', ''); tip.style.left = Math.max(4, Math.min(h.left - 3, innerWidth - 200)) + 'px'; tip.style.top = (h.top > 32 ? h.top - 29 : Math.min(innerHeight - 30, Math.max(4, h.top + 4))) + 'px'; } else if (!drag?.moving && !hint) tip.removeAttribute('data-on');
       tools(h ? it as HTMLElement | null : null);
       if (h || chosen || drag?.moving) raf = requestAnimationFrame(draw);
     };
@@ -68,6 +68,8 @@ export default function EditMode() {
     const visible = (el: Element | null) => { let o = 1; for (let e = el; e && o > .05; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o > .05; };
     const solid = (el: Element) => { const m = /rgba?\(([^)]+)\)/.exec(getComputedStyle(el).backgroundColor)?.[1].split(/[,/]\s*/); return !!m && (m[3] === undefined || +m[3] > .8) && visible(el); };
     const find = (x: number, y: number, what = MARK): Element | null => { for (const t of document.elementsFromPoint(x, y)) { if (t.closest('dao-edit')) continue; const m = t.closest(`[${what}]`); if (m && visible(t)) return m; if (solid(t)) return null; } return null; };
+    /* the sector and view buttons of Our Work still choose what is shown; a click on the one already chosen opens its words */
+    const picks = (el: Element) => !!el.closest('.wkx-bar button:not(.on)');
     const under = (e: MouseEvent) => find(e.clientX, e.clientY);
     const mine = (e: Event) => e.target instanceof Element && !!e.target.closest('dao-edit,dao-add');
 
@@ -119,6 +121,7 @@ export default function EditMode() {
     const up = () => { const d = end(); if (!d?.moving) return; quiet = Date.now(); if (d.to) say(window.parent, { dao: 'move', item: d.item, ...d.to }); };
     const click = (e: MouseEvent) => { if (!on) return; if (Date.now() - quiet < 300) { e.preventDefault(); e.stopImmediatePropagation(); return; } if (mine(e)) return; const el = under(e);
       if (!el) { if (!(e.target instanceof Element && e.target.closest('a,button,input,label,select'))) { clearTimeout(hint); tip.textContent = 'Nothing to change just here. Point at a text or a photo.'; tip.setAttribute('data-on', ''); tip.style.left = Math.max(4, Math.min(e.clientX + 12, innerWidth - 370)) + 'px'; tip.style.top = Math.min(e.clientY + 14, innerHeight - 30) + 'px'; hint = window.setTimeout(() => { hint = 0; tip.removeAttribute('data-on'); }, 2200); } return; }
+      if (picks(el)) return;
       e.preventDefault(); e.stopImmediatePropagation(); const act = el.getAttribute('data-do'), [id, type, path] = JSON.parse(el.getAttribute(MARK)!) as Spot;
       if (act === 'photos') return say(window.parent, { dao: 'photos', id }); if (act === 'add') return say(window.parent, { dao: 'add', item: [id, type, path, ''] });
       chosen = el; wake(); say(window.parent, { dao: 'open', spot: JSON.parse(el.getAttribute(MARK)!) }); };
